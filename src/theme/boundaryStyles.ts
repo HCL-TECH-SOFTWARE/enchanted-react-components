@@ -14,8 +14,10 @@
  * ======================================================================== */
 
 // One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
-// that has styles, concatenated below. No component has styles yet.
-const componentStyles: string[] = [];
+// that has styles, concatenated below.
+import switchStyles from '../components/Switch/Switch.shadow.scss?inline';
+
+const componentStyles: string[] = [switchStyles];
 
 /** The concatenated CSS of every component, injected by `ThemeProvider`. */
 export const boundaryStyles = componentStyles.join('\n');

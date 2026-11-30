@@ -1,0 +1,203 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from the Figma component set "Switch" (HCLED Components V3, node 1339:468095).
+// The Figma token name is given in a comment.
+//
+// Only color and font-family tokens exist in tokens/*.tokens.json today. Spacing, gap, stroke,
+// corner-radius and typography tokens (padding/*, gap/*, stroke/focus, corner-radius/circular,
+// body/md, caption) are bound in Figma but missing from the token sources, so those are
+// referenced as var(--<generated-name>, <Figma value>). The Figma value is only a fallback and
+// the token takes over once it is added. The generated names are assumed from the generator's
+// naming rule. The track (30x16), thumb (12px) and focus ring (36x22) sizes are not bound to
+// variables in Figma and have no token.
+
+@layer enchanted.components {
+  // Figma: gap/xxs (missing token, 4px)
+  .switchRoot {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--gap-xxs, 4px);
+    padding: var(--padding-none, 0px);
+    font-family: var(--font-family);
+    letter-spacing: var(--letter-spacing-default, 0px);
+
+    // Colors of the label block follow the surface (`inverse`), see below.
+    --switch-label-color: var(--color-text-primary);
+    --switch-helper-color: var(--color-text-secondary);
+
+    // Track fills. Figma: actions/default, actions/selected, actions/disabled.
+    --switch-track-unchecked: var(--color-actions-default);
+    --switch-track-checked: var(--color-actions-selected);
+    --switch-track-unchecked-hover: var(--color-actions-default);
+    --switch-track-checked-hover: var(--color-actions-selected-hover);
+    --switch-track-unchecked-active: var(--color-actions-default);
+    --switch-track-checked-active: var(--color-actions-selected-active);
+    --switch-track-disabled: var(--color-actions-disabled);
+    --switch-overlay-hover: var(--color-actions-hover-opacity);
+    --switch-overlay-active: var(--color-actions-active-opacity);
+    --switch-focus-ring: var(--color-actions-focus);
+    --switch-thumb: var(--color-background-primary);
+
+    &[data-inverse] {
+      // Figma: actions/*inverse, text/primaryinversepersist
+      --switch-label-color: var(--color-text-primary-inverse-persist);
+      // Figma binds text/secondary here, which is dark on a dark surface; the persist inverse
+      // token is used instead. Confirm with design.
+      --switch-helper-color: var(--color-text-secondary-inverse-persist);
+      --switch-track-unchecked: var(--color-actions-default-inverse);
+      --switch-track-checked: var(--color-actions-selected-inverse);
+      --switch-track-unchecked-hover: var(--color-actions-default-inverse);
+      --switch-track-checked-hover: var(--color-actions-selected-hover-inverse);
+      --switch-track-unchecked-active: var(--color-actions-default-inverse);
+      --switch-track-checked-active: var(--color-actions-selected-active-inverse);
+      --switch-track-disabled: var(--color-actions-disabled-inverse);
+      --switch-overlay-hover: var(--color-actions-hover-opacity-inverse);
+      --switch-overlay-active: var(--color-actions-active-opacity-inverse);
+      --switch-focus-ring: var(--color-actions-focus-inverse);
+      --switch-thumb: var(--color-background-canvas-inverse);
+    }
+
+    &[data-disabled] {
+      --switch-label-color: var(--color-text-disabled);
+      --switch-helper-color: var(--color-text-disabled);
+    }
+
+    &[data-inverse][data-disabled] {
+      --switch-label-color: var(--color-actions-disabled-inverse);
+      --switch-helper-color: var(--color-text-disabled-inverse);
+    }
+  }
+
+  // Switch wrapper. Figma: padding/xxs (4px). The ::before is the hover/pressed overlay, 36x22.
+  .switchControl {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    align-items: flex-start;
+    padding: var(--padding-xxs, 4px);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 1px;
+      border-radius: var(--corner-radius-circular, 1000px);
+      pointer-events: none;
+    }
+  }
+
+  .switchRoot:not([data-disabled]):hover .switchControl::before {
+    background-color: var(--switch-overlay-hover);
+  }
+
+  .switchRoot:not([data-disabled]):active .switchControl::before {
+    background-color: var(--switch-overlay-active);
+  }
+
+  // Track. Figma: corner-radius/circular, padding/xxxs (2px) around a 12px thumb.
+  .switchTrack {
+    position: relative;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    width: 30px;
+    height: 16px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--corner-radius-circular, 1000px);
+    background-color: var(--switch-track-unchecked);
+    cursor: pointer;
+    outline: none;
+
+    &[data-checked] {
+      background-color: var(--switch-track-checked);
+    }
+
+    &[data-disabled] {
+      background-color: var(--switch-track-disabled);
+      cursor: default;
+    }
+
+    // Focus ring, 36x22 around the track. Figma: stroke/focus, actions/focus.
+    &:focus-visible::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      box-sizing: border-box;
+      border: var(--stroke-focus, 2px) solid var(--switch-focus-ring);
+      border-radius: var(--corner-radius-circular, 1000px);
+      pointer-events: none;
+    }
+  }
+
+  .switchRoot:not([data-disabled]):hover .switchTrack:not([data-checked]) {
+    background-color: var(--switch-track-unchecked-hover);
+  }
+
+  .switchRoot:not([data-disabled]):hover .switchTrack[data-checked] {
+    background-color: var(--switch-track-checked-hover);
+  }
+
+  .switchRoot:not([data-disabled]):active .switchTrack:not([data-checked]) {
+    background-color: var(--switch-track-unchecked-active);
+  }
+
+  .switchRoot:not([data-disabled]):active .switchTrack[data-checked] {
+    background-color: var(--switch-track-checked-active);
+  }
+
+  // Thumb, 12px circle. It sits padding/xxxs (2px) from the start edge, or padding/lg (16px)
+  // when checked; logical offsets keep it correct in RTL.
+  .switchThumb {
+    position: absolute;
+    top: var(--padding-xxxs, 2px);
+    inset-inline-start: var(--padding-xxxs, 2px);
+    width: 12px;
+    height: 12px;
+    border-radius: var(--corner-radius-circular, 1000px);
+    background-color: var(--switch-thumb);
+
+    &[data-checked] {
+      inset-inline-start: var(--padding-lg, 16px);
+    }
+  }
+
+  // Label block. Figma: padding/xxxxs (missing token, 1px) vertical, body/md and caption type.
+  .switchText {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-none, 0px);
+    padding: var(--padding-xxxxs, 1px) var(--padding-none, 0px);
+    word-break: break-word;
+  }
+
+  .switchLabel {
+    margin: 0;
+    color: var(--switch-label-color);
+    font-size: var(--body-md-font-size, 14px);
+    font-weight: var(--body-md-font-weight, 400);
+    line-height: var(--body-md-line-height, 22px);
+    cursor: inherit;
+  }
+
+  // Figma: type/caption (12px / 16px). The caption type tokens are missing; fallbacks are Figma's.
+  .switchHelperText {
+    margin: 0;
+    color: var(--switch-helper-color);
+    font-size: var(--caption-font-size, 12px);
+    font-weight: var(--caption-font-weight, 400);
+    line-height: var(--caption-line-height, 16px);
+  }
+}
