@@ -5,14 +5,20 @@
 ### Added
 
 ### Fixed
+
+### Changed
+
+### Breaking changes
+
+## 2.10.3
+
+### Fixed
 - Update off of various vulnerable dev dependencies.
 - ProgressBar: add controlled expand/collapse support; fix chevron direction; add correct error and stopped icons in progressbar header for failed and cancelled upload states.
 
 ### Changed
 - Updated publish.yaml script to separate latest tags for v2 maintenance and main branches.
 - Remove version ranges, use exact version numbers in package.json.
-
-### Breaking changes
 
 ## 2.10.2
 
