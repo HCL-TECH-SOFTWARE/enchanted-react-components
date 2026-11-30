@@ -35,9 +35,6 @@ This table is the source of truth for the proposed first-release component set, 
 | AlertDialog | [Base UI Alert Dialog](https://base-ui.com/react/components/alert-dialog) | [AlertDialog Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=29412-1654&m=dev) |
 | Switch | [Base UI Switch](https://base-ui.com/react/components/switch) | [Switch Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1339-468095&m=dev) |
 
-
-
-
 Component specifications and APIs are still deferred.
 
 ## Documentation Ownership
