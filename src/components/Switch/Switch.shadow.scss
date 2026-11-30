@@ -14,25 +14,18 @@
  * ======================================================================== */
 
 // Values come from the Figma component set "Switch" (HCLED Components V3, node 1339:468095).
-// The Figma token name is given in a comment.
-//
-// Only color and font-family tokens exist in tokens/*.tokens.json today. Spacing, gap, stroke,
-// corner-radius and typography tokens (padding/*, gap/*, stroke/focus, corner-radius/circular,
-// body/md, caption) are bound in Figma but missing from the token sources, so those are
-// referenced as var(--<generated-name>, <Figma value>). The Figma value is only a fallback and
-// the token takes over once it is added. The generated names are assumed from the generator's
-// naming rule. The track (30x16), thumb (12px) and focus ring (36x22) sizes are not bound to
-// variables in Figma and have no token.
+// The Figma token name is given in a comment. The track (30x16), thumb (12px) and focus ring
+// (36x22) sizes are not bound to variables in Figma and have no token.
 
 @layer enchanted.components {
-  // Figma: gap/xxs (missing token, 4px)
+  // Figma: gap/xxs
   .switchRoot {
     display: flex;
     align-items: flex-start;
-    gap: var(--gap-xxs, 4px);
-    padding: var(--padding-none, 0px);
+    gap: var(--gap-xxs);
+    padding: var(--padding-none);
     font-family: var(--font-family);
-    letter-spacing: var(--letter-spacing-default, 0px);
+    letter-spacing: var(--type-letter-spacing-default);
 
     // Colors of the label block follow the surface (`inverse`), see below.
     --switch-label-color: var(--color-text-primary);
@@ -88,13 +81,13 @@
     flex-direction: column;
     flex-shrink: 0;
     align-items: flex-start;
-    padding: var(--padding-xxs, 4px);
+    padding: var(--padding-xxs);
 
     &::before {
       content: '';
       position: absolute;
       inset: 1px;
-      border-radius: var(--corner-radius-circular, 1000px);
+      border-radius: var(--corner-radius-circular);
       pointer-events: none;
     }
   }
@@ -116,7 +109,7 @@
     height: 16px;
     padding: 0;
     border: 0;
-    border-radius: var(--corner-radius-circular, 1000px);
+    border-radius: var(--corner-radius-circular);
     background-color: var(--switch-track-unchecked);
     cursor: pointer;
     outline: none;
@@ -136,8 +129,8 @@
       position: absolute;
       inset: -3px;
       box-sizing: border-box;
-      border: var(--stroke-focus, 2px) solid var(--switch-focus-ring);
-      border-radius: var(--corner-radius-circular, 1000px);
+      border: var(--stroke-focus) solid var(--switch-focus-ring);
+      border-radius: var(--corner-radius-circular);
       pointer-events: none;
     }
   }
@@ -162,42 +155,42 @@
   // when checked; logical offsets keep it correct in RTL.
   .switchThumb {
     position: absolute;
-    top: var(--padding-xxxs, 2px);
-    inset-inline-start: var(--padding-xxxs, 2px);
+    top: var(--padding-xxxs);
+    inset-inline-start: var(--padding-xxxs);
     width: 12px;
     height: 12px;
-    border-radius: var(--corner-radius-circular, 1000px);
+    border-radius: var(--corner-radius-circular);
     background-color: var(--switch-thumb);
 
     &[data-checked] {
-      inset-inline-start: var(--padding-lg, 16px);
+      inset-inline-start: var(--padding-lg);
     }
   }
 
-  // Label block. Figma: padding/xxxxs (missing token, 1px) vertical, body/md and caption type.
+  // Label block. Figma: padding/xxxxs vertical, body/md and caption type.
   .switchText {
     display: flex;
     flex-direction: column;
-    gap: var(--gap-none, 0px);
-    padding: var(--padding-xxxxs, 1px) var(--padding-none, 0px);
+    gap: var(--gap-none);
+    padding: var(--padding-xxxxs) var(--padding-none);
     word-break: break-word;
   }
 
   .switchLabel {
     margin: 0;
     color: var(--switch-label-color);
-    font-size: var(--body-md-font-size, 14px);
-    font-weight: var(--body-md-font-weight, 400);
-    line-height: var(--body-md-line-height, 22px);
+    font-size: var(--type-body-md-font-size);
+    font-weight: var(--type-body-md-font-weight);
+    line-height: var(--type-body-md-line-height);
     cursor: inherit;
   }
 
-  // Figma: type/caption (12px / 16px). The caption type tokens are missing; fallbacks are Figma's.
+  // Figma: type/caption (12px / 16px).
   .switchHelperText {
     margin: 0;
     color: var(--switch-helper-color);
-    font-size: var(--caption-font-size, 12px);
-    font-weight: var(--caption-font-weight, 400);
-    line-height: var(--caption-line-height, 16px);
+    font-size: var(--type-caption-font-size);
+    font-weight: var(--type-caption-font-weight);
+    line-height: var(--type-caption-line-height);
   }
 }
