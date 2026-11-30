@@ -13,8 +13,8 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { ThemeMode } from '../../theme';
 import { Switch } from './Switch';
 
 const meta = {
@@ -28,7 +28,10 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** A switch with a label that turns a single setting on or off immediately. Start here. */
+/**
+ * Toggles a single setting on or off, taking effect immediately. Use Checkbox when the choice is
+ * part of a form that is confirmed separately.
+ */
 export const Default: Story = {};
 
 /** Starts in the on position. Use `defaultChecked` when the component keeps its own state. */
@@ -41,38 +44,40 @@ export const WithHelperText: Story = {
   args: { helperText: 'Helper text' },
 };
 
-/** Blocks interaction when the setting cannot be changed right now. Shown off and on. */
+/** Blocks interaction when the setting cannot be changed right now. */
 export const Disabled: Story = {
-  render: (args) => (
-    <div style={{ display: 'flex', gap: 24 }}>
-      <Switch {...args} disabled />
-      <Switch {...args} disabled defaultChecked />
-    </div>
-  ),
+  args: { disabled: true },
 };
 
-/** For dark surfaces. Shown off, on, and disabled on a surface that stays dark in every theme. */
-export const OnDarkSurface: Story = {
-  render: (args) => (
-    <div
-      style={{
-        display: 'flex',
-        gap: 24,
-        padding: 16,
-        background: 'var(--color-background-canvas-inverse)',
-      }}
-    >
-      <Switch {...args} inverse />
-      <Switch {...args} inverse defaultChecked />
-      <Switch {...args} inverse disabled />
-    </div>
-  ),
+// Off and on side by side for every combination of disabled and helper text.
+const AllVariantsMatrix = () => (
+  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, max-content)', gap: 'var(--gap-xxs) var(--padding-lg)' }}>
+    {[false, true].map((withHelperText) =>
+      [false, true].map((disabled) =>
+        [false, true].map((checked) => (
+          <Switch
+            key={`${withHelperText}-${disabled}-${checked}`}
+            label="Label"
+            helperText={withHelperText ? 'Helper text' : undefined}
+            disabled={disabled}
+            defaultChecked={checked}
+          />
+        )),
+      ),
+    )}
+  </div>
+);
+
+/** Visual regression snapshot of every off/on, enabled/disabled and helper text combination in the light theme. */
+export const AllVariantsLight: Story = {
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light },
+  render: () => <AllVariantsMatrix />,
 };
 
-/** Keeps the state in the parent with `checked` and `onCheckedChange`. Click or press Space to toggle. */
-export const Controlled: Story = {
-  render: (args) => {
-    const [on, setOn] = useState(false);
-    return <Switch {...args} checked={on} onCheckedChange={setOn} />;
-  },
+/** Visual regression snapshot of every off/on, enabled/disabled and helper text combination in the dark theme. */
+export const AllVariantsDark: Story = {
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark },
+  render: () => <AllVariantsMatrix />,
 };
