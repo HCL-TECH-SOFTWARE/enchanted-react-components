@@ -2294,6 +2294,13 @@
         "value": 6,
         "unit": "px"
       }
+    },
+    "smFocus": {
+      "$type": "dimension",
+      "$value": {
+        "value": 7,
+        "unit": "px"
+      }
     }
   },
   "stroke": {
@@ -2382,6 +2389,15 @@
           "value": 16,
           "unit": "px"
         }
+      }
+    }
+  },
+  "focus": {
+    "offset": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
       }
     }
   }
