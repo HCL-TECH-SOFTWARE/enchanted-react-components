@@ -66,6 +66,18 @@ describe('Menu', () => {
     expect(screen.getByRole('menu')).toHaveAttribute('data-size', size);
   });
 
+  it.each([
+    [undefined, 'start'],
+    ['end', 'end'],
+  ] as const)('aligns the popup with align=%s to %s of the trigger', (align, expected) => {
+    render(
+      <Menu defaultOpen align={align}>
+        <MenuItem>Item 1</MenuItem>
+      </Menu>,
+    );
+    expect(screen.getByRole('menu')).toHaveAttribute('data-align', expected);
+  });
+
   it('adds className to the popup', () => {
     render(
       <Menu defaultOpen className="custom">

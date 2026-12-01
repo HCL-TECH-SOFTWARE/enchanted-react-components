@@ -48,6 +48,12 @@ export interface MenuProps extends Omit<ComponentProps<typeof BaseMenu.Root>, 'c
   /** The rows: `MenuItem`s, `ListItem`-based rows and separators. Figma `ul` slot. */
   children?: ReactNode;
   /**
+   * How the popup lines up with the trigger along the side it opens on. `start` aligns its start edge
+   * with the trigger's, which suits a menu wider than its trigger. Passed to the Base UI positioner.
+   * @default 'start'
+   */
+  align?: ComponentProps<typeof BaseMenu.Positioner>['align'];
+  /**
    * Whether the open menu limits interaction to itself. While `true`, the page behind it cannot be
    * scrolled and clicks on the rest of the page are blocked, so the first click only closes the menu.
    * While `false`, the page stays scrollable and usable. It has no visual effect: Menu adds no backdrop.
@@ -79,7 +85,7 @@ export interface MenuProps extends Omit<ComponentProps<typeof BaseMenu.Root>, 'c
  *
  * @example
  * ```tsx
- * <Menu trigger={<button type="button">Actions</button>}>
+ * <Menu trigger={<Button variant="outlined">Actions</Button>}>
  *   <MenuItem onClick={rename}>Rename</MenuItem>
  *   <MenuItem onClick={remove}>Delete</MenuItem>
  * </Menu>
@@ -87,6 +93,7 @@ export interface MenuProps extends Omit<ComponentProps<typeof BaseMenu.Root>, 'c
  */
 export const Menu = ({
   size = MenuSize.Medium,
+  align = 'start',
   trigger,
   children,
   showFooterAction = false,
@@ -102,7 +109,7 @@ export const Menu = ({
     <BaseMenu.Root {...rootProps}>
       {trigger && <BaseMenu.Trigger render={trigger} />}
       <BaseMenu.Portal container={container}>
-        <BaseMenu.Positioner className="menuPositioner">
+        <BaseMenu.Positioner className="menuPositioner" align={align}>
           <BaseMenu.Popup
             // React's DOM types have no `part` attribute, so it is passed through a spread.
             {...{ part: 'root' }}

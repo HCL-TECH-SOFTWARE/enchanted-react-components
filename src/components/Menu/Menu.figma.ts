@@ -25,10 +25,10 @@ const size = instance.getEnum('size', { medium: 'medium', small: 'small' });
 const showFooterAction = instance.getBoolean('showFooterAction');
 
 export default {
-  example: figma.code`<Menu size="${size}" showFooterAction={${showFooterAction}} trigger={<button type="button">Open</button>}>
+  example: figma.code`<Menu size="${size}" showFooterAction={${showFooterAction}} trigger={<Button variant="outlined">Open</Button>}>
   <MenuItem>Item 1</MenuItem>
   <MenuItem>Item 2</MenuItem>
 </Menu>`,
-  imports: ['import { Menu, MenuItem } from "@hcl-software/enchanted-react-components"'],
+  imports: ['import { Button, Menu, MenuItem } from "@hcl-software/enchanted-react-components"'],
   id: 'menu',
 };

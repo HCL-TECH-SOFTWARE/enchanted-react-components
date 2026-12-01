@@ -16,6 +16,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import EditIcon from '@hcl-software/enchanted-icons-react/carbon/es/edit';
+import { Button, ButtonVariant } from '../Button';
 import { ListItem } from '../ListItem';
 import { Menu, MenuSize } from './Menu';
 import { MenuItem } from './MenuItem';
@@ -35,7 +36,7 @@ const meta = {
   component: Menu,
   tags: ['autodocs'],
   args: {
-    trigger: <button type="button">Open menu</button>,
+    trigger: <Button variant={ButtonVariant.Outlined}>Open menu</Button>,
     defaultOpen: true,
     modal: false,
     children: (
