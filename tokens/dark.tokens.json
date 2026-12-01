@@ -2206,6 +2206,13 @@
         "value": 20,
         "unit": "px"
       }
+    },
+    "controlXs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
     }
   },
   "gap": {
@@ -2324,6 +2331,13 @@
         "value": 7,
         "unit": "px"
       }
+    },
+    "mdFocus": {
+      "$type": "dimension",
+      "$value": {
+        "value": 9,
+        "unit": "px"
+      }
     }
   },
   "stroke": {
@@ -2432,6 +2446,26 @@
           "value": 16,
           "unit": "px"
         }
+      }
+    },
+    "labelMd": {
+      "fontSize": {
+        "$type": "dimension",
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        }
+      },
+      "lineHeight": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "fontWeight": {
+        "$type": "fontWeight",
+        "$value": 600
       }
     }
   },

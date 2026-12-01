@@ -179,27 +179,11 @@
     }
   }
 
-  // Shown only while the field is focused and has a value (Figma: focus + filled).
+  // The clear button is a Button (text, neutral, small icon button) that is shown only while the field
+  // is focused and has a value (Figma: focus + filled).
   .textFieldClear {
     display: none;
     flex: none;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    min-inline-size: var(--size-control-sm);
-    min-block-size: var(--size-control-sm);
-    margin: 0;
-    padding: var(--padding-none) var(--padding-xxs);
-    border: 0;
-    border-radius: var(--corner-radius-sm);
-    background: transparent;
-    color: var(--text-field-adornment);
-    cursor: pointer;
-
-    .textFieldIcon {
-      inline-size: var(--size-icon-sm);
-      block-size: var(--size-icon-sm);
-    }
   }
 
   .textFieldRoot[data-focused][data-filled] .textFieldClear {

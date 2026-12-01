@@ -19,6 +19,7 @@ import { Field } from '@base-ui/react/field';
 import CloseIcon from '@hcl-software/enchanted-icons-react/carbon/es/close';
 import WarningIcon from '@hcl-software/enchanted-icons-react/carbon/es/warning';
 import { cn } from '../../utils/cn';
+import { Button, ButtonColor, ButtonSize, ButtonVariant } from '../Button';
 import { FormLabel } from '../FormLabel';
 import type { FormLabelProps } from '../FormLabel';
 
@@ -298,8 +299,13 @@ export const TextField = ({
             {...(multiline ? { render: <textarea rows={rows} />, type: undefined } : {})}
           />
           {hasClear && (
-            <button
-              type="button"
+            <Button
+              iconButton
+              icon={<CloseIcon aria-hidden />}
+              variant={ButtonVariant.Text}
+              color={ButtonColor.Neutral}
+              size={ButtonSize.Small}
+              inverse={inverse}
               className="textFieldClear"
               aria-label={clearLabel}
               // Out of the tab order on purpose: the button only exists while the field has focus, and
@@ -307,9 +313,7 @@ export const TextField = ({
               tabIndex={-1}
               onMouseDown={(event) => event.preventDefault()}
               onClick={clear}
-            >
-              <CloseIcon className="textFieldIcon" aria-hidden />
-            </button>
+            />
           )}
           {hasUnit && <span className="textFieldUnit">{unitLabel}</span>}
           {invalid && (
