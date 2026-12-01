@@ -14,6 +14,7 @@
  * ======================================================================== */
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { ThemeMode } from '../../theme';
 import { Radio } from '../Radio';
 import { RadioGroup, RadioGroupInvalid, RadioGroupOrientation } from './RadioGroup';
 
@@ -28,6 +29,27 @@ const getEntries = <T extends Record<string, unknown>>(options: T) =>
   ][];
 
 const getValues = <T extends Record<string, unknown>>(options: T) => getEntries(options).map(([, value]) => value);
+
+const renderAllVariants: NonNullable<Story['render']> = (args) => (
+  <div style={{ display: 'grid', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>
+    {getValues(RadioGroupOrientation).flatMap((orientation) =>
+      getValues(RadioGroupInvalid).flatMap((invalid) =>
+        [false, true].map((disabled) => (
+          <RadioGroup
+            key={`${orientation}-${String(invalid)}-${String(disabled)}`}
+            {...args}
+            orientation={orientation}
+            invalid={invalid}
+            disabled={disabled}
+            defaultValue="b"
+            showHelperText
+            label={`${orientation}, invalid ${String(invalid)}, disabled ${String(disabled)}`}
+          />
+        )),
+      ),
+    )}
+  </div>
+);
 
 const meta = {
   title: 'Components/Inputs/RadioGroup',
@@ -97,4 +119,20 @@ export const Disabled: Story = {
 /** Without a visible label, name the group with `aria-label` instead. */
 export const WithoutLabel: Story = {
   args: { showLabel: false, 'aria-label': 'Options' },
+};
+
+/** Review the full RadioGroup state matrix against the light theme during visual regression checks. */
+export const AllVariantsLight: Story = {
+  name: 'AllVariants-Light',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light },
+  render: renderAllVariants,
+};
+
+/** Review the full RadioGroup state matrix against the dark theme during visual regression checks. */
+export const AllVariantsDark: Story = {
+  name: 'AllVariants-Dark',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark },
+  render: renderAllVariants,
 };

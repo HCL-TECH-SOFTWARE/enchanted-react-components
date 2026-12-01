@@ -15,6 +15,7 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { RadioGroup } from '@base-ui/react/radio-group';
+import { ThemeMode } from '../../theme';
 import { Radio, RadioDisablePadding, RadioInvalid } from './Radio';
 
 /**
@@ -28,6 +29,33 @@ const getEntries = <T extends Record<string, unknown>>(options: T) =>
   ][];
 
 const getValues = <T extends Record<string, unknown>>(options: T) => getEntries(options).map(([, value]) => value);
+
+const renderAllVariants: NonNullable<Story['render']> = (args) => (
+  <div style={{ display: 'grid', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>
+    {getValues(RadioInvalid).flatMap((invalid) =>
+      getValues(RadioDisablePadding).flatMap((disablePadding) =>
+        [false, true].map((disabled) => (
+          <RadioGroup
+            key={`${String(invalid)}-${String(disablePadding)}-${String(disabled)}`}
+            aria-label="All variants"
+            defaultValue="checked"
+          >
+            <Radio {...args} value="unchecked" label="Unchecked" {...{ invalid, disablePadding, disabled }} />
+            <Radio {...args} value="checked" label="Checked" {...{ invalid, disablePadding, disabled }} />
+            <Radio
+              {...args}
+              value="helper"
+              label="With helper text"
+              helperText="Helper text"
+              showHelperText
+              {...{ invalid, disablePadding, disabled }}
+            />
+          </RadioGroup>
+        )),
+      ),
+    )}
+  </div>
+);
 
 const meta = {
   title: 'Components/Inputs/Radio',
@@ -86,4 +114,20 @@ export const WithHelperText: Story = {
 /** A disabled radio cannot be selected and is skipped by the keyboard. */
 export const Disabled: Story = {
   args: { disabled: true },
+};
+
+/** Review the full Radio state matrix against the light theme during visual regression checks. */
+export const AllVariantsLight: Story = {
+  name: 'AllVariants-Light',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light },
+  render: renderAllVariants,
+};
+
+/** Review the full Radio state matrix against the dark theme during visual regression checks. */
+export const AllVariantsDark: Story = {
+  name: 'AllVariants-Dark',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark },
+  render: renderAllVariants,
 };
