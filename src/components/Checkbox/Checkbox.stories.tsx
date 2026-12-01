@@ -225,11 +225,12 @@ export const IndeterminateTest: Story = {
     );
   },
   play: async ({ canvasElement }) => {
-    const first = await findCheckbox(canvasElement);
-    if (!first) return;
-    const host = canvasElement.firstElementChild as HTMLElement;
+    // `findCheckbox` expects a single checkbox and throws on several, so query all of them here.
+    const host = canvasElement.firstElementChild as HTMLElement | null;
+    // A closed shadow root cannot be queried, so skip the checks in that mode.
+    if (!host || (!host.shadowRoot && !host.firstElementChild)) return;
     const root = (host.shadowRoot ?? host) as unknown as HTMLElement;
-    const [parent, ...children] = within(root).getAllByRole('checkbox');
+    const [parent, ...children] = await within(root).findAllByRole('checkbox');
     if (!parent) return;
     await expect(parent).toHaveAttribute('aria-checked', 'mixed');
     await userEvent.click(parent);
