@@ -189,6 +189,58 @@ export const Controlled: Story = {
   },
 };
 
+/**
+ * Use indeterminate for a parent option whose children may be partly selected. The parent is indeterminate while
+ * only some children are selected; click it to select all, and again to clear all. Figma `indeterminate`.
+ */
+export const IndeterminateTest: Story = {
+  render: (args) => {
+    const options = ['Option 1', 'Option 2', 'Option 3'];
+    const [selected, setSelected] = useState<string[]>(['Option 1']);
+    const all = selected.length === options.length;
+    const some = selected.length > 0 && !all;
+    return (
+      <div style={{ display: 'grid', fontFamily: 'var(--font-family)' }}>
+        <Checkbox
+          {...args}
+          label="Select all"
+          checked={all}
+          indeterminate={some}
+          onCheckedChange={(value) => setSelected(value ? options : [])}
+        />
+        <div style={{ display: 'grid', paddingInlineStart: 'var(--gap-sm)' }}>
+          {options.map((option) => (
+            <Checkbox
+              key={option}
+              {...args}
+              label={option}
+              checked={selected.includes(option)}
+              onCheckedChange={(value) =>
+                setSelected((current) => (value ? [...current, option] : current.filter((item) => item !== option)))
+              }
+            />
+          ))}
+        </div>
+      </div>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    // `findCheckbox` expects a single checkbox and throws on several, so query all of them here.
+    const host = canvasElement.firstElementChild as HTMLElement | null;
+    // A closed shadow root cannot be queried, so skip the checks in that mode.
+    if (!host || (!host.shadowRoot && !host.firstElementChild)) return;
+    const root = (host.shadowRoot ?? host) as unknown as HTMLElement;
+    const [parent, ...children] = await within(root).findAllByRole('checkbox');
+    if (!parent) return;
+    await expect(parent).toHaveAttribute('aria-checked', 'mixed');
+    await userEvent.click(parent);
+    for (const child of children) await expect(child).toBeChecked();
+    await expect(parent).toBeChecked();
+    await userEvent.click(parent);
+    for (const child of children) await expect(child).not.toBeChecked();
+  },
+};
+
 /** Review the full Checkbox state matrix against the light theme during visual regression checks. */
 export const AllVariantsLight: Story = {
   name: 'AllVariants-Light',

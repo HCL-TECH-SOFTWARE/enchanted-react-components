@@ -17,6 +17,9 @@
 @layer enchanted.components {
   .checkboxRoot {
     display: inline-flex;
+    // Top-aligns the box instead of sitting on the parent's baseline, which adds ~2px of descender
+    // space below it (24px control measured as 26px in a block parent).
+    vertical-align: top;
     align-items: flex-start;
     gap: var(--gap-xxs);
     padding: var(--padding-xs);
