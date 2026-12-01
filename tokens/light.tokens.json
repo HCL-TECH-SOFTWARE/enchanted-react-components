@@ -2169,18 +2169,34 @@
       }
     }
   },
-  "gap": {
-    "none": {
+  "size": {
+    "iconMd": {
       "$type": "dimension",
       "$value": {
-        "value": 0,
+        "value": 20,
         "unit": "px"
       }
     },
+    "iconSm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    }
+  },
+  "gap": {
     "xxs": {
       "$type": "dimension",
       "$value": {
         "value": 4,
+        "unit": "px"
+      }
+    },
+    "none": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
         "unit": "px"
       }
     },
@@ -2207,20 +2223,6 @@
     }
   },
   "padding": {
-    "none": {
-      "$type": "dimension",
-      "$value": {
-        "value": 0,
-        "unit": "px"
-      }
-    },
-    "xxxxs": {
-      "$type": "dimension",
-      "$value": {
-        "value": 1,
-        "unit": "px"
-      }
-    },
     "xxxs": {
       "$type": "dimension",
       "$value": {
@@ -2232,6 +2234,20 @@
       "$type": "dimension",
       "$value": {
         "value": 6,
+        "unit": "px"
+      }
+    },
+    "none": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
+    },
+    "xxxxs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
         "unit": "px"
       }
     },
@@ -2250,25 +2266,21 @@
       }
     }
   },
-  "size": {
-    "icon": {
-      "md": {
-        "$type": "dimension",
-        "$value": {
-          "value": 20,
-          "unit": "px"
-        }
-      },
-      "sm": {
-        "$type": "dimension",
-        "$value": {
-          "value": 16,
-          "unit": "px"
-        }
-      }
-    }
-  },
   "cornerRadius": {
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "smFocus": {
+      "$type": "dimension",
+      "$value": {
+        "value": 7,
+        "unit": "px"
+      }
+    },
     "circular": {
       "$type": "dimension",
       "$value": {
@@ -2296,6 +2308,17 @@
     }
   },
   "type": {
+    "fontFamily": {
+      "$type": "fontFamily",
+      "$value": "Inter"
+    },
+    "letterSpacingDefault": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
+    },
     "bodyMd": {
       "fontSize": {
         "$type": "dimension",
@@ -2304,16 +2327,16 @@
           "unit": "px"
         }
       },
+      "fontWeight": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
       "lineHeight": {
         "$type": "dimension",
         "$value": {
           "value": 22,
           "unit": "px"
         }
-      },
-      "fontWeight": {
-        "$type": "fontWeight",
-        "$value": 400
       }
     },
     "caption": {
@@ -2324,23 +2347,14 @@
           "unit": "px"
         }
       },
+      "fontWeight": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
       "lineHeight": {
         "$type": "dimension",
         "$value": {
           "value": 16,
-          "unit": "px"
-        }
-      },
-      "fontWeight": {
-        "$type": "fontWeight",
-        "$value": 400
-      }
-    },
-    "letterSpacing": {
-      "default": {
-        "$type": "dimension",
-        "$value": {
-          "value": 0,
           "unit": "px"
         }
       }
