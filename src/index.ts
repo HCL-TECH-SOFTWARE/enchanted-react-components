@@ -16,4 +16,5 @@
 // Public entry point.
 export * from './components/Button';
 export * from './components/Dialog';
+export * from './components/Checkbox';
 export * from './theme';
