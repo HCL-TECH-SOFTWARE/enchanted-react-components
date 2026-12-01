@@ -196,8 +196,8 @@ $disabled-inverse: (
     --button-padding-inline: var(--padding-sm);
     --button-radius: var(--corner-radius-md);
     --button-radius-focus: var(--corner-radius-md-focus);
-    --button-font-size: var(--label-md-font-size);
-    --button-line-height: var(--label-md-line-height);
+    --button-font-size: var(--type-label-md-font-size);
+    --button-line-height: var(--type-label-md-line-height);
     --button-label-padding: var(--padding-xxs);
     --button-icon-size: var(--size-icon-md);
     --button-focus: var(--color-actions-focus);
@@ -216,11 +216,11 @@ $disabled-inverse: (
     border-radius: var(--button-radius);
     background: var(--button-bg);
     color: var(--button-fg);
-    font-family: var(--font-family);
+    font-family: var(--type-font-family);
     font-size: var(--button-font-size);
-    font-weight: var(--label-md-font-weight);
+    font-weight: var(--type-label-md-font-weight);
     line-height: var(--button-line-height);
-    letter-spacing: var(--letter-spacing-default);
+    letter-spacing: var(--type-letter-spacing-default);
     text-decoration: none;
     cursor: pointer;
     appearance: none;
@@ -232,8 +232,8 @@ $disabled-inverse: (
     --button-padding-inline: var(--padding-xxs);
     --button-radius: var(--corner-radius-sm);
     --button-radius-focus: var(--corner-radius-sm-focus);
-    --button-font-size: var(--label-sm-font-size);
-    --button-line-height: var(--label-sm-line-height);
+    --button-font-size: var(--type-label-sm-font-size);
+    --button-line-height: var(--type-label-sm-line-height);
     --button-label-padding: var(--padding-xxxs);
     --button-icon-size: var(--size-icon-sm);
   }
@@ -244,8 +244,8 @@ $disabled-inverse: (
     --button-padding-inline: var(--padding-none);
     --button-radius: var(--corner-radius-sm);
     --button-radius-focus: var(--corner-radius-sm-focus);
-    --button-font-size: var(--label-sm-font-size);
-    --button-line-height: var(--label-sm-line-height);
+    --button-font-size: var(--type-label-sm-font-size);
+    --button-line-height: var(--type-label-sm-line-height);
     --button-label-padding: var(--padding-xxxs);
     --button-icon-size: var(--size-icon-sm);
   }
