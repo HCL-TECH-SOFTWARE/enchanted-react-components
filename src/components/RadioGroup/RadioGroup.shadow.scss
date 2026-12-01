@@ -1,0 +1,130 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+@layer enchanted.components {
+  // Figma `RadioGroup` (node 3297:34868). Token names in comments are the Figma variable names.
+  .radioGroupRoot {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--gap-xxs); // gap/xxs
+    padding: var(--padding-none); // padding/none
+    font-family: var(--font-family);
+  }
+
+  .radioGroup {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-xxs);
+    width: 100%;
+    margin: 0;
+    padding: var(--padding-none);
+    border: 0;
+  }
+
+  // FormLabel row: label on the left, error icon on the right (Figma `FormLabel`).
+  .radioGroupLegend {
+    display: flex;
+    gap: var(--gap-sm); // gap/sm
+    align-items: flex-start;
+    box-sizing: border-box;
+    width: 100%;
+    padding: var(--padding-none);
+  }
+
+  .radioGroupLabel {
+    flex: 1 0 0;
+    min-width: 1px;
+    padding: var(--padding-none) var(--padding-xxs) var(--padding-none) var(--padding-none); // padding/xxs
+    color: var(--color-text-secondary); // text/secondary
+    font-size: var(--type-body-sm-font-size); // body/sm-strong
+    font-weight: var(--type-body-sm-font-weight-strong);
+    line-height: var(--type-body-sm-line-height);
+    letter-spacing: var(--type-letter-spacing-default);
+  }
+
+  .radioGroupErrorIcon {
+    display: flex;
+    padding: var(--padding-none) var(--padding-sm) var(--padding-none) var(--padding-none); // padding/sm
+    color: var(--color-error-default); // error/default
+  }
+
+  .radioGroupErrorIconSvg {
+    display: block;
+    width: var(--size-icon-sm); // size/icon-sm
+    height: var(--size-icon-sm);
+  }
+
+  .radioGroupItems {
+    display: flex;
+
+    &[data-orientation='vertical'] {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--gap-none);
+      width: 100%;
+    }
+
+    // Figma `gap/lg` is a 16px column gap with no row gap.
+    &[data-orientation='horizontal'] {
+      flex-wrap: wrap;
+      align-items: flex-start;
+      column-gap: var(--gap-lg); // gap/lg
+      row-gap: var(--gap-none);
+    }
+  }
+
+  .radioGroupHelperText,
+  .radioGroupErrorMessage {
+    font-size: var(--type-caption-font-size); // caption
+    font-weight: var(--type-caption-font-weight);
+    line-height: var(--type-caption-line-height);
+    letter-spacing: var(--type-letter-spacing-default);
+  }
+
+  .radioGroupHelperText {
+    color: var(--color-text-secondary); // text/secondary
+  }
+
+  .radioGroupErrorMessage {
+    color: var(--color-error-default); // error/default
+  }
+
+  .radioGroupRoot[data-orientation='vertical'] {
+    .radioGroupHelperText,
+    .radioGroupErrorMessage {
+      width: 100%;
+    }
+  }
+
+  .radioGroupRoot[data-orientation='horizontal'] {
+    .radioGroupHelperText,
+    .radioGroupErrorMessage {
+      width: min-content;
+      min-width: 100%;
+    }
+  }
+
+  .radioGroupRoot[data-invalid] .radioGroupLabel {
+    color: var(--color-error-default); // error/default
+  }
+
+  .radioGroupRoot[data-disabled] {
+    .radioGroupLabel,
+    .radioGroupHelperText {
+      color: var(--color-text-disabled); // text/disabled
+    }
+  }
+}
