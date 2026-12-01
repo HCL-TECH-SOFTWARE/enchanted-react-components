@@ -20,7 +20,9 @@
 @layer enchanted.components {
   // Figma: gap/xxs
   .switchRoot {
-    display: flex;
+    // Hugs its content like the Figma frame (78x24 for a short label). A block-level flex box
+    // would fill the parent and make the whole row react to hover and press.
+    display: inline-flex;
     align-items: flex-start;
     gap: var(--gap-xxs);
     padding: var(--padding-none);
