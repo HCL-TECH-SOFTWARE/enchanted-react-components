@@ -21,6 +21,7 @@ import DocumentIcon from '@hcl-software/enchanted-icons-react/carbon/es/document
 import QuotesIcon from '@hcl-software/enchanted-icons-react/carbon/es/quotes';
 import SearchIcon from '@hcl-software/enchanted-icons-react/carbon/es/search';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { Button, ButtonColor, ButtonSize, ButtonVariant } from '../Button';
 import { TextField, TextFieldSize } from './TextField';
 import type { TextFieldProps } from './TextField';
 
@@ -60,13 +61,14 @@ const ReplyQuote = () => (
       >
         Name Surname
       </strong>
-      <button
-        type="button"
+      <Button
+        iconButton
+        icon={<CloseIcon aria-hidden />}
+        variant={ButtonVariant.Text}
+        color={ButtonColor.Neutral}
+        size={ButtonSize.Small}
         aria-label="Remove quote"
-        style={{ display: 'flex', padding: 0, border: 0, background: 'none' }}
-      >
-        <CloseIcon aria-hidden style={{ width: 'var(--size-icon-sm)', height: 'var(--size-icon-sm)' }} />
-      </button>
+      />
     </div>
     <span>Lorem ipsum dolor sit amet</span>
   </div>
@@ -90,13 +92,14 @@ const Attachment = () => (
   >
     <DocumentIcon aria-hidden style={{ width: 'var(--size-icon-md)', height: 'var(--size-icon-md)' }} />
     <span>project-brief.pdf</span>
-    <button
-      type="button"
+    <Button
+      iconButton
+      icon={<CloseIcon aria-hidden />}
+      variant={ButtonVariant.Text}
+      color={ButtonColor.Neutral}
+      size={ButtonSize.Small}
       aria-label="Remove attachment"
-      style={{ display: 'flex', padding: 0, border: 0, background: 'none' }}
-    >
-      <CloseIcon aria-hidden style={{ width: 'var(--size-icon-sm)', height: 'var(--size-icon-sm)' }} />
-    </button>
+    />
   </div>
 );
 

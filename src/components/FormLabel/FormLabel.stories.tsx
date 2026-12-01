@@ -17,8 +17,16 @@ import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Field } from '@base-ui/react/field';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { Button, ButtonSize, ButtonVariant } from '../Button';
 import { TextField } from '../TextField';
 import { FormLabel } from './FormLabel';
+
+/** The text button the Figma `.Actions` instance shows at the end of the label row (Button, text, extra small). */
+const ActionButton = () => (
+  <Button variant={ButtonVariant.Text} size={ButtonSize.ExtraSmall}>
+    Action
+  </Button>
+);
 
 /** Lays labels out in a wrapping row with space between them. */
 const Row = ({ children }: { children: ReactNode }) => (
@@ -73,7 +81,7 @@ export const WithHelperText: Story = { args: { helperText: 'Helper text' } };
 export const WithHelpIcon: Story = { args: { showHelpIcon: true } };
 
 /** `actions` puts a link or text button at the end of the row, such as "Forgot password". Figma `showActionButton`. */
-export const WithAction: Story = { args: { showActionButton: true, actions: <span>Action</span> } };
+export const WithAction: Story = { args: { showActionButton: true, actions: <ActionButton /> } };
 
 /** `showErrorIcon` shows a warning icon at the end of the row, for a field that failed validation. Figma `showErrorIcon`. */
 export const WithErrorIcon: Story = { args: { showErrorIcon: true, invalid: true } };
@@ -112,7 +120,7 @@ export const AllVariantsLight: Story = {
       <FormLabel {...args} disabled helperText="Helper text" />
       <FormLabel {...args} helperText="Helper text" />
       <FormLabel {...args} showHelpIcon />
-      <FormLabel {...args} showActionButton actions={<span>Action</span>} />
+      <FormLabel {...args} showActionButton actions={<ActionButton />} />
     </Row>
   ),
 };
@@ -130,7 +138,7 @@ export const AllVariantsDark: Story = {
       <FormLabel {...args} disabled helperText="Helper text" />
       <FormLabel {...args} helperText="Helper text" />
       <FormLabel {...args} showHelpIcon />
-      <FormLabel {...args} showActionButton actions={<span>Action</span>} />
+      <FormLabel {...args} showActionButton actions={<ActionButton />} />
     </Row>
   ),
 };
