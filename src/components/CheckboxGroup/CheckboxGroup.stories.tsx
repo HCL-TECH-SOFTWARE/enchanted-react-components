@@ -61,7 +61,7 @@ const renderGroup: Story['render'] = (args) => (
 
 const renderAllVariants: NonNullable<Story['render']> = (args) => (
   <div style={{ display: 'grid', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>
-    {Object.values(CheckboxGroupOrientation).flatMap((orientation) =>
+    {getEnumValues(CheckboxGroupOrientation).flatMap((orientation) =>
       [false, true].flatMap((disabled) =>
         [false, true].map((invalid) => (
           <div key={`${orientation}-${disabled}-${invalid}`}>
