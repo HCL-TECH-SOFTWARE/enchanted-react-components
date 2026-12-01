@@ -13,13 +13,14 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
+import buttonStyles from '../components/Button/Button.shadow.scss?inline';
 import checkboxStyles from '../components/Checkbox/Checkbox.shadow.scss?inline';
 import radioStyles from '../components/Radio/Radio.shadow.scss?inline';
 import radioGroupStyles from '../components/RadioGroup/RadioGroup.shadow.scss?inline';
 
 // One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
 // that has styles, concatenated below.
-const componentStyles: string[] = [checkboxStyles, radioStyles, radioGroupStyles];
+const componentStyles: string[] = [buttonStyles, checkboxStyles, radioStyles, radioGroupStyles];
 
 /** The concatenated CSS of every component, injected by `ThemeProvider`. */
 export const boundaryStyles = componentStyles.join('\n');
