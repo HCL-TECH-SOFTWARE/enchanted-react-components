@@ -1,0 +1,72 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ColorGroups, DimensionTokens } from './TokenTables';
+
+<Meta title="Guides/Theming/Tokens" summary="Light and dark design tokens: DTCG sources, the generated CSS custom properties, naming, and the Inverse and Persist variants." />
+
+# Tokens
+
+Tokens are the only place design values live. The same token paths exist in a **light** and a **dark** set; only the values differ, so a component never needs to know which theme is active.
+
+## Sources and output
+
+| Step | Detail |
+| --- | --- |
+| Source | `tokens/light.tokens.json` and `tokens/dark.tokens.json`, in the [DTCG Design Tokens Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/#abstract). Every token has an explicit `$type`. Token paths and types match between the two files. |
+| Transformation | `npm run tokens:build` runs `scripts/build-tokens.mjs`. It runs automatically before `build` and `storybook`. |
+| Output | CSS custom properties in `src/styles/_tokens.generated.scss`, scoped to `[data-theme='light']` and `[data-theme='dark']`. The file is generated and git-ignored. |
+| Supported types | `color`, `dimension`, `fontFamily`, `fontWeight`, `number` |
+
+Never edit the generated file or copy token values into SCSS. A value is changed in the DTCG source, from an approved design, and regenerated.
+
+## Naming
+
+The custom property name is the token path with every segment turned into kebab-case and joined by hyphens.
+
+| Token path | CSS custom property |
+| --- | --- |
+| `color.brand.default` | `--color-brand-default` |
+| `color.text.primaryInverse` | `--color-text-primary-inverse` |
+| `cornerRadius.smFocus` | `--corner-radius-sm-focus` |
+| `type.bodyMd.lineHeight` | `--type-body-md-line-height` |
+
+## Light and dark
+
+`ThemeProvider mode` writes `data-theme="light"` or `data-theme="dark"` on its host. The matching block of custom properties applies to the host and everything inside it, including content inside the shadow root.
+
+- **Switching the mode** changes every token at once. Components do not change.
+- **Components use tokens only.** A component that needs a color the tokens do not offer waits for an approved token; it does not hard-code the value.
+- **Alpha is part of the token.** Many text, border, and action tokens are black or white with an alpha value, and are emitted as `rgb(r g b / alpha)`. The two themes use different alpha values for the same role, so do not assume an alpha from the color.
+- **Same paths, different values.** For example, `--color-brand-default` is a dark blue in light mode and a light blue in dark mode, so it keeps its contrast on the page background.
+
+### `Inverse` and `Persist` suffixes
+
+Some tokens come in variants named after the Figma design:
+
+| Suffix | Intended use | What the token files show |
+| --- | --- | --- |
+| *(none)* | Content on the theme's normal surfaces (`background.primary`, `background.canvas`). | Differs between light and dark. |
+| `Inverse` | Content on an inverse surface, for example text on a filled brand button. | Not every `Inverse` token is mirrored in dark mode. For example `color.brand.inverse` has the same value in both themes. Check the table for the token you use. |
+| `Persist` | A value that must not change with the theme. | The same value in light and dark. |
+
+The token files carry no `$description`, so this table records the naming intent from the Figma design and what the values show. It is not a specification. Confirm intent with the design source before relying on a variant that looks unexpected.
+
+## Groups
+
+Every token under `color` belongs to one semantic group. The pages **Colors** and **Typography** list the values.
+
+<ColorGroups />
+
+## Non-color tokens
+
+These do not change between light and dark.
+
+<DimensionTokens />
+
+Typography tokens are on the **Typography** page.
+
+## Adding or changing a token
+
+1. Get the value from an approved design source. Do not invent values.
+2. Change both `light.tokens.json` and `dark.tokens.json`, keeping path and `$type` identical, with an explicit `$type` on the token.
+3. Run `npm run tokens:build`.
+4. Consume it in SCSS as `var(--...)`.
