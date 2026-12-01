@@ -1102,7 +1102,7 @@
             0.0,
             0.0
           ],
-          "alpha": 0.8706,
+          "alpha": 0.7216,
           "hex": "#000000"
         }
       },
@@ -2170,6 +2170,34 @@
     }
   },
   "size": {
+    "controlXs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "controlSm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "controlMd": {
+      "$type": "dimension",
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      }
+    },
+    "iconSm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
     "iconMd": {
       "$type": "dimension",
       "$value": {
@@ -2179,6 +2207,13 @@
     }
   },
   "gap": {
+    "none": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
+    },
     "xxs": {
       "$type": "dimension",
       "$value": {
@@ -2188,6 +2223,13 @@
     }
   },
   "padding": {
+    "none": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
+    },
     "xxxs": {
       "$type": "dimension",
       "$value": {
@@ -2195,10 +2237,24 @@
         "unit": "px"
       }
     },
+    "xxs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
     "xs": {
       "$type": "dimension",
       "$value": {
         "value": 6,
+        "unit": "px"
+      }
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
         "unit": "px"
       }
     }
@@ -2217,9 +2273,30 @@
         "value": 7,
         "unit": "px"
       }
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      }
+    },
+    "mdFocus": {
+      "$type": "dimension",
+      "$value": {
+        "value": 9,
+        "unit": "px"
+      }
     }
   },
   "stroke": {
+    "default": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      }
+    },
     "focus": {
       "$type": "dimension",
       "$value": {
@@ -2287,6 +2364,46 @@
           "value": 16,
           "unit": "px"
         }
+      }
+    },
+    "labelMd": {
+      "fontSize": {
+        "$type": "dimension",
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        }
+      },
+      "lineHeight": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "fontWeight": {
+        "$type": "fontWeight",
+        "$value": 600
+      }
+    },
+    "labelSm": {
+      "fontSize": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "lineHeight": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "fontWeight": {
+        "$type": "fontWeight",
+        "$value": 600
       }
     }
   }
