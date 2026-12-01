@@ -13,12 +13,13 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-// One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
-// that has styles, concatenated below.
+import buttonStyles from '../components/Button/Button.shadow.scss?inline';
 import checkboxStyles from '../components/Checkbox/Checkbox.shadow.scss?inline';
 import switchStyles from '../components/Switch/Switch.shadow.scss?inline';
 
-const componentStyles: string[] = [checkboxStyles, switchStyles];
+// One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
+// that has styles, concatenated below.
+const componentStyles: string[] = [buttonStyles, checkboxStyles, switchStyles];
 
 /** The concatenated CSS of every component, injected by `ThemeProvider`. */
 export const boundaryStyles = componentStyles.join('\n');
