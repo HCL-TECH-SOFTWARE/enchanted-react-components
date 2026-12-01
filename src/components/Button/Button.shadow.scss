@@ -47,18 +47,18 @@ $palette: (
   outlined: (
     brand: (
       rest: (transparent, c(brand-default), c(border-secondary)),
-      hover: (c(actions-hover-opacity), c(brand-hover), c(brand-hover)),
-      active: (c(actions-active-opacity), c(brand-active), c(brand-active)),
+      hover: (c(actions-hover-opacity), c(brand-hover), c(border-secondary)),
+      active: (c(actions-active-opacity), c(brand-active), c(border-secondary)),
     ),
     error: (
       rest: (transparent, c(error-default), c(border-secondary)),
-      hover: (c(actions-hover-opacity), c(error-hover), c(error-hover)),
-      active: (c(actions-active-opacity), c(error-active), c(error-active)),
+      hover: (c(actions-hover-opacity), c(error-hover), c(border-secondary)),
+      active: (c(actions-active-opacity), c(error-active), c(border-secondary)),
     ),
     neutral: (
       rest: (transparent, c(actions-default), c(border-secondary)),
-      hover: (c(actions-hover-opacity), c(actions-hover), c(actions-hover)),
-      active: (c(actions-active-opacity), c(actions-active), c(actions-active)),
+      hover: (c(actions-hover-opacity), c(actions-hover), c(border-secondary)),
+      active: (c(actions-active-opacity), c(actions-active), c(border-secondary)),
     ),
   ),
   text: (
@@ -101,18 +101,18 @@ $palette-inverse: (
   outlined: (
     brand: (
       rest: (transparent, c(brand-inverse), c(border-inverse-primary)),
-      hover: (c(actions-hover-opacity-inverse), c(brand-hover-inverse), c(brand-hover-inverse)),
-      active: (c(actions-active-opacity-inverse), c(brand-active-inverse), c(brand-active-inverse)),
+      hover: (c(actions-hover-opacity-inverse), c(brand-hover-inverse), c(border-inverse-primary)),
+      active: (c(actions-active-opacity-inverse), c(brand-active-inverse), c(border-inverse-primary)),
     ),
     error: (
       rest: (transparent, c(error-inverse), c(border-inverse-primary)),
-      hover: (c(actions-hover-opacity-inverse), c(error-hover-inverse), c(error-hover-inverse)),
-      active: (c(actions-active-opacity-inverse), c(error-active-inverse), c(error-active-inverse)),
+      hover: (c(actions-hover-opacity-inverse), c(error-hover-inverse), c(border-inverse-primary)),
+      active: (c(actions-active-opacity-inverse), c(error-active-inverse), c(border-inverse-primary)),
     ),
     neutral: (
       rest: (transparent, c(text-primary-inverse-persist), c(border-inverse-primary)),
-      hover: (c(actions-hover-opacity-inverse), c(text-primary-inverse-persist), c(actions-hover-inverse)),
-      active: (c(actions-active-opacity-inverse), c(text-primary-inverse-persist), c(actions-active-inverse)),
+      hover: (c(actions-hover-opacity-inverse), c(text-primary-inverse-persist), c(border-inverse-primary)),
+      active: (c(actions-active-opacity-inverse), c(text-primary-inverse-persist), c(border-inverse-primary)),
     ),
   ),
   text: (
