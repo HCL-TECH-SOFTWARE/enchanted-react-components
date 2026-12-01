@@ -28,12 +28,18 @@ export interface MenuItemProps
     Omit<ListItemOwnProps, 'label' | 'disabled'> {
   /** Text of the item. Figma `label`. */
   children?: ReactNode;
+  /**
+   * Called when the checkbox of an item with `showCheckbox` is toggled. Pass `checked` to control
+   * it; the item then has the menu item checkbox role.
+   */
+  onCheckedChange?: ComponentProps<typeof BaseMenu.CheckboxItem>['onCheckedChange'];
 }
 
 /**
  * One row of a {@link Menu}: a {@link ListItem} composed with the Base UI `Menu.Item`, so it has
  * the menu item role, keyboard navigation and highlight states. Use `showIndicator` and
- * `showSubmenuIndicator` for the checkmark column and the submenu arrow.
+ * `showSubmenuIndicator` for the checkmark column and the submenu arrow. With `showCheckbox` it is
+ * a Base UI `Menu.CheckboxItem` and shows the Enchanted Checkbox, which follows `checked`.
  *
  * @example
  * ```tsx
@@ -49,7 +55,8 @@ export const MenuItem = ({
   selected,
   showDraggable,
   showCheckbox,
-  checkbox,
+  checked,
+  onCheckedChange,
   showAvatar,
   avatar,
   showIcon,
@@ -66,7 +73,13 @@ export const MenuItem = ({
   ...itemProps
 }: MenuItemProps) => (
   <ListItem
-    render={<BaseMenu.Item {...itemProps} disabled={disabled} />}
+    render={
+      showCheckbox ? (
+        <BaseMenu.CheckboxItem {...itemProps} checked={checked} onCheckedChange={onCheckedChange} disabled={disabled} />
+      ) : (
+        <BaseMenu.Item {...itemProps} disabled={disabled} />
+      )
+    }
     className={typeof className === 'string' ? className : undefined}
     label={children}
     disabled={disabled}
@@ -75,7 +88,7 @@ export const MenuItem = ({
     selected={selected}
     showDraggable={showDraggable}
     showCheckbox={showCheckbox}
-    checkbox={checkbox}
+    checked={checked}
     showAvatar={showAvatar}
     avatar={avatar}
     showIcon={showIcon}

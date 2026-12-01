@@ -109,8 +109,10 @@
     }
   }
 
+  // The checkbox only displays the row's state; the row is the control, so it takes no pointer input.
   .listItemCheckbox {
     padding: var(--padding-none);
+    pointer-events: none;
   }
 
   // The checkmark column is always reserved; the mark shows only for a selected or checked row.

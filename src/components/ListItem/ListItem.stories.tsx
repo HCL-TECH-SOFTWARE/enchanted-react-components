@@ -48,7 +48,6 @@ const meta = {
     // Slots and the Base UI composition props are nodes or functions, which have no useful control.
     icon: { control: false },
     avatar: { control: false },
-    checkbox: { control: false },
     descriptionIcon: { control: false },
     render: { control: false },
     ref: { control: false },
@@ -101,13 +100,11 @@ export const Selected: Story = {
 /** `showDraggable` shows the drag handle at the start of the row. Figma `showDraggable`. */
 export const WithDraggable: Story = { args: { showDraggable: true } };
 
-/** `showCheckbox` shows the `checkbox` node (normally the Enchanted Checkbox) before the label. Figma `showCheckbox`. */
-export const WithCheckbox: Story = {
-  args: {
-    showCheckbox: true,
-    checkbox: <input type="checkbox" aria-label="Select item" />,
-  },
-};
+/**
+ * `showCheckbox` shows the Enchanted Checkbox before the label, and `checked` sets whether it is
+ * checked. It only displays the state: the row is the control. Figma `showCheckbox`.
+ */
+export const WithCheckbox: Story = { args: { showCheckbox: true, checked: true } };
 
 /** `showEndActions` shows the end area; `showShortcut` and `showSubmenuIndicator` fill it. Figma `showEndActions`. */
 export const WithEndActions: Story = {
@@ -166,7 +163,7 @@ const states: Array<{ name: string; props: Partial<ListItemProps> }> = [
     name: 'Checkbox',
     props: {
       showCheckbox: true,
-      checkbox: <input type="checkbox" aria-label="Select item" />,
+      checked: true,
     },
   },
   { name: 'Divider', props: { showDivider: true } },

@@ -49,14 +49,9 @@ describe('ListItem', () => {
 
   it('shows the draggable handle, checkbox, avatar and icon only when turned on', () => {
     const { container, rerender } = render(
-      <ListItem
-        label="Item"
-        checkbox={<span data-testid="checkbox" />}
-        icon={<span data-testid="icon" />}
-        avatar={<span data-testid="avatar" />}
-      />,
+      <ListItem label="Item" icon={<span data-testid="icon" />} avatar={<span data-testid="avatar" />} />,
     );
-    expect(screen.queryByTestId('checkbox')).not.toBeInTheDocument();
+    expect(container.querySelector('.listItemCheckbox')).not.toBeInTheDocument();
     expect(screen.queryByTestId('icon')).not.toBeInTheDocument();
     expect(screen.queryByTestId('avatar')).not.toBeInTheDocument();
     expect(container.querySelector('.listItemDraggable')).not.toBeInTheDocument();
@@ -67,22 +62,32 @@ describe('ListItem', () => {
         showCheckbox
         showAvatar
         showIcon
-        checkbox={<span data-testid="checkbox" />}
         icon={<span data-testid="icon" />}
         avatar={<span data-testid="avatar" />}
       />,
     );
-    expect(screen.getByTestId('checkbox')).toBeInTheDocument();
+    expect(container.querySelector('.listItemCheckbox')).toBeInTheDocument();
     expect(screen.getByTestId('icon')).toBeInTheDocument();
     expect(screen.getByTestId('avatar')).toBeInTheDocument();
     expect(container.querySelector('.listItemDraggable svg')).toBeInTheDocument();
   });
 
-  it('shows the default avatar icon, and skips an empty checkbox or icon slot', () => {
-    const { container } = render(<ListItem label="Item" showAvatar showCheckbox showIcon />);
+  it('shows the default avatar icon, and skips an empty icon slot', () => {
+    const { container } = render(<ListItem label="Item" showAvatar showIcon />);
     expect(container.querySelector('.listItemAvatar svg')).toBeInTheDocument();
-    expect(container.querySelector('.listItemCheckbox')).not.toBeInTheDocument();
     expect(container.querySelector('.listItemIcon')).not.toBeInTheDocument();
+  });
+
+  it('draws the Enchanted Checkbox for display only, following `checked`', () => {
+    const { container, rerender } = render(<ListItem label="Item" showCheckbox />);
+    const checkbox = () => container.querySelector('.listItemCheckbox [role="checkbox"]') as HTMLElement;
+    expect(checkbox()).toHaveAttribute('aria-checked', 'false');
+    // `inert` keeps it out of the tab order and the accessibility tree: the row is the control.
+    expect(container.querySelector('.listItemCheckbox')).toHaveAttribute('inert');
+    rerender(<ListItem label="Item" showCheckbox checked />);
+    expect(checkbox()).toHaveAttribute('aria-checked', 'true');
+    rerender(<ListItem label="Item" showCheckbox disabled />);
+    expect(checkbox()).toHaveAttribute('data-disabled');
   });
 
   it('shows the description, with or without its icon', () => {

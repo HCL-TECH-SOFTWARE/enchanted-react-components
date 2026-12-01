@@ -17,7 +17,7 @@
 // source=src/components/ListItem/ListItem.tsx
 // component=ListItem
 // Omitted on purpose: `state` (default, hover, focus, active) is CSS, driven by `data-highlighted`,
-// `:active` and `:focus-visible`. The `Checkbox` and `Avatar` instances and the `icon` and
+// `:active` and `:focus-visible`. The `Checkbox` instance is the Enchanted Checkbox, drawn by `showCheckbox`; its checked state is the code-only `checked` prop. The `Avatar` instance and the `icon` and
 // `descriptionIcon` swaps are slots passed as nodes, so they are not mapped here.
 import figma from 'figma';
 

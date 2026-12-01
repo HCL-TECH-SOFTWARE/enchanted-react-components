@@ -146,6 +146,23 @@ describe('Menu', () => {
     expect(screen.getAllByRole('separator')).toHaveLength(1);
   });
 
+  it('renders a menu item checkbox that follows `checked` and reports toggles', async () => {
+    const user = userEvent.setup();
+    const onCheckedChange = vi.fn();
+    render(
+      <Menu defaultOpen>
+        <MenuItem showCheckbox checked onCheckedChange={onCheckedChange}>
+          Show grid
+        </MenuItem>
+      </Menu>,
+    );
+    const item = screen.getByRole('menuitemcheckbox', { name: 'Show grid' });
+    expect(item).toHaveAttribute('aria-checked', 'true');
+    expect(item.querySelector('.listItemCheckbox [role="checkbox"]')).toHaveAttribute('aria-checked', 'true');
+    await user.click(item);
+    expect(onCheckedChange).toHaveBeenCalledWith(false, expect.anything());
+  });
+
   it('accepts the Base UI item props without a ListItem class name', () => {
     render(
       <Menu defaultOpen>
@@ -175,6 +192,9 @@ describe('Menu', () => {
       <Menu defaultOpen showFooterAction footerAction={<MenuItem>Footer</MenuItem>}>
         <MenuItem>Item 1</MenuItem>
         <MenuItem disabled>Item 2</MenuItem>
+        <MenuItem showCheckbox checked>
+          Item 3
+        </MenuItem>
       </Menu>,
     );
     // The open popup is portaled outside any landmark, so the page-level `region` rule does not apply.

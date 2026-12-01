@@ -50,7 +50,7 @@ export const SelectItem = ({
   selected,
   showDraggable,
   showCheckbox,
-  checkbox,
+  checked,
   showAvatar,
   avatar,
   showIcon,
@@ -77,7 +77,7 @@ export const SelectItem = ({
     selected={selected}
     showDraggable={showDraggable}
     showCheckbox={showCheckbox}
-    checkbox={checkbox}
+    checked={checked}
     showAvatar={showAvatar}
     avatar={avatar}
     showIcon={showIcon}

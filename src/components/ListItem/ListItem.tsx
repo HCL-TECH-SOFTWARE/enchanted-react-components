@@ -20,6 +20,7 @@ import ChevronRightIcon from '@hcl-software/enchanted-icons-react/carbon/es/chev
 import DraggableIcon from '@hcl-software/enchanted-icons-react/carbon/es/draggable';
 import UserIcon from '@hcl-software/enchanted-icons-react/carbon/es/user';
 import { cn } from '../../utils/cn';
+import { Checkbox } from '../Checkbox';
 
 /** Height of a {@link ListItem}. Maps to the Figma `size` property. */
 export const ListItemSize = {
@@ -69,12 +70,18 @@ export interface ListItemOwnProps {
    */
   showDraggable?: boolean;
   /**
-   * Shows `checkbox` before the text. Figma `showCheckbox`.
+   * Shows a checkbox before the text. It is the Enchanted Checkbox, drawn for display only: the row
+   * (or its Base UI item) is the control, so the checkbox is hidden from assistive technology and
+   * ignores pointer input. Figma `showCheckbox`.
    * @default false
    */
   showCheckbox?: boolean;
-  /** Checkbox shown while `showCheckbox` is on, normally the Enchanted Checkbox. Figma `Checkbox` instance. */
-  checkbox?: ReactNode;
+  /**
+   * Whether the checkbox is checked while `showCheckbox` is on. Not a Figma property: Figma sets it
+   * on the nested Checkbox instance. In a `MenuItem` it is the checked state of the menu item.
+   * @default false
+   */
+  checked?: boolean;
   /**
    * Shows `avatar` before the text. Figma `showAvatar`.
    * @default false
@@ -155,7 +162,7 @@ export const ListItem = ({
   selected = false,
   showDraggable = false,
   showCheckbox = false,
-  checkbox,
+  checked = false,
   showAvatar = false,
   avatar = <UserIcon />,
   showIcon = false,
@@ -197,7 +204,12 @@ export const ListItem = ({
               <CheckmarkIcon className="listItemCheckmark" />
             </span>
           )}
-          {showCheckbox && checkbox && <span className="listItemCheckbox">{checkbox}</span>}
+          {showCheckbox && (
+            // `inert` takes the checkbox out of the tab order and the accessibility tree: the row is the control.
+            <span className="listItemCheckbox" inert>
+              <Checkbox showLabel={false} disablePadding checked={checked} disabled={disabled} />
+            </span>
+          )}
           {showAvatar && <span className="listItemAvatar">{avatar}</span>}
           {showIcon && icon && <span className="listItemIcon">{icon}</span>}
           <span className="listItemTitle">

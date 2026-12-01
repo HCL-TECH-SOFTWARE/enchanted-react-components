@@ -99,6 +99,36 @@ export const RichItems: Story = {
   },
 };
 
+/**
+ * `showCheckbox` makes an item a checkbox item: it shows the Enchanted Checkbox, follows `checked` and
+ * reports toggles through `onCheckedChange`. The menu stays open while items are toggled.
+ */
+export const WithCheckboxItems: Story = {
+  render: (args) => {
+    const [checked, setChecked] = useState({ grid: true, ruler: false });
+    return (
+      <Menu {...args}>
+        <MenuItem
+          showCheckbox
+          checked={checked.grid}
+          closeOnClick={false}
+          onCheckedChange={(grid) => setChecked((state) => ({ ...state, grid }))}
+        >
+          Show grid
+        </MenuItem>
+        <MenuItem
+          showCheckbox
+          checked={checked.ruler}
+          closeOnClick={false}
+          onCheckedChange={(ruler) => setChecked((state) => ({ ...state, ruler }))}
+        >
+          Show ruler
+        </MenuItem>
+      </Menu>
+    );
+  },
+};
+
 /** Controlled use: the parent owns `open` and updates it from `onOpenChange`. */
 export const Controlled: Story = {
   render: (args) => {
