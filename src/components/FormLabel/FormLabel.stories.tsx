@@ -17,6 +17,7 @@ import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Field } from '@base-ui/react/field';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { TextField } from '../TextField';
 import { FormLabel } from './FormLabel';
 
 /** Lays labels out in a wrapping row with space between them. */
@@ -32,11 +33,15 @@ const meta = {
   tags: ['autodocs'],
   args: { label: 'Label', style: { width: 'calc(var(--padding-md) * 20)' } },
   decorators: [
-    (Story) => (
-      <Field.Root>
-        <Story />
-      </Field.Root>
-    ),
+    // FormLabel needs a Field.Root. A story that renders a TextField has its own, so it opts out.
+    (Story, { parameters }) =>
+      parameters.ownsField ? (
+        Story()
+      ) : (
+        <Field.Root>
+          <Story />
+        </Field.Root>
+      ),
   ],
   argTypes: {
     // A slot is a ReactNode prop, which has no useful control.
@@ -74,18 +79,24 @@ export const WithAction: Story = { args: { showActionButton: true, actions: <spa
 export const WithErrorIcon: Story = { args: { showErrorIcon: true, invalid: true } };
 
 /**
- * The label names the control and takes the focus color while the control has focus. Every story is
- * wrapped in a Base UI `Field.Root`, which FormLabel requires; this one adds an input to click into.
+ * The label names the control and takes the focus color while the control has focus. It is shown
+ * with a TextField, which renders a FormLabel for its `label` and brings its own Base UI `Field.Root`.
+ * The story args that FormLabel shares with TextField go to the field; the rest go to `labelProps`.
  */
 export const WithControl: Story = {
-  decorators: [
-    (Story) => (
-      <>
-        <Story />
-        <Field.Control placeholder="Placeholder" />
-      </>
-    ),
-  ],
+  parameters: { ownsField: true },
+  render: ({ label, required, invalid, disabled, inverse, style, ...labelProps }) => (
+    <TextField
+      label={label}
+      required={required}
+      invalid={invalid}
+      disabled={disabled}
+      inverse={inverse}
+      placeholder="Placeholder"
+      style={style}
+      labelProps={labelProps}
+    />
+  ),
 };
 
 /** Every state and option in the light theme, for visual regression review. */

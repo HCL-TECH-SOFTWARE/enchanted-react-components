@@ -134,7 +134,10 @@ export interface TextFieldProps
    * @default true
    */
   showEndAdornment?: boolean;
-  /** Content above the input row, inside the border, such as tags. Figma `contentTop` (instance swap). */
+  /**
+   * Content above the input row, inside the border. Used for a response or quote while writing a
+   * reply, such as the message being answered. Figma `contentTop` (instance swap).
+   */
   contentTop?: ReactNode;
   /**
    * Shows the `contentTop`. Figma `showContentTop` (off by default there, but the slot only renders
@@ -142,7 +145,10 @@ export interface TextFieldProps
    * @default true
    */
   showContentTop?: boolean;
-  /** Content below the input row, inside the border, such as a toolbar. Figma `contentBottom` (instance swap). */
+  /**
+   * Content below the input row, inside the border. Used for attachments while writing a message,
+   * such as a file or video thumbnail. Figma `contentBottom` (instance swap).
+   */
   contentBottom?: ReactNode;
   /**
    * Shows the `contentBottom`. Figma `showContentBottom` (off by default there, but the slot only

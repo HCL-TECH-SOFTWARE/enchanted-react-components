@@ -16,6 +16,9 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import CloseIcon from '@hcl-software/enchanted-icons-react/carbon/es/close';
+import DocumentIcon from '@hcl-software/enchanted-icons-react/carbon/es/document';
+import QuotesIcon from '@hcl-software/enchanted-icons-react/carbon/es/quotes';
 import SearchIcon from '@hcl-software/enchanted-icons-react/carbon/es/search';
 import { ThemeMode } from '../../theme/ThemeProvider';
 import { TextField, TextFieldSize } from './TextField';
@@ -32,6 +35,70 @@ const values = <T extends Record<string, string>>(options: T): T[keyof T][] =>
 
 /** The Figma frame width (240px), built from a spacing token so the story hard-codes no length. */
 const fieldWidth = 'calc(var(--padding-md) * 20)';
+
+/**
+ * A quoted message above the input, as shown when replying: who wrote it, the text and a button to
+ * remove the quote. Sample content for `contentTop`; the field only provides the slot.
+ */
+const ReplyQuote = () => (
+  <div
+    style={{
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 'var(--gap-xxs)',
+      padding: 'var(--padding-xs) var(--padding-sm)',
+      background: 'var(--color-background-secondary)',
+    }}
+  >
+    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--gap-sm)' }}>
+      <QuotesIcon aria-hidden style={{ width: 'var(--size-icon-sm)', height: 'var(--size-icon-sm)' }} />
+      <strong
+        style={{
+          flex: 1,
+          font: 'var(--type-caption-font-weight) var(--type-caption-font-size) var(--type-font-family)',
+        }}
+      >
+        Name Surname
+      </strong>
+      <button
+        type="button"
+        aria-label="Remove quote"
+        style={{ display: 'flex', padding: 0, border: 0, background: 'none' }}
+      >
+        <CloseIcon aria-hidden style={{ width: 'var(--size-icon-sm)', height: 'var(--size-icon-sm)' }} />
+      </button>
+    </div>
+    <span>Lorem ipsum dolor sit amet</span>
+  </div>
+);
+
+/**
+ * An attached file under the input, as shown when sending a message: an icon, the file name and a
+ * button to remove it. Sample content for `contentBottom`; the field only provides the slot.
+ */
+const Attachment = () => (
+  <div
+    style={{
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: 'var(--gap-sm)',
+      margin: 'var(--padding-sm)',
+      padding: 'var(--padding-xs) var(--padding-sm)',
+      border: 'var(--stroke-default) solid var(--color-border-secondary)',
+      borderRadius: 'var(--corner-radius-md)',
+    }}
+  >
+    <DocumentIcon aria-hidden style={{ width: 'var(--size-icon-md)', height: 'var(--size-icon-md)' }} />
+    <span>project-brief.pdf</span>
+    <button
+      type="button"
+      aria-label="Remove attachment"
+      style={{ display: 'flex', padding: 0, border: 0, background: 'none' }}
+    >
+      <CloseIcon aria-hidden style={{ width: 'var(--size-icon-sm)', height: 'var(--size-icon-sm)' }} />
+    </button>
+  </div>
+);
 
 /** Lays fields out in a wrapping row with space between them. */
 const Row = ({ children }: { children: ReactNode }) => (
@@ -119,11 +186,17 @@ export const WithUnitLabel: Story = { args: { unitLabel: 'px', defaultValue: '16
 /** `endAdornment` puts a control or icon at the end of the field, such as a search or visibility toggle. Figma `endAdornment`. */
 export const WithEndAdornment: Story = { args: { endAdornment: <SearchIcon aria-hidden /> } };
 
-/** `contentTop` adds content above the input row, inside the border, such as selected tags. Figma `contentTop`. */
-export const WithContentTop: Story = { args: { multiline: true, contentTop: <span>Content above</span> } };
+/**
+ * `contentTop` adds content above the input row, inside the border. It is for a response or quote
+ * while writing a reply, such as the message being answered. Figma `contentTop`.
+ */
+export const WithContentTop: Story = { args: { multiline: true, contentTop: <ReplyQuote /> } };
 
-/** `contentBottom` adds content below the input row, inside the border, such as a character count. Figma `contentBottom`. */
-export const WithContentBottom: Story = { args: { multiline: true, contentBottom: <span>Content below</span> } };
+/**
+ * `contentBottom` adds content below the input row, inside the border. It is for attachments while
+ * writing a message, such as a file. Figma `contentBottom`.
+ */
+export const WithContentBottom: Story = { args: { multiline: true, contentBottom: <Attachment /> } };
 
 /** `showDragHandle` lets the user resize a multiline field vertically by dragging its corner. Figma `showDragHandle`. */
 export const WithDragHandle: Story = { args: { multiline: true, showDragHandle: true } };
