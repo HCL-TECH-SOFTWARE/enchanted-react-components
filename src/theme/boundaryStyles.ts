@@ -13,10 +13,9 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-import checkboxStyles from '../components/Checkbox/Checkbox.shadow.scss?inline';
-
 // One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
 // that has styles, concatenated below.
+import checkboxStyles from '../components/Checkbox/Checkbox.shadow.scss?inline';
 import switchStyles from '../components/Switch/Switch.shadow.scss?inline';
 
 const componentStyles: string[] = [checkboxStyles, switchStyles];
