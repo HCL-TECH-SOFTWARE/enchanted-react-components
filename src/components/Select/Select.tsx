@@ -234,8 +234,8 @@ export const Select = ({
         {/* `null` means "no provider yet" and would render the popup nowhere; `undefined` falls back to document.body. */}
         <BaseSelect.Portal container={container ?? undefined}>
           <BaseSelect.Positioner sideOffset={0} alignItemWithTrigger={false} className="selectPositioner">
-            <BaseSelect.Popup className="selectPopup" data-size={size}>
-              <BaseSelect.List className="selectList">
+            <BaseSelect.Popup className="menuPopup selectPopup" data-size={size}>
+              <BaseSelect.List className="menuList">
                 {menu ??
                   options?.map((option) => (
                     <SelectItem key={option.value} value={option.value} disabled={option.disabled}>

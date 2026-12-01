@@ -13,12 +13,11 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-// Values come from Figma node 29412:27437 (Select), the Menu (1343:550541) and ListItem (1341:549439)
-// it uses as its popup, read per variant and state, and resolve through the tokens in tokens/.
-// Not styled for lack of a token: the popup elevation (Figma `Shadows/shadows.6`), because the token
-// build has no DTCG `shadow` type. Not confirmed in Figma, so inferred: the error message styling
-// (taken from TextField), the popup colors in the inverse variants (Figma keeps them light), and
-// the selected-option look (Figma shows no checkmark column in the Select menu).
+// Values come from Figma node 29412:27437 (Select), read per variant and state, and resolve through
+// the tokens in tokens/. The popup is the Menu (1343:550541) and its rows are ListItems
+// (1341:549439); see Menu.shadow.scss and ListItem.shadow.scss. Not confirmed in Figma, so inferred:
+// the error message styling (taken from TextField) and the popup colors in the inverse variants
+// (Figma keeps them light). The options show no checkmark column, as in Figma.
 //
 // The border is an inset box-shadow, like a Figma inside stroke, so toggling the 2px focus stroke
 // does not move the content.
@@ -242,70 +241,10 @@
     }
   }
 
-  // The popup is portaled to the end of the boundary, outside `.selectRoot`, so it sets its own values.
-  // It keeps the normal (light) colors in every variant, as in Figma.
+  // The popup surface and its rows come from Menu (`menuPopup`, `menuList`) and ListItem; it only
+  // sets its own width here. It is portaled to the end of the boundary, outside `.selectRoot`, and
+  // keeps the normal (light) colors in every variant, as in Figma.
   .selectPopup {
-    --select-item-padding-block: var(--padding-xs);
-    --select-item-font-size: var(--type-body-md-font-size);
-    --select-item-line-height: var(--type-body-md-line-height);
-
-    box-sizing: border-box;
     min-inline-size: var(--anchor-width);
-    padding: var(--padding-xxs) var(--padding-none);
-    border-radius: var(--corner-radius-lg);
-    background-color: var(--color-background-primary);
-    color: var(--color-text-primary);
-    font-family: var(--type-font-family);
-    letter-spacing: var(--type-letter-spacing-default);
-
-    &[data-size='small'] {
-      --select-item-font-size: var(--type-body-sm-font-size);
-      --select-item-line-height: var(--type-body-sm-line-height);
-    }
-  }
-
-  .selectList {
-    display: flex;
-    flex-direction: column;
-    margin: 0;
-    padding: var(--padding-none);
-  }
-
-  .selectItem {
-    display: flex;
-    align-items: center;
-    gap: var(--gap-sm);
-    padding: var(--select-item-padding-block) var(--padding-md);
-    outline: 0;
-    color: var(--color-text-primary);
-    font-size: var(--select-item-font-size);
-    line-height: var(--select-item-line-height);
-    cursor: pointer;
-    user-select: none;
-
-    // Hover and keyboard highlight share `data-highlighted`.
-    &[data-highlighted] {
-      background-color: var(--color-actions-hover-opacity);
-    }
-
-    &:active {
-      background-color: var(--color-actions-active-opacity);
-    }
-
-    &:focus-visible {
-      box-shadow: inset 0 0 0 var(--stroke-focus) var(--color-actions-focus);
-    }
-
-    &[data-disabled] {
-      color: var(--color-text-disabled);
-      cursor: not-allowed;
-      pointer-events: none;
-    }
-  }
-
-  .selectItemText {
-    flex: 1 1 0;
-    min-width: 0;
-    padding: var(--padding-xxxxs) var(--padding-none);
   }
 }

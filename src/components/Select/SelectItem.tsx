@@ -15,30 +15,81 @@
 
 import type { ComponentProps, ReactNode } from 'react';
 import { Select as BaseSelect } from '@base-ui/react/select';
-import { cn } from '../../utils/cn';
+import { ListItem } from '../ListItem';
+import type { ListItemOwnProps } from '../ListItem';
 
 /**
- * Props of the {@link SelectItem}. Extends the Base UI `Select.Item` props, so `value`, `label` and
- * `disabled` work as documented there. The label is `children`.
+ * Props of the {@link SelectItem}. Extends the Base UI `Select.Item` props, so `value`, `label`
+ * (the text used for the trigger and typeahead) and `disabled` work as documented there, and the
+ * {@link ListItem} Figma properties (`showIcon`, `showDescription`, `showIndicator`, ...). The
+ * visible text of the option is `children`.
  */
-export interface SelectItemProps extends Omit<ComponentProps<typeof BaseSelect.Item>, 'className' | 'children'> {
-  /** Extra class name for the item. */
-  className?: string;
+export interface SelectItemProps
+  extends Omit<ComponentProps<typeof BaseSelect.Item>, 'render' | 'children'>,
+    Omit<ListItemOwnProps, 'label' | 'disabled'> {
   /** Text of the option, shown in the list and, once chosen, in the trigger. */
   children: ReactNode;
 }
 
 /**
- * One option in a {@link Select} list. Pass items through the Select `menu` prop when the options
- * need more than a value and a label; for plain options use the Select `options` prop instead.
+ * One option in a {@link Select} list: a {@link ListItem} composed with the Base UI `Select.Item`.
+ * Pass items through the Select `menu` prop when the options need more than a value and a label;
+ * for plain options use the Select `options` prop instead.
  *
  * @example
  * ```tsx
  * <Select label="Fruit" menu={<SelectItem value="apple">Apple</SelectItem>} />
  * ```
  */
-export const SelectItem = ({ className, children, ...props }: SelectItemProps) => (
-  <BaseSelect.Item {...props} className={cn('selectItem', className)}>
-    <BaseSelect.ItemText className="selectItemText">{children}</BaseSelect.ItemText>
-  </BaseSelect.Item>
+export const SelectItem = ({
+  children,
+  disabled,
+  className,
+  size,
+  showIndicator,
+  selected,
+  showDraggable,
+  showCheckbox,
+  checkbox,
+  showAvatar,
+  avatar,
+  showIcon,
+  icon,
+  showDescription,
+  description,
+  showDescriptionIcon,
+  descriptionIcon,
+  showEndActions,
+  showShortcut,
+  shortcut,
+  showSubmenuIndicator,
+  showDivider,
+  ...itemProps
+}: SelectItemProps) => (
+  <ListItem
+    render={<BaseSelect.Item {...itemProps} disabled={disabled} />}
+    className={typeof className === 'string' ? className : undefined}
+    // The item text is what the trigger shows once the option is chosen.
+    label={<BaseSelect.ItemText>{children}</BaseSelect.ItemText>}
+    disabled={disabled}
+    size={size}
+    showIndicator={showIndicator}
+    selected={selected}
+    showDraggable={showDraggable}
+    showCheckbox={showCheckbox}
+    checkbox={checkbox}
+    showAvatar={showAvatar}
+    avatar={avatar}
+    showIcon={showIcon}
+    icon={icon}
+    showDescription={showDescription}
+    description={description}
+    showDescriptionIcon={showDescriptionIcon}
+    descriptionIcon={descriptionIcon}
+    showEndActions={showEndActions}
+    showShortcut={showShortcut}
+    shortcut={shortcut}
+    showSubmenuIndicator={showSubmenuIndicator}
+    showDivider={showDivider}
+  />
 );

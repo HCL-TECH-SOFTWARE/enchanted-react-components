@@ -16,5 +16,7 @@
 // Public entry point.
 export * from './theme';
 export * from './components/FormLabel';
+export * from './components/ListItem';
+export * from './components/Menu';
 export * from './components/Select';
 export * from './components/TextField';

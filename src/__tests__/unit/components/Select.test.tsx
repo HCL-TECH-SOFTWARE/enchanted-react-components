@@ -130,7 +130,7 @@ describe('Select', () => {
     );
     await user.click(screen.getByRole('combobox'));
     expect(await screen.findByRole('option', { name: 'Custom apple' })).toBeInTheDocument();
-    expect(screen.getByRole('option', { name: 'Fig' })).toHaveClass('selectItem', 'custom');
+    expect(screen.getByRole('option', { name: 'Fig' })).toHaveClass('listItem', 'custom');
     expect(screen.queryByRole('option', { name: 'Pear' })).not.toBeInTheDocument();
   });
 
