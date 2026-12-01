@@ -13,6 +13,7 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
+import checkboxStyles from '../components/Checkbox/Checkbox.shadow.scss?inline';
 import listItemStyles from '../components/ListItem/ListItem.shadow.scss?inline';
 import menuStyles from '../components/Menu/Menu.shadow.scss?inline';
 import selectStyles from '../components/Select/Select.shadow.scss?inline';
@@ -21,7 +22,14 @@ import textFieldStyles from '../components/TextField/TextField.shadow.scss?inlin
 
 // One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
 // that has styles, concatenated below.
-const componentStyles: string[] = [formLabelStyles, listItemStyles, menuStyles, selectStyles, textFieldStyles];
+const componentStyles: string[] = [
+  checkboxStyles,
+  formLabelStyles,
+  listItemStyles,
+  menuStyles,
+  selectStyles,
+  textFieldStyles,
+];
 
 /** The concatenated CSS of every component, injected by `ThemeProvider`. */
 export const boundaryStyles = componentStyles.join('\n');
