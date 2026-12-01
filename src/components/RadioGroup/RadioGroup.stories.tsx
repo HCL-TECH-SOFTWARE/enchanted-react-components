@@ -17,6 +17,18 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Radio } from '../Radio';
 import { RadioGroup, RadioGroupInvalid, RadioGroupOrientation } from './RadioGroup';
 
+/**
+ * Entries of a const object without Storybook's injected metadata (`displayName` and
+ * `__docgenInfo`), which docgen attaches as enumerable properties and would render as extra values.
+ */
+const getEntries = <T extends Record<string, unknown>>(options: T) =>
+  Object.entries(options).filter(([key]) => key !== 'displayName' && key !== '__docgenInfo') as [
+    string,
+    T[keyof T],
+  ][];
+
+const getValues = <T extends Record<string, unknown>>(options: T) => getEntries(options).map(([, value]) => value);
+
 const meta = {
   title: 'Components/Inputs/RadioGroup',
   component: RadioGroup,
@@ -33,8 +45,8 @@ const meta = {
     ],
   },
   argTypes: {
-    orientation: { control: 'select', options: Object.values(RadioGroupOrientation) },
-    invalid: { control: 'select', options: Object.values(RadioGroupInvalid) },
+    orientation: { control: 'select', options: getValues(RadioGroupOrientation) },
+    invalid: { control: 'select', options: getValues(RadioGroupInvalid) },
   },
 } satisfies Meta<typeof RadioGroup>;
 
@@ -49,7 +61,7 @@ export const Default: Story = {};
 export const Orientation: Story = {
   render: (args) => (
     <>
-      {Object.values(RadioGroupOrientation).map((orientation) => (
+      {getValues(RadioGroupOrientation).map((orientation) => (
         <RadioGroup key={orientation} {...args} orientation={orientation} label={orientation} />
       ))}
     </>
@@ -60,7 +72,7 @@ export const Orientation: Story = {
 export const Invalid: Story = {
   render: (args) => (
     <>
-      {Object.entries(RadioGroupInvalid).map(([name, invalid]) => (
+      {getEntries(RadioGroupInvalid).map(([name, invalid]) => (
         <RadioGroup key={name} {...args} invalid={invalid} label={`invalid ${name}`} />
       ))}
     </>

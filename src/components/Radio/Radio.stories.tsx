@@ -17,14 +17,26 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { RadioGroup } from '@base-ui/react/radio-group';
 import { Radio, RadioDisablePadding, RadioInvalid } from './Radio';
 
+/**
+ * Entries of a const object without Storybook's injected metadata (`displayName` and
+ * `__docgenInfo`), which docgen attaches as enumerable properties and would render as extra values.
+ */
+const getEntries = <T extends Record<string, unknown>>(options: T) =>
+  Object.entries(options).filter(([key]) => key !== 'displayName' && key !== '__docgenInfo') as [
+    string,
+    T[keyof T],
+  ][];
+
+const getValues = <T extends Record<string, unknown>>(options: T) => getEntries(options).map(([, value]) => value);
+
 const meta = {
   title: 'Components/Inputs/Radio',
   component: Radio,
   tags: ['autodocs'],
   args: { value: 'option', label: 'Label' },
   argTypes: {
-    invalid: { control: 'select', options: Object.values(RadioInvalid) },
-    disablePadding: { control: 'select', options: Object.values(RadioDisablePadding) },
+    invalid: { control: 'select', options: getValues(RadioInvalid) },
+    disablePadding: { control: 'select', options: getValues(RadioDisablePadding) },
   },
   // A radio only makes sense inside a group, which owns the checked state. The Base UI group is
   // used so that the Radio stories do not depend on the RadioGroup component.
@@ -48,7 +60,7 @@ export const Default: Story = {};
 export const Invalid: Story = {
   render: (args) => (
     <RadioGroup aria-label="Invalid">
-      {Object.entries(RadioInvalid).map(([name, invalid]) => (
+      {getEntries(RadioInvalid).map(([name, invalid]) => (
         <Radio key={name} {...args} value={name} label={`invalid ${name}`} invalid={invalid} />
       ))}
     </RadioGroup>
@@ -59,7 +71,7 @@ export const Invalid: Story = {
 export const DisablePadding: Story = {
   render: (args) => (
     <RadioGroup aria-label="Padding">
-      {Object.entries(RadioDisablePadding).map(([name, disablePadding]) => (
+      {getEntries(RadioDisablePadding).map(([name, disablePadding]) => (
         <Radio key={name} {...args} value={name} label={`disablePadding ${name}`} disablePadding={disablePadding} />
       ))}
     </RadioGroup>
