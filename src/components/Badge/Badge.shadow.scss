@@ -30,7 +30,8 @@
     justify-content: center;
     min-width: var(--size-control-xs);
     padding: var(--padding-none) var(--padding-xxs);
-    border: var(--badge-ring-width) solid var(--badge-ring);
+    // The Figma ring is an outside stroke: it does not take space from the fill, so it is a shadow.
+    box-shadow: 0 0 0 var(--badge-ring-width) var(--badge-ring);
     border-radius: var(--badge-radius, 1000px);
     background: var(--badge-fill);
     color: var(--badge-fg);
@@ -43,7 +44,7 @@
     word-break: break-word;
   }
 
-  // The dot is 8px including its ring and has no text.
+  // The dot fill is 8px, not counting its ring, and has no text.
   .badgeRoot[data-variant='dot'] {
     width: 8px;
     height: 8px;
@@ -77,7 +78,7 @@
     --badge-fg: var(--color-text-primary-persist);
   }
 
-  // Ring color. `none` has no ring, so the badge is 4px smaller than with one.
+  // Ring color. `none` has no ring.
   .badgeRoot[data-background='primary'] {
     --badge-ring: var(--color-background-primary);
   }
