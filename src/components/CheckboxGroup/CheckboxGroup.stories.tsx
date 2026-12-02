@@ -14,7 +14,7 @@
  * ======================================================================== */
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { fn } from 'storybook/test';
+import { expect, fn, userEvent, within } from 'storybook/test';
 import { useState } from 'react';
 import { ThemeMode } from '../../theme';
 import { Checkbox } from '../Checkbox';
@@ -199,6 +199,95 @@ export const Controlled: Story = {
         <Options />
       </CheckboxGroup>
     );
+  },
+};
+
+interface NestedNode {
+  label: string;
+  /** Leaf nodes carry the `value` the group tracks; parents derive their state from their leaves. */
+  value?: string;
+  children?: NestedNode[];
+}
+
+// UX spec: each nesting level is indented by 24px.
+const NESTED_INDENT_PX = 24;
+
+const NESTED_TREE: NestedNode = {
+  label: 'All items',
+  children: [
+    {
+      label: 'Group A',
+      children: [
+        { label: 'Item A1', value: 'a1' },
+        { label: 'Item A2', value: 'a2' },
+      ],
+    },
+    { label: 'Item B', value: 'b' },
+  ],
+};
+
+const leafValues = (node: NestedNode): string[] =>
+  node.children ? node.children.flatMap(leafValues) : node.value ? [node.value] : [];
+
+/**
+ * Use nested checkboxes for hierarchical selections. Each level is indented by 24px. A parent is indeterminate
+ * while only some of its descendants are selected; click it to select or clear all of them.
+ */
+export const NestedIndeterminate: Story = {
+  render: (args) => {
+    const [value, setValue] = useState<string[]>(['a1']);
+    const renderNode = (node: NestedNode, level: number): React.ReactNode => {
+      const leaves = leafValues(node);
+      const count = leaves.filter((leaf) => value.includes(leaf)).length;
+      const all = count === leaves.length;
+      return (
+        <div
+          key={node.label}
+          style={{ display: 'grid', paddingInlineStart: level === 0 ? 0 : `${NESTED_INDENT_PX}px` }}
+        >
+          {node.children ? (
+            // Parents have no `value`, so they stay out of the group's value and are controlled here.
+            <Checkbox
+              label={node.label}
+              checked={all}
+              indeterminate={count > 0 && !all}
+              onCheckedChange={(next) =>
+                setValue((current) => {
+                  const rest = current.filter((leaf) => !leaves.includes(leaf));
+                  return next ? [...rest, ...leaves] : rest;
+                })
+              }
+            />
+          ) : (
+            <Checkbox value={node.value} label={node.label} />
+          )}
+          {node.children?.map((child) => renderNode(child, level + 1))}
+        </div>
+      );
+    };
+    return (
+      <CheckboxGroup {...args} value={value} onValueChange={setValue}>
+        {renderNode(NESTED_TREE, 0)}
+      </CheckboxGroup>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const host = canvasElement.firstElementChild as HTMLElement | null;
+    // A closed shadow root cannot be queried, so skip the checks in that mode.
+    if (!host || (!host.shadowRoot && !host.firstElementChild)) return;
+    const root = (host.shadowRoot ?? host) as unknown as HTMLElement;
+    const [all, groupA, a1, a2, itemB] = await within(root).findAllByRole('checkbox');
+    if (!all || !groupA || !a1 || !a2 || !itemB) return;
+    // Only A1 is selected, so both ancestors are partly selected.
+    await expect(all).toHaveAttribute('aria-checked', 'mixed');
+    await expect(groupA).toHaveAttribute('aria-checked', 'mixed');
+    await userEvent.click(a2);
+    await expect(groupA).toBeChecked();
+    await expect(all).toHaveAttribute('aria-checked', 'mixed');
+    await userEvent.click(all);
+    for (const box of [groupA, a1, a2, itemB]) await expect(box).toBeChecked();
+    await userEvent.click(all);
+    for (const box of [all, groupA, a1, a2, itemB]) await expect(box).not.toBeChecked();
   },
 };
 

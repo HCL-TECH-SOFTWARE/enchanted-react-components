@@ -22,7 +22,9 @@
     vertical-align: top;
     align-items: flex-start;
     gap: var(--gap-xxs);
-    padding: var(--padding-xs);
+    // Vertical padding only: the box stays flush with the label's left edge (UX review), with or without `disablePadding`.
+    padding-block: var(--padding-xs);
+    padding-inline: 0;
     font-family: var(--type-font-family);
     font-size: var(--type-body-md-font-size);
     font-weight: var(--type-body-md-font-weight);
