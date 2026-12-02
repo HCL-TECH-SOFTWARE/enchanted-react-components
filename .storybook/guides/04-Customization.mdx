@@ -12,7 +12,7 @@ Components can be restyled without forking them, but only through the routes bel
 
 | Need | Use | Example |
 | --- | --- | --- |
-| Re-theme an app or a region | Set `--color-*` tokens on the `ThemeProvider` host or on a wrapper inside it | `<ThemeProvider style={{ '--color-brand-default': '#b4237a' }}>` |
+| Re-theme an app or a region | Set `--color-*` tokens on the `ThemeProvider` host or on a wrapper inside it | `<ThemeProvider style={{ '--color-brand-default': '#b4237a', '--color-brand-hover': '#8d1a5f' } as CSSProperties}>` |
 | Change one instance | The component's `style` prop | `<Button style={{ borderRadius: 999 }}>` |
 | Restyle every instance in one provider | `::part(root)` on the provider's host | `.brand::part(root) { border-radius: 999px; }` with `<ThemeProvider className="brand">` |
 | Keep the page's CSS in charge | `shadowRootType={ShadowRootType.None}`, then plain unlayered CSS | `.cta { border-radius: 999px; }` on a `className` you pass |
