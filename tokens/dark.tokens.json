@@ -2266,6 +2266,13 @@
         "value": 8,
         "unit": "px"
       }
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
     }
   },
   "cornerRadius": {
@@ -2351,6 +2358,30 @@
         "$type": "dimension",
         "$value": {
           "value": 22,
+          "unit": "px"
+        }
+      }
+    },
+    "bodySm": {
+      "fontSize": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "fontWeight": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "fontWeightStrong": {
+        "$type": "fontWeight",
+        "$value": 600
+      },
+      "lineHeight": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
           "unit": "px"
         }
       }

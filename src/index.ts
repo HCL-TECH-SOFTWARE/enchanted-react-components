@@ -17,3 +17,4 @@
 export * from './components/Button';
 export * from './theme';
 export * from './components/Checkbox';
+export * from './components/ListSubheader';
