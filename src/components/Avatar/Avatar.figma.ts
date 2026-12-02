@@ -16,9 +16,8 @@
 // url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=4278-43247
 // source=src/components/Avatar/Avatar.tsx
 // component=Avatar
-// Prop names follow the Figma property names (as returned by MCP). Align them with the
-// Avatar props interface once src/components/Avatar/Avatar.tsx is implemented and reviewed.
-// `showImage` has no image layer or property in Figma, so the image source is not mapped.
+// Mapped differently on purpose: `letter` + `showLetter` become `children`, `icon` + `showIcon` become
+// the `icon` prop, and `showImage` has no mapping because the image URL is data, not a design value.
 import figma from 'figma';
 
 const instance = figma.selectedInstance;
@@ -55,7 +54,7 @@ const showIcon = instance.getBoolean('showIcon');
 const showBadge = instance.getBoolean('showBadge');
 
 let iconCode;
-if (showIcon && icon && icon.type === 'INSTANCE') {
+if (showIcon && !showLetter && icon && icon.type === 'INSTANCE') {
   iconCode = icon.executeTemplate().example;
 }
 

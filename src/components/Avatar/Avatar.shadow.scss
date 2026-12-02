@@ -1,0 +1,195 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+@use 'sass:list';
+@use 'sass:map';
+
+// Values come from Figma node 4278:43247 (Avatar), read per variant, size, color and emphasis, and
+// resolve through the tokens in tokens/. The `avatar.*` tokens hold the dimensions Figma sets
+// directly on the avatar (sizes, thumbnail, badge geometry) and its `avatar-initials-*` text
+// variables; the other values reuse existing tokens.
+
+// Figma `color` value -> accent token group. `default` is the grey accent.
+$colors: (
+  'default': 'grey',
+  'green': 'green',
+  'red': 'red',
+  'teal': 'teal',
+  'orange': 'orange',
+  'blue': 'blue',
+  'yellow': 'yellow',
+  'indigo': 'indigo',
+  'lime': 'lime',
+  'purple': 'purple',
+  'magenta': 'magenta',
+);
+
+// Figma `size` value -> (token suffix, icon size token). The thumbnail has its own box and takes the
+// 72px text style and the 24px icon, as in Figma.
+$sizes: (
+  '16px': (px16, icon-xs),
+  '24px': (px24, icon-sm),
+  '32px': (px32, icon-sm),
+  '40px': (px40, icon-md),
+  '56px': (px56, icon-lg),
+  '72px': (px72, icon-xl),
+);
+
+// Sizes that show a badge, with the token suffix of their badge geometry.
+$badge-sizes: ('24px': px24, '32px': px32, '40px': px40, '56px': px56, '72px': px72);
+
+@layer enchanted.components {
+  .avatarRoot {
+    --avatar-bg: var(--color-accent-grey-subtle-background);
+    --avatar-fg: var(--color-accent-grey-subtle-foreground);
+    --avatar-border: var(--color-accent-grey-subtle-border);
+    --avatar-size: var(--avatar-size-px40);
+    --avatar-width: var(--avatar-size);
+    --avatar-height: var(--avatar-size);
+    --avatar-radius: var(--corner-radius-circular);
+    --avatar-icon-size: var(--size-icon-md);
+    --avatar-text-size: var(--avatar-initials-px40-font-size);
+    --avatar-text-line-height: var(--avatar-initials-px40-line-height);
+    --avatar-text-weight: var(--avatar-initials-px40-font-weight);
+
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--avatar-width);
+    block-size: var(--avatar-height);
+    padding: var(--padding-none);
+    gap: var(--gap-none);
+    vertical-align: middle;
+  }
+
+  .avatarRoot[data-variant='rounded'] {
+    --avatar-radius: var(--corner-radius-lg);
+  }
+
+  .avatarRoot[data-size='thumbnail'] {
+    --avatar-width: var(--avatar-thumbnail-width);
+    --avatar-height: var(--avatar-thumbnail-height);
+    --avatar-radius: var(--corner-radius-lg);
+    --avatar-icon-size: var(--size-icon-lg);
+    --avatar-text-size: var(--avatar-initials-px72-font-size);
+    --avatar-text-line-height: var(--avatar-initials-px72-line-height);
+    --avatar-text-weight: var(--avatar-initials-px72-font-weight);
+  }
+
+  @each $value, $spec in $sizes {
+    $suffix: list.nth($spec, 1);
+
+    .avatarRoot[data-size='#{$value}'] {
+      --avatar-size: var(--avatar-size-#{$suffix});
+      --avatar-icon-size: var(--size-#{list.nth($spec, 2)});
+      --avatar-text-size: var(--avatar-initials-#{$suffix}-font-size);
+      --avatar-text-line-height: var(--avatar-initials-#{$suffix}-line-height);
+      --avatar-text-weight: var(--avatar-initials-#{$suffix}-font-weight);
+    }
+  }
+
+  @each $value, $group in $colors {
+    .avatarRoot[data-color='#{$value}'][data-emphasis='subtle'] {
+      --avatar-bg: var(--color-accent-#{$group}-subtle-background);
+      --avatar-fg: var(--color-accent-#{$group}-subtle-foreground);
+      --avatar-border: var(--color-accent-#{$group}-subtle-border);
+    }
+
+    .avatarRoot[data-color='#{$value}'][data-emphasis='bold'] {
+      --avatar-bg: var(--color-accent-#{$group}-bold-background);
+      --avatar-fg: var(--color-accent-#{$group}-bold-foreground);
+    }
+  }
+
+  .avatarSurface {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: 100%;
+    padding: var(--padding-none);
+    gap: var(--gap-none);
+    overflow: hidden;
+    border-radius: var(--avatar-radius);
+    background: var(--avatar-bg);
+    color: var(--avatar-fg);
+  }
+
+  // Only a subtle avatar can have a border; the component sets `data-border` accordingly.
+  .avatarRoot[data-border] .avatarSurface {
+    border: var(--stroke-default) solid var(--avatar-border);
+  }
+
+  .avatarImage {
+    flex: 1 0 0;
+    min-inline-size: 1px;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .avatarFallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .avatarIcon {
+    display: inline-flex;
+    flex: none;
+    inline-size: var(--avatar-icon-size);
+    block-size: var(--avatar-icon-size);
+
+    svg {
+      inline-size: 100%;
+      block-size: 100%;
+      fill: currentcolor;
+    }
+  }
+
+  .avatarLetters {
+    font-family: var(--type-font-family);
+    font-size: var(--avatar-text-size);
+    font-weight: var(--avatar-text-weight);
+    line-height: var(--avatar-text-line-height);
+    letter-spacing: var(--type-letter-spacing-default);
+    text-align: center;
+    white-space: nowrap;
+    overflow-wrap: break-word;
+  }
+
+  // Presence badge: a dot at the bottom end, ringed with the canvas color. The ring is the Figma
+  // `stroke/strong` outline of the `.Badge (Status)` component on a `canvas` background. Only the
+  // `available` status is drawn.
+  .avatarBadge {
+    position: absolute;
+    inset-block-end: var(--avatar-badge-offset);
+    inset-inline-end: var(--avatar-badge-offset);
+    inline-size: var(--avatar-badge-size);
+    block-size: var(--avatar-badge-size);
+    border-radius: var(--corner-radius-circular);
+    background: var(--color-accent-green-bold-background-inverse);
+    box-shadow: 0 0 0 var(--stroke-strong) var(--color-background-canvas);
+  }
+
+  @each $value, $suffix in $badge-sizes {
+    .avatarRoot[data-size='#{$value}'] {
+      --avatar-badge-size: var(--avatar-badge-#{$suffix}-size);
+      --avatar-badge-offset: var(--avatar-badge-#{$suffix}-offset);
+    }
+  }
+}
