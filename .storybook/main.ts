@@ -16,7 +16,7 @@
 import type { StorybookConfig } from '@storybook/react-vite';
 
 const config: StorybookConfig = {
-  stories: ['../src/**/*.stories.@(ts|tsx)'],
+  stories: ['../src/**/*.stories.@(ts|tsx)', '../.storybook/guides/*.mdx'],
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y', '@storybook/addon-mcp'],
   framework: '@storybook/react-vite',
   // The default `react-docgen` cannot resolve `(typeof Obj)[keyof typeof Obj]`, which is how the

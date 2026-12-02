@@ -133,6 +133,7 @@ Per-component stories do not teach how to build a screen. Add:
   - Accessibility: labelling, keyboard use, and focus rules shared across components.
   - Theming and tokens: how components consume the CSS custom properties.
 - Give each MDX page a summary in its `Meta`, so it is included in the manifest.
+- MDX guides live in `.storybook/guides/` (loaded by `.storybook/main.ts`), so they stay out of the library build. The `Guides/Theming/*` pages read `tokens/*.tokens.json` through `TokenTables.tsx`; do not copy token values into MDX.
 
 ## Theming and Setup
 

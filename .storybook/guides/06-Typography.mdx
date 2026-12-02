@@ -1,0 +1,67 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { TypographyTokens } from './TokenTables';
+
+<Meta title="Guides/Theming/Typography" summary="Typography and font family: the Inter family token, how the font is bundled and loaded, and the body, caption, and label type styles." />
+
+# Typography
+
+Enchanted uses **Inter**. The family and the type styles are tokens, so they are identical in light and dark and are consumed as custom properties.
+
+## Font family
+
+| Item | Value |
+| --- | --- |
+| Family | `Inter` |
+| Tokens | `font.family` is `--font-family`; `type.fontFamily` is `--type-font-family` |
+| Source | `@fontsource/inter` 5.3.0, an approved exception to the dependency policy |
+| Bundled | Weights 400, 500, 600, and 700, subsets `latin` and `latin-ext`, as woff2 |
+| License | OFL-1.1. The license text ships with the font files in `dist/fonts`. |
+
+The token holds only the family name, `Inter`. It has no fallback stack. Until the font has loaded, or if it fails to load, the browser uses its own default font. If a fallback is needed, add it in your own CSS after the token, for example `font-family: var(--font-family), sans-serif`.
+
+### Using the font in your app
+
+`@font-face` is **document-scoped** and does not work inside a shadow root. Load the library stylesheet in the page's document, not only inside a provider:
+
+```ts
+import '@hcl-software/enchanted-react-components/styles.css';
+```
+
+It includes the `@font-face` rules and the tokens. Keep `dist/fonts/` next to `enchanted.css`, because the rules use relative URLs. Components then use `var(--font-family)` and inherit the loaded font through the boundary.
+
+For text you write yourself, use the token, never the name:
+
+```css
+.my-text {
+  font-family: var(--font-family);
+}
+```
+
+Do not hard-code `Inter`, add another font package, or declare `@font-face` in a component stylesheet.
+
+## Type styles
+
+All values are read live from the token files. A style is a set of tokens: `--type-<style>-font-size`, `--type-<style>-font-weight`, and `--type-<style>-line-height`.
+
+<TypographyTokens />
+
+| Style | Use |
+| --- | --- |
+| `body-md` | Running text |
+| `caption` | Secondary and helper text |
+| `label-md` | Form labels and button text at the default size |
+| `label-sm` | Labels and button text at the compact size |
+
+The use column reflects the Figma style names, not a rule enforced in code.
+
+## Letter spacing
+
+`--type-letter-spacing-default` is `0px`.
+
+## Rules
+
+- A component sets the three properties of a style from its tokens. It never mixes values from different styles.
+- Weights 500 and 700 are bundled, but no type style uses them yet. Do not use them without a token.
+- Sizes are in `px`, as in the token files. Browser zoom works; a user font-size setting does not scale `px` values. Keep this in mind for WCAG 1.4.4 and 1.4.12 checks.
+- Line height is fixed per style and is part of the style. Do not set it separately.
+- Text direction comes from `ThemeProvider direction` and the native `dir` attribute.
