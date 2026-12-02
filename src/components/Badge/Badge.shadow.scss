@@ -1,0 +1,108 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from Figma node 11517:142163 (Badge), read per variant, color and background.
+// Not tokenised yet, so the Figma value is the fallback: `corner-radius/circular` (1000px),
+// `stroke/strong` (2px) and the bold label weight (700). Replace the fallbacks once tokens exist.
+
+@layer enchanted.components {
+  .badgeRoot {
+    --badge-fill: var(--color-brand-default);
+    --badge-fg: var(--color-text-primary-inverse);
+    --badge-ring: transparent;
+    --badge-ring-width: var(--badge-stroke, 2px);
+
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--size-control-xs);
+    padding: var(--padding-none) var(--padding-xxs);
+    border: var(--badge-ring-width) solid var(--badge-ring);
+    border-radius: var(--badge-radius, 1000px);
+    background: var(--badge-fill);
+    color: var(--badge-fg);
+    font-family: var(--type-font-family);
+    font-size: var(--type-label-sm-font-size);
+    font-weight: var(--badge-label-font-weight, 700);
+    line-height: var(--type-label-sm-line-height);
+    letter-spacing: var(--type-letter-spacing-default);
+    text-align: center;
+    word-break: break-word;
+  }
+
+  // The dot is 8px including its ring and has no text.
+  .badgeRoot[data-variant='dot'] {
+    width: 8px;
+    height: 8px;
+    min-width: 0;
+    padding: var(--padding-none);
+  }
+
+  // Fill and label color.
+  .badgeRoot[data-color='brand'] {
+    --badge-fill: var(--color-brand-default);
+    --badge-fg: var(--color-text-primary-inverse);
+  }
+
+  .badgeRoot[data-color='brandInverse'] {
+    --badge-fill: var(--color-brand-inverse);
+    --badge-fg: var(--color-text-primary-persist);
+  }
+
+  .badgeRoot[data-color='error'] {
+    --badge-fill: var(--color-error-default);
+    --badge-fg: var(--color-text-primary-inverse);
+  }
+
+  .badgeRoot[data-color='errorPersist'] {
+    --badge-fill: var(--color-error-default-persist);
+    --badge-fg: var(--color-text-primary-inverse-persist);
+  }
+
+  .badgeRoot[data-color='errorInverse'] {
+    --badge-fill: var(--color-error-inverse);
+    --badge-fg: var(--color-text-primary-persist);
+  }
+
+  // Ring color. `none` has no ring, so the badge is 4px smaller than with one.
+  .badgeRoot[data-background='primary'] {
+    --badge-ring: var(--color-background-primary);
+  }
+
+  .badgeRoot[data-background='secondary'] {
+    --badge-ring: var(--color-background-secondary);
+  }
+
+  .badgeRoot[data-background='tertiary'] {
+    --badge-ring: var(--color-background-tertiary);
+  }
+
+  .badgeRoot[data-background='canvas'] {
+    --badge-ring: var(--color-background-canvas);
+  }
+
+  .badgeRoot[data-background='primaryInverse'] {
+    --badge-ring: var(--color-background-primary-inverse);
+  }
+
+  .badgeRoot[data-background='canvasInverse'] {
+    --badge-ring: var(--color-background-canvas-inverse);
+  }
+
+  .badgeRoot[data-background='none'] {
+    --badge-ring-width: 0px;
+  }
+}
