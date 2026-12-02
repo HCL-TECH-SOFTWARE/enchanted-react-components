@@ -33,6 +33,7 @@ This table is the source of truth for the proposed first-release component set, 
 | FormLabel | [Base UI Field](https://base-ui.com/react/components/field) | [FormLabel Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=22891-21455&m=dev) |
 | Dialog | [Base UI Dialog](https://base-ui.com/react/components/dialog) | [Dialog Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=29243-2756&m=dev) |
 | AlertDialog | [Base UI Alert Dialog](https://base-ui.com/react/components/alert-dialog) | [AlertDialog Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=29412-1654&m=dev) |
+| Avatar | [Base UI Avatar](https://base-ui.com/react/components/avatar) | [Avatar Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=4278-43247&m=dev) |
 
 Component specifications and APIs are still deferred.
 
