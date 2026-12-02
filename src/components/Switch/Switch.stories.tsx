@@ -39,6 +39,14 @@ export const Checked: Story = {
   args: { defaultChecked: true },
 };
 
+/**
+ * Hides the visible label (Figma `showLabel` off) by omitting `label`. Without a visible label the
+ * switch has no accessible name, so pass `aria-label` or `aria-labelledby`.
+ */
+export const WithoutLabel: Story = {
+  args: { label: undefined, 'aria-label': 'Label' },
+};
+
 /** Adds supporting text below the label, linked to the switch as its description. */
 export const WithHelperText: Story = {
   args: { helperText: 'Helper text' },
