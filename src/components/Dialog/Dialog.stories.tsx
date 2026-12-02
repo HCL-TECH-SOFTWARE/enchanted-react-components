@@ -116,7 +116,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * A dialog with a title, a line of content and the default Cancel and OK buttons. Start here: it is
+ * A dialog with a title, a line of content and the default Cancel and Submit buttons. Start here: it is
  * the smallest use. Users close it with the close button, Esc or a click outside.
  */
 export const Default: Story = {};

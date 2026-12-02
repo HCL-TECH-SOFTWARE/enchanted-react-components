@@ -106,7 +106,7 @@ export const AlertDialog = ({
             Cancel
           </BaseDialog.Close>
           <BaseDialog.Close render={<Button variant={ButtonVariant.Contained} color={ButtonColor.Error} />}>
-            OK
+            Submit
           </BaseDialog.Close>
         </>
       )

@@ -54,7 +54,7 @@ export interface DialogProps extends Omit<ComponentProps<typeof BaseDialog.Root>
   /** Body of the dialog. It is the accessible description. Figma `content`. */
   children?: ReactNode;
   /**
-   * Footer content, usually buttons. Omit it for the default Cancel and OK buttons.
+   * Footer content, usually buttons. Omit it for the default Cancel and Submit buttons.
    * Figma `footer`.
    */
   footer?: ReactNode;
@@ -211,7 +211,7 @@ export const Dialog = ({
                     Cancel
                   </BaseDialog.Close>
                   <BaseDialog.Close render={<Button variant={ButtonVariant.Contained} />}>
-                    OK
+                    Submit
                   </BaseDialog.Close>
                 </>
               )}

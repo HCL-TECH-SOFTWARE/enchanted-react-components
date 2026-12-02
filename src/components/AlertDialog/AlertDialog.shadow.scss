@@ -18,5 +18,11 @@
   .alertDialogIcon {
     display: flex;
     color: var(--color-error-default); // Figma error/main; the icon fill follows currentColor
+
+    // The icon component renders at 16px by default; Figma uses 20px (icon/md).
+    svg {
+      inline-size: var(--size-icon-md);
+      block-size: var(--size-icon-md);
+    }
   }
 }

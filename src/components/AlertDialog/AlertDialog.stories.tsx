@@ -116,7 +116,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * An alert dialog with a warning icon, a title, a line of message and the default Cancel and OK
+ * An alert dialog with a warning icon, a title, a line of message and the default Cancel and Submit
  * buttons. Start here: it is the smallest use. Users must choose an action; Esc cancels.
  */
 export const Default: Story = {};

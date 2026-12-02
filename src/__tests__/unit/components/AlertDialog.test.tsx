@@ -48,7 +48,7 @@ describe('AlertDialog', () => {
     expect(dialog).toHaveAttribute('part', 'root');
     expect(screen.getByTestId('icon')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Cancel' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'OK' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Submit' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Help' })).not.toBeInTheDocument();
   });
 
@@ -86,7 +86,7 @@ describe('AlertDialog', () => {
       </AlertDialog>,
     );
     expect(screen.queryByTestId('icon')).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'OK' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Submit' })).not.toBeInTheDocument();
   });
 
   it('renders a custom footer instead of the default buttons', () => {
@@ -96,7 +96,7 @@ describe('AlertDialog', () => {
       </AlertDialog>,
     );
     expect(screen.getByRole('button', { name: 'Delete' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'OK' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Submit' })).not.toBeInTheDocument();
   });
 
   it('keeps the icon out of the heading', () => {
@@ -131,7 +131,7 @@ describe('AlertDialog', () => {
 
   it.each([
     ['the Cancel button', 'Cancel'],
-    ['the OK button', 'OK'],
+    ['the Submit button', 'Submit'],
   ])('calls onOpenChange(false) from %s', async (_label, name) => {
     const user = userEvent.setup();
     const onOpenChange = vi.fn();
