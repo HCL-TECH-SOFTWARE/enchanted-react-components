@@ -2253,6 +2253,13 @@
         "unit": "px"
       }
     },
+    "xxxxs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      }
+    },
     "xxxs": {
       "$type": "dimension",
       "$value": {

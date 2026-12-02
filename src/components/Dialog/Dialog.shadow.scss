@@ -73,29 +73,40 @@
   .dialogHeader,
   .dialogFooter {
     display: flex;
-    align-items: center;
     flex-shrink: 0;
     gap: var(--gap-md);
     padding: var(--padding-lg) var(--padding-xl);
     overflow: clip;
   }
 
+  // Figma aligns the header to the top so a multiline title grows downwards while the icon and
+  // action buttons stay beside its first line.
+  .dialogHeader {
+    align-items: flex-start;
+  }
+
   .dialogFooter {
+    align-items: center;
     justify-content: flex-end;
   }
 
   .dialogTitleGroup {
     display: flex;
     flex: 1 0 0;
-    align-items: center;
+    align-items: flex-start;
     gap: var(--gap-sm);
     min-inline-size: 0;
+    padding: var(--padding-xxxs) var(--padding-none);
     overflow: clip;
   }
 
+  // Fills the title group so a long title wraps instead of overflowing.
   .dialogTitleWithHelp {
     display: flex;
+    flex: 1 0 0;
     align-items: center;
+    min-inline-size: 0;
+    padding: var(--padding-xxxxs) var(--padding-none);
     overflow: clip;
   }
 
@@ -111,6 +122,9 @@
     display: flex;
     flex-shrink: 0;
     align-items: center;
+    // Centres the 20px icon on the first title line (Figma Icon wrapper, padding/xs vertical).
+    padding: var(--padding-xs) var(--padding-none);
+    box-sizing: content-box;
     inline-size: var(--size-icon-md);
     block-size: var(--size-icon-md);
   }
@@ -123,7 +137,8 @@
     line-height: var(--type-heading-md-line-height);
     letter-spacing: var(--type-letter-spacing-default);
     color: var(--color-text-primary);
-    white-space: nowrap;
+    flex: 1 0 0;
+    min-inline-size: 0;
     overflow-wrap: anywhere;
   }
 
