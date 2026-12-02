@@ -1,0 +1,142 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from the Figma component set "FAB" (HCLED Components V3, node 19860:177710).
+// The Figma token name is given in a comment. The Figma frame has no position, so the button does
+// not fix itself to a corner; the page places it.
+
+@layer enchanted.components {
+  .fabRoot {
+    // Per variant: fill, border, label and icon color. Figma: brand/default, text/primaryInverse.
+    --fab-bg: var(--color-brand-default);
+    --fab-border: transparent;
+    --fab-fg: var(--color-text-primary-inverse);
+    // Figma: stroke/strong on the outlined variant, drawn inside the 40px frame.
+    --fab-stroke: 0px;
+
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    // Figma: gap/sm between the icon and the label, padding/sm around them.
+    gap: var(--gap-sm);
+    min-width: calc(var(--size-icon-lg) + 2 * var(--padding-sm));
+    min-height: calc(var(--size-icon-lg) + 2 * var(--padding-sm));
+    margin: 0;
+    padding: var(--padding-sm);
+    border: 0;
+    // Figma: corner-radius/lg
+    border-radius: var(--corner-radius-lg);
+    background: var(--fab-bg);
+    color: var(--fab-fg);
+    // Figma: Shadows/shadows.16. The stroke is an inset shadow so it does not add to the 40px size.
+    box-shadow:
+      inset 0 0 0 var(--fab-stroke) var(--fab-border),
+      var(--shadow-16);
+    // Figma: type/label-sm
+    font-family: var(--type-font-family);
+    font-size: var(--type-label-sm-font-size);
+    font-weight: var(--type-label-sm-font-weight);
+    line-height: var(--type-label-sm-line-height);
+    letter-spacing: var(--type-letter-spacing-default);
+    cursor: pointer;
+    appearance: none;
+  }
+
+  // Figma: size/icon-lg (24px)
+  .fabIcon {
+    display: inline-flex;
+    flex: none;
+    inline-size: var(--size-icon-lg);
+    block-size: var(--size-icon-lg);
+
+    svg {
+      inline-size: 100%;
+      block-size: 100%;
+      fill: currentcolor;
+    }
+  }
+
+  // Figma: padding/xxs on the right and top and bottom, none on the left.
+  .fabLabel {
+    padding-block: var(--padding-xxs);
+    padding-inline: var(--padding-none) var(--padding-xxs);
+    white-space: nowrap;
+  }
+
+  // Outlined. Figma: background/primary fill, brand/default stroke and label.
+  .fabRoot[data-variant='outlined'] {
+    --fab-bg: var(--color-background-primary);
+    --fab-border: var(--color-brand-default);
+    --fab-fg: var(--color-brand-default);
+    --fab-stroke: var(--stroke-strong);
+  }
+
+  // AI. Figma: ai/background fill, text/primary label.
+  .fabRoot[data-variant='ai'] {
+    --fab-bg: var(--color-ai-background);
+    --fab-fg: var(--color-text-primary);
+  }
+
+  // Hover and active. Contained: brand/hover and brand/active. Outlined: the stroke changes and
+  // actions/hoverOpacity or actions/activeOpacity is painted over the fill. AI: ai/backgroundHover
+  // and ai/backgroundActive.
+  .fabRoot[data-variant='contained']:not([data-disabled]):hover {
+    --fab-bg: var(--color-brand-hover);
+  }
+
+  .fabRoot[data-variant='contained']:not([data-disabled]):active {
+    --fab-bg: var(--color-brand-active);
+  }
+
+  .fabRoot[data-variant='outlined']:not([data-disabled]):hover {
+    --fab-border: var(--color-brand-hover);
+    background:
+      linear-gradient(var(--color-actions-hover-opacity), var(--color-actions-hover-opacity)),
+      var(--fab-bg);
+  }
+
+  .fabRoot[data-variant='outlined']:not([data-disabled]):active {
+    --fab-border: var(--color-brand-active);
+    background:
+      linear-gradient(var(--color-actions-active-opacity), var(--color-actions-active-opacity)),
+      var(--fab-bg);
+  }
+
+  .fabRoot[data-variant='ai']:not([data-disabled]):hover {
+    --fab-bg: var(--color-ai-background-hover);
+  }
+
+  .fabRoot[data-variant='ai']:not([data-disabled]):active {
+    --fab-bg: var(--color-ai-background-active);
+  }
+
+  // Focus ring, 3px outside the button with a 2px stroke. Figma: stroke/focus, actions/focus,
+  // corner-radius/lg-focus. The offset is derived from the tokens: focus radius - radius - stroke.
+  .fabRoot:focus-visible {
+    outline: var(--stroke-focus) solid var(--color-actions-focus);
+    outline-offset: calc(var(--corner-radius-lg-focus) - var(--corner-radius-lg) - var(--stroke-focus));
+  }
+
+  // Disabled looks the same for every variant, with no stroke. Figma: actions/disabledBackground,
+  // text/disabled. The shadow stays, as in Figma.
+  .fabRoot[data-disabled] {
+    --fab-bg: var(--color-actions-disabled-background);
+    --fab-fg: var(--color-text-disabled);
+    --fab-stroke: 0px;
+    background: var(--fab-bg);
+    cursor: not-allowed;
+  }
+}

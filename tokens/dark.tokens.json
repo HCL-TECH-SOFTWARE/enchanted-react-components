@@ -2213,6 +2213,13 @@
         "value": 20,
         "unit": "px"
       }
+    },
+    "iconLg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
     }
   },
   "gap": {
@@ -2227,6 +2234,13 @@
       "$type": "dimension",
       "$value": {
         "value": 4,
+        "unit": "px"
+      }
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
         "unit": "px"
       }
     }
@@ -2296,6 +2310,20 @@
         "value": 9,
         "unit": "px"
       }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "lgFocus": {
+      "$type": "dimension",
+      "$value": {
+        "value": 11,
+        "unit": "px"
+      }
     }
   },
   "stroke": {
@@ -2307,6 +2335,13 @@
       }
     },
     "focus": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
+    },
+    "strong": {
       "$type": "dimension",
       "$value": {
         "value": 2,
@@ -2414,6 +2449,95 @@
         "$type": "fontWeight",
         "$value": 600
       }
+    }
+  },
+  "shadow": {
+    "16": {
+      "$type": "shadow",
+      "$description": "Figma Shadows/shadows.16, layers in CSS paint order (top first). Used by the floating action button.",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.2
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 8,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 10,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -5,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.1412
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 16,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 24,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 2,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.1216
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 6,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 30,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 5,
+            "unit": "px"
+          }
+        }
+      ]
     }
   }
 }
