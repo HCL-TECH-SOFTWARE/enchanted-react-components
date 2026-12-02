@@ -1,0 +1,60 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Theming/Concept" summary="How Enchanted themes work: ThemeProvider, light and dark tokens, the style boundary, and the order in which styles win." />
+
+# Theming concept
+
+Enchanted themes are built from **design tokens**, applied by one **`ThemeProvider`**, and protected by a **style boundary**. Every component reads its colors, spacing, and typography from CSS custom properties. Nothing in a component's stylesheet is a literal design value.
+
+> **Status: proof of concept.** The behavior below follows from the shadow DOM and React 19 rules. It has not yet been verified across browsers. The token values are the ones in `tokens/*.tokens.json`; no further values are approved.
+
+## The building blocks
+
+| Block | What it does | Where it lives |
+| --- | --- | --- |
+| Token sources | The source of truth. One DTCG 2025.10 file per theme, with matching token paths and types. | `tokens/light.tokens.json`, `tokens/dark.tokens.json` |
+| Generated custom properties | `npm run tokens:build` turns each token into a CSS custom property, scoped to `[data-theme='light']` or `[data-theme='dark']`. | `src/styles/_tokens.generated.scss` (generated, git-ignored) |
+| `ThemeProvider` | Sets `data-theme` and `dir` on a host element and renders its children inside the style boundary. | `src/theme/ThemeProvider.tsx` |
+| Component styles | One `<Component>.shadow.scss` per component. Every rule is inside `@layer enchanted.components` and consumes tokens only. | `src/components/<Component>/` |
+| Library stylesheet | Tokens and the bundled Inter font. Load it once in the page's document. | `@hcl-software/enchanted-react-components/styles.css` |
+
+## How a theme is applied
+
+```tsx
+import { ThemeProvider, ThemeMode, Direction, ShadowRootType } from '@hcl-software/enchanted-react-components';
+import '@hcl-software/enchanted-react-components/styles.css';
+
+<ThemeProvider mode={ThemeMode.Dark} direction={Direction.Ltr} shadowRootType={ShadowRootType.Open}>
+  <App />
+</ThemeProvider>
+```
+
+| Prop | Values | Default | Effect |
+| --- | --- | --- | --- |
+| `mode` | `ThemeMode.Light`, `ThemeMode.Dark` | required | Written to `data-theme` on the host. Selects which token set is active. |
+| `direction` | `Direction.Ltr`, `Direction.Rtl` | `ltr` | Written to the native `dir` attribute. |
+| `shadowRootType` | `ShadowRootType.None`, `Open`, `Closed` | `open` | Chooses how component styles are isolated. See **Isolation modes**. |
+| `className`, `style` | any | none | Applied to the host element. `style` is the route for token overrides. See **Customization**. |
+
+Without a `ThemeProvider`, a component has neither its tokens nor its styles.
+
+## Why the tokens reach the components
+
+Tokens are declared on the provider's host element (`[data-theme]`). Custom properties are inherited, and inheritance crosses a shadow root boundary. So components inside the boundary resolve `var(--color-brand-default)` against the host, and a consumer can change a token for a whole region by setting it on the host or on a wrapper inside the provider.
+
+## Which style wins
+
+From weakest to strongest:
+
+1. **Token defaults** from `[data-theme]` (not in a cascade layer).
+2. **Component rules** in `@layer enchanted.components`.
+3. **Consumer overrides**: token values set on the host or a wrapper, the component's inline `style`, `::part(root)` rules, or, with `shadowRootType={ShadowRootType.None}`, plain unlayered CSS.
+
+Page CSS cannot reach components inside an open or closed boundary at all, unless it uses `::part()`. That is the point of the boundary.
+
+## Read next
+
+- **Isolation modes** for the three `shadowRootType` values and when to use each.
+- **Tokens** for the light and dark token structure and naming.
+- **Customization** for the supported override routes.
+- **Colors** and **Typography** for the actual values.

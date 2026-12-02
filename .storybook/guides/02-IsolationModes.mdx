@@ -1,0 +1,75 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Theming/Isolation modes" summary="The three ThemeProvider shadowRootType values (none, open, closed): how each isolates component styles, what each allows, and how to choose." />
+
+# Isolation modes
+
+`ThemeProvider` decides how component styles are isolated from the page through its **`shadowRootType`** prop. The values come from the `ShadowRootType` constant.
+
+```tsx
+export const ShadowRootType = { None: 'none', Open: 'open', Closed: 'closed' } as const;
+```
+
+The default is `ShadowRootType.Open`.
+
+## At a glance
+
+| | `None` | `Open` (default) | `Closed` |
+| --- | --- | --- | --- |
+| Where children render | In the document, inside the host `div` | Inside an open shadow root on the host | Inside a closed shadow root on the host |
+| Where component styles go | Hoisted once into the document `head` | Into the shadow root | Into the shadow root |
+| Page CSS reaches components | **Yes**, with ordinary selectors | No | No |
+| Tokens (`--color-*`, `--type-*`) | Inherited from the host | Inherited through the boundary | Inherited through the boundary |
+| `::part(root)` on the host | Not needed, classes are plain | Works | Works |
+| Inline `style` prop on a component | Works | Works | Works |
+| `host.shadowRoot` | `null` (no shadow root) | The root | `null` |
+| Query into it from tests or scripts | Normal DOM queries | Through `host.shadowRoot` | Not possible |
+
+## `ShadowRootType.None`
+
+No shadow root. The provider renders its host `div` with `data-theme` and `dir`, and React 19 hoists one `style` tag with all component styles into the document head, however many providers exist.
+
+Use it when:
+
+- a region must follow the page's own CSS, for example a host application that restyles components with its design system;
+- unit tests need plain DOM queries;
+- you need the simplest possible debugging setup.
+
+Because the styles live in the document, the rules in `@layer enchanted.components` are what let a consumer win: unlayered CSS beats layered CSS regardless of specificity or load order. The reverse also holds, an unlayered consumer reset such as `button { padding: 0 }` beats the library. Declare resets in an earlier layer to avoid that: `@layer reset, enchanted.components;`.
+
+## `ShadowRootType.Open`
+
+The default. Children and the component styles are rendered into an open shadow root on the host. Page selectors such as `.page button` do not match, so the page cannot change a component by accident. Code with a reference to the host can still reach the root through `host.shadowRoot`, which makes tests and browser tooling straightforward.
+
+Use it for production apps that embed Enchanted next to other CSS you do not control, such as portal pages, and where tests or tooling should still reach the DOM.
+
+## `ShadowRootType.Closed`
+
+Same isolation as `open`, but `host.shadowRoot` is `null`. Consumers and tests cannot query into the root, and Playwright's shadow piercing does not work on it. Tokens, inline `style`, and `::part(root)` still work. Closed mode discourages access; it is **not a security boundary**, because the provider and browser DevTools can still reach the root.
+
+Use it only when you deliberately want to stop other scripts from reaching component internals.
+
+## Behavior that applies to `Open` and `Closed`
+
+- **Forms and labels:** a `form`, `label htmlFor`, `aria-labelledby`, or `aria-describedby` and the control it refers to must be inside the same boundary. A control inside the boundary is not associated with a form or label outside it.
+- **Portals:** popups such as Dialog, Select, Popover, and Menu must render into the provider's portal container, or they escape the boundary and lose their styles. The provider supplies it through `PortalContainerContext` (the shadow root, or the host element for `none`). Components pass it to the Base UI portal `container`.
+- **Your own elements inside the provider** are not styled by your page stylesheets. Only inline styles and tokens reach them.
+- **Events and focus:** code outside the boundary sees the host as `event.target` and `document.activeElement`. Events that are not `composed`, such as `change`, do not leave the boundary.
+- **Fonts:** `@font-face` is document-scoped and does not work inside a shadow root. Load the library stylesheet in the page document so the font is available to components inside the boundary. See **Typography**.
+
+## Changing the type at runtime
+
+`attachShadow` cannot change the mode of an element that already has a root, so the provider remounts its children when `shadowRootType` changes. Component state inside the provider is lost. Treat the type as a startup decision, not as a toggle.
+
+## Trying it in Storybook
+
+Use the **Shadow root** toolbar (None, Open, Closed) to switch the mode on any story. The story remounts when you switch. The **Custom Overrides** toolbar works in every mode, because tokens are inherited into the boundary.
+
+## Choosing a mode
+
+| Situation | Mode |
+| --- | --- |
+| Default for apps and portals | `Open` |
+| The host app must restyle components with its own CSS | `None` |
+| Unit tests with plain DOM queries | `None` |
+| Component internals must not be reachable by other scripts | `Closed` |
