@@ -156,6 +156,33 @@ describe('Dialog', () => {
     expect(screen.getByRole('dialog')).toHaveClass('dialogRoot', 'custom');
   });
 
+  it('passes popupProps to the popup, e.g. to change its role', () => {
+    render(
+      <Dialog open popupProps={{ role: 'alertdialog', id: 'custom-popup' }} title="Title">
+        Body
+      </Dialog>,
+    );
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    const popup = screen.getByRole('alertdialog', { name: 'Title' });
+    expect(popup).toHaveAttribute('id', 'custom-popup');
+  });
+
+  it('keeps the size and part attributes when popupProps tries to override them', () => {
+    render(
+      <Dialog
+        open
+        size={DialogSize.Large}
+        popupProps={{ 'data-size': 'bogus', part: 'bogus' } as object}
+        title="Title"
+      >
+        Body
+      </Dialog>,
+    );
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toHaveAttribute('data-size', DialogSize.Large);
+    expect(dialog).toHaveAttribute('part', 'root');
+  });
+
   it.each([
     ['the close button', 'Close'],
     ['the Cancel button', 'Cancel'],
