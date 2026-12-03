@@ -18,6 +18,7 @@ import { Field } from '@base-ui/react/field';
 import HelpIcon from '@hcl-software/enchanted-icons-react/carbon/es/help';
 import WarningIcon from '@hcl-software/enchanted-icons-react/carbon/es/warning';
 import { cn } from '../../utils/cn';
+import { Button, ButtonColor, ButtonSize, ButtonVariant } from '../Button';
 
 /**
  * Props of the {@link FormLabel}. Extends the Base UI `Field.Label` props, which are passed to the
@@ -66,7 +67,8 @@ export interface FormLabelProps extends Omit<ComponentProps<typeof Field.Label>,
   showHelpIcon?: boolean;
   /**
    * Icon or control shown next to the label while `showHelpIcon` is on, such as a button that opens a
-   * tooltip. Defaults to a decorative help icon. Figma help icon instance.
+   * tooltip. Defaults to an icon-only extra small text {@link Button} with the help icon, labelled "Help",
+   * which follows `inverse` and `disabled`. Figma help icon instance.
    */
   helpIcon?: ReactNode;
   /**
@@ -146,7 +148,20 @@ export const FormLabel = ({
           )}
         </Field.Label>
         {showHelpIcon && (
-          <span className="formLabelHelpIcon">{helpIcon ?? <HelpIcon className="formLabelIcon" aria-hidden />}</span>
+          <span className="formLabelHelpIcon">
+            {helpIcon ?? (
+              <Button
+                variant={ButtonVariant.Text}
+                color={ButtonColor.Neutral}
+                size={ButtonSize.ExtraSmall}
+                inverse={inverse}
+                disabled={disabled}
+                iconButton
+                icon={<HelpIcon aria-hidden />}
+                aria-label="Help"
+              />
+            )}
+          </span>
         )}
       </div>
       {showActionButton && actions && <div className="formLabelActions">{actions}</div>}
@@ -156,6 +171,8 @@ export const FormLabel = ({
         </span>
       )}
     </div>
-    {showHelperText && helperText && <Field.Description className="formLabelHelperText">{helperText}</Field.Description>}
+    {showHelperText && helperText && (
+      <Field.Description className="formLabelHelperText">{helperText}</Field.Description>
+    )}
   </div>
 );

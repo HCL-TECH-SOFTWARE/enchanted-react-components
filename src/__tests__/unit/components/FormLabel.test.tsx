@@ -54,6 +54,7 @@ describe('FormLabel', () => {
 
   it('shows the default help icon, a custom one, or none', () => {
     const { container, rerender } = render(inField(<FormLabel label="Email" showHelpIcon />));
+    expect(screen.getByRole('button', { name: 'Help' })).toHaveAttribute('data-size', 'extraSmall');
     expect(container.querySelector('.formLabelHelpIcon svg')).toHaveAttribute('aria-hidden', 'true');
 
     rerender(inField(<FormLabel label="Email" showHelpIcon helpIcon={<button type="button">Help</button>} />));
@@ -65,7 +66,9 @@ describe('FormLabel', () => {
   });
 
   it('shows the actions only when set and enabled', () => {
-    const { rerender } = render(inField(<FormLabel label="Password" showActionButton actions={<a href="#reset">Forgot password</a>} />));
+    const { rerender } = render(
+      inField(<FormLabel label="Password" showActionButton actions={<a href="#reset">Forgot password</a>} />),
+    );
     expect(screen.getByRole('link', { name: 'Forgot password' })).toBeInTheDocument();
 
     rerender(inField(<FormLabel label="Password" actions={<a href="#reset">Forgot password</a>} />));
@@ -111,7 +114,9 @@ describe('FormLabel', () => {
   });
 
   it('applies className and style to the root, and a custom part name', () => {
-    const { container } = render(inField(<FormLabel label="Email" className="custom" style={{ width: 120 }} part="label" />));
+    const { container } = render(
+      inField(<FormLabel label="Email" className="custom" style={{ width: 120 }} part="label" />),
+    );
     const root = container.querySelector('.formLabelRoot') as HTMLElement;
     expect(root).toHaveClass('formLabelRoot', 'custom');
     expect(root).toHaveStyle({ width: '120px' });
