@@ -180,9 +180,15 @@
     }
   }
 
+  // Native scrollbar (UX decision): it keeps the OS and browser behaviour. The stable gutter
+  // reserves the space of a classic scrollbar so the content does not shift when it appears.
   .dialogViewport {
     flex: 1 1 auto;
     min-block-size: 0;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    // Stops scroll chaining, so reaching the end of the body does not scroll the page behind.
+    overscroll-behavior: contain;
   }
 
   .dialogContent {

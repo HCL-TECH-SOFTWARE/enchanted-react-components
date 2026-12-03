@@ -13,9 +13,9 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ComponentProps, ReactNode } from 'react';
 import { Dialog as BaseDialog } from '@base-ui/react/dialog';
-import { ScrollArea } from '@base-ui/react/scroll-area';
 import CloseIcon from '@hcl-software/enchanted-icons-react/carbon/es/close';
 import HelpIcon from '@hcl-software/enchanted-icons-react/carbon/es/help';
 import { usePortalContainer } from '../../theme/PortalContainerContext';
@@ -109,6 +109,67 @@ export interface DialogProps extends Omit<ComponentProps<typeof BaseDialog.Root>
 }
 
 /**
+ * Scrollable dialog body. It uses the browser's native scrollbar, which keeps the OS look and
+ * behaviour. `scrollbar-gutter: stable` (in the stylesheet) reserves the scrollbar's space so the
+ * content does not shift when it starts to overflow. The overflow data attributes on the wrapper
+ * drive the scroll dividers.
+ */
+const DialogBody = ({ children }: { children?: ReactNode }) => {
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const [overflow, setOverflow] = useState({ start: false, end: false, scrollable: false });
+
+  const update = useCallback(() => {
+    const el = viewportRef.current;
+    if (!el) return;
+    const next = {
+      start: el.scrollTop > 0,
+      // 1px tolerance for fractional scroll positions on zoomed or high-DPI screens.
+      end: el.scrollTop + el.clientHeight < el.scrollHeight - 1,
+      scrollable: el.scrollHeight > el.clientHeight,
+    };
+    setOverflow((prev) =>
+      prev.start === next.start && prev.end === next.end && prev.scrollable === next.scrollable
+        ? prev
+        : next,
+    );
+  }, []);
+
+  useEffect(() => {
+    const el = viewportRef.current;
+    if (!el) return undefined;
+    update();
+    el.addEventListener('scroll', update, { passive: true });
+    // Content size changes (not only viewport size changes) can start or stop the overflow.
+    const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(update);
+    observer?.observe(el);
+    if (el.firstElementChild) observer?.observe(el.firstElementChild);
+    return () => {
+      el.removeEventListener('scroll', update);
+      observer?.disconnect();
+    };
+  }, [update]);
+
+  return (
+    <div
+      className="dialogScrollArea"
+      data-overflow-y-start={overflow.start ? '' : undefined}
+      data-overflow-y-end={overflow.end ? '' : undefined}
+    >
+      {/* Focusable only while it scrolls, so keyboard users can scroll it (axe: scrollable-region-focusable). */}
+      <div
+        ref={viewportRef}
+        className="dialogViewport"
+        tabIndex={overflow.scrollable ? 0 : -1}
+      >
+        <BaseDialog.Description render={<div />} className="dialogContent">
+          {children}
+        </BaseDialog.Description>
+      </div>
+    </div>
+  );
+};
+
+/**
  * Shows focused content or a task in front of the page, such as a form, settings or details.
  * Users dismiss it with the close button, Esc or a click outside. For a decision that must be
  * answered before continuing, use AlertDialog instead.
@@ -191,16 +252,7 @@ export const Dialog = ({
               />
             )}
           </div>
-          {/* Overflow data attributes on this root drive the scroll dividers in the stylesheet. */}
-          <ScrollArea.Root className="dialogScrollArea">
-            <ScrollArea.Viewport className="dialogViewport">
-              <ScrollArea.Content>
-                <BaseDialog.Description render={<div />} className="dialogContent">
-                  {children}
-                </BaseDialog.Description>
-              </ScrollArea.Content>
-            </ScrollArea.Viewport>
-          </ScrollArea.Root>
+          <DialogBody>{children}</DialogBody>
           {showFooter && (
             <div className="dialogFooter">
               {footer ?? (

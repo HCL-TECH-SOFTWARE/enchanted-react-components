@@ -13,12 +13,26 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from '../../axe';
 import { Dialog, DialogSize } from '../../../components/Dialog';
 import { ShadowRootType, ThemeMode, ThemeProvider } from '../../../theme';
+
+/**
+ * jsdom has no layout, so every size is 0. This fakes the three measurements the body reads, to
+ * test the scroll state logic only (not real scrolling, which Storybook covers).
+ */
+const mockScrollMetrics = (
+  el: HTMLElement,
+  { scrollHeight, clientHeight }: { scrollHeight: number; clientHeight: number },
+) => {
+  Object.defineProperty(el, 'scrollHeight', { configurable: true, value: scrollHeight });
+  Object.defineProperty(el, 'clientHeight', { configurable: true, value: clientHeight });
+};
+
+const getBody = () => screen.getByText('Body').parentElement as HTMLElement;
 
 describe('Dialog', () => {
   it('renders nothing while closed', () => {
@@ -190,6 +204,85 @@ describe('Dialog', () => {
     );
     const host = container.querySelector('[data-theme]') as HTMLElement;
     await vi.waitFor(() => expect(host).toContainElement(screen.getByRole('dialog')));
+  });
+
+  describe('scrollable body', () => {
+    // The wrapper carries the overflow data attributes that drive the scroll dividers.
+    const getWrapper = () => getBody().parentElement as HTMLElement;
+
+    it('uses a native scroll container with no overflow state while the content fits', () => {
+      render(
+        <Dialog open title="Title">
+          Body
+        </Dialog>,
+      );
+      expect(getWrapper()).not.toHaveAttribute('data-overflow-y-start');
+      expect(getWrapper()).not.toHaveAttribute('data-overflow-y-end');
+      expect(getBody()).toHaveAttribute('tabindex', '-1');
+    });
+
+    it('shows the bottom divider first, then both, then only the top while scrolling', () => {
+      render(
+        <Dialog open title="Title">
+          Body
+        </Dialog>,
+      );
+      const viewport = getBody();
+      mockScrollMetrics(viewport, { scrollHeight: 1000, clientHeight: 200 });
+
+      fireEvent.scroll(viewport);
+      expect(getWrapper()).not.toHaveAttribute('data-overflow-y-start');
+      expect(getWrapper()).toHaveAttribute('data-overflow-y-end');
+      expect(viewport).toHaveAttribute('tabindex', '0');
+
+      viewport.scrollTop = 400;
+      fireEvent.scroll(viewport);
+      expect(getWrapper()).toHaveAttribute('data-overflow-y-start');
+      expect(getWrapper()).toHaveAttribute('data-overflow-y-end');
+
+      viewport.scrollTop = 800;
+      fireEvent.scroll(viewport);
+      expect(getWrapper()).toHaveAttribute('data-overflow-y-start');
+      expect(getWrapper()).not.toHaveAttribute('data-overflow-y-end');
+    });
+
+    it('re-measures when the content size changes', () => {
+      const observers: Array<() => void> = [];
+      vi.stubGlobal(
+        'ResizeObserver',
+        class {
+          constructor(callback: () => void) {
+            observers.push(callback);
+          }
+          observe() {}
+          unobserve() {}
+          disconnect() {}
+        },
+      );
+      try {
+        render(
+          <Dialog open title="Title">
+            Body
+          </Dialog>,
+        );
+        mockScrollMetrics(getBody(), { scrollHeight: 1000, clientHeight: 200 });
+        observers.forEach((notify) => notify());
+        return vi.waitFor(() => expect(getWrapper()).toHaveAttribute('data-overflow-y-end'));
+      } finally {
+        vi.unstubAllGlobals();
+      }
+    });
+
+    it('has no accessibility violations while it scrolls', async () => {
+      render(
+        <Dialog open title="Title">
+          Body
+        </Dialog>,
+      );
+      mockScrollMetrics(getBody(), { scrollHeight: 1000, clientHeight: 200 });
+      fireEvent.scroll(getBody());
+      expect(await axe(screen.getByRole('dialog'))).toHaveNoViolations();
+    });
   });
 
   it('has no detectable accessibility violations', async () => {

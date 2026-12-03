@@ -16,6 +16,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, waitFor, within } from 'storybook/test';
 import InformationIcon from '@hcl-software/enchanted-icons-react/carbon/es/information';
 import { Button } from '../Button';
 import { usePortalContainer } from '../../theme';
@@ -146,6 +147,36 @@ export const WithIcon: Story = {
  */
 export const LongContent: Story = {
   args: { children: <Paragraphs /> },
+};
+
+/**
+ * Browser check for `scrollIntoView`: it must scroll only the dialog body, never the page. jsdom has
+ * no layout, so this runs in the Storybook UI and before each Chromatic snapshot, not in `npm test`.
+ * A temporary tall spacer makes the page scrollable, so a stray page scroll would show.
+ */
+export const ScrollIntoViewKeepsPageStill: Story = {
+  args: { autoOpen: true, children: <Paragraphs /> } as DialogProps,
+  play: async () => {
+    const dialog = await within(document.body).findByRole('dialog');
+    // The scroll container has no role or name of its own, so it is found by its class.
+    const viewport = dialog.querySelector<HTMLElement>('.dialogViewport');
+    const paragraphs = dialog.querySelectorAll('p');
+    const last = paragraphs[paragraphs.length - 1];
+    if (!viewport || !last) throw new Error('Dialog body not found');
+
+    const spacer = document.createElement('div');
+    spacer.style.blockSize = '5000px';
+    document.body.append(spacer);
+    try {
+      await waitFor(() => expect(viewport.scrollHeight).toBeGreaterThan(viewport.clientHeight));
+      const pageBefore = window.scrollY;
+      last.scrollIntoView({ block: 'end' });
+      await waitFor(() => expect(viewport.scrollTop).toBeGreaterThan(0));
+      await expect(window.scrollY).toBe(pageBefore);
+    } finally {
+      spacer.remove();
+    }
+  },
 };
 
 // The stories below open the dialog on load, one per size, scroll position and slot set, for visual

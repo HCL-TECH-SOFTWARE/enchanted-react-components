@@ -1,0 +1,88 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Theming/Customization" summary="The supported ways to restyle Enchanted components: tokens, inline style, ::part(root), and plain CSS with shadowRootType none; plus what is not available inside the boundary." />
+
+# Customization
+
+Components can be restyled without forking them, but only through the routes below. Anything else, such as global selectors from the page, is blocked by the style boundary on purpose.
+
+> **Status: proof of concept.** The routes follow from shadow DOM rules and have not been verified across browsers.
+
+## Choose a route
+
+| Need | Use | Example |
+| --- | --- | --- |
+| Re-theme an app or a region | Set `--color-*` tokens on the `ThemeProvider` host or on a wrapper inside it | `<ThemeProvider style={{ '--color-brand-default': '#b4237a', '--color-brand-hover': '#8d1a5f' } as CSSProperties}>` |
+| Change one instance | The component's `style` prop | `<Button style={{ borderRadius: 999 }}>` |
+| Restyle every instance in one provider | `::part(root)` on the provider's host | `.brand::part(root) { border-radius: 999px; }` with `<ThemeProvider className="brand">` |
+| Keep the page's CSS in charge | `shadowRootType={ShadowRootType.None}`, then plain unlayered CSS | `.cta { border-radius: 999px; }` on a `className` you pass |
+
+## Route 1: tokens
+
+The most robust route. Tokens inherit through the boundary, so one change reaches every component below it.
+
+```tsx
+<ThemeProvider mode={ThemeMode.Light} style={{ '--color-brand-default': '#b4237a', '--color-brand-hover': '#8d1a5f' }}>
+  <Button>Brand colored</Button>
+</ThemeProvider>
+```
+
+Rules:
+
+- Set tokens on the provider host or on an element **inside** it. A token set on an **ancestor** of the provider has no effect, because the host declares its own.
+- An inline token on the host applies to **both** modes. It beats the `[data-theme]` rule for the same element. If light and dark need different values, choose the object from `mode`.
+- Override the tokens a component reads (for example `--color-brand-default`), not the component's internal custom properties.
+- Contrast is your responsibility. The library targets WCAG 2.2 AA with its own values; a replaced color is not checked.
+
+The color values above are examples for the syntax, not approved Enchanted colors.
+
+## Route 2: inline `style`
+
+The safest instance-level route. The `style` prop is applied to the component's root element.
+
+- Avoid `background` and the component's own custom properties inline. An inline value also beats the hover and disabled paint, so the component would stop reacting to state.
+
+## Route 3: `::part(root)`
+
+Each component puts `part="root"` on its root element. A page rule that targets the provider's host reaches it:
+
+```css
+.brand::part(root) {
+  border-radius: 999px;
+}
+```
+
+- The selector must match the provider's **host** element, so pass a `className` to `ThemeProvider`.
+- It applies to every matching part inside that provider, not to a single instance.
+- Each exposed part is public API. Renaming or removing one is a breaking change.
+
+## Route 4: no isolation
+
+With `shadowRootType={ShadowRootType.None}` the component classes are ordinary document classes. Unlayered CSS wins over the library's `@layer enchanted.components` rules regardless of specificity or load order.
+
+```css
+.cta { border-radius: 999px; }
+```
+
+Trade-off: an unlayered reset such as `button { padding: 0 }` also beats the library. Put resets in a layer declared first: `@layer reset, enchanted.components;`. The design tokens are not layered, so redeclaring them follows the normal cascade.
+
+## Not available inside the boundary (`Open` and `Closed`)
+
+- Global selectors from the page, such as `.page button { ... }`, with or without `!important`.
+- `className` rules in the page stylesheet. The `className` prop is merged onto the root element, but only styles inside the boundary can match it.
+
+Use `ShadowRootType.None` for a region that must follow the page's CSS.
+
+## Trying it in Storybook
+
+Switch the **Custom Overrides** toolbar to `Custom`. The preview decorator then sets `--color-brand-default` and `--color-brand-hover` as inline `style` on the `ThemeProvider` host, which is route 1. Every component that follows the tokens changes color, in every shadow root mode.
+
+## For component authors
+
+1. Write styles in `<Component>.shadow.scss` with component-prefixed class names and tokens for every design value.
+2. Wrap **every** rule in `@layer enchanted.components { ... }`.
+3. No `!important` and no raised specificity to beat consumer CSS.
+4. Put `part="root"` on the root element and merge the consumer's `className` last.
+5. Register the stylesheet in `src/theme/boundaryStyles.ts`.
+
+Full rules: `docs/CUSTOMIZATION-GUIDE.md`.

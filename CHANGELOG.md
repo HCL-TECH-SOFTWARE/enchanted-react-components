@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- Storybook guides under `Guides/Theming`: theming concept, isolation modes, tokens, customization, colors, and typography.
 
 - `Dialog` component built on Base UI Dialog, with sizes, header, footer and scroll dividers.
 - `AlertDialog` component, composed from `Dialog` with `role="alertdialog"`, no close button and no outside-click dismissal, in `extraSmall` and `small` sizes.
