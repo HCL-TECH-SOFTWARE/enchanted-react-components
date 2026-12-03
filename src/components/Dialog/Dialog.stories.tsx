@@ -16,10 +16,10 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, waitFor, within } from 'storybook/test';
+import { expect, waitFor } from 'storybook/test';
 import InformationIcon from '@hcl-software/enchanted-icons-react/carbon/es/information';
 import { Button } from '../Button';
-import { usePortalContainer } from '../../theme';
+import { ShadowRootType, usePortalContainer } from '../../theme';
 import { Dialog, DialogSize } from './Dialog';
 import type { DialogProps } from './Dialog';
 
@@ -156,11 +156,21 @@ export const LongContent: Story = {
  */
 export const ScrollIntoViewKeepsPageStill: Story = {
   args: { autoOpen: true, children: <Paragraphs /> } as DialogProps,
-  play: async () => {
-    const dialog = await within(document.body).findByRole('dialog');
+  play: async ({ canvasElement, globals }) => {
+    // The popup renders inside the ThemeProvider boundary, so `document.body` does not contain it
+    // with the default open shadow root. A closed root cannot be reached from outside; skip it.
+    if (globals.shadowRootType === ShadowRootType.Closed) return;
+    const host = canvasElement.querySelector('[data-theme]');
+    const scope: ParentNode = host?.shadowRoot ?? document;
+    let dialog: HTMLElement | null = null;
+    await waitFor(() => {
+      dialog = scope.querySelector<HTMLElement>('[role="dialog"]');
+      expect(dialog).not.toBeNull();
+    });
+    if (!dialog) throw new Error('Dialog not found');
     // The scroll container has no role or name of its own, so it is found by its class.
-    const viewport = dialog.querySelector<HTMLElement>('.dialogViewport');
-    const paragraphs = dialog.querySelectorAll('p');
+    const viewport = (dialog as HTMLElement).querySelector<HTMLElement>('.dialogViewport');
+    const paragraphs = (dialog as HTMLElement).querySelectorAll('p');
     const last = paragraphs[paragraphs.length - 1];
     if (!viewport || !last) throw new Error('Dialog body not found');
 
