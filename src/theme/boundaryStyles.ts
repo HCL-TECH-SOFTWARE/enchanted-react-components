@@ -15,10 +15,11 @@
 
 import buttonStyles from '../components/Button/Button.shadow.scss?inline';
 import checkboxStyles from '../components/Checkbox/Checkbox.shadow.scss?inline';
+import chipStyles from '../components/Chip/Chip.shadow.scss?inline';
 
 // One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
 // that has styles, concatenated below.
-const componentStyles: string[] = [buttonStyles, checkboxStyles];
+const componentStyles: string[] = [buttonStyles, checkboxStyles, chipStyles];
 
 /** The concatenated CSS of every component, injected by `ThemeProvider`. */
 export const boundaryStyles = componentStyles.join('\n');
