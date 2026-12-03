@@ -31,23 +31,23 @@ const showLabel = instance.getBoolean('showLabel');
 const showValue = instance.getBoolean('showValue');
 const showHelperText = instance.getBoolean('showHelperText');
 const showTrack = instance.getBoolean('showTrack');
-const value = instance.getString('value');
+const valueLabel = instance.getString('value');
 const helperText = instance.getString('helperText');
 
 // The label text is not a property of Meter itself; it is exposed by the nested FormLabel instance.
 const formLabel = instance.findInstance('FormLabel');
 const label = formLabel && formLabel.type === 'INSTANCE' ? formLabel.getString('label') : undefined;
 
-// NOTE: Meter.tsx does not exist yet. Prop names mirror the Figma properties (as in Badge.figma.ts)
-// and must be verified against the Meter props interface once the component is implemented.
+// The Figma `value` text is the `valueLabel` prop: `value` is the number Base UI uses to size the
+// indicator and has no Figma property. The `label` prop is the text of the nested FormLabel.
 // Optional parts are only emitted when their `show*` toggle is enabled in Figma.
 
 export default {
   example: figma.code`<Meter
   status="${status}"
-  ${showTrack ? 'showTrack' : ''}
-  ${showLabel ? figma.code`label="${label}"` : ''}
-  ${showValue ? figma.code`value="${value}"` : ''}
+  ${showTrack ? '' : 'showTrack={false}'}
+  ${showLabel ? figma.code`label="${label}"` : 'showLabel={false}'}
+  ${showValue ? figma.code`valueLabel="${valueLabel}"` : ''}
   ${showHelperText ? figma.code`helperText="${helperText}"` : ''}
 />`,
   imports: ['import { Meter } from "@hcl-software/enchanted-react-components"'],
