@@ -2625,6 +2625,50 @@
         }
       }
     },
+    "bodySm": {
+      "fontSize": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "fontWeight": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "fontWeightStrong": {
+        "$type": "fontWeight",
+        "$value": 600
+      },
+      "lineHeight": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      }
+    },
+    "avatarInitials16": {
+      "fontSize": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "fontWeight": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "lineHeight": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      }
+    },
     "caption": {
       "fontSize": {
         "$type": "dimension",
@@ -2688,26 +2732,6 @@
       "fontWeight": {
         "$type": "fontWeight",
         "$value": 600
-      }
-    },
-    "bodySm": {
-      "fontSize": {
-        "$type": "dimension",
-        "$value": {
-          "value": 12,
-          "unit": "px"
-        }
-      },
-      "fontWeightStrong": {
-        "$type": "fontWeight",
-        "$value": 600
-      },
-      "lineHeight": {
-        "$type": "dimension",
-        "$value": {
-          "value": 16,
-          "unit": "px"
-        }
       }
     }
   },

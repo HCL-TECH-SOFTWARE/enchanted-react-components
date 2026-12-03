@@ -1,0 +1,241 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+@use 'sass:list';
+@use 'sass:map';
+
+// Values come from Figma node 1443:48830 (Chip), read per variant, pressed, inverse and state, and
+// resolve through the tokens in tokens/. The 4px root padding, the 4px label padding and the 4px
+// gap between actions are `padding/xxs` and `gap/xxs`. The label uses `type/body-sm`.
+//
+// The Figma border is an inside stroke, so it is drawn as an inset shadow: the chip stays 24px high
+// whatever the stroke. The focus ring is the same inset shadow at the `stroke/focus` width.
+
+@function c($name) {
+  @return var(--color-#{$name});
+}
+
+// Entry: (background, label color, border color) for one state.
+$palette: (
+  filled: (
+    rest: (c(actions-background), c(text-primary), transparent),
+    hover: (c(actions-background-hover), c(text-primary), transparent),
+    active: (c(actions-background-active), c(text-primary), transparent),
+  ),
+  outlined: (
+    rest: (transparent, c(text-primary), c(border-primary)),
+    hover: (c(actions-hover-opacity), c(text-primary), c(border-primary-hover)),
+    active: (c(actions-active-opacity), c(text-primary), c(border-primary-active)),
+  ),
+);
+
+$palette-inverse: (
+  filled: (
+    rest: (c(actions-background-inverse), c(text-primary-inverse-persist), transparent),
+    hover: (c(actions-background-hover-inverse), c(text-primary-inverse-persist), transparent),
+    active: (c(actions-background-active-inverse), c(text-primary-inverse-persist), transparent),
+  ),
+  outlined: (
+    rest: (transparent, c(text-primary-inverse-persist), c(border-inverse-primary)),
+    hover: (c(actions-hover-opacity-inverse), c(text-primary-inverse-persist), c(border-inverse-primary-hover)),
+    active: (c(actions-active-opacity-inverse), c(text-primary-inverse-persist), c(border-inverse-primary-hover)),
+  ),
+);
+
+// Pressed looks the same for both variants.
+$pressed: (
+  rest: (c(actions-selected-opacity), c(actions-selected), c(actions-selected)),
+  hover: (c(actions-selected-opacity-hover), c(actions-selected-hover), c(actions-selected-hover)),
+  active: (c(actions-selected-opacity-active), c(actions-selected-active), c(actions-selected-active)),
+);
+
+$pressed-inverse: (
+  rest: (c(actions-selected-opacity-inverse), c(actions-selected-inverse), c(actions-selected-inverse)),
+  hover: (
+    c(actions-selected-opacity-hover-inverse),
+    c(actions-selected-hover-inverse),
+    c(actions-selected-hover-inverse)
+  ),
+  active: (
+    c(actions-selected-opacity-active-inverse),
+    c(actions-selected-active-inverse),
+    c(actions-selected-active-inverse)
+  ),
+);
+
+// Disabled: filled, outlined, then pressed (either variant).
+$disabled: (
+  filled: (c(actions-disabled-background), c(text-disabled), transparent),
+  outlined: (transparent, c(text-disabled), c(border-secondary)),
+  pressed: (c(actions-disabled-background), c(text-disabled), c(border-secondary)),
+);
+
+$disabled-inverse: (
+  filled: (c(actions-disabled-background-inverse), c(text-disabled-inverse), transparent),
+  outlined: (transparent, c(text-disabled-inverse), c(border-inverse-primary)),
+  pressed: (c(actions-disabled-background-inverse), c(text-disabled-inverse), c(border-inverse-primary)),
+);
+
+@mixin colors($entry) {
+  --chip-bg: #{list.nth($entry, 1)};
+  --chip-fg: #{list.nth($entry, 2)};
+  --chip-border: #{list.nth($entry, 3)};
+}
+
+// Rest, hover and active for one selector. The selectors are mutually exclusive (each names the
+// pressed and disabled attributes), so no rule depends on specificity to win.
+@mixin states($selector, $states) {
+  #{$selector} {
+    @include colors(map.get($states, rest));
+  }
+
+  #{$selector}:hover {
+    @include colors(map.get($states, hover));
+  }
+
+  #{$selector}:active {
+    @include colors(map.get($states, active));
+  }
+}
+
+@layer enchanted.components {
+  .chipRoot {
+    --chip-bg: transparent;
+    --chip-fg: inherit;
+    --chip-border: transparent;
+    --chip-ring-width: var(--stroke-default);
+    --chip-ring-color: var(--chip-border);
+
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap-none);
+    padding: var(--padding-xxs);
+    border-radius: var(--corner-radius-circular);
+    background: var(--chip-bg);
+    box-shadow: inset 0 0 0 var(--chip-ring-width) var(--chip-ring-color);
+    color: var(--chip-fg);
+    font-family: var(--type-font-family);
+    font-size: var(--type-body-sm-font-size);
+    font-weight: var(--type-body-sm-font-weight);
+    line-height: var(--type-body-sm-line-height);
+    letter-spacing: var(--type-letter-spacing-default);
+    white-space: nowrap;
+  }
+
+  .chipMain {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap-none);
+    color: inherit;
+  }
+
+  // Base UI `Toggle` renders a button; reset it so it looks like the surrounding text.
+  .chipToggle {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+    appearance: none;
+    outline: none;
+  }
+
+  .chipLabel {
+    padding-inline: var(--padding-xxs);
+  }
+
+  .chipAvatar {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    inline-size: var(--size-icon-sm);
+    block-size: var(--size-icon-sm);
+    border-radius: var(--corner-radius-circular);
+  }
+
+  // The default avatar from Figma (Avatar, 16px): grey circle with centered initials.
+  .chipAvatarPlaceholder {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 100%;
+    block-size: 100%;
+    background: var(--color-accent-grey-subtle-background);
+    color: var(--color-accent-grey-subtle-foreground);
+    font-size: var(--type-avatar-initials16-font-size);
+    font-weight: var(--type-avatar-initials16-font-weight);
+    line-height: var(--type-avatar-initials16-line-height);
+  }
+
+  .chipActions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap-xxs);
+  }
+
+  .chipLike {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap-sm);
+    padding-inline: var(--padding-xxs);
+  }
+
+  @each $variant, $states in $palette {
+    $base: '.chipRoot[data-variant="#{$variant}"]';
+    @include states('#{$base}:not([data-inverse]):not([data-pressed]):not([data-disabled])', $states);
+    @include states(
+      '#{$base}[data-inverse]:not([data-pressed]):not([data-disabled])',
+      map.get($palette-inverse, $variant)
+    );
+
+    #{$base}:not([data-inverse])[data-disabled]:not([data-pressed]) {
+      @include colors(map.get($disabled, $variant));
+    }
+
+    #{$base}[data-inverse][data-disabled]:not([data-pressed]) {
+      @include colors(map.get($disabled-inverse, $variant));
+    }
+
+    @include states('#{$base}:not([data-inverse])[data-pressed]:not([data-disabled])', $pressed);
+    @include states('#{$base}[data-inverse][data-pressed]:not([data-disabled])', $pressed-inverse);
+
+    #{$base}:not([data-inverse])[data-disabled][data-pressed] {
+      @include colors(map.get($disabled, pressed));
+    }
+
+    #{$base}[data-inverse][data-disabled][data-pressed] {
+      @include colors(map.get($disabled-inverse, pressed));
+    }
+  }
+
+  .chipRoot[data-disabled] .chipToggle {
+    cursor: default;
+  }
+
+  // Keyboard focus on the toggle shows the 2px ring on the whole chip, in the focus colour.
+  .chipRoot:has(.chipToggle:focus-visible) {
+    --chip-ring-width: var(--stroke-focus);
+    --chip-ring-color: var(--color-actions-focus);
+  }
+
+  .chipRoot[data-inverse]:has(.chipToggle:focus-visible) {
+    --chip-ring-color: var(--color-actions-focus-inverse);
+  }
+}
