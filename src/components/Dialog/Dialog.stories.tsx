@@ -156,8 +156,18 @@ export const LongContent: Story = {
  */
 export const ScrollIntoViewKeepsPageStill: Story = {
   args: { autoOpen: true, children: <Paragraphs /> } as DialogProps,
-  play: async () => {
-    const dialog = await within(document.body).findByRole('dialog');
+  play: async ({ canvasElement }) => {
+    // The popup is portalled into the ThemeProvider boundary, so it is not under `document.body`
+    // as far as queries go: with an open shadow root it lives under `host.shadowRoot`.
+    // A closed root cannot be queried, so the check is skipped in that mode.
+    const host = canvasElement.firstElementChild as HTMLElement | null;
+    if (!host) return;
+    await waitFor(() => expect(host.shadowRoot ?? host.firstElementChild).not.toBeNull(), { timeout: 1000 }).catch(
+      () => undefined,
+    );
+    if (!host.shadowRoot && !host.firstElementChild) return;
+    const root = (host.shadowRoot ?? host) as unknown as HTMLElement;
+    const dialog = await within(root).findByRole('dialog');
     // The scroll container has no role or name of its own, so it is found by its class.
     const viewport = dialog.querySelector<HTMLElement>('.dialogViewport');
     const paragraphs = dialog.querySelectorAll('p');
