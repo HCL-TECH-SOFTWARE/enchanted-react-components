@@ -34,19 +34,21 @@ const type = instance.getEnum('type', {
   neutral: 'neutral',
 });
 
-// NOTE: Alert.tsx does not exist yet. Prop names mirror the Figma properties (as in Badge.figma.ts)
-// and must be verified against the Alert props interface once the component is implemented.
-// The status icon (Warning--alt, Checkmark--outline, Warning, Information) is derived from `type`
-// and the close button is a fixed Button instance, so neither is mapped as a nested instance.
+// The status icon (Warning--alt, Checkmark--outline, Warning, Information) follows `type` inside
+// the component, and the close button is part of it (shown with `showClose`), so neither is mapped as a
+// nested instance.
 
 export default {
   example: figma.code`<Alert
   variant="${variant}"
   type="${type}"
-  title={${showTitle ? title : undefined}}
-  onClose={${showClose ? '() => {}' : undefined}}
+  title="${title}"
+  showTitle={${showTitle}}
+  showMessage={${showMessage}}
+  showClose={${showClose}}
+  onClose={() => {}}
 >
-  ${showMessage ? message : undefined}
+  ${message}
 </Alert>`,
   imports: ['import { Alert } from "@hcl-software/enchanted-react-components"'],
   id: 'alert',
