@@ -15,11 +15,12 @@
 
 // Public entry point.
 export * from './theme';
+export * from './components/AlertDialog';
 export * from './components/Button';
-export * from './components/Dialog';
 export * from './components/Checkbox';
 export * from './components/Radio';
 export * from './components/RadioGroup';
+export * from './components/Dialog';
 export * from './components/CheckboxGroup';
 export * from './components/Switch';
 export * from './components/Avatar';
