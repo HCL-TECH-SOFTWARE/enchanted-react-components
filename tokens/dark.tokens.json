@@ -2699,24 +2699,9 @@
       }
     },
     "labelMd": {
-      "fontSize": {
-        "$type": "dimension",
-        "$value": {
-          "value": 14,
-          "unit": "px"
-        }
-      },
-      "lineHeight": {
-        "$type": "dimension",
-        "$value": {
-          "value": 20,
-          "unit": "px"
-        }
-      },
-      "fontWeight": {
-        "$type": "fontWeight",
-        "$value": 600
-      }
+      "fontSize": {"$type": "dimension", "$value": {"value": 14, "unit": "px"}},
+      "lineHeight": {"$type": "dimension", "$value": {"value": 20, "unit": "px"}},
+      "fontWeight": {"$type": "fontWeight", "$value": 600}
     },
     "labelSm": {
       "fontSize": {

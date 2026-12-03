@@ -24,6 +24,9 @@
 - `Chip` component, a compact input, attribute or action, rendered as a `div` (Base UI has no standalone chip) with `variant` (`filled`, `outlined`), `inverse`, `disabled`, optional `label`, an optional `avatar` before the label, an optional toggle behavior on the label (`pressed`, `defaultPressed`, `onPressedChange`), and an actions group with a close button (`showClose`, `onClose`) and a like toggle with count (`showToggleButton`, `liked`, `likeCount`, `onLikedChange`, `onLikeCountClick`), light/dark tokens, Storybook stories and Figma Code Connect mapping.
 
 - Tokens for `type.bodySm` (`fontSize`, `fontWeight`, `fontWeightStrong`, `lineHeight`), merged from a duplicated definition in the light and dark token files.
+- `Radio` component built on Base UI `Radio.Root`, with optional `label`/`showLabel` and `helperText`/`showHelperText`, `invalid`, `disablePadding` and `disabled`, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping.
+
+- `RadioGroup` component built on Base UI `RadioGroup` inside `Field` and `Fieldset`, grouping `Radio` components under a shared label (the fieldset legend) with `orientation` (`vertical`, `horizontal`), optional `required`, `showLabel`, `helperText`/`showHelperText`, `errorMessage`/`showErrorMessage`, `invalid` and `disabled`, controlled and uncontrolled `value`, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping.
 
 ### Fixed
 

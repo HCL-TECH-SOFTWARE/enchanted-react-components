@@ -22,11 +22,13 @@ import checkboxGroupStyles from '../components/CheckboxGroup/CheckboxGroup.shado
 import chipStyles from '../components/Chip/Chip.shadow.scss?inline';
 import switchStyles from '../components/Switch/Switch.shadow.scss?inline';
 import tagStyles from '../components/Tag/Tag.shadow.scss?inline';
+import radioStyles from '../components/Radio/Radio.shadow.scss?inline';
+import radioGroupStyles from '../components/RadioGroup/RadioGroup.shadow.scss?inline';
 import badgeStyles from '../components/Badge/Badge.shadow.scss?inline';
 
 // One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
 // that has styles, concatenated below.
-const componentStyles: string[] = [alertDialogStyles, avatarStyles, buttonStyles, checkboxStyles, chipStyles, dialogStyles, checkboxGroupStyles, switchStyles, tagStyles, badgeStyles];
+const componentStyles: string[] = [alertDialogStyles, avatarStyles, buttonStyles, checkboxStyles, chipStyles, dialogStyles, checkboxGroupStyles, switchStyles, radioStyles, radioGroupStyles, tagStyles, badgeStyles];
 
 /** The concatenated CSS of every component, injected by `ThemeProvider`. */
 export const boundaryStyles = componentStyles.join('\n');
