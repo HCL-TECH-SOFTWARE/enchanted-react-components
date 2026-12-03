@@ -86,8 +86,16 @@
     }
   }
 
+  // The last radio's bottom padding would add to the root's gap/xxs before the helper or error text.
+  // Design shows only that 4px gap, so the last radio drops its bottom padding.
+  .radioGroupItems > :last-child {
+    padding-block-end: var(--padding-none); // padding/none
+  }
+
   .radioGroupHelperText,
   .radioGroupErrorMessage {
+    // Base UI renders these as `<p>`, whose browser default margin (1em) would add to the root gap.
+    margin: 0;
     font-size: var(--type-caption-font-size); // caption
     font-weight: var(--type-caption-font-weight);
     line-height: var(--type-caption-line-height);
