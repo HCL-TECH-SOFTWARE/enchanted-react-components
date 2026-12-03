@@ -36,15 +36,16 @@ $colors: (
   'magenta': 'magenta',
 );
 
-// Figma `size` value -> (token suffix, icon size token). The thumbnail has its own box and takes the
-// 72px text style and the 24px icon, as in Figma.
+// Figma `size` value -> (token suffix, icon size token, corner radius token of the `rounded`
+// variant). The thumbnail has its own box and takes the 72px text style and the 24px icon, as in
+// Figma.
 $sizes: (
-  '16px': (px16, icon-xs),
-  '24px': (px24, icon-sm),
-  '32px': (px32, icon-sm),
-  '40px': (px40, icon-md),
-  '56px': (px56, icon-lg),
-  '72px': (px72, icon-xl),
+  '16px': (px16, icon-xs, lg),
+  '24px': (px24, icon-sm, sm),
+  '32px': (px32, icon-sm, md),
+  '40px': (px40, icon-md, lg),
+  '56px': (px56, icon-lg, lg),
+  '72px': (px72, icon-xl, lg),
 );
 
 // Sizes that show a badge, with the token suffix of their badge geometry.
@@ -98,6 +99,11 @@ $badge-sizes: ('24px': px24, '32px': px32, '40px': px40, '56px': px56, '72px': p
       --avatar-text-size: var(--avatar-initials-#{$suffix}-font-size);
       --avatar-text-line-height: var(--avatar-initials-#{$suffix}-line-height);
       --avatar-text-weight: var(--avatar-initials-#{$suffix}-font-weight);
+    }
+
+    // Smaller rounded avatars use a smaller radius so the corners stay in proportion (Figma).
+    .avatarRoot[data-variant='rounded'][data-size='#{$value}'] {
+      --avatar-radius: var(--corner-radius-#{list.nth($spec, 3)});
     }
   }
 
