@@ -1,0 +1,427 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from Figma node 29413:15140 (Combobox), read per variant and state, and the popup rows
+// from the ListItem (node 1341:549439) states hover, active and disabled. They resolve through the
+// tokens in tokens/.
+//
+// Not confirmed in Figma, so inferred:
+// - the small popup rows (padding/sm, corner-radius/sm, body/sm, size/control-sm were the only values
+//   that changed in the small open variants);
+// - the placeholder and error colors in the inverse variants (kept at the TextField inverse tokens);
+// - the look of a disabled chip (it follows the Chip component).
+// `font-style: italic` for the placeholder has no DTCG token type (Figma `type/body-md/font-style-italic`),
+// so it is a keyword here.
+//
+// MISSING TOKEN: the popup drop shadow (Figma effect style `Shadows/shadows.6`) has no token in
+// tokens/, and tokens are only added from an approved source, so the popup has no shadow yet. Add a
+// DTCG `shadow` token and use it on `.comboboxPopup` once it is approved.
+//
+// The border is an inset box-shadow, like a Figma inside stroke, so toggling the 2px focus stroke
+// does not move the content.
+
+@layer enchanted.components {
+  .comboboxRoot {
+    // Colors, by theme variant. The state rules below only pick from these.
+    --combobox-bg: var(--color-background-primary);
+    --combobox-border: var(--color-border-primary);
+    --combobox-border-hover: var(--color-border-primary-hover);
+    --combobox-focus: var(--color-actions-focus);
+    --combobox-focus-error: var(--color-actions-focus-error);
+    --combobox-value: var(--color-text-primary);
+    --combobox-hint: var(--color-text-hint);
+    --combobox-secondary: var(--color-text-secondary);
+    --combobox-disabled: var(--color-text-disabled);
+    --combobox-disabled-bg: var(--color-actions-disabled-background);
+    --combobox-error: var(--color-error-default);
+    --combobox-error-hover: var(--color-error-hover);
+    --combobox-adornment: var(--color-actions-default);
+
+    // Dimensions, by size.
+    --combobox-min-height: var(--size-control-md);
+    --combobox-radius: var(--corner-radius-md);
+    --combobox-padding-block: var(--padding-xs);
+    --combobox-padding-start: var(--padding-md);
+    --combobox-padding-end: var(--padding-xxs);
+    --combobox-gap: var(--gap-sm);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-xxs);
+    min-width: 0;
+    font-family: var(--type-font-family);
+    letter-spacing: var(--type-letter-spacing-default);
+
+    &[data-inverse] {
+      --combobox-bg: var(--color-background-primary-inverse);
+      --combobox-border: var(--color-border-inverse-primary);
+      --combobox-border-hover: var(--color-border-inverse-primary-hover);
+      --combobox-focus: var(--color-actions-focus-inverse);
+      --combobox-focus-error: var(--color-actions-focus-error-inverse);
+      --combobox-value: var(--color-text-primary-inverse-persist);
+      --combobox-hint: var(--color-text-hint-inverse);
+      --combobox-secondary: var(--color-text-secondary-inverse);
+      --combobox-disabled: var(--color-text-disabled-inverse);
+      --combobox-disabled-bg: var(--color-actions-disabled-background-inverse);
+      --combobox-error: var(--color-error-inverse);
+      --combobox-error-hover: var(--color-error-hover-inverse);
+      --combobox-adornment: var(--color-actions-default-inverse);
+    }
+
+    &[data-size='small'] {
+      --combobox-min-height: var(--size-control-sm);
+      --combobox-radius: var(--corner-radius-sm);
+      --combobox-padding-block: var(--padding-none);
+      --combobox-padding-start: var(--padding-xs);
+      --combobox-padding-end: var(--padding-none);
+      --combobox-gap: var(--gap-xxxs);
+    }
+  }
+
+  .comboboxInputGroup {
+    --combobox-ring: var(--stroke-default);
+    --combobox-ring-color: var(--combobox-border);
+
+    position: relative;
+    display: flex;
+    // Never grows: a stretched parent (such as a grid row) would otherwise make a small field as tall as its neighbor.
+    flex: 0 0 auto;
+    align-items: center;
+    gap: var(--combobox-gap);
+    box-sizing: border-box;
+    min-height: var(--combobox-min-height);
+    padding: var(--combobox-padding-block) var(--combobox-padding-end) var(--combobox-padding-block)
+      var(--combobox-padding-start);
+    border-radius: var(--combobox-radius);
+    background-color: var(--combobox-bg);
+    box-shadow: inset 0 0 0 var(--combobox-ring) var(--combobox-ring-color);
+    cursor: text;
+
+    &:hover {
+      --combobox-ring-color: var(--combobox-border-hover);
+    }
+
+    // Focus: the 2px stroke replaces the 1px one in place. The open list keeps focus in the text box.
+    &:focus-within {
+      --combobox-ring: var(--stroke-focus);
+      --combobox-ring-color: var(--combobox-focus);
+    }
+  }
+
+  .comboboxInput {
+    flex: 1 1 0;
+    box-sizing: border-box;
+    min-width: 0;
+    margin: 0;
+    padding: var(--padding-xxxxs) var(--padding-none);
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--combobox-value);
+    font-family: inherit;
+    font-size: var(--type-body-md-font-size);
+    font-weight: var(--type-body-md-font-weight);
+    line-height: var(--type-body-md-line-height);
+    letter-spacing: inherit;
+
+    &::placeholder {
+      color: var(--combobox-hint);
+      font-style: italic;
+      opacity: 1;
+    }
+  }
+
+  // With chips the text box sits after them, in the same wrapping row.
+  .comboboxChips {
+    display: flex;
+    flex: 1 1 0;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: center;
+    gap: var(--gap-xxs);
+    min-width: 0;
+    overflow: clip;
+
+    .comboboxInput {
+      flex: 1 1 auto;
+    }
+  }
+
+  .comboboxStartAdornment {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    color: var(--combobox-adornment);
+
+    > svg {
+      inline-size: var(--size-icon-sm);
+      block-size: var(--size-icon-sm);
+      fill: currentcolor;
+    }
+  }
+
+  .comboboxIcon {
+    display: block;
+    fill: currentcolor;
+  }
+
+  // The clear button is a Button (text, neutral, small icon button).
+  .comboboxClear {
+    flex: none;
+  }
+
+  // A zero-width slot until the field is invalid, as in Figma; the flex gap still counts, as it does there.
+  .comboboxErrorIcon {
+    display: flex;
+    flex: none;
+    inline-size: 0;
+    block-size: var(--size-icon-md);
+    padding: var(--padding-xxxs);
+    box-sizing: content-box;
+    color: var(--combobox-error);
+    overflow: clip;
+
+    .comboboxIcon {
+      flex: none;
+      inline-size: var(--size-icon-md);
+      block-size: var(--size-icon-md);
+    }
+  }
+
+  .comboboxRoot .comboboxInputGroup[data-invalid] .comboboxErrorIcon {
+    inline-size: var(--size-icon-md);
+  }
+
+  // The caret button: a 16px icon in 4px of padding. It shows the up caret while the list is open.
+  .comboboxTrigger {
+    display: flex;
+    flex: none;
+    align-items: center;
+    padding: var(--padding-xxs);
+    border: 0;
+    background: transparent;
+    color: var(--combobox-adornment);
+    cursor: pointer;
+
+    .comboboxIcon {
+      inline-size: var(--size-icon-sm);
+      block-size: var(--size-icon-sm);
+    }
+
+    .comboboxCaretUp {
+      display: none;
+    }
+
+    &[data-popup-open] {
+      .comboboxCaretDown {
+        display: none;
+      }
+
+      .comboboxCaretUp {
+        display: block;
+      }
+    }
+
+    &:focus-visible {
+      outline: var(--stroke-focus) solid var(--combobox-focus);
+      outline-offset: calc(var(--stroke-focus) * -1);
+    }
+  }
+
+  // Both render as `<p>`, whose default margin would push them away from the field.
+  .comboboxHelperText,
+  .comboboxErrorMessage {
+    margin: 0;
+    font-size: var(--type-caption-font-size);
+    font-weight: var(--type-caption-font-weight);
+    line-height: var(--type-caption-line-height);
+  }
+
+  .comboboxHelperText {
+    color: var(--combobox-secondary);
+  }
+
+  .comboboxErrorMessage {
+    color: var(--combobox-error);
+  }
+
+  // Invalid: error stroke, with its own hover and focus colors.
+  .comboboxInputGroup[data-invalid] {
+    --combobox-ring-color: var(--combobox-error);
+
+    &:hover {
+      --combobox-ring-color: var(--combobox-error-hover);
+    }
+
+    &:focus-within {
+      --combobox-ring-color: var(--combobox-focus-error);
+    }
+  }
+
+  // Read only: no fill, stroke or padding, flush to the label, as high as its content.
+  .comboboxRoot[data-read-only] {
+    .comboboxInputGroup {
+      --combobox-ring: var(--stroke-default);
+      --combobox-ring-color: transparent;
+
+      min-height: 0;
+      padding: var(--padding-none);
+      background-color: transparent;
+      cursor: default;
+
+      &:hover,
+      &:focus-within {
+        --combobox-ring: var(--stroke-default);
+        --combobox-ring-color: transparent;
+      }
+    }
+
+    .comboboxInput {
+      padding: var(--padding-none);
+    }
+  }
+
+  // Disabled comes last so it wins over every other state: grey fill, no stroke, disabled text.
+  .comboboxRoot[data-disabled] {
+    .comboboxInputGroup {
+      --combobox-ring-color: transparent;
+
+      background-color: var(--combobox-disabled-bg);
+      cursor: not-allowed;
+
+      &:hover {
+        --combobox-ring-color: transparent;
+      }
+    }
+
+    .comboboxHelperText,
+    .comboboxInput,
+    .comboboxInput::placeholder,
+    .comboboxStartAdornment,
+    .comboboxTrigger {
+      color: var(--combobox-disabled);
+    }
+
+    .comboboxInput,
+    .comboboxTrigger {
+      cursor: not-allowed;
+    }
+  }
+
+  // The list. It is portaled, so it carries no field state: it keeps its light surface in every variant.
+  .comboboxPositioner {
+    --combobox-item-padding-block: var(--padding-xs);
+    --combobox-item-padding-inline: var(--padding-md);
+    --combobox-item-radius: var(--corner-radius-md);
+    --combobox-item-min-height: 0;
+    --combobox-item-font-size: var(--type-body-md-font-size);
+    --combobox-item-line-height: var(--type-body-md-line-height);
+
+    font-family: var(--type-font-family);
+    letter-spacing: var(--type-letter-spacing-default);
+
+    &[data-size='small'] {
+      --combobox-item-padding-block: var(--padding-none);
+      --combobox-item-padding-inline: var(--padding-sm);
+      --combobox-item-radius: var(--corner-radius-sm);
+      --combobox-item-min-height: var(--size-control-sm);
+      --combobox-item-font-size: var(--type-body-sm-font-size);
+      --combobox-item-line-height: var(--type-body-sm-line-height);
+    }
+  }
+
+  .comboboxPopup {
+    box-sizing: border-box;
+    inline-size: var(--anchor-width);
+    max-block-size: var(--available-height);
+    padding: var(--padding-xxs);
+    overflow-y: auto;
+    border-radius: var(--corner-radius-lg);
+    background-color: var(--color-background-primary);
+    color: var(--color-text-primary);
+
+    // Typed text that matches nothing leaves no rows; Figma has no empty state, so the list is hidden.
+    &[data-empty] {
+      display: none;
+    }
+  }
+
+  .comboboxList {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: var(--padding-none);
+  }
+
+  .comboboxItem {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-sm);
+    box-sizing: border-box;
+    min-height: var(--combobox-item-min-height);
+    padding: var(--combobox-item-padding-block) var(--combobox-item-padding-inline);
+    border-radius: var(--combobox-item-radius);
+    color: var(--color-text-primary);
+    font-size: var(--type-body-md-font-size);
+    font-weight: var(--type-body-md-font-weight);
+    line-height: var(--combobox-item-line-height);
+    cursor: pointer;
+    user-select: none;
+
+    // Hover and keyboard highlight share this attribute in Base UI.
+    &[data-highlighted] {
+      background-color: var(--color-actions-hover-opacity);
+    }
+
+    &:active {
+      background-color: var(--color-actions-active-opacity);
+    }
+
+    &[data-disabled] {
+      background-color: transparent;
+      color: var(--color-text-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  .comboboxItemLabel {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: var(--padding-xxxxs) var(--padding-none);
+    font-size: var(--combobox-item-font-size);
+    word-break: break-word;
+  }
+
+  // Reserves the check mark column (a 20px icon in 2px of padding) so labels line up whether or not a row is chosen.
+  .comboboxItemIndicatorSlot {
+    display: flex;
+    flex: none;
+    align-items: center;
+    box-sizing: content-box;
+    inline-size: var(--size-icon-md);
+    block-size: var(--size-icon-md);
+    padding: var(--padding-xxxs);
+  }
+
+  .comboboxItemIndicator {
+    display: flex;
+
+    .comboboxIcon {
+      inline-size: var(--size-icon-md);
+      block-size: var(--size-icon-md);
+    }
+  }
+}

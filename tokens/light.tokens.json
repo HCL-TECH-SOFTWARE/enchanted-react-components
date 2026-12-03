@@ -2170,13 +2170,6 @@
     }
   },
   "size": {
-    "controlXs": {
-      "$type": "dimension",
-      "$value": {
-        "value": 16,
-        "unit": "px"
-      }
-    },
     "controlSm": {
       "$type": "dimension",
       "$value": {
@@ -2204,6 +2197,13 @@
         "value": 20,
         "unit": "px"
       }
+    },
+    "controlXs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
     }
   },
   "gap": {
@@ -2214,10 +2214,24 @@
         "unit": "px"
       }
     },
+    "xxxs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
+    },
     "xxs": {
       "$type": "dimension",
       "$value": {
         "value": 4,
+        "unit": "px"
+      }
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
         "unit": "px"
       }
     }
@@ -2227,6 +2241,13 @@
       "$type": "dimension",
       "$value": {
         "value": 0,
+        "unit": "px"
+      }
+    },
+    "xxxxs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
         "unit": "px"
       }
     },
@@ -2257,6 +2278,13 @@
         "value": 8,
         "unit": "px"
       }
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
     }
   },
   "cornerRadius": {
@@ -2267,13 +2295,6 @@
         "unit": "px"
       }
     },
-    "smFocus": {
-      "$type": "dimension",
-      "$value": {
-        "value": 7,
-        "unit": "px"
-      }
-    },
     "md": {
       "$type": "dimension",
       "$value": {
@@ -2281,10 +2302,24 @@
         "unit": "px"
       }
     },
+    "smFocus": {
+      "$type": "dimension",
+      "$value": {
+        "value": 7,
+        "unit": "px"
+      }
+    },
     "mdFocus": {
       "$type": "dimension",
       "$value": {
         "value": 9,
+        "unit": "px"
+      }
+    },
+    "circular": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1000,
         "unit": "px"
       }
     }
@@ -2301,15 +2336,6 @@
       "$type": "dimension",
       "$value": {
         "value": 2,
-        "unit": "px"
-      }
-    }
-  },
-  "focus": {
-    "offset": {
-      "$type": "dimension",
-      "$value": {
-        "value": 1,
         "unit": "px"
       }
     }
@@ -2342,6 +2368,66 @@
         "$type": "dimension",
         "$value": {
           "value": 22,
+          "unit": "px"
+        }
+      }
+    },
+    "labelSm": {
+      "fontSize": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "fontWeight": {
+        "$type": "fontWeight",
+        "$value": 600
+      },
+      "lineHeight": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      }
+    },
+    "bodySm": {
+      "fontSize": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "fontWeight": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "lineHeight": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      }
+    },
+    "avatarInitials16": {
+      "fontSize": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "fontWeight": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "lineHeight": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
           "unit": "px"
         }
       }
@@ -2385,25 +2471,14 @@
         "$type": "fontWeight",
         "$value": 600
       }
-    },
-    "labelSm": {
-      "fontSize": {
-        "$type": "dimension",
-        "$value": {
-          "value": 12,
-          "unit": "px"
-        }
-      },
-      "lineHeight": {
-        "$type": "dimension",
-        "$value": {
-          "value": 16,
-          "unit": "px"
-        }
-      },
-      "fontWeight": {
-        "$type": "fontWeight",
-        "$value": 600
+    }
+  },
+  "focus": {
+    "offset": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
       }
     }
   }
