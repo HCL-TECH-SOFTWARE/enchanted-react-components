@@ -208,7 +208,7 @@ export const IndeterminateTest: Story = {
           indeterminate={some}
           onCheckedChange={(value) => setSelected(value ? options : [])}
         />
-        <div style={{ display: 'grid', paddingInlineStart: 'var(--gap-sm)' }}>
+        <div style={{ display: 'grid', paddingInlineStart: '24px' }}>
           {options.map((option) => (
             <Checkbox
               key={option}
