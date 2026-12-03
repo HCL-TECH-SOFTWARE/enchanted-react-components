@@ -2266,43 +2266,6 @@
       }
     }
   },
-  "cornerRadius": {
-    "sm": {
-      "$type": "dimension",
-      "$value": {
-        "value": 4,
-        "unit": "px"
-      }
-    },
-    "smFocus": {
-      "$type": "dimension",
-      "$value": {
-        "value": 7,
-        "unit": "px"
-      }
-    },
-    "md": {
-      "$type": "dimension",
-      "$value": {
-        "value": 6,
-        "unit": "px"
-      }
-    },
-    "mdFocus": {
-      "$type": "dimension",
-      "$value": {
-        "value": 9,
-        "unit": "px"
-      }
-    },
-    "lg": {
-      "$type": "dimension",
-      "$value": {
-        "value": 8,
-        "unit": "px"
-      }
-    }
-  },
   "size": {
     "controlXs": {
       "$type": "dimension",
@@ -2357,73 +2320,6 @@
       "$type": "dimension",
       "$value": {
         "value": 36,
-        "unit": "px"
-      }
-    }
-  },
-  "gap": {
-    "none": {
-      "$type": "dimension",
-      "$value": {
-        "value": 0,
-        "unit": "px"
-      }
-    },
-    "xxs": {
-      "$type": "dimension",
-      "$value": {
-        "value": 4,
-        "unit": "px"
-      }
-    }
-  },
-  "padding": {
-    "none": {
-      "$type": "dimension",
-      "$value": {
-        "value": 0,
-        "unit": "px"
-      }
-    },
-    "xxxxs": {
-      "$type": "dimension",
-      "$value": {
-        "value": 1,
-        "unit": "px"
-      }
-    },
-    "xxxs": {
-      "$type": "dimension",
-      "$value": {
-        "value": 2,
-        "unit": "px"
-      }
-    },
-    "xxs": {
-      "$type": "dimension",
-      "$value": {
-        "value": 4,
-        "unit": "px"
-      }
-    },
-    "xs": {
-      "$type": "dimension",
-      "$value": {
-        "value": 6,
-        "unit": "px"
-      }
-    },
-    "sm": {
-      "$type": "dimension",
-      "$value": {
-        "value": 8,
-        "unit": "px"
-      }
-    },
-    "lg": {
-      "$type": "dimension",
-      "$value": {
-        "value": 16,
         "unit": "px"
       }
     }
