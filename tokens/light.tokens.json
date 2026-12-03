@@ -2315,6 +2315,13 @@
         "value": 9,
         "unit": "px"
       }
+    },
+    "circular": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1000,
+        "unit": "px"
+      }
     }
   },
   "stroke": {
@@ -2376,6 +2383,46 @@
       "fontWeight": {
         "$type": "fontWeight",
         "$value": 600
+      },
+      "lineHeight": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      }
+    },
+    "bodySm": {
+      "fontSize": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "fontWeight": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "lineHeight": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      }
+    },
+    "avatarInitials16": {
+      "fontSize": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "fontWeight": {
+        "$type": "fontWeight",
+        "$value": 400
       },
       "lineHeight": {
         "$type": "dimension",
