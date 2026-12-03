@@ -1,3 +1,6 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=4278-43247
+// source=src/components/Avatar/Avatar.tsx
+// component=Avatar
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -13,9 +16,6 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=4278-43247
-// source=src/components/Avatar/Avatar.tsx
-// component=Avatar
 // Mapped differently on purpose: `letter` + `showLetter` become `children`, `icon` + `showIcon` become
 // the `icon` prop, and `showImage` has no mapping because the image URL is data, not a design value.
 import figma from 'figma';
