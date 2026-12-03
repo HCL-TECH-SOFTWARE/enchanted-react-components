@@ -20,3 +20,4 @@ export * from './components/Checkbox';
 export * from './components/FormLabel';
 export * from './components/TextField';
 export * from './components/Chip';
+export * from './components/Combobox';

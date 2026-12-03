@@ -1,0 +1,316 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+import { useState } from 'react';
+import type { ReactNode } from 'react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
+import SearchIcon from '@hcl-software/enchanted-icons-react/carbon/es/search';
+import { ThemeMode } from '../../theme';
+import { Combobox, ComboboxSize } from './Combobox';
+import type { ComboboxOption, ComboboxProps } from './Combobox';
+
+/**
+ * Values of an `as const` object. Storybook's docgen plugin adds `displayName` (a string) and
+ * `__docgenInfo` (an object) to these exports, and `Object.values` would return both as extra values.
+ */
+const values = <T extends Record<string, string>>(options: T): T[keyof T][] =>
+  Object.entries(options)
+    .filter(([key]) => key !== 'displayName' && key !== '__docgenInfo')
+    .map(([, value]) => value as T[keyof T]);
+
+/** The Figma frame width (240px), built from a spacing token so the story hard-codes no length. */
+const fieldWidth = 'calc(var(--padding-md) * 20)';
+
+/** Sample content for the list. The component only provides the slot. */
+const fruits: ComboboxOption[] = [
+  { value: 'apple', label: 'Apple' },
+  { value: 'banana', label: 'Banana' },
+  { value: 'cherry', label: 'Cherry' },
+  { value: 'grape', label: 'Grape' },
+  { value: 'mango', label: 'Mango' },
+];
+
+/** Lets a story with a list open reserve room below the field, so the popup is not clipped in the docs page. */
+const Row = ({ children }: { children: ReactNode }) => (
+  <div
+    style={{
+      display: 'flex',
+      flexWrap: 'wrap',
+      alignItems: 'flex-start',
+      gap: 'calc(var(--padding-sm) * 2)',
+    }}
+  >
+    {children}
+  </div>
+);
+
+const meta = {
+  title: 'Components/Inputs/Combobox',
+  component: Combobox,
+  tags: ['autodocs'],
+  args: {
+    label: 'Label',
+    placeholder: 'Placeholder',
+    options: fruits,
+    style: { width: fieldWidth },
+  },
+  argTypes: {
+    size: { control: 'select', options: values(ComboboxSize) },
+    // Slots and data are not useful as controls.
+    options: { control: false },
+    startAdornment: { control: false },
+  },
+} satisfies Meta<typeof Combobox>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+// Stories render inside the ThemeProvider boundary, so `within(canvasElement)` cannot see the field:
+// with an open shadow root it lives under `host.shadowRoot`, and with `none` directly under the host.
+// A closed root cannot be queried at all, so the play functions skip their checks in that mode.
+const findRoot = async (canvasElement: HTMLElement): Promise<HTMLElement | null> => {
+  const host = canvasElement.firstElementChild as HTMLElement | null;
+  if (!host) return null;
+  await waitFor(() => expect(host.shadowRoot ?? host.firstElementChild).not.toBeNull(), { timeout: 1000 }).catch(
+    () => undefined,
+  );
+  if (!host.shadowRoot && !host.firstElementChild) return null;
+  return (host.shadowRoot ?? host) as unknown as HTMLElement;
+};
+
+/** A labelled, empty field with a list to choose from. Start here: every other story changes one thing about it. */
+export const Default: Story = {};
+
+/** `medium` is the default; `small` suits dense layouts such as table cells and toolbars. Figma `size`. */
+export const Sizes: Story = {
+  render: (args) => (
+    <Row>
+      {values(ComboboxSize).map((size) => (
+        <Combobox key={size} {...args} size={size} label={size} />
+      ))}
+    </Row>
+  ),
+};
+
+/**
+ * Typing filters the list, and clicking or pressing Enter on a row chooses it. The list closes and the
+ * field shows the choice. The play function types, then chooses, and checks the callback.
+ */
+export const FiltersAndSelects: Story = {
+  args: { onValueChange: fn() },
+  play: async ({ canvasElement, args }) => {
+    const root = await findRoot(canvasElement);
+    if (!root) return;
+    const view = within(root);
+    await userEvent.type(await view.findByRole('combobox', { name: 'Label' }), 'ch');
+    const option = await view.findByRole('option', { name: 'Cherry' });
+    await expect(view.queryByRole('option', { name: 'Apple' })).toBeNull();
+    await userEvent.click(option);
+    await expect(args.onValueChange).toHaveBeenCalledWith('cherry');
+  },
+};
+
+/** `defaultValue` (or `value`) chooses an option at the start. Hover and focus the field to see its states; the × clears it. */
+export const Filled: Story = { args: { defaultValue: 'apple' } };
+
+/**
+ * `multiple` lets the user choose several options. Each choice becomes a chip with its own remove button, and
+ * the × clears them all. `showClearIcon` hides that clear-all button. Figma `multiple` and `showClearIcon`.
+ */
+export const Multiple: Story = {
+  args: {
+    multiple: true,
+    defaultValue: ['apple', 'banana', 'cherry'],
+    onValueChange: fn(),
+  },
+  play: async ({ canvasElement, args }) => {
+    const root = await findRoot(canvasElement);
+    if (!root) return;
+    await userEvent.click(await within(root).findByRole('button', { name: 'Remove Banana' }));
+    await expect(args.onValueChange).toHaveBeenCalledWith(['apple', 'cherry']);
+  },
+};
+
+/** `invalid` switches to error colors, adds the warning icon and shows the `errorMessage`. Figma `invalid`. */
+export const Invalid: Story = {
+  args: { invalid: true, errorMessage: 'Error message' },
+};
+
+/** With `multiple`, the warning icon moves to the label so the chips keep their room. Figma `invalid` with `multiple`. */
+export const InvalidMultiple: Story = {
+  args: {
+    multiple: true,
+    invalid: true,
+    errorMessage: 'Choose at least one',
+    defaultValue: ['apple'],
+  },
+};
+
+/** `disabled` blocks interaction and dims the field, label and helper text. Figma `disabled`. */
+export const Disabled: Story = { args: { disabled: true } };
+
+/** `readOnly` shows the chosen value without a border or fill, and the list cannot be opened. Figma `readOnly`. */
+export const ReadOnly: Story = {
+  args: { readOnly: true, defaultValue: 'apple' },
+};
+
+/** `readOnly` with `multiple` shows the chips without their remove buttons. */
+export const ReadOnlyMultiple: Story = {
+  args: { readOnly: true, multiple: true, defaultValue: ['apple', 'banana'] },
+};
+
+/** `required` adds the asterisk after the label and marks the field required. */
+export const Required: Story = { args: { required: true } };
+
+/** Supporting text under the field, for context the label alone cannot give. Figma `helperText`. */
+export const WithHelperText: Story = {
+  args: { helperText: 'This is a helper text.' },
+};
+
+/** `startAdornment` puts an icon before the text, such as a search icon. Figma `showStartAdornment`. */
+export const WithStartAdornment: Story = {
+  args: { startAdornment: <SearchIcon aria-hidden /> },
+};
+
+/** An option with `disabled: true` is dimmed and cannot be chosen. */
+export const WithDisabledOption: Story = {
+  args: {
+    options: [
+      { value: 'apple', label: 'Apple' },
+      { value: 'banana', label: 'Banana', disabled: true },
+      { value: 'cherry', label: 'Cherry' },
+    ],
+    defaultOpen: true,
+  },
+  render: (args) => (
+    <div style={{ minBlockSize: 'calc(var(--padding-md) * 14)' }}>
+      <Combobox {...args} />
+    </div>
+  ),
+};
+
+/**
+ * `showItemIndicator` marks the chosen options with a check mark and reserves the space for it, which is
+ * useful with `multiple`, where chosen rows stay in the list. Figma ListItem `showIndicator`.
+ */
+export const WithItemIndicator: Story = {
+  args: {
+    showItemIndicator: true,
+    multiple: true,
+    defaultValue: ['banana'],
+    defaultOpen: true,
+  },
+  render: (args) => (
+    <div style={{ minBlockSize: 'calc(var(--padding-md) * 14)' }}>
+      <Combobox {...args} />
+    </div>
+  ),
+};
+
+/** `open` (or `defaultOpen`) shows the list, with the caret pointing up. Figma `open`. */
+export const Open: Story = {
+  args: { defaultOpen: true, defaultValue: 'apple' },
+  render: (args) => (
+    <div style={{ minBlockSize: 'calc(var(--padding-md) * 14)' }}>
+      <Combobox {...args} />
+    </div>
+  ),
+};
+
+/** Controlled use: the parent owns `value` and updates it from `onValueChange`. */
+export const Controlled: Story = {
+  render: (args) => {
+    const [value, setValue] = useState<string | null>('apple');
+    return (
+      <Combobox
+        label={args.label}
+        placeholder={args.placeholder}
+        style={args.style}
+        options={fruits}
+        value={value}
+        onValueChange={setValue}
+        helperText={value ? `Chosen: ${value}` : 'Nothing chosen'}
+      />
+    );
+  },
+};
+
+const states: Array<{ name: string; props: Partial<ComboboxProps> }> = [
+  { name: 'Default', props: {} },
+  { name: 'Filled', props: { defaultValue: 'apple' } },
+  { name: 'Invalid', props: { invalid: true, errorMessage: 'Error message' } },
+  {
+    name: 'Invalid filled',
+    props: {
+      invalid: true,
+      errorMessage: 'Error message',
+      defaultValue: 'apple',
+    },
+  },
+  { name: 'Disabled', props: { disabled: true } },
+  { name: 'Disabled filled', props: { disabled: true, defaultValue: 'apple' } },
+  { name: 'Read only', props: { readOnly: true, defaultValue: 'apple' } },
+];
+
+const columns: Array<{ name: string; props: Partial<ComboboxProps> }> = [
+  { name: 'Medium', props: { size: ComboboxSize.Medium } },
+  { name: 'Small', props: { size: ComboboxSize.Small } },
+];
+
+const Matrix = ({ args }: { args: ComboboxProps }) => (
+  <div
+    style={{
+      display: 'grid',
+      gridTemplateColumns: `repeat(${columns.length * 2}, ${fieldWidth})`,
+      gap: 'calc(var(--padding-sm) * 3) calc(var(--padding-sm) * 2)',
+    }}
+  >
+    {states.map((state) =>
+      [false, true].flatMap((multiple) =>
+        columns.map((column) => {
+          // A `multiple` field takes a list for its value; the sample states hold one option.
+          const defaultValue = state.props.defaultValue;
+          const props = {
+            ...args,
+            ...column.props,
+            ...state.props,
+            multiple,
+            defaultValue: multiple ? (typeof defaultValue === 'string' ? [defaultValue] : []) : defaultValue,
+            label: `${state.name}, ${column.name}${multiple ? ', multiple' : ''}`,
+          } as ComboboxProps;
+          return <Combobox key={`${state.name}-${column.name}-${multiple}`} {...props} />;
+        }),
+      ),
+    )}
+  </div>
+);
+
+/** Every state, size and selection mode in the light theme, for visual regression review. */
+export const AllVariantsLight: Story = {
+  name: 'AllVariants-Light',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light },
+  render: (args) => <Matrix args={args as ComboboxProps} />,
+};
+
+/** Every state, size and selection mode in the dark theme, for visual regression review. */
+export const AllVariantsDark: Story = {
+  name: 'AllVariants-Dark',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark },
+  render: (args) => <Matrix args={args as ComboboxProps} />,
+};

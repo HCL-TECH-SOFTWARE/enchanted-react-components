@@ -18,10 +18,11 @@ import checkboxStyles from '../components/Checkbox/Checkbox.shadow.scss?inline';
 import formLabelStyles from '../components/FormLabel/FormLabel.shadow.scss?inline';
 import textFieldStyles from '../components/TextField/TextField.shadow.scss?inline';
 import chipStyles from '../components/Chip/Chip.shadow.scss?inline';
+import comboboxStyles from '../components/Combobox/Combobox.shadow.scss?inline';
 
 // One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
 // that has styles, concatenated below.
-const componentStyles: string[] = [buttonStyles, checkboxStyles, formLabelStyles, textFieldStyles, chipStyles];
+const componentStyles: string[] = [buttonStyles, checkboxStyles, formLabelStyles, textFieldStyles, chipStyles, comboboxStyles];
 
 /** The concatenated CSS of every component, injected by `ThemeProvider`. */
 export const boundaryStyles = componentStyles.join('\n');
