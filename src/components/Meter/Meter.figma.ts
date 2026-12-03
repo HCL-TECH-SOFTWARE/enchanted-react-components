@@ -1,0 +1,55 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=22227-19577
+// source=src/components/Meter/Meter.tsx
+// component=Meter
+import figma from 'figma';
+
+const instance = figma.selectedInstance;
+
+const status = instance.getEnum('status', {
+  default: 'default',
+  critical: 'critical',
+  noValue: 'noValue',
+  warning: 'warning',
+  success: 'success',
+});
+const showLabel = instance.getBoolean('showLabel');
+const showValue = instance.getBoolean('showValue');
+const showHelperText = instance.getBoolean('showHelperText');
+const showTrack = instance.getBoolean('showTrack');
+const value = instance.getString('value');
+const helperText = instance.getString('helperText');
+
+// The label text is not a property of Meter itself; it is exposed by the nested FormLabel instance.
+const formLabel = instance.findInstance('FormLabel');
+const label = formLabel && formLabel.type === 'INSTANCE' ? formLabel.getString('label') : undefined;
+
+// NOTE: Meter.tsx does not exist yet. Prop names mirror the Figma properties (as in Badge.figma.ts)
+// and must be verified against the Meter props interface once the component is implemented.
+// Optional parts are only emitted when their `show*` toggle is enabled in Figma.
+
+export default {
+  example: figma.code`<Meter
+  status="${status}"
+  ${showTrack ? 'showTrack' : ''}
+  ${showLabel ? figma.code`label="${label}"` : ''}
+  ${showValue ? figma.code`value="${value}"` : ''}
+  ${showHelperText ? figma.code`helperText="${helperText}"` : ''}
+/>`,
+  imports: ['import { Meter } from "@hcl-software/enchanted-react-components"'],
+  id: 'meter',
+};
