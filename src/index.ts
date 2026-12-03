@@ -19,6 +19,7 @@ export * from './components/AlertDialog';
 export * from './components/Button';
 export * from './components/Checkbox';
 export * from './components/Dialog';
+export * from './components/CheckboxGroup';
 export * from './components/Switch';
 export * from './components/Avatar';
 export * from './components/Badge';
