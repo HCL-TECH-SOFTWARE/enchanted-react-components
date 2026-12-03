@@ -18,4 +18,5 @@ export * from './components/Button';
 export * from './theme';
 export * from './components/Switch';
 export * from './components/Checkbox';
+export * from './components/Badge';
 export * from './components/Tag';
