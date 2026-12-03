@@ -11,6 +11,8 @@
 
 - `Badge` component, a small status indicator rendered as a `span` (no Base UI primitive), with `variant` (`standard` pill with a count or short text, `dot` decorative 8px dot), `color` (`error`, `errorInverse`, `errorPersist`, `brand`, `brandInverse`) and `background` (ring color matching the surface it sits on), light/dark tokens, Storybook stories and Figma Code Connect mapping.
 
+- `Avatar` component built on Base UI `Avatar.Root`, representing a person, content or a location with an image, letters or an icon, with `variant` (`circular`, `rounded`), `size` (`16px` to `72px`, plus a `thumbnail` placeholder for assets), `color` (`default` plus ten colors), `emphasis` (`subtle`, `bold`), `border`, optional `src` with letters or icon fallback, and a `showBadge` presence badge, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping.
+
 ### Fixed
 
 ### Changed

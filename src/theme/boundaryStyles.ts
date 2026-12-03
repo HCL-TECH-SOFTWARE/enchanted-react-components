@@ -13,6 +13,7 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
+import avatarStyles from '../components/Avatar/Avatar.shadow.scss?inline';
 import buttonStyles from '../components/Button/Button.shadow.scss?inline';
 import checkboxStyles from '../components/Checkbox/Checkbox.shadow.scss?inline';
 import switchStyles from '../components/Switch/Switch.shadow.scss?inline';
@@ -21,7 +22,7 @@ import badgeStyles from '../components/Badge/Badge.shadow.scss?inline';
 
 // One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
 // that has styles, concatenated below.
-const componentStyles: string[] = [buttonStyles, checkboxStyles, switchStyles, tagStyles, badgeStyles];
+const componentStyles: string[] = [avatarStyles, buttonStyles, checkboxStyles, switchStyles, tagStyles, badgeStyles];
 
 /** The concatenated CSS of every component, injected by `ThemeProvider`. */
 export const boundaryStyles = componentStyles.join('\n');
