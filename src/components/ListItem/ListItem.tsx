@@ -210,18 +210,21 @@ export const ListItem = ({
               <Checkbox showLabel={false} disablePadding checked={checked} disabled={disabled} />
             </span>
           )}
-          {showAvatar && <span className="listItemAvatar">{avatar}</span>}
-          {showIcon && icon && <span className="listItemIcon">{icon}</span>}
-          <span className="listItemTitle">
-            <span className="listItemLabel">{label}</span>
-            {showDescription && (
-              <span className="listItemDescription">
-                {showDescriptionIcon && descriptionIcon && (
-                  <span className="listItemDescriptionIcon">{descriptionIcon}</span>
-                )}
-                <span className="listItemDescriptionText">{description}</span>
-              </span>
-            )}
+          {/* Figma groups the avatar, icon and text as "start", with a wider gap than the rest of the row. */}
+          <span className="listItemStart">
+            {showAvatar && <span className="listItemAvatar">{avatar}</span>}
+            {showIcon && icon && <span className="listItemIcon">{icon}</span>}
+            <span className="listItemTitle">
+              <span className="listItemLabel">{label}</span>
+              {showDescription && (
+                <span className="listItemDescription">
+                  {showDescriptionIcon && descriptionIcon && (
+                    <span className="listItemDescriptionIcon">{descriptionIcon}</span>
+                  )}
+                  <span className="listItemDescriptionText">{description}</span>
+                </span>
+              )}
+            </span>
           </span>
           {showEndActions && (
             <span className="listItemEndActions">
@@ -241,7 +244,7 @@ export const ListItem = ({
   return (
     <>
       {element}
-      {showDivider && <div role="separator" className="listItemDivider" />}
+      {showDivider && <div role="separator" className="listItemDivider" data-size={size} />}
     </>
   );
 };

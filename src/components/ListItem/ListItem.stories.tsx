@@ -191,13 +191,10 @@ export const AllVariantsLight: Story = {
     >
       {states.map((state) =>
         columns.map((size) => (
-          <ListItem
-            key={`${state.name}-${size}`}
-            {...args}
-            {...state.props}
-            size={size}
-            label={`${state.name}, ${size}`}
-          />
+          // A row with a divider renders two siblings; the wrapper keeps them in one grid cell.
+          <div key={`${state.name}-${size}`}>
+            <ListItem {...args} {...state.props} size={size} label={`${state.name}, ${size}`} />
+          </div>
         )),
       )}
     </div>

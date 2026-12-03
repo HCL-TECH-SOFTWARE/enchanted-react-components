@@ -43,9 +43,13 @@
     text-align: start;
     user-select: none;
 
+    // The small row has no vertical padding: its height comes from the text and icon blocks (4px + 16px
+    // + 4px = 24px), so it does not grow with the content shown.
     &[data-size='small'] {
       --list-item-font-size: var(--type-body-sm-font-size);
       --list-item-line-height: var(--type-body-sm-line-height);
+      gap: var(--gap-xxs);
+      padding: var(--padding-none) var(--padding-sm);
     }
 
     // Hover and keyboard highlight share `data-highlighted` in Base UI popups.
@@ -109,6 +113,27 @@
     }
   }
 
+  // Small: the icon sits in 4px of vertical padding and the checkmark has none, both at 16px.
+  .listItem[data-size='small'] {
+    .listItemIcon {
+      padding: var(--padding-xxs) var(--padding-none);
+    }
+
+    .listItemIndicator {
+      padding: var(--padding-none);
+    }
+
+    .listItemIcon svg,
+    .listItemIndicator svg {
+      inline-size: var(--size-icon-sm);
+      block-size: var(--size-icon-sm);
+    }
+
+    .listItemTitle {
+      padding: var(--padding-xxs) var(--padding-none);
+    }
+  }
+
   // The checkbox only displays the row's state; the row is the control, so it takes no pointer input.
   .listItemCheckbox {
     padding: var(--padding-none);
@@ -144,6 +169,20 @@
       block-size: var(--size-icon-sm);
       fill: currentcolor;
     }
+  }
+
+  // Avatar, icon and text. A wider gap than the row's own.
+  .listItemStart {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    gap: var(--gap-md);
+    min-inline-size: 0;
+    overflow: clip;
+  }
+
+  .listItem[data-size='small'] .listItemStart {
+    gap: var(--gap-sm);
   }
 
   .listItemTitle {
@@ -208,7 +247,12 @@
   .listItemDivider {
     box-sizing: content-box;
     block-size: var(--stroke-default);
-    margin-block: var(--padding-xxs);
+    // Inset by the same side padding as the row.
+    margin: var(--padding-xxs) var(--padding-md);
     background-color: var(--color-border-secondary);
+
+    &[data-size='small'] {
+      margin-inline: var(--padding-sm);
+    }
   }
 }
