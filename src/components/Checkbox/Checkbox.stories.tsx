@@ -49,7 +49,7 @@ const Row = ({ children }: { children: React.ReactNode }) => (
 );
 
 const renderAllVariants: NonNullable<Story['render']> = (args) => (
-  <div style={{ display: 'grid', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>
+  <div style={{ display: 'grid', fontFamily: 'var(--font-family)' }}>
     {[false, true].flatMap((invalid) =>
       [false, true].map((disabled) => (
         <div key={`${invalid}-${disabled}`}>
@@ -208,7 +208,7 @@ export const IndeterminateTest: Story = {
           indeterminate={some}
           onCheckedChange={(value) => setSelected(value ? options : [])}
         />
-        <div style={{ display: 'grid', paddingInlineStart: '24px' }}>
+        <div style={{ display: 'grid' }}>
           {options.map((option) => (
             <Checkbox
               key={option}
