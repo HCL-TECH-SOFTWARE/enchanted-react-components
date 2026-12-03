@@ -151,10 +151,13 @@ export const LongContent: Story = {
 
 /**
  * Browser check for `scrollIntoView`: it must scroll only the dialog body, never the page. jsdom has
- * no layout, so this runs in the Storybook UI and before each Chromatic snapshot, not in `npm test`.
- * A temporary tall spacer makes the page scrollable, so a stray page scroll would show.
+ * no layout, so this runs in the Storybook UI, not in `npm test`. A temporary tall spacer makes the
+ * page scrollable, so a stray page scroll would show. It is excluded from Chromatic snapshots: the
+ * play function scrolls the dialog and mutates the page, so the captured frame differed from run to
+ * run (an unstable build). `ScrollBottomOpen` already covers the scrolled look.
  */
 export const ScrollIntoViewKeepsPageStill: Story = {
+  parameters: { chromatic: { disableSnapshot: true } },
   args: { autoOpen: true, children: <Paragraphs /> } as DialogProps,
   play: async ({ canvasElement }) => {
     // The popup is portalled into the ThemeProvider boundary, so it is not under `document.body`
