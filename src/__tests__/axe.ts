@@ -15,6 +15,6 @@
 
 import { configureAxe } from 'vitest-axe';
 
-// jsdom has no canvas or layout, so the color-contrast rule cannot run there; contrast is reviewed in
-// Storybook and Chromatic instead.
+// `color-contrast` is off because jsdom has no canvas or layout, so the rule cannot run there.
+// Contrast is reviewed in Storybook and Chromatic.
 export const axe = configureAxe({ rules: { 'color-contrast': { enabled: false } } });
