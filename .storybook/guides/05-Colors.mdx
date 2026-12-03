@@ -1,0 +1,88 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ColorTokens } from './TokenTables';
+
+<Meta title="Guides/Theming/Colors" summary="Color definition: the semantic color groups (brand, text, background, border, actions, status, accent), how to pick one, and every light and dark value." />
+
+# Colors
+
+Colors are defined **by role**, not by hue. A component asks for `--color-text-primary` or `--color-brand-default`; the theme decides which color that is. All values below are read live from `tokens/light.tokens.json` and `tokens/dark.tokens.json`.
+
+Each swatch is drawn on the `color.background.primary` value of its own theme. Tokens with alpha show as `rgb(r g b / alpha)`.
+
+## How to choose a color
+
+| You are coloring | Use group | Example |
+| --- | --- | --- |
+| Page and surface backgrounds | `background` | `--color-background-canvas` (page), `--color-background-primary` (card) |
+| Text and icons | `text` | `--color-text-primary`, `--color-text-secondary`, `--color-text-disabled` |
+| Lines and outlines | `border` | `--color-border-primary`, `--color-border-secondary` |
+| The main interactive color | `brand` | `--color-brand-default`, `-hover`, `-active` |
+| Neutral controls and their states | `actions` | `--color-actions-background-hover`, `--color-actions-focus` |
+| Status feedback | `error`, `warning`, `success`, `info` | `--color-error-default` |
+| AI features | `ai` | `--color-ai-background` |
+| Tags, charts, categories | `accent.<hue>` | `--color-accent-blue-subtle-background` |
+
+Rules of thumb:
+
+- **Use a state token for a state.** Hover and active are separate tokens (`-hover`, `-active`), not a darker version computed in SCSS.
+- **Do not use a color for meaning alone.** Pair status colors with text or an icon (WCAG 2.2 AA, 1.4.1).
+- **Do not hard-code a hex value**, in components or stories. If a role is missing, ask for a token.
+- **Do not pick by hue.** `--color-accent-*` is for categorization. Do not use it for brand or status.
+
+## Brand
+
+The primary interactive color. `default`, `hover`, and `active` are the three states; the `Inverse` variants are for use on inverse surfaces.
+
+<ColorTokens group="brand" />
+
+## Text
+
+<ColorTokens group="text" />
+
+## Background
+
+<ColorTokens group="background" />
+
+## Border
+
+<ColorTokens group="border" />
+
+## Actions
+
+State colors for neutral controls: rest, hover, active, selected, disabled, and focus.
+
+<ColorTokens group="actions" />
+
+## Status
+
+### Error
+
+<ColorTokens group="error" />
+
+### Warning
+
+<ColorTokens group="warning" />
+
+### Success
+
+<ColorTokens group="success" />
+
+### Info
+
+<ColorTokens group="info" />
+
+## AI
+
+<ColorTokens group="ai" />
+
+## Accent colors
+
+Each hue has a `bold` pair (background plus foreground for strong emphasis) and a `subtle` triple (background, border, foreground for tinted tags and badges). A foreground token is the color to use on its own background token.
+
+<ColorTokens group="accent" />
+
+The table lists every accent hue: amber, blue, green, grey, indigo, lime, magenta, orange, purple, red, teal, and yellow.
+
+## Focus
+
+Keyboard focus uses `--color-actions-focus` (and `--color-actions-focus-error` for invalid fields), with `--stroke-focus` and `--focus-offset` from the **Tokens** page.
