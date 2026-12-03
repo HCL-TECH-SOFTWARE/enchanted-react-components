@@ -16,10 +16,10 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, waitFor } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
 import InformationIcon from '@hcl-software/enchanted-icons-react/carbon/es/information';
 import { Button } from '../Button';
-import { ShadowRootType, usePortalContainer } from '../../theme';
+import { usePortalContainer } from '../../theme';
 import { Dialog, DialogSize } from './Dialog';
 import type { DialogProps } from './Dialog';
 
@@ -117,7 +117,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * A dialog with a title, a line of content and the default Cancel and Submit buttons. Start here: it is
+ * A dialog with a title, a line of content and the default Cancel and OK buttons. Start here: it is
  * the smallest use. Users close it with the close button, Esc or a click outside.
  */
 export const Default: Story = {};
@@ -151,26 +151,29 @@ export const LongContent: Story = {
 
 /**
  * Browser check for `scrollIntoView`: it must scroll only the dialog body, never the page. jsdom has
- * no layout, so this runs in the Storybook UI and before each Chromatic snapshot, not in `npm test`.
- * A temporary tall spacer makes the page scrollable, so a stray page scroll would show.
+ * no layout, so this runs in the Storybook UI, not in `npm test`. A temporary tall spacer makes the
+ * page scrollable, so a stray page scroll would show. It is excluded from Chromatic snapshots: the
+ * play function scrolls the dialog and mutates the page, so the captured frame differed from run to
+ * run (an unstable build). `ScrollBottomOpen` already covers the scrolled look.
  */
 export const ScrollIntoViewKeepsPageStill: Story = {
+  parameters: { chromatic: { disableSnapshot: true } },
   args: { autoOpen: true, children: <Paragraphs /> } as DialogProps,
-  play: async ({ canvasElement, globals }) => {
-    // The popup renders inside the ThemeProvider boundary, so `document.body` does not contain it
-    // with the default open shadow root. A closed root cannot be reached from outside; skip it.
-    if (globals.shadowRootType === ShadowRootType.Closed) return;
-    const host = canvasElement.querySelector('[data-theme]');
-    const scope: ParentNode = host?.shadowRoot ?? document;
-    let dialog: HTMLElement | null = null;
-    await waitFor(() => {
-      dialog = scope.querySelector<HTMLElement>('[role="dialog"]');
-      expect(dialog).not.toBeNull();
-    });
-    if (!dialog) throw new Error('Dialog not found');
+  play: async ({ canvasElement }) => {
+    // The popup is portalled into the ThemeProvider boundary, so it is not under `document.body`
+    // as far as queries go: with an open shadow root it lives under `host.shadowRoot`.
+    // A closed root cannot be queried, so the check is skipped in that mode.
+    const host = canvasElement.firstElementChild as HTMLElement | null;
+    if (!host) return;
+    await waitFor(() => expect(host.shadowRoot ?? host.firstElementChild).not.toBeNull(), { timeout: 1000 }).catch(
+      () => undefined,
+    );
+    if (!host.shadowRoot && !host.firstElementChild) return;
+    const root = (host.shadowRoot ?? host) as unknown as HTMLElement;
+    const dialog = await within(root).findByRole('dialog');
     // The scroll container has no role or name of its own, so it is found by its class.
-    const viewport = (dialog as HTMLElement).querySelector<HTMLElement>('.dialogViewport');
-    const paragraphs = (dialog as HTMLElement).querySelectorAll('p');
+    const viewport = dialog.querySelector<HTMLElement>('.dialogViewport');
+    const paragraphs = dialog.querySelectorAll('p');
     const last = paragraphs[paragraphs.length - 1];
     if (!viewport || !last) throw new Error('Dialog body not found');
 

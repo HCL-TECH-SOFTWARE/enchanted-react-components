@@ -62,7 +62,7 @@ describe('Dialog', () => {
     expect(dialog).toHaveAttribute('part', 'root');
     expect(screen.getByRole('button', { name: 'Close' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Cancel' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Submit' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'OK' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Help' })).not.toBeInTheDocument();
   });
 
@@ -82,7 +82,7 @@ describe('Dialog', () => {
       </Dialog>,
     );
     expect(screen.queryByRole('button', { name: 'Close' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Submit' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'OK' })).not.toBeInTheDocument();
   });
 
   it('renders a custom footer instead of the default buttons', () => {
@@ -92,7 +92,7 @@ describe('Dialog', () => {
       </Dialog>,
     );
     expect(screen.getByRole('button', { name: 'Save' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Submit' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'OK' })).not.toBeInTheDocument();
   });
 
   it('shows the icon and header actions only while their toggles are on', () => {
@@ -159,7 +159,7 @@ describe('Dialog', () => {
   it.each([
     ['the close button', 'Close'],
     ['the Cancel button', 'Cancel'],
-    ['the Submit button', 'Submit'],
+    ['the OK button', 'OK'],
   ])('calls onOpenChange(false) from %s', async (_label, name) => {
     const user = userEvent.setup();
     const onOpenChange = vi.fn();

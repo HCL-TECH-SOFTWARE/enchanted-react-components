@@ -41,8 +41,8 @@
     color: var(--color-text-primary);
     border-radius: var(--corner-radius-lg);
     box-shadow: var(--shadow-24); // Figma Shadows/shadows.24
-    font-family: var(--type-font-family);
-    letter-spacing: var(--type-letter-spacing-default);
+    font-family: var(--font-family);
+    letter-spacing: var(--letter-spacing-default);
 
     &[data-size='extraSmall'] {
       inline-size: 444px;
@@ -131,11 +131,11 @@
 
   .dialogTitle {
     margin: 0;
-    font-family: var(--type-font-family);
-    font-size: var(--type-heading-md-font-size); // Figma heading/md
-    font-weight: var(--type-heading-md-font-weight);
-    line-height: var(--type-heading-md-line-height);
-    letter-spacing: var(--type-letter-spacing-default);
+    font-family: var(--font-family);
+    font-size: var(--heading-md-font-size); // Figma heading/md
+    font-weight: var(--heading-md-font-weight);
+    line-height: var(--heading-md-line-height);
+    letter-spacing: var(--letter-spacing-default);
     color: var(--color-text-primary);
     flex: 1 0 0;
     min-inline-size: 0;
@@ -195,11 +195,11 @@
     display: flex;
     flex-direction: column;
     gap: var(--gap-none);
-    font-family: var(--type-font-family);
-    font-size: var(--type-body-md-font-size); // Figma body/md
-    font-weight: var(--type-body-md-font-weight);
-    line-height: var(--type-body-md-line-height);
-    letter-spacing: var(--type-letter-spacing-default);
+    font-family: var(--font-family);
+    font-size: var(--body-md-font-size); // Figma body/md
+    font-weight: var(--body-md-font-weight);
+    line-height: var(--body-md-line-height);
+    letter-spacing: var(--letter-spacing-default);
     color: var(--color-text-primary);
   }
 }

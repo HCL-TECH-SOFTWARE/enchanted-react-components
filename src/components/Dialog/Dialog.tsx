@@ -54,7 +54,7 @@ export interface DialogProps extends Omit<ComponentProps<typeof BaseDialog.Root>
   /** Body of the dialog. It is the accessible description. Figma `content`. */
   children?: ReactNode;
   /**
-   * Footer content, usually buttons. Omit it for the default Cancel and Submit buttons.
+   * Footer content, usually buttons. Omit it for the default Cancel and OK buttons.
    * Figma `footer`.
    */
   footer?: ReactNode;
@@ -101,11 +101,6 @@ export interface DialogProps extends Omit<ComponentProps<typeof BaseDialog.Root>
   helpLabel?: string;
   /** Class name for the dialog popup. */
   className?: string;
-  /**
-   * Extra props for the Base UI popup element, such as `role`. Used by AlertDialog, which
-   * sets `role="alertdialog"`. `className` has its own prop and is not accepted here.
-   */
-  popupProps?: Omit<ComponentProps<typeof BaseDialog.Popup>, 'className' | 'children'>;
 }
 
 /**
@@ -201,7 +196,6 @@ export const Dialog = ({
   closeLabel = 'Close',
   helpLabel = 'Help',
   className,
-  popupProps,
   ...rootProps
 }: DialogProps) => {
   // Null before the provider has mounted, or without one. Base UI treats an explicit `null` as
@@ -213,7 +207,6 @@ export const Dialog = ({
       <BaseDialog.Portal container={container}>
         <BaseDialog.Backdrop className="dialogBackdrop" />
         <BaseDialog.Popup
-          {...popupProps}
           // React's DOM types have no `part` attribute, so it is passed through a spread.
           {...{ part: 'root' }}
           className={['dialogRoot', className].filter(Boolean).join(' ')}
@@ -263,7 +256,7 @@ export const Dialog = ({
                     Cancel
                   </BaseDialog.Close>
                   <BaseDialog.Close render={<Button variant={ButtonVariant.Contained} />}>
-                    Submit
+                    OK
                   </BaseDialog.Close>
                 </>
               )}

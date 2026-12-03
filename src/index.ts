@@ -14,8 +14,12 @@
  * ======================================================================== */
 
 // Public entry point.
+export * from './theme';
 export * from './components/AlertDialog';
 export * from './components/Button';
 export * from './components/Checkbox';
 export * from './components/Dialog';
-export * from './theme';
+export * from './components/Switch';
+export * from './components/Avatar';
+export * from './components/Badge';
+export * from './components/Tag';
