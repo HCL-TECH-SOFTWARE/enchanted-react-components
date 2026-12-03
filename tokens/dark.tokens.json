@@ -2694,6 +2694,26 @@
         "$value": 600
       }
     },
+    "headingMd": {
+      "fontSize": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "lineHeight": {
+        "$type": "dimension",
+        "$value": {
+          "value": 30,
+          "unit": "px"
+        }
+      },
+      "fontWeight": {
+        "$type": "fontWeight",
+        "$value": 600
+      }
+    },
     "bodySm": {
       "fontSize": {
         "$type": "dimension",
