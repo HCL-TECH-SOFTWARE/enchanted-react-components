@@ -14,6 +14,7 @@
  * ======================================================================== */
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { ThemeMode } from '../../theme';
 import { Meter, MeterStatus } from './Meter';
 
 const meta = {
@@ -53,4 +54,37 @@ export const NoValue: Story = {
 /** Adds supporting text below the value. */
 export const WithHelperText: Story = {
   args: { showHelperText: true, helperText: 'Helper text' },
+};
+
+// Every status with and without helper text, stacked.
+const AllVariantsMatrix = () => (
+  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, max-content)', gap: 'var(--gap-md)' }}>
+    {Object.values(MeterStatus).map((status) =>
+      [false, true].map((withHelperText) => (
+        <Meter
+          key={`${status}-${withHelperText}`}
+          label="Label"
+          value={status === MeterStatus.NoValue ? 0 : 40}
+          valueLabel="Text"
+          status={status}
+          showHelperText={withHelperText}
+          helperText="Helper text"
+        />
+      )),
+    )}
+  </div>
+);
+
+/** Visual regression snapshot of every status, with and without helper text, in the light theme. */
+export const AllVariantsLight: Story = {
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light },
+  render: () => <AllVariantsMatrix />,
+};
+
+/** Visual regression snapshot of every status, with and without helper text, in the dark theme. */
+export const AllVariantsDark: Story = {
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark },
+  render: () => <AllVariantsMatrix />,
 };
