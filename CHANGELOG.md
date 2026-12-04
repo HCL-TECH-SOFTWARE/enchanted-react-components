@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- `Progress` component built on the Base UI `Progress`, a circular indicator that is determinate (a ring that fills) or indeterminate (a turning arc), in four sizes with an optional percentage and an `inverse` variant.
 - Storybook guides under `Guides/Theming`: theming concept, isolation modes, tokens, customization, colors, and typography.
 
 - `Dialog` component built on Base UI Dialog, with sizes, header, footer and scroll dividers.

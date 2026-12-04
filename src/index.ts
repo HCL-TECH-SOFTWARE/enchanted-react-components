@@ -23,3 +23,4 @@ export * from './components/Switch';
 export * from './components/Avatar';
 export * from './components/Badge';
 export * from './components/Tag';
+export * from './components/Progress';

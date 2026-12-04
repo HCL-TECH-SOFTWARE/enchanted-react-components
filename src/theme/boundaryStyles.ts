@@ -21,10 +21,21 @@ import checkboxGroupStyles from '../components/CheckboxGroup/CheckboxGroup.shado
 import switchStyles from '../components/Switch/Switch.shadow.scss?inline';
 import tagStyles from '../components/Tag/Tag.shadow.scss?inline';
 import badgeStyles from '../components/Badge/Badge.shadow.scss?inline';
+import progressStyles from '../components/Progress/Progress.shadow.scss?inline';
 
 // One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
 // that has styles, concatenated below.
-const componentStyles: string[] = [avatarStyles, buttonStyles, checkboxStyles, dialogStyles, checkboxGroupStyles, switchStyles, tagStyles, badgeStyles];
+const componentStyles: string[] = [
+  avatarStyles,
+  buttonStyles,
+  checkboxStyles,
+  dialogStyles,
+  checkboxGroupStyles,
+  switchStyles,
+  tagStyles,
+  badgeStyles,
+  progressStyles,
+];
 
 /** The concatenated CSS of every component, injected by `ThemeProvider`. */
 export const boundaryStyles = componentStyles.join('\n');
