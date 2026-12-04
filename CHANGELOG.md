@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- `Toast` component built on the Base UI `Toast`: a `ToastProvider` and a `useToast()` hook that show brief notifications at the bottom right, with `type` (`warning`, `info`, `error`, `success`), `add`, `update` and `close`, an optional action button and close button, up to 3 toasts at once and swipe to dismiss.
+- Tokens for `padding.md`, `shadow.6` and `toast.width`.
 - Storybook guides under `Guides/Theming`: theming concept, isolation modes, tokens, customization, colors, and typography.
 
 - `Dialog` component built on Base UI Dialog, with sizes, header, footer and scroll dividers.
