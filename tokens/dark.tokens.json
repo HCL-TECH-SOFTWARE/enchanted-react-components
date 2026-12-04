@@ -2251,6 +2251,13 @@
         "unit": "px"
       }
     },
+    "xxxs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
+    },
     "sm": {
       "$type": "dimension",
       "$value": {
@@ -2785,16 +2792,16 @@
           "unit": "px"
         }
       },
+      "fontWeight": {
+        "$type": "fontWeight",
+        "$value": 600
+      },
       "lineHeight": {
         "$type": "dimension",
         "$value": {
           "value": 16,
           "unit": "px"
         }
-      },
-      "fontWeight": {
-        "$type": "fontWeight",
-        "$value": 600
       }
     },
     "headingMd": {
