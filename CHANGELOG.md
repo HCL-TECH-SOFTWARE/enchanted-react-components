@@ -6,6 +6,7 @@
 - `Toast` component built on the Base UI `Toast`: a `ToastProvider` and a `useToast()` hook that show brief notifications at the bottom right, with `type` (`warning`, `info`, `error`, `success`), `add`, `update` and `close`, an optional action button and close button, up to 3 toasts at once and swipe to dismiss.
 - Tokens for `padding.md`, `shadow.6` and `toast.width`.
 - `Button` component built on the Base UI `Button`, with contained, outlined and text variants, brand, neutral and error colors, three sizes, `inverse`, a toggle `pressed` state and an icon-only mode.
+- `ListSubheader` component for labelling a group of items in a list or menu, in medium and small sizes.
 - `TextField` component built on the Base UI `Field`, with a label, helper text, error state and a clear button.
 - `FormLabel` component for the label, helper text, help icon and action above a form control.
 - Storybook guides under `Guides/Theming`: theming concept, isolation modes, tokens, customization, colors, and typography.
@@ -29,6 +30,8 @@
 - `Radio` component built on Base UI `Radio.Root`, with optional `label`/`showLabel` and `helperText`/`showHelperText`, `invalid`, `disablePadding` and `disabled`, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping.
 
 - `RadioGroup` component built on Base UI `RadioGroup` inside `Field` and `Fieldset`, grouping `Radio` components under a shared label (the fieldset legend) with `orientation` (`vertical`, `horizontal`), optional `required`, `showLabel`, `helperText`/`showHelperText`, `errorMessage`/`showErrorMessage`, `invalid` and `disabled`, controlled and uncontrolled `value`, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping.
+
+- `Meter` component built on Base UI `Meter`, showing a value within a known range, with `status` (`default`, `critical`, `noValue`, `warning`, `success`), `label`/`showLabel`, `valueLabel`/`showValue`, `helperText`/`showHelperText` and `showTrack`, an error or warning icon for `critical` and `warning`, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping.
 
 ### Fixed
 

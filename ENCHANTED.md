@@ -39,6 +39,8 @@ This table is the source of truth for the proposed first-release component set, 
 | Tag | NONE | [Tag Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=23760-19030&m=dev) |
 | Switch | [Base UI Switch](https://base-ui.com/react/components/switch) | [Switch Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1339-468095&m=dev) |
 | Toast | [Base UI Toast](https://base-ui.com/react/components/toast) | [Toast Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1519-114494&m=dev) |
+| Meter | [Base UI Meter](https://base-ui.com/react/components/meter) | [Meter Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=22227-19577&m=dev) |
+| ListSubheader | [Base UI Menu](https://base-ui.com/react/components/menu) (`Menu.GroupLabel`) | [ListSubheader Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30159-160220&m=dev) |
 
 Component specifications and APIs are still deferred.
 
