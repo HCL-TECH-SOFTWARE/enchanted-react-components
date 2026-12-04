@@ -11,7 +11,11 @@
 - Storybook guides under `Guides/Theming`: theming concept, isolation modes, tokens, customization, colors, and typography.
 
 - `Dialog` component built on Base UI Dialog, with sizes, header, footer and scroll dividers.
+
 - Tokens for `padding` (`lg`, `xl`), `gap` (`sm`, `md`), `cornerRadius.lg`, `heading.md`, `body.md` and `shadow.24`, and `shadow` type support in the token build script.
+
+- `AlertDialog` component, composed from `Dialog` with `role="alertdialog"`, no close button and no outside-click dismissal, in `extraSmall` and `small` sizes.
+
 - `Switch` component built on Base UI `Switch.Root`, with optional `label` and `helperText`, an `inverse` variant, light/dark tokens, Storybook stories and Figma Code Connect mapping.
 
 - `Tag` component, a compact, non-interactive inline label rendered as a `span` (no Base UI primitive), with `type` (`warning`, `success`, `error`, `info`, `neutral`, `discovery`), `emphasis` (`subtle`, `bold`), optional `icon` and `count`, light/dark tokens, Storybook stories and Figma Code Connect mapping.
@@ -21,6 +25,10 @@
 - `Avatar` component built on Base UI `Avatar.Root`, representing a person, content or a location with an image, letters or an icon, with `variant` (`circular`, `rounded`), `size` (`16px` to `72px`, plus a `thumbnail` placeholder for assets), `color` (`default` plus ten colors), `emphasis` (`subtle`, `bold`), `border`, optional `src` with letters or icon fallback, and a `showBadge` presence badge, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping.
 
 - `CheckboxGroup` component built on Base UI `CheckboxGroup` inside `Field` and `Fieldset`, grouping `Checkbox` components under a shared label (the fieldset legend) with `orientation` (`vertical`, `horizontal`), optional `required`, `showLabel`, `helperText`/`showHelperText`, `errorMessage`/`showErrorMessage`, `invalid` and `disabled` (applied to every checkbox), controlled and uncontrolled `value`, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping.
+
+- `Radio` component built on Base UI `Radio.Root`, with optional `label`/`showLabel` and `helperText`/`showHelperText`, `invalid`, `disablePadding` and `disabled`, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping.
+
+- `RadioGroup` component built on Base UI `RadioGroup` inside `Field` and `Fieldset`, grouping `Radio` components under a shared label (the fieldset legend) with `orientation` (`vertical`, `horizontal`), optional `required`, `showLabel`, `helperText`/`showHelperText`, `errorMessage`/`showErrorMessage`, `invalid` and `disabled`, controlled and uncontrolled `value`, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping.
 
 ### Fixed
 

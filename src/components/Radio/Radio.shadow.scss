@@ -1,0 +1,143 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Disabled and invalid can come from the radio's own props or, inside a Base UI group or Field, from
+// the control's `data-disabled` and `data-invalid`, so both are matched.
+$radio-disabled: ':is([data-disabled], :has(.radioControl[data-disabled]))';
+$radio-invalid: ':is([data-invalid], :has(.radioControl[data-invalid]))';
+
+@layer enchanted.components {
+  // Figma `Radio` (node 1390:22986). Token names in comments are the Figma variable names.
+  .radioRoot {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--gap-xxs); // gap/xxs
+    padding: var(--padding-xs) var(--padding-none); // padding/xs, padding/none
+    font-family: var(--font-family);
+
+    // Figma `disablePadding=True`: no vertical padding.
+    &[data-disable-padding] {
+      padding-block: var(--padding-none);
+    }
+  }
+
+  .radioControl {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    gap: var(--gap-none);
+    padding: var(--padding-xxxs); // padding/xxxs
+    border-radius: var(--corner-radius-circular); // corner-radius/circular
+    color: var(--color-actions-default); // actions/default
+
+    // Focus ring: 2px stroke with a 1px offset around the 24px control (Figma 30px ring).
+    &:focus-visible {
+      outline: var(--stroke-focus) solid var(--color-actions-focus); // stroke/focus, actions/focus
+      outline-offset: var(--focus-offset); // focus/offset
+    }
+
+    &[data-checked] {
+      color: var(--color-actions-selected); // actions/selected
+
+      .radioIconUnchecked {
+        display: none;
+      }
+    }
+  }
+
+  .radioIcon {
+    display: block;
+    width: var(--size-icon-md); // size/icon-md
+    height: var(--size-icon-md);
+  }
+
+  .radioIndicator {
+    display: flex;
+  }
+
+  // Hover and active paint the 24px control, also when the pointer is over the label.
+  .radioRoot:not(#{$radio-disabled}):hover .radioControl {
+    background-color: var(--color-actions-hover-opacity); // actions/hoverOpacity
+    color: var(--color-actions-hover); // actions/hover
+
+    &[data-checked] {
+      color: var(--color-actions-selected-hover); // actions/selectedHover
+    }
+  }
+
+  .radioRoot:not(#{$radio-disabled}):active .radioControl {
+    background-color: var(--color-actions-active-opacity); // actions/activeOpacity
+    color: var(--color-actions-active); // actions/active
+
+    &[data-checked] {
+      color: var(--color-actions-selected-active); // actions/selectedActive
+    }
+  }
+
+  // Invalid (Figma `invalid=True`) uses the error colors for checked and unchecked radios.
+  .radioRoot#{$radio-invalid}:not(#{$radio-disabled}) .radioControl {
+    color: var(--color-error-default); // error/default
+
+    &:focus-visible {
+      outline-color: var(--color-actions-focus-error); // actions/focusError
+    }
+  }
+
+  .radioRoot#{$radio-invalid}:not(#{$radio-disabled}):hover .radioControl {
+    color: var(--color-error-hover); // error/hover
+  }
+
+  .radioRoot#{$radio-invalid}:not(#{$radio-disabled}):active .radioControl {
+    color: var(--color-error-active); // error/active
+  }
+
+  .radioRoot#{$radio-disabled} .radioControl {
+    color: var(--color-actions-disabled); // actions/disabled
+  }
+
+  .radioContent {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--gap-none);
+  }
+
+  .radioLabel {
+    padding: var(--padding-xxxxs) var(--padding-none); // padding/xxxxs
+    color: var(--color-text-primary); // text/primary
+    font-size: var(--type-body-md-font-size); // body/md
+    font-weight: var(--type-body-md-font-weight);
+    line-height: var(--type-body-md-line-height);
+    letter-spacing: var(--type-letter-spacing-default);
+  }
+
+  .radioHelperText {
+    color: var(--color-text-secondary); // text/secondary
+    font-size: var(--type-caption-font-size); // caption
+    font-weight: var(--type-caption-font-weight);
+    line-height: var(--type-caption-line-height);
+    letter-spacing: var(--type-letter-spacing-default);
+  }
+
+  .radioRoot#{$radio-disabled} {
+    .radioLabel,
+    .radioHelperText {
+      color: var(--color-text-disabled); // text/disabled
+    }
+  }
+}
