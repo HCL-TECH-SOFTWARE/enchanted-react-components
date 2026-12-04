@@ -28,3 +28,5 @@ export * from './components/Badge';
 export * from './components/ToggleButton';
 export * from './components/ToggleButtonGroup';
 export * from './components/Tag';
+export * from './components/FormLabel';
+export * from './components/TextField';
