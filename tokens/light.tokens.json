@@ -2328,6 +2328,13 @@
         "unit": "px"
       }
     },
+    "md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
     "lg": {
       "$type": "dimension",
       "$value": {
@@ -2660,9 +2667,24 @@
       }
     },
     "labelMd": {
-      "fontSize": {"$type": "dimension", "$value": {"value": 14, "unit": "px"}},
-      "lineHeight": {"$type": "dimension", "$value": {"value": 20, "unit": "px"}},
-      "fontWeight": {"$type": "fontWeight", "$value": 600}
+      "fontSize": {
+        "$type": "dimension",
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        }
+      },
+      "lineHeight": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "fontWeight": {
+        "$type": "fontWeight",
+        "$value": 600
+      }
     },
     "labelSm": {
       "fontSize": {
