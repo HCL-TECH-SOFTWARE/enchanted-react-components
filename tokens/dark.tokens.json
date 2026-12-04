@@ -2221,6 +2221,13 @@
         "unit": "px"
       }
     },
+    "md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
     "lg": {
       "$type": "dimension",
       "$value": {
@@ -2241,6 +2248,13 @@
       "$type": "dimension",
       "$value": {
         "value": 0,
+        "unit": "px"
+      }
+    },
+    "xxxs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
         "unit": "px"
       }
     },
@@ -2761,16 +2775,16 @@
           "unit": "px"
         }
       },
+      "fontWeight": {
+        "$type": "fontWeight",
+        "$value": 600
+      },
       "lineHeight": {
         "$type": "dimension",
         "$value": {
           "value": 16,
           "unit": "px"
         }
-      },
-      "fontWeight": {
-        "$type": "fontWeight",
-        "$value": 600
       }
     },
     "headingMd": {

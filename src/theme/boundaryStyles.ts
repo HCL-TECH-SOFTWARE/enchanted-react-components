@@ -18,6 +18,8 @@ import avatarStyles from '../components/Avatar/Avatar.shadow.scss?inline';
 import dialogStyles from '../components/Dialog/Dialog.shadow.scss?inline';
 import buttonStyles from '../components/Button/Button.shadow.scss?inline';
 import checkboxStyles from '../components/Checkbox/Checkbox.shadow.scss?inline';
+import formLabelStyles from '../components/FormLabel/FormLabel.shadow.scss?inline';
+import textFieldStyles from '../components/TextField/TextField.shadow.scss?inline';
 import checkboxGroupStyles from '../components/CheckboxGroup/CheckboxGroup.shadow.scss?inline';
 import switchStyles from '../components/Switch/Switch.shadow.scss?inline';
 import tagStyles from '../components/Tag/Tag.shadow.scss?inline';
@@ -28,7 +30,6 @@ import fabStyles from '../components/Fab/Fab.shadow.scss?inline';
 
 // One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
 // that has styles, concatenated below.
-
 
 // One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
 // that has styles, concatenated below.
@@ -45,6 +46,8 @@ const componentStyles: string[] = [
   tagStyles,
   badgeStyles,
   fabStyles,
+  formLabelStyles,
+  textFieldStyles,
 ];
 
 /** The concatenated CSS of every component, injected by `ThemeProvider`. */
