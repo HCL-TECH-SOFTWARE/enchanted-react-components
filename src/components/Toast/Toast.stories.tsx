@@ -42,8 +42,8 @@ interface DemoProps extends ToastOptions {
 }
 
 /**
- * A button that shows a toast with the given options. A toast is created from code, so each story needs a
- * trigger. While the toast is open, changing a control updates it in place.
+ * A toast with the given options, shown on load. A toast is created from code, so the story also has a
+ * button to show it again. While the toast is open, changing a control updates it in place.
  */
 const Demo = ({ triggerLabel = 'Show toast', ...options }: DemoProps) => {
   const toast = useToast();
@@ -66,6 +66,13 @@ const Demo = ({ triggerLabel = 'Show toast', ...options }: DemoProps) => {
     openId.current = id;
   }, [toast, message, type, actionLabel, showClose, timeout, priority]);
 
+  // Show the toast once the `ThemeProvider` boundary is ready, so the story is not empty on load.
+  const container = usePortalContainer();
+  useEffect(() => {
+    if (container) show();
+    // Only the container decides when to show the first toast; the button shows more.
+  }, [container]);
+
   useEffect(() => {
     if (openId.current === undefined) return;
     toast.update(openId.current, { message, type, actionLabel, showClose, timeout, priority });
@@ -79,7 +86,7 @@ const meta = {
   title: 'Components/Feedback/Toast',
   component: Demo,
   tags: ['autodocs'],
-  args: { message: 'Alert message.', limit: 3 },
+  args: { message: 'Alert message.', limit: 3, timeout: 0 },
   argTypes: {
     type: { control: 'select', options: getEnumValues(ToastType) },
     limit: { control: { type: 'number', min: 1, step: 1 } },
@@ -97,40 +104,11 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** A warning toast with a message. Start here: press the button to show it, and change the controls to try the other options. */
+/** A toast with a message, shown on load. Change the controls to try the other options, and press the button to show it again. */
 export const Default: Story = {};
 
-/** A row of buttons, one per type, each showing a toast of that type. */
-const TypeButtons = ({ options }: { options?: Partial<ToastOptions> }) => {
-  const toast = useToast();
-  return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'calc(var(--padding-sm) * 2)' }}>
-      {getEnumValues(ToastType).map((type) => (
-        <Button key={type} onClick={() => toast.add({ message: 'Alert message.', type, ...options })}>
-          {type}
-        </Button>
-      ))}
-    </div>
-  );
-};
-
-/** The four types: `warning`, `info`, `error` and `success` change the icon and the color. Press a button to show each one. */
-export const Types: Story = { render: () => <TypeButtons /> };
-
-/** An `actionLabel` adds an action button. `onAction` runs when it is clicked, and the toast stays open. */
-export const WithAction: Story = { render: () => <TypeButtons options={{ actionLabel: 'Undo' }} /> };
-
-/** `showClose` adds a close button, for a toast that should stay until the user dismisses it. */
-export const WithClose: Story = { render: () => <TypeButtons options={{ showClose: true }} /> };
-
-/** `timeout: 0` keeps the toast open until it is closed, so a toast with an action does not vanish before it is used. */
-export const Persistent: Story = {
-  render: () => <TypeButtons options={{ timeout: 0, showClose: true, actionLabel: 'Undo' }} />,
-};
-
 /**
- * Shows the given toasts once the `ThemeProvider` boundary is ready, and keeps them open, for visual
- * review. Without the container the toasts would render outside the style boundary.
+ * Shows the given toasts once the `ThemeProvider` boundary is ready, and keeps them open unless a toast sets its own `timeout`. Without the container the toasts would render outside the style boundary.
  */
 const ShowToasts = ({ toasts }: { toasts: ToastOptions[] }) => {
   const toast = useToast();
@@ -138,13 +116,40 @@ const ShowToasts = ({ toasts }: { toasts: ToastOptions[] }) => {
 
   useEffect(() => {
     if (!container) return undefined;
-    const ids = toasts.map((options) => toast.add({ ...options, timeout: 0 }));
+    const ids = toasts.map((options) => toast.add({ timeout: 0, ...options }));
     return () => ids.forEach((id) => toast.close(id));
     // The toasts are fixed for the story; only the container decides when to show them.
   }, [container]);
 
   return null;
 };
+
+const typeToasts = (options?: Partial<ToastOptions>): ToastOptions[] =>
+  getEnumValues(ToastType).map((type) => ({ type, message: 'Alert message.', ...options }));
+
+/** One toast per type, shown on load. The provider `limit` is raised so all of them fit. */
+const typesStory = (options?: Partial<ToastOptions>): Story => ({
+  decorators: [
+    (Story: () => ReactElement) => (
+      <ToastProvider limit={getEnumValues(ToastType).length}>
+        <Story />
+      </ToastProvider>
+    ),
+  ],
+  render: () => <ShowToasts toasts={typeToasts(options)} />,
+});
+
+/** The four types: `warning`, `info`, `error` and `success` change the icon and the color. */
+export const Types: Story = typesStory();
+
+/** An `actionLabel` adds an action button. `onAction` runs when it is clicked, and the toast stays open. */
+export const WithAction: Story = typesStory({ actionLabel: 'Undo' });
+
+/** `showClose` adds a close button, for a toast that should stay until the user dismisses it. */
+export const WithClose: Story = typesStory({ showClose: true });
+
+/** `timeout: 0` keeps the toast open until it is closed, so a toast with an action does not vanish before it is used. */
+export const Persistent: Story = typesStory({ timeout: 0, showClose: true, actionLabel: 'Undo' });
 
 const everyToast: ToastOptions[] = getEnumValues(ToastType).flatMap((type) => [
   { type, message: 'Alert message.' },
