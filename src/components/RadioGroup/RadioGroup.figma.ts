@@ -1,3 +1,6 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=3297-34868
+// source=src/components/RadioGroup/RadioGroup.tsx
+// component=RadioGroup
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -13,9 +16,6 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=3297-34868
-// source=src/components/RadioGroup/RadioGroup.tsx
-// component=RadioGroup
 // Unmapped Figma properties:
 // - `FormLabel` `required`, `showHelpIcon`, `showActionButton`, `helperText`, `showHelperText`, `showErrorIcon`,
 //   `state` and `inverse`: FormLabel is not implemented yet. The error icon follows `invalid`.
