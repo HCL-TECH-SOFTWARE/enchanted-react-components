@@ -79,38 +79,54 @@ export const WithoutClose: Story = { args: { showClose: false } };
 /** Set `showMessage` to `false` to show the title alone. */
 export const TitleOnly: Story = { args: { showTitle: true, title: 'Title', showMessage: false } };
 
+/** Content configurations shown by the AllVariants stories, covering `showTitle`, `showMessage` and `showClose`. */
+const contentConfigs = [
+  { name: 'Message', props: { showTitle: false, showMessage: true, showClose: true } },
+  { name: 'Title and message', props: { showTitle: true, showMessage: true, showClose: true } },
+  { name: 'Title only', props: { showTitle: true, showMessage: false, showClose: true } },
+  { name: 'Message, no close', props: { showTitle: false, showMessage: true, showClose: false } },
+  { name: 'Title and message, no close', props: { showTitle: true, showMessage: true, showClose: false } },
+] as const;
+
 const AllVariantsGrid = (args: Parameters<typeof Alert>[0]) => {
   const variants = getEnumValues(AlertVariant);
   return (
-    <div
-      style={{
-        display: 'grid',
-        gridTemplateColumns: `max-content repeat(${variants.length}, 240px)`,
-        alignItems: 'center',
-        gap: 'calc(var(--padding-sm) * 2) calc(var(--padding-sm) * 3)',
-      }}
-    >
-      <span />
-      {variants.map((variant) => (
-        <strong key={variant}>{variant}</strong>
-      ))}
-      {getEnumValues(AlertType).map((type) => (
-        <Fragment key={type}>
-          <span>{type}</span>
-          {variants.map((variant) => (
-            <Alert key={variant} {...args} type={type} variant={variant}>
-              Alert message.
-            </Alert>
-          ))}
-        </Fragment>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'calc(var(--padding-sm) * 4)' }}>
+      {contentConfigs.map(({ name, props }) => (
+        <section key={name}>
+          <h4 style={{ margin: '0 0 calc(var(--padding-sm) * 2)' }}>{name}</h4>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: `max-content repeat(${variants.length}, 280px)`,
+              alignItems: 'start',
+              gap: 'calc(var(--padding-sm) * 2) calc(var(--padding-sm) * 3)',
+            }}
+          >
+            <span />
+            {variants.map((variant) => (
+              <strong key={variant}>{variant}</strong>
+            ))}
+            {getEnumValues(AlertType).map((type) => (
+              <Fragment key={type}>
+                <span>{type}</span>
+                {variants.map((variant) => (
+                  <Alert key={variant} {...args} {...props} type={type} variant={variant} title="Title">
+                    Alert message.
+                  </Alert>
+                ))}
+              </Fragment>
+            ))}
+          </div>
+        </section>
       ))}
     </div>
   );
 };
 
 /**
- * Every type and variant combination, in the light theme, for visual regression review. Not documentation: learn
- * from the axis stories above. Types are rows and variants are columns.
+ * Every type and variant combination with each title, message and close button configuration, in the light theme, for visual regression review. Not documentation: learn
+ * from the axis stories above. Types are rows and variants are columns, repeated per configuration.
  */
 export const AllVariantsLight: Story = {
   name: 'AllVariants-Light',
@@ -120,8 +136,8 @@ export const AllVariantsLight: Story = {
 };
 
 /**
- * Every type and variant combination, in the dark theme, for visual regression review. Not documentation: learn
- * from the axis stories above. Types are rows and variants are columns.
+ * Every type and variant combination with each title, message and close button configuration, in the dark theme, for visual regression review. Not documentation: learn
+ * from the axis stories above. Types are rows and variants are columns, repeated per configuration.
  */
 export const AllVariantsDark: Story = {
   name: 'AllVariants-Dark',
