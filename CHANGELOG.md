@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- `Alert` component, an inline message rendered as a `div` (no Base UI primitive), with `type` (`warning`, `success`, `error`, `info`, `neutral`), `variant` (`contained`, `outlined`), optional `title`, message and close button, light/dark tokens, unit tests, Storybook stories and Figma Code Connect mapping.
+
 - `Progress` component built on the Base UI `Progress`, a circular indicator that is determinate (a ring that fills) or indeterminate (a turning arc), in four sizes with an optional percentage and an `inverse` variant.
 
 - `Toast` component built on the Base UI `Toast`: a `ToastProvider` and a `useToast()` hook that show brief notifications at the bottom right, with `type` (`warning`, `info`, `error`, `success`), `add`, `update` and `close`, an optional action button and close button, up to 3 toasts at once and swipe to dismiss.
