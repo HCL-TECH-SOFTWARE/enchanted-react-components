@@ -27,6 +27,10 @@ import radioStyles from '../components/Radio/Radio.shadow.scss?inline';
 import radioGroupStyles from '../components/RadioGroup/RadioGroup.shadow.scss?inline';
 import badgeStyles from '../components/Badge/Badge.shadow.scss?inline';
 import alertStyles from '../components/Alert/Alert.shadow.scss?inline';
+import progressStyles from '../components/Progress/Progress.shadow.scss?inline';
+import toastStyles from '../components/Toast/Toast.shadow.scss?inline';
+import meterStyles from '../components/Meter/Meter.shadow.scss?inline';
+import listSubheaderStyles from '../components/ListSubheader/ListSubheader.shadow.scss?inline';
 
 // One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
 // that has styles, concatenated below.
@@ -43,8 +47,12 @@ const componentStyles: string[] = [
   radioGroupStyles,
   tagStyles,
   badgeStyles,
+  progressStyles,
+  listSubheaderStyles,
   formLabelStyles,
   textFieldStyles,
+  toastStyles,
+  meterStyles,
 ];
 
 /** The concatenated CSS of every component, injected by `ThemeProvider`. */
