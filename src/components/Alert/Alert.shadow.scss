@@ -17,9 +17,8 @@
 // Values come from Figma node 1326:452192 (Alert), read per type and variant, and resolve through
 // the tokens in tokens/. Not styled for lack of a Figma token: the semibold weight of the title is
 // `--type-body-md-font-weight-strong` in Figma, which has no token in tokens/ yet, so
-// `--type-label-md-font-weight` (also 600) is used until it exists. The layout of title and message
-// when both are shown is not drawn in Figma (the title is hidden in every variant); they sit side
-// by side and wrap.
+// `--type-label-md-font-weight` (also 600) is used until it exists. When both are shown, the title
+// sits above the message (confirmed design; the Figma variants hide the title).
 
 // Per `type`: the accent (border, icon, title) and, for `contained`, the fill. Neutral has no
 // status color in Figma: it uses the canvas fill, the secondary border and the actions color.
@@ -75,9 +74,8 @@ $types: (
   .alertText {
     display: flex;
     flex: 1 1 auto;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--gap-none) var(--gap-xxs);
+    flex-direction: column;
+    gap: var(--gap-none);
     min-inline-size: 0;
     padding-block: var(--padding-xxxxs);
     overflow-wrap: anywhere;
