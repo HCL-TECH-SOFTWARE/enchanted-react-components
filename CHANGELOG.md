@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- `Toast` component built on the Base UI `Toast`: a `ToastProvider` and a `useToast()` hook that show brief notifications at the bottom right, with `type` (`warning`, `info`, `error`, `success`), `add`, `update` and `close`, an optional action button and close button, up to 3 toasts at once and swipe to dismiss.
+- Tokens for `padding.md`, `shadow.6` and `toast.width`.
 - `Button` component built on the Base UI `Button`, with contained, outlined and text variants, brand, neutral and error colors, three sizes, `inverse`, a toggle `pressed` state and an icon-only mode.
 - `ListSubheader` component for labelling a group of items in a list or menu, in medium and small sizes.
 - `TextField` component built on the Base UI `Field`, with a label, helper text, error state and a clear button.
