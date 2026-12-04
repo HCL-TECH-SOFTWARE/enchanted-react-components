@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- `Popover` component built on Base UI Popover, pointing at its trigger with an arrow, with `side` (`bottom`, `top`, `left`, `right`), `align` (`start`, `center`, `end`), `inverse`, `showArrow`, `showClose`, `title`, `description` and a children slot, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping. Adds tokens `padding.md`, `body.md.fontWeightStrong`, `body.sm` and `shadow.4`.
+
 - Storybook guides under `Guides/Theming`: theming concept, isolation modes, tokens, customization, colors, and typography.
 
 - `Dialog` component built on Base UI Dialog, with sizes, header, footer and scroll dividers.

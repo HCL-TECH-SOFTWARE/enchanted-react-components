@@ -41,27 +41,27 @@ const inverse = instance.getEnum('inverse', {
 const showArrow = instance.getBoolean('showArrow')
 const showClose = instance.getBoolean('showClose')
 
-// The `content` SLOT is freeform composition and is rendered as the Popover children below.
+// The `content` SLOT is freeform composition and maps to the Popover children (not shown in the snippet).
 
 // TEXT layers (not component properties): read through the descendant text layers.
 // The `step`, `backButton` and `nextButton` layers belong to the tour-style example content and
 // are intentionally not mapped; they are composed by the consumer inside `content`.
-const title = instance.findText('title').textContent
-const description = instance.findText('description').textContent
+const titleLayer = instance.findText('title')
+const descriptionLayer = instance.findText('description')
+const title = titleLayer.type === 'TEXT' ? titleLayer.textContent : ''
+const description = descriptionLayer.type === 'TEXT' ? descriptionLayer.textContent : ''
 
 export default {
   example: figma.code`<Popover
-  open={open}
-  onOpenChange={setOpen}
+  trigger={<Button>Open</Button>}
   side="${side}"
   align="${align}"
   inverse={${inverse}}
   showArrow={${showArrow}}
   showClose={${showClose}}
   title="${title}"
->
-  ${description}
-</Popover>`,
-  imports: ['import { Popover } from "@hcl-software/enchanted-react-components"'],
+  description="${description}"
+/>`,
+  imports: ['import { Popover, Button } from "@hcl-software/enchanted-react-components"'],
   id: 'popover',
 }
