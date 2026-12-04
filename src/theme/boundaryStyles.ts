@@ -26,10 +26,8 @@ import tagStyles from '../components/Tag/Tag.shadow.scss?inline';
 import radioStyles from '../components/Radio/Radio.shadow.scss?inline';
 import radioGroupStyles from '../components/RadioGroup/RadioGroup.shadow.scss?inline';
 import badgeStyles from '../components/Badge/Badge.shadow.scss?inline';
+import meterStyles from '../components/Meter/Meter.shadow.scss?inline';
 import listSubheaderStyles from '../components/ListSubheader/ListSubheader.shadow.scss?inline';
-
-// One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
-// that has styles, concatenated below.
 
 // One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
 // that has styles, concatenated below.
@@ -48,6 +46,7 @@ const componentStyles: string[] = [
   listSubheaderStyles,
   formLabelStyles,
   textFieldStyles,
+  meterStyles,
 ];
 
 /** The concatenated CSS of every component, injected by `ThemeProvider`. */
