@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- `PresenceBadge` component, a decorative availability indicator rendered as a `span` (no Base UI primitive) that extends the `Badge` props, with `status` (`available`, `inMeeting`, `doNotDisturb`, `appearOffline`, `away`) and `background` (ring color, same values as `Badge`), light/dark tokens, a Storybook story and Figma Code Connect mapping.
+
 - `Alert` component, an inline message rendered as a `div` (no Base UI primitive), with `type` (`warning`, `success`, `error`, `info`, `neutral`), `variant` (`contained`, `outlined`), optional `title`, message and close button, light/dark tokens, unit tests, Storybook stories and Figma Code Connect mapping.
 
 - `Progress` component built on the Base UI `Progress`, a circular indicator that is determinate (a ring that fills) or indeterminate (a turning arc), in four sizes with an optional percentage and an `inverse` variant.

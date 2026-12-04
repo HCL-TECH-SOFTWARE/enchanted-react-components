@@ -37,9 +37,7 @@ const background = instance.getEnum('background', {
   canvasInverse: 'canvasInverse',
 });
 
-// NOTE: PresenceBadge.tsx does not exist yet. Prop names mirror the Figma properties (as in
-// Badge.figma.ts) and must be verified against the PresenceBadge props interface once the
-// component is implemented.
+// NOTE: Props mirror the Figma properties and the PresenceBadgeProps interface.
 
 export default {
   example: figma.code`<PresenceBadge status="${status}" background="${background}" />`,
