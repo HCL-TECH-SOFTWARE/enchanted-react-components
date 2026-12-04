@@ -17,7 +17,7 @@ import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button, ButtonSize, ButtonVariant, ButtonColor } from '../Button';
-import { usePortalContainer } from '../../theme';
+import { ThemeMode, usePortalContainer } from '../../theme';
 import { Popover, PopoverAlign, PopoverSide } from './Popover';
 import type { PopoverProps } from './Popover';
 
@@ -66,6 +66,9 @@ const Demo = ({ triggerLabel = 'Show popover', autoOpen = true, ...popoverProps 
       trigger={<Button>{triggerLabel}</Button>}
       open={autoOpen ? open : undefined}
       onOpenChange={autoOpen ? setOpen : undefined}
+      // Several popovers open at once would each grab focus and scroll the page to the last one, and
+      // would show a focus ring in snapshots. A popover opened on load needs no focus move.
+      popupProps={autoOpen ? { initialFocus: false, ...popoverProps.popupProps } : popoverProps.popupProps}
     />
   );
 };
@@ -176,4 +179,49 @@ export const LongContent: Story = {
     description:
       'Popovers hold content that is too long for a tooltip. This description wraps over several lines so the layout, the close button and the spacing can be reviewed with a realistic amount of text.',
   },
+};
+
+/**
+ * Every side and alignment combination, with sides as rows and alignments as columns. Each cell has
+ * room for the popover on any side, and every popover is open. `inverse` is not repeated here: the
+ * guide asks for no inverse copy of the matrix.
+ */
+const renderMatrix = (args: PopoverProps) => (
+  <div
+    style={{
+      display: 'grid',
+      gridTemplateColumns: 'repeat(3, calc(var(--padding-xl) * 14))',
+      gridAutoRows: 'calc(var(--padding-xl) * 11)',
+      alignItems: 'center',
+      justifyItems: 'center',
+    }}
+  >
+    {values(PopoverSide).flatMap((side) =>
+      values(PopoverAlign).map((align) => (
+        <Demo key={`${side}-${align}`} {...args} side={side} align={align} triggerLabel={`${side} ${align}`} />
+      )),
+    )}
+  </div>
+);
+
+/**
+ * Every side and alignment combination in the light theme, for visual regression review. Not
+ * documentation: learn from the axis stories above.
+ */
+export const AllVariantsLight: Story = {
+  name: 'AllVariants-Light',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light },
+  render: renderMatrix,
+};
+
+/**
+ * Every side and alignment combination in the dark theme, for visual regression review. Not
+ * documentation: learn from the axis stories above.
+ */
+export const AllVariantsDark: Story = {
+  name: 'AllVariants-Dark',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark },
+  render: renderMatrix,
 };
