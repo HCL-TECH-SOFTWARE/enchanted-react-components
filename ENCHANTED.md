@@ -37,6 +37,8 @@ This table is the source of truth for the proposed first-release component set, 
 | Badge | NONE | [Badge Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=11517-142163&m=dev) |
 | Tag | NONE | [Tag Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=23760-19030&m=dev) |
 | Switch | [Base UI Switch](https://base-ui.com/react/components/switch) | [Switch Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1339-468095&m=dev) |
+| ToggleButton | [Base UI Toggle](https://base-ui.com/react/components/toggle) | [ToggleButton Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=6009-64267&m=dev) |
+| ToggleButtonGroup | [Base UI Toggle Group](https://base-ui.com/react/components/toggle-group) | [ToggleButtonGroup Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=6009-65907&m=dev) |
 
 Component specifications and APIs are still deferred.
 
