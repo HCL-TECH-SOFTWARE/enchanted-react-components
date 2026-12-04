@@ -90,6 +90,23 @@ $types: (
     flex: none;
   }
 
+  // The close button keeps the Figma `neutral` Button look on the neutral alert. On the status types its
+  // icon takes the accent color of the alert, with the matching hover and active token. Button has no
+  // prop for these colors, so the color is set on its icon, which inherits it through `currentcolor`.
+  @each $type in (warning, success, error, info) {
+    .alertRoot[data-type='#{$type}'] .alertClose .buttonIcon {
+      color: var(--color-#{$type}-default);
+    }
+
+    .alertRoot[data-type='#{$type}'] .alertClose:hover .buttonIcon {
+      color: var(--color-#{$type}-hover);
+    }
+
+    .alertRoot[data-type='#{$type}'] .alertClose:active .buttonIcon {
+      color: var(--color-#{$type}-active);
+    }
+  }
+
   @each $type, $colors in $types {
     $accent: list.nth($colors, 1);
     $fill: list.nth($colors, 2);
