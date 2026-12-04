@@ -1,0 +1,139 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from the Figma component set "Meter" (HCLED Components V3, node 22227:19577).
+// The Figma token name is given in a comment. The rail and indicator height (6px) and the 240px
+// default width are not bound to variables in Figma and have no token.
+
+@layer enchanted.components {
+  // Figma: gap/xxs, padding/none. Defaults to 240px wide like the Figma frame; a parent or `style` can override it.
+  .meterRoot {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--gap-xxs);
+    box-sizing: border-box;
+    width: 240px;
+    padding: var(--padding-none);
+    font-family: var(--type-font-family);
+    letter-spacing: var(--type-letter-spacing-default);
+
+    // Colors that change with `status`.
+    --meter-indicator: var(--color-brand-default);
+    --meter-value-color: var(--color-text-primary);
+    --meter-helper-color: var(--color-text-secondary);
+    --meter-icon-color: var(--color-text-secondary);
+
+    // Figma: success/default, warning/default, error/default.
+    &[data-status='success'] {
+      --meter-indicator: var(--color-success-default);
+    }
+
+    &[data-status='warning'] {
+      --meter-indicator: var(--color-warning-default);
+      --meter-icon-color: var(--color-warning-default);
+    }
+
+    // Only the helper text turns red; the value stays text/primary.
+    &[data-status='critical'] {
+      --meter-indicator: var(--color-error-default);
+      --meter-helper-color: var(--color-error-default);
+      --meter-icon-color: var(--color-error-default);
+    }
+
+    // Figma: text/disabled on both value and helper text.
+    &[data-status='noValue'] {
+      --meter-value-color: var(--color-text-disabled);
+      --meter-helper-color: var(--color-text-disabled);
+    }
+  }
+
+  // Label row. The icon sits at the trailing edge.
+  .meterHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  // Figma: type/label-sm (12px / 16px, 600), text/secondary.
+  .meterLabel {
+    flex: 1;
+    min-width: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--type-label-sm-font-size);
+    font-weight: var(--type-label-sm-font-weight);
+    line-height: var(--type-label-sm-line-height);
+  }
+
+  // Figma: 16px icon, filled with the status color.
+  .meterIcon {
+    flex: none;
+    width: var(--size-icon-sm);
+    height: var(--size-icon-sm);
+    fill: currentColor;
+    color: var(--meter-icon-color);
+  }
+
+  // Rail. Figma: actions/hoverOpacity, corner-radius/circular. Clips the indicator to the rounded ends.
+  .meterRail {
+    display: block;
+    width: 100%;
+    // Base UI sets `height: inherit` inline on the indicator, so the rail must carry the 6px height;
+    // otherwise both collapse to 0.
+    height: 6px;
+    overflow: hidden;
+    border-radius: var(--corner-radius-circular);
+    background-color: var(--color-actions-hover-opacity);
+  }
+
+  // Indicator. Base UI sets its width to the percentage of the range, and its height (inherited from the rail) inline.
+  .meterIndicator {
+    display: block;
+    border-radius: var(--corner-radius-circular);
+    background-color: var(--meter-indicator);
+  }
+
+  // Value block. Figma: gap/xxxs between value and helper text.
+  .meterText {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--gap-xxxs);
+    width: 100%;
+    padding: var(--padding-none);
+    word-break: break-word;
+  }
+
+  // Figma: type/body-md (14px / 22px), text/primary.
+  .meterValue {
+    width: 100%;
+    color: var(--meter-value-color);
+    font-size: var(--type-body-md-font-size);
+    font-weight: var(--type-body-md-font-weight);
+    line-height: var(--type-body-md-line-height);
+  }
+
+  // Figma: type/caption (12px / 16px).
+  .meterHelperText {
+    width: 100%;
+    margin: 0;
+    color: var(--meter-helper-color);
+    font-size: var(--type-caption-font-size);
+    font-weight: var(--type-caption-font-weight);
+    line-height: var(--type-caption-line-height);
+  }
+}
