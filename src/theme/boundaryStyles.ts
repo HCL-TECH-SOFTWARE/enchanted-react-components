@@ -13,25 +13,35 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-import dialogStyles from '../components/Dialog/Dialog.shadow.scss?inline';
+import alertDialogStyles from '../components/AlertDialog/AlertDialog.shadow.scss?inline';
 import avatarStyles from '../components/Avatar/Avatar.shadow.scss?inline';
+import dialogStyles from '../components/Dialog/Dialog.shadow.scss?inline';
 import buttonStyles from '../components/Button/Button.shadow.scss?inline';
 import checkboxStyles from '../components/Checkbox/Checkbox.shadow.scss?inline';
 import checkboxGroupStyles from '../components/CheckboxGroup/CheckboxGroup.shadow.scss?inline';
 import switchStyles from '../components/Switch/Switch.shadow.scss?inline';
 import tagStyles from '../components/Tag/Tag.shadow.scss?inline';
+import radioStyles from '../components/Radio/Radio.shadow.scss?inline';
+import radioGroupStyles from '../components/RadioGroup/RadioGroup.shadow.scss?inline';
 import badgeStyles from '../components/Badge/Badge.shadow.scss?inline';
 import listSubheaderStyles from '../components/ListSubheader/ListSubheader.shadow.scss?inline';
 
 // One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
 // that has styles, concatenated below.
+
+
+// One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
+// that has styles, concatenated below.
 const componentStyles: string[] = [
+  alertDialogStyles,
   avatarStyles,
   buttonStyles,
   checkboxStyles,
   dialogStyles,
   checkboxGroupStyles,
   switchStyles,
+  radioStyles,
+  radioGroupStyles,
   tagStyles,
   badgeStyles,
   listSubheaderStyles,

@@ -2336,6 +2336,20 @@
         "value": 12,
         "unit": "px"
       }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
     }
   },
   "cornerRadius": {
@@ -2634,30 +2648,6 @@
         }
       }
     },
-    "bodySm": {
-      "fontSize": {
-        "$type": "dimension",
-        "$value": {
-          "value": 12,
-          "unit": "px"
-        }
-      },
-      "fontWeight": {
-        "$type": "fontWeight",
-        "$value": 400
-      },
-      "fontWeightStrong": {
-        "$type": "fontWeight",
-        "$value": 600
-      },
-      "lineHeight": {
-        "$type": "dimension",
-        "$value": {
-          "value": 16,
-          "unit": "px"
-        }
-      }
-    },
     "caption": {
       "fontSize": {
         "$type": "dimension",
@@ -2710,6 +2700,26 @@
         "$type": "dimension",
         "$value": {
           "value": 16,
+          "unit": "px"
+        }
+      },
+      "fontWeight": {
+        "$type": "fontWeight",
+        "$value": 600
+      }
+    },
+    "headingMd": {
+      "fontSize": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "lineHeight": {
+        "$type": "dimension",
+        "$value": {
+          "value": 30,
           "unit": "px"
         }
       },
