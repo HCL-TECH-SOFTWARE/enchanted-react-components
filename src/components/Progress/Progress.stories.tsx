@@ -77,25 +77,6 @@ export const Indeterminate: Story = {
   ),
 };
 
-/** `inverse` uses light colors, for dark or colored surfaces. */
-export const Inverse: Story = {
-  args: { inverse: true },
-  decorators: [
-    (Story) => (
-      <div style={{ background: 'var(--color-background-primary-inverse)', padding: 'calc(var(--padding-sm) * 4)' }}>
-        <Story />
-      </div>
-    ),
-  ],
-  render: (args) => (
-    <div style={rowStyle}>
-      {getEnumValues(ProgressSize).map((size) => (
-        <Progress key={size} {...args} size={size} />
-      ))}
-    </div>
-  ),
-};
-
 const renderMatrix: NonNullable<Story['render']> = (args) => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: 'calc(var(--padding-sm) * 4)' }}>
     {[25, 75, null].map((value) => (
