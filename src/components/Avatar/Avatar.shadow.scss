@@ -178,18 +178,14 @@ $badge-sizes: ('24px': px24, '32px': px32, '40px': px40, '56px': px56, '72px': p
     overflow-wrap: break-word;
   }
 
-  // Presence badge: a dot at the bottom end, ringed with the canvas color. The ring is the Figma
-  // `stroke/strong` outline of the `.Badge (Status)` component on a `canvas` background. Only the
-  // `available` status is drawn.
+  // Presence badge: the `PresenceBadge` (`available`, ringed with the canvas color) at the bottom
+  // end. The avatar only positions it and sets its size from the badge geometry tokens.
   .avatarBadge {
+    --presence-badge-size: var(--avatar-badge-size);
+
     position: absolute;
     inset-block-end: var(--avatar-badge-offset);
     inset-inline-end: var(--avatar-badge-offset);
-    inline-size: var(--avatar-badge-size);
-    block-size: var(--avatar-badge-size);
-    border-radius: var(--corner-radius-circular);
-    background: var(--color-accent-green-bold-background-inverse);
-    box-shadow: 0 0 0 var(--stroke-strong) var(--color-background-canvas);
   }
 
   @each $value, $suffix in $badge-sizes {
