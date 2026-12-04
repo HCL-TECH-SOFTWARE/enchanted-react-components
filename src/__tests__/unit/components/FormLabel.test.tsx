@@ -97,6 +97,20 @@ describe('FormLabel', () => {
     expect(screen.queryByText('We never share it')).not.toBeInTheDocument();
   });
 
+  // jsdom has no layout, so the wrapping itself is checked by the `LongText` story in Chromatic.
+  it('keeps a long label and helper text whole, still naming and describing the control', () => {
+    const label = 'A label long enough that it has to wrap onto a second line';
+    const helperText = 'Helper text long enough that it has to wrap onto a second line';
+    render(
+      <Field.Root>
+        <FormLabel label={label} helperText={helperText} />
+        <Field.Control />
+      </Field.Root>,
+    );
+    const input = screen.getByRole('textbox', { name: label });
+    expect(input).toHaveAccessibleDescription(helperText);
+  });
+
   it('names and describes the control inside a Field, and takes the focus state', async () => {
     const user = userEvent.setup();
     render(
