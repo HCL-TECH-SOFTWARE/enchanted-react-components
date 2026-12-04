@@ -27,4 +27,7 @@ export * from './components/Avatar';
 export * from './components/Badge';
 export * from './components/Tag';
 export * from './components/FormLabel';
+export * from './components/ListItem';
+export * from './components/Menu';
+export * from './components/Select';
 export * from './components/TextField';

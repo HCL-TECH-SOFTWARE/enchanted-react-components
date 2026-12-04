@@ -18,6 +18,9 @@ import avatarStyles from '../components/Avatar/Avatar.shadow.scss?inline';
 import dialogStyles from '../components/Dialog/Dialog.shadow.scss?inline';
 import buttonStyles from '../components/Button/Button.shadow.scss?inline';
 import checkboxStyles from '../components/Checkbox/Checkbox.shadow.scss?inline';
+import listItemStyles from '../components/ListItem/ListItem.shadow.scss?inline';
+import menuStyles from '../components/Menu/Menu.shadow.scss?inline';
+import selectStyles from '../components/Select/Select.shadow.scss?inline';
 import formLabelStyles from '../components/FormLabel/FormLabel.shadow.scss?inline';
 import textFieldStyles from '../components/TextField/TextField.shadow.scss?inline';
 import checkboxGroupStyles from '../components/CheckboxGroup/CheckboxGroup.shadow.scss?inline';
@@ -42,6 +45,9 @@ const componentStyles: string[] = [
   tagStyles,
   badgeStyles,
   formLabelStyles,
+  listItemStyles,
+  menuStyles,
+  selectStyles,
   textFieldStyles,
 ];
 
