@@ -2327,6 +2327,20 @@
         "value": 36,
         "unit": "px"
       }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
     }
   },
   "cornerRadius": {
@@ -2646,24 +2660,9 @@
       }
     },
     "labelMd": {
-      "fontSize": {
-        "$type": "dimension",
-        "$value": {
-          "value": 14,
-          "unit": "px"
-        }
-      },
-      "lineHeight": {
-        "$type": "dimension",
-        "$value": {
-          "value": 20,
-          "unit": "px"
-        }
-      },
-      "fontWeight": {
-        "$type": "fontWeight",
-        "$value": 600
-      }
+      "fontSize": {"$type": "dimension", "$value": {"value": 14, "unit": "px"}},
+      "lineHeight": {"$type": "dimension", "$value": {"value": 20, "unit": "px"}},
+      "fontWeight": {"$type": "fontWeight", "$value": 600}
     },
     "labelSm": {
       "fontSize": {
@@ -2683,6 +2682,26 @@
           "value": 16,
           "unit": "px"
         }
+      }
+    },
+    "headingMd": {
+      "fontSize": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "lineHeight": {
+        "$type": "dimension",
+        "$value": {
+          "value": 30,
+          "unit": "px"
+        }
+      },
+      "fontWeight": {
+        "$type": "fontWeight",
+        "$value": 600
       }
     },
     "bodySm": {
