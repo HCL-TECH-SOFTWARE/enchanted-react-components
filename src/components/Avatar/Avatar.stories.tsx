@@ -17,6 +17,7 @@ import { Fragment } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import DocumentIcon from '@hcl-software/enchanted-icons-react/carbon/es/document';
 import { Avatar, AvatarColor, AvatarEmphasis, AvatarSize, AvatarVariant } from './Avatar';
+import { PresenceBadgeBackground, PresenceBadgeStatus } from '../PresenceBadge';
 import { ThemeMode } from '../../theme/ThemeProvider';
 
 /**
@@ -33,6 +34,8 @@ const meta = {
   component: Avatar,
   tags: ['autodocs'],
   argTypes: {
+    badgeStatus: { control: 'select', options: getEnumValues(PresenceBadgeStatus) },
+    badgeBackground: { control: 'select', options: getEnumValues(PresenceBadgeBackground) },
     variant: { control: 'select', options: getEnumValues(AvatarVariant) },
     size: { control: 'select', options: getEnumValues(AvatarSize) },
     color: { control: 'select', options: getEnumValues(AvatarColor) },
@@ -119,7 +122,7 @@ export const WithImage: Story = { args: { src: SAMPLE_IMAGE, alt: 'Sample', size
 /** Turn `border` off for an avatar on a surface that already separates it. A `bold` avatar has no border either way. */
 export const WithoutBorder: Story = { args: { border: false } };
 
-/** Use `showBadge` to add the presence status to a circular avatar from 24px to 72px. */
+/** Use `showBadge` to add a presence badge to a circular avatar from 24px to 72px, `badgeStatus` to pick its status and `badgeBackground` to match its ring to the surface. */
 export const WithBadge: Story = { args: { showBadge: true, children: 'AB' } };
 
 const matrix = (args: Story['args']) => {

@@ -1,0 +1,83 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+@use 'sass:list';
+
+// Values come from Figma node 1578:151205 (PresenceBadge), read per status and background.
+// The ring is the outside `stroke/strong` stroke, so it is a shadow, as in Badge and Avatar.
+// `inMeeting` has a fill and no symbol. The symbol is 8px of the 12px badge in Figma.
+
+// Figma `status` value -> (fill token, symbol color token).
+$statuses: (
+  'available': (--color-accent-green-bold-background-inverse, --color-accent-green-bold-foreground-inverse),
+  'inMeeting': (--color-accent-red-bold-background-inverse, --color-accent-red-bold-foreground-inverse),
+  'doNotDisturb': (--color-accent-red-bold-background-inverse, --color-accent-red-bold-foreground-inverse),
+  'appearOffline': (--color-accent-grey-subtle-background, --color-actions-disabled),
+  'away': (--color-accent-orange-bold-background-inverse, --color-accent-orange-bold-foreground-inverse),
+);
+
+// Figma `background` value -> ring color token. `none` draws no ring.
+$backgrounds: (
+  'primary': --color-background-primary,
+  'secondary': --color-background-secondary,
+  'tertiary': --color-background-tertiary,
+  'canvas': --color-background-canvas,
+  'primaryInverse': --color-background-primary-inverse,
+  'canvasInverse': --color-background-canvas-inverse,
+);
+
+@layer enchanted.components {
+  .presenceBadgeRoot {
+    --presence-badge-fill: var(--color-accent-green-bold-background-inverse);
+    --presence-badge-fg: var(--color-accent-green-bold-foreground-inverse);
+    --presence-badge-ring: var(--color-background-canvas);
+    --presence-badge-ring-width: var(--stroke-strong);
+
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--presence-badge-size, var(--avatar-badge-px32-size));
+    block-size: var(--presence-badge-size, var(--avatar-badge-px32-size));
+    border-radius: var(--corner-radius-circular);
+    box-shadow: 0 0 0 var(--presence-badge-ring-width) var(--presence-badge-ring);
+    background: var(--presence-badge-fill);
+    color: var(--presence-badge-fg);
+  }
+
+  .presenceBadgeIcon {
+    inline-size: 100%;
+    block-size: 100%;
+    fill: currentcolor;
+  }
+
+  @each $value, $tokens in $statuses {
+    .presenceBadgeRoot[data-status='#{$value}'] {
+      --presence-badge-fill: var(#{list.nth($tokens, 1)});
+      --presence-badge-fg: var(#{list.nth($tokens, 2)});
+    }
+  }
+
+  @each $value, $token in $backgrounds {
+    .presenceBadgeRoot[data-background='#{$value}'] {
+      --presence-badge-ring: var(#{$token});
+    }
+  }
+
+  .presenceBadgeRoot[data-background='none'] {
+    --presence-badge-ring-width: 0px;
+  }
+}
