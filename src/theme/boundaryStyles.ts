@@ -26,6 +26,10 @@ import tagStyles from '../components/Tag/Tag.shadow.scss?inline';
 import radioStyles from '../components/Radio/Radio.shadow.scss?inline';
 import radioGroupStyles from '../components/RadioGroup/RadioGroup.shadow.scss?inline';
 import badgeStyles from '../components/Badge/Badge.shadow.scss?inline';
+import fabStyles from '../components/Fab/Fab.shadow.scss?inline';
+
+// One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
+// that has styles, concatenated below.
 
 // One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
 // that has styles, concatenated below.
@@ -41,6 +45,7 @@ const componentStyles: string[] = [
   radioGroupStyles,
   tagStyles,
   badgeStyles,
+  fabStyles,
   formLabelStyles,
   textFieldStyles,
 ];
