@@ -30,7 +30,6 @@ import toastStyles from '../components/Toast/Toast.shadow.scss?inline';
 
 // One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
 // that has styles, concatenated below.
-const componentStyles: string[] = [alertDialogStyles, avatarStyles, buttonStyles, checkboxStyles, dialogStyles, checkboxGroupStyles, switchStyles, radioStyles, radioGroupStyles, tagStyles, badgeStyles, toastStyles];
 const componentStyles: string[] = [
   alertDialogStyles,
   avatarStyles,
@@ -45,6 +44,7 @@ const componentStyles: string[] = [
   badgeStyles,
   formLabelStyles,
   textFieldStyles,
+  toastStyles,
 ];
 
 /** The concatenated CSS of every component, injected by `ThemeProvider`. */
