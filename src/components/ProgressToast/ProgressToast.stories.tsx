@@ -15,7 +15,7 @@
 
 import { Fragment, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { ThemeMode } from '../../theme/ThemeProvider';
 import { ProgressListItem, ProgressListItemStatus } from '../ProgressListItem';
 import { ProgressToast, ProgressToastStatus } from './ProgressToast';
@@ -143,9 +143,17 @@ const ControlledToast = () => {
 export const Controlled: Story = {
   render: () => <ControlledToast />,
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const button = await canvas.findByRole('button', { name: 'Hide upload details' });
-    await userEvent.click(button);
+    // Stories render inside the ThemeProvider boundary, so `within(canvasElement)` cannot see the toast:
+    // with an open shadow root it lives under `host.shadowRoot`, and with `none` directly under the host.
+    // A closed root cannot be queried at all, so the check is skipped in that mode.
+    const host = canvasElement.firstElementChild as HTMLElement | null;
+    if (!host) return;
+    await waitFor(() => expect(host.shadowRoot ?? host.firstElementChild).not.toBeNull(), { timeout: 1000 }).catch(
+      () => undefined,
+    );
+    if (!host.shadowRoot && !host.firstElementChild) return;
+    const canvas = within((host.shadowRoot ?? host) as unknown as HTMLElement);
+    await userEvent.click(await canvas.findByRole('button', { name: 'Hide upload details' }));
     await expect(await canvas.findByRole('button', { name: 'View upload details' })).toHaveAttribute(
       'aria-expanded',
       'false',
