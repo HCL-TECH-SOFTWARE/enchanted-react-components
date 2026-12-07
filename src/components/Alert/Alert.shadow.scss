@@ -1,0 +1,124 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+@use 'sass:list';
+
+// Values come from Figma node 1326:452192 (Alert), read per type and variant, and resolve through
+// the tokens in tokens/. Not styled for lack of a Figma token: the semibold weight of the title is
+// `--type-body-md-font-weight-strong` in Figma, which has no token in tokens/ yet, so
+// `--type-label-md-font-weight` (also 600) is used until it exists. When both are shown, the title
+// sits above the message (confirmed design; the Figma variants hide the title).
+
+// Per `type`: the accent (border, icon, title) and, for `contained`, the fill. Neutral has no
+// status color in Figma: it uses the canvas fill, the secondary border and the actions color.
+$types: (
+  warning: (var(--color-warning-default), var(--color-background-warning), var(--color-warning-default)),
+  success: (var(--color-success-default), var(--color-background-success), var(--color-success-default)),
+  error: (var(--color-error-default), var(--color-background-error), var(--color-error-default)),
+  info: (var(--color-info-default), var(--color-background-info), var(--color-info-default)),
+  neutral: (var(--color-actions-default), var(--color-background-canvas), var(--color-border-secondary)),
+);
+
+@layer enchanted.components {
+  .alertRoot {
+    --alert-bg: transparent;
+    --alert-accent: currentcolor;
+    --alert-border: transparent;
+
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--gap-xxs);
+    margin: 0;
+    padding: var(--padding-xs);
+    border: var(--stroke-default) solid var(--alert-border);
+    border-radius: var(--corner-radius-lg);
+    background: var(--alert-bg);
+    color: var(--color-text-primary);
+    font-family: var(--type-font-family);
+    font-size: var(--type-body-md-font-size);
+    font-weight: var(--type-body-md-font-weight);
+    line-height: var(--type-body-md-line-height);
+    letter-spacing: var(--type-letter-spacing-default);
+  }
+
+  .alertIcon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: var(--size-control-sm);
+    block-size: var(--size-control-sm);
+    padding: var(--padding-xxs);
+    color: var(--alert-accent);
+
+    svg {
+      inline-size: var(--size-icon-sm);
+      block-size: var(--size-icon-sm);
+      fill: currentcolor;
+    }
+  }
+
+  .alertText {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--gap-none);
+    min-inline-size: 0;
+    padding-block: var(--padding-xxxxs);
+    overflow-wrap: anywhere;
+  }
+
+  .alertTitle {
+    color: var(--alert-accent);
+    font-weight: var(--type-label-md-font-weight);
+  }
+
+  .alertClose {
+    flex: none;
+  }
+
+  // The close button keeps the Figma `neutral` Button look on the neutral alert. On the status types its
+  // icon takes the accent color of the alert, with the matching hover and active token. Button has no
+  // prop for these colors, so the color is set on its icon, which inherits it through `currentcolor`.
+  @each $type in (warning, success, error, info) {
+    .alertRoot[data-type='#{$type}'] .alertClose .buttonIcon {
+      color: var(--color-#{$type}-default);
+    }
+
+    .alertRoot[data-type='#{$type}'] .alertClose:hover .buttonIcon {
+      color: var(--color-#{$type}-hover);
+    }
+
+    .alertRoot[data-type='#{$type}'] .alertClose:active .buttonIcon {
+      color: var(--color-#{$type}-active);
+    }
+  }
+
+  @each $type, $colors in $types {
+    $accent: list.nth($colors, 1);
+    $fill: list.nth($colors, 2);
+    $border: list.nth($colors, 3);
+
+    .alertRoot[data-type='#{$type}'] {
+      --alert-accent: #{$accent};
+      --alert-border: #{$border};
+    }
+
+    .alertRoot[data-type='#{$type}'][data-variant='contained'] {
+      --alert-bg: #{$fill};
+    }
+  }
+}

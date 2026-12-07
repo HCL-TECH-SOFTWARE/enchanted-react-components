@@ -1,0 +1,42 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from the Figma component set "ListSubheader" (HCLED Components V3, node 30159:160220).
+// Figma token names are in the comments. The Figma frame is a fixed 240px wide; the component
+// fills its container instead, so it fits any list or menu width.
+
+@layer enchanted.components {
+  // Medium. Figma: padding/md (12px) sides, padding/sm (8px) top and bottom, gap/xxs.
+  .listSubheaderRoot {
+    display: flex;
+    gap: var(--gap-xxs);
+    align-items: center;
+    box-sizing: border-box;
+    padding: var(--padding-sm) var(--padding-md);
+    // Figma: text/secondary, body/sm-strong (12px semibold, 16px line height).
+    color: var(--color-text-secondary);
+    font-family: var(--type-font-family);
+    font-size: var(--type-body-sm-font-size);
+    font-weight: var(--type-body-sm-font-weight-strong);
+    line-height: var(--type-body-sm-line-height);
+    letter-spacing: var(--type-letter-spacing-default);
+    word-break: break-word;
+
+    // Small. Figma: padding/sm (8px) sides, padding/xxs (4px) top and bottom.
+    &[data-size='small'] {
+      padding: var(--padding-xxs) var(--padding-sm);
+    }
+  }
+}
