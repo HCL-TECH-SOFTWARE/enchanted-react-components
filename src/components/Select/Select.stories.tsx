@@ -18,7 +18,6 @@ import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Select, SelectSize } from './Select';
 import type { SelectOption, SelectProps } from './Select';
-import { SelectItem } from './SelectItem';
 import { ThemeMode } from '../../theme/ThemeProvider';
 
 /**
@@ -99,21 +98,6 @@ export const Required: Story = { args: { required: true } };
 
 /** Supporting text under the field, for context the label alone cannot give. Figma `helperText`. */
 export const WithHelperText: Story = { args: { helperText: 'This is a helper text.' } };
-
-/** `menu` replaces the list built from `options` with your own `SelectItem`s, for example to disable one. Figma `menu`. */
-export const WithMenu: Story = {
-  args: {
-    menu: (
-      <>
-        <SelectItem value="item-1">Item 1</SelectItem>
-        <SelectItem value="item-2" disabled>
-          Item 2 (disabled)
-        </SelectItem>
-        <SelectItem value="item-3">Item 3</SelectItem>
-      </>
-    ),
-  },
-};
 
 /** Controlled use: the parent owns `value` and updates it from `onValueChange`. */
 export const Controlled: Story = {
