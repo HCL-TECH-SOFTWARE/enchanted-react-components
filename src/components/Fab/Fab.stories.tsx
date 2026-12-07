@@ -30,7 +30,8 @@ const meta = {
   title: 'Components/Inputs/Fab',
   component: Fab,
   tags: ['autodocs'],
-  args: { 'aria-label': 'Action' },
+  // `label` is set for every story so the `extended` control shows the label on any page; it only renders while `extended` is on.
+  args: { 'aria-label': 'Action', label: 'Label' },
   argTypes: {
     variant: { control: 'select', options: getEnumValues(FabVariant) },
     icon: { control: false },
