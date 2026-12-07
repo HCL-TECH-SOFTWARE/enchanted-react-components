@@ -159,6 +159,7 @@ The generated file is a starting point, not a finished mapping. **You MUST refin
 6. **Omit interaction states** (hover, focus, pressed) — these are CSS/runtime states, not component props.
 7. **Omit default props** when doing so improves readability and does not obscure a meaningful design choice.
 8. **Keep the `source` and `component` metadata comments accurate** — these make the code component and source location visible in Figma.
+9. **Put the `// url=`, `// source=` and `// component=` directive lines at the very top of the file, above the copyright header block.** The CLI (v2) recognizes a template only if one of these directives appears before any other non-blank, non-`//` line. A leading `/* ... */` copyright block counts as such a line, so a file with the directives below it is rejected with "Framework-specific parsers are no longer supported in Code Connect CLI v2" and `figma connect parse` fails for the whole project.
 
 ### Property Mapping Checklist (must verify against MCP response)
 
@@ -172,6 +173,8 @@ For each property returned by `get_context_for_code_connect`:
 - [ ] **FigmaOnly variants** (names ending in `_FigmaOnly`): intentionally omitted from template
 
 ### Template Example
+
+The directive comments come first, followed by the copyright header block that every source file in this repository carries (omitted here for brevity).
 
 ```ts
 // url=https://www.figma.com/design/<file-id>/Design-System?node-id=<node-id>

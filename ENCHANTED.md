@@ -17,6 +17,7 @@ Enchanted is a reusable React component library for HCL products, initially focu
 - **Supported browsers:** The latest stable version of each of Chrome, Edge, Firefox, and Safari. Browser compatibility is checked with Chromatic, as [WORKLOAD.md](WORKLOAD.md) states, and with manual testing on local machines for what snapshots cannot show. Screen reader checks use VoiceOver with Safari on macOS and NVDA with Chrome on Windows.
 - **Accessibility testing tools (current):** `vitest-axe` for unit-level axe checks, `@storybook/addon-a11y` for per-story checks, and manual keyboard and screen reader checks. The team knowingly accepts the maintenance risk of `vitest-axe` (latest release 0.1.0, last modified 2025-01-22; not confirmed against Vitest 5 by a recorded run). `@storybook/addon-vitest` with `a11y.test: 'error'` is the planned next step and is not approved or installed; it needs explicit approval and updates to the setup docs when adopted. If `vitest-axe` breaks first, the fallback is `axe-core` with a small custom matcher, which also needs approval.
 - **Minimum test coverage:** 80% per file for statements, branches, functions, and lines, not for the repository as a whole. `npm test` enforces it with `coverage.thresholds` (`perFile`), so a file below it fails CI; new components have to ship with tests that meet it. See [TESTING-GUIDE.md](docs/TESTING-GUIDE.md).
+- **FormLabel:** Approved for implementation as its own component, from [FormLabel Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=22891-21455&m=dev). It is built on the Base UI Field label and description, so it sits inside a `Field.Root`, and TextField renders it for its label.
 - **Module federation:** It's partially out of scope for this repository. See [MODULE-FEDERATION-GUIDE.md](docs/MODULE-FEDERATION-GUIDE.md).
 
 ## First-Release Scope
@@ -37,6 +38,12 @@ This table is the source of truth for the proposed first-release component set, 
 | Badge | NONE | [Badge Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=11517-142163&m=dev) |
 | Tag | NONE | [Tag Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=23760-19030&m=dev) |
 | Switch | [Base UI Switch](https://base-ui.com/react/components/switch) | [Switch Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1339-468095&m=dev) |
+| Popover | [Base UI Popover](https://base-ui.com/react/components/popover) | [Popover Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=8909-103485&m=dev) |
+| Alert | NONE | [Alert Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1326-452192&m=dev) |
+| Progress | [Base UI Progress](https://base-ui.com/react/components/progress) | [Progress Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=14455-162382&m=dev) |
+| Toast | [Base UI Toast](https://base-ui.com/react/components/toast) | [Toast Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1519-114494&m=dev) |
+| Meter | [Base UI Meter](https://base-ui.com/react/components/meter) | [Meter Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=22227-19577&m=dev) |
+| ListSubheader | [Base UI Menu](https://base-ui.com/react/components/menu) (`Menu.GroupLabel`) | [ListSubheader Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30159-160220&m=dev) |
 
 Component specifications and APIs are still deferred.
 

@@ -15,6 +15,7 @@
 
 // Public entry point.
 export * from './theme';
+export * from './components/Alert';
 export * from './components/AlertDialog';
 export * from './components/Button';
 export * from './components/Checkbox';
@@ -27,3 +28,10 @@ export * from './components/Switch';
 export * from './components/Avatar';
 export * from './components/Badge';
 export * from './components/Tag';
+export * from './components/Popover';
+export * from './components/Progress';
+export * from './components/Toast';
+export * from './components/Meter';
+export * from './components/ListSubheader';
+export * from './components/FormLabel';
+export * from './components/TextField';

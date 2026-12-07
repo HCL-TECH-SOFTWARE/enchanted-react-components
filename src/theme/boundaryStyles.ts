@@ -18,6 +18,8 @@ import avatarStyles from '../components/Avatar/Avatar.shadow.scss?inline';
 import dialogStyles from '../components/Dialog/Dialog.shadow.scss?inline';
 import buttonStyles from '../components/Button/Button.shadow.scss?inline';
 import checkboxStyles from '../components/Checkbox/Checkbox.shadow.scss?inline';
+import formLabelStyles from '../components/FormLabel/FormLabel.shadow.scss?inline';
+import textFieldStyles from '../components/TextField/TextField.shadow.scss?inline';
 import checkboxGroupStyles from '../components/CheckboxGroup/CheckboxGroup.shadow.scss?inline';
 import chipStyles from '../components/Chip/Chip.shadow.scss?inline';
 import switchStyles from '../components/Switch/Switch.shadow.scss?inline';
@@ -25,10 +27,37 @@ import tagStyles from '../components/Tag/Tag.shadow.scss?inline';
 import radioStyles from '../components/Radio/Radio.shadow.scss?inline';
 import radioGroupStyles from '../components/RadioGroup/RadioGroup.shadow.scss?inline';
 import badgeStyles from '../components/Badge/Badge.shadow.scss?inline';
+import popoverStyles from '../components/Popover/Popover.shadow.scss?inline';
+import alertStyles from '../components/Alert/Alert.shadow.scss?inline';
+import progressStyles from '../components/Progress/Progress.shadow.scss?inline';
+import toastStyles from '../components/Toast/Toast.shadow.scss?inline';
+import meterStyles from '../components/Meter/Meter.shadow.scss?inline';
+import listSubheaderStyles from '../components/ListSubheader/ListSubheader.shadow.scss?inline';
 
 // One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
 // that has styles, concatenated below.
-const componentStyles: string[] = [alertDialogStyles, avatarStyles, buttonStyles, checkboxStyles, chipStyles, dialogStyles, checkboxGroupStyles, switchStyles, radioStyles, radioGroupStyles, tagStyles, badgeStyles];
+const componentStyles: string[] = [
+  alertStyles,
+  alertDialogStyles,
+  avatarStyles,
+  buttonStyles,
+  checkboxStyles,
+  chipStyles,
+  dialogStyles,
+  checkboxGroupStyles,
+  switchStyles,
+  radioStyles,
+  radioGroupStyles,
+  tagStyles,
+  badgeStyles,
+  progressStyles,
+  listSubheaderStyles,
+  formLabelStyles,
+  textFieldStyles,
+  popoverStyles,
+  toastStyles,
+  meterStyles,
+];
 
 /** The concatenated CSS of every component, injected by `ThemeProvider`. */
 export const boundaryStyles = componentStyles.join('\n');

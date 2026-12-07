@@ -1,0 +1,127 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from Figma node 8909:103485 (Popover) and resolve through the tokens in tokens/.
+// Component-specific values with no design token: the 16×8px arrow, from the Figma arrow layers.
+
+@layer enchanted.components {
+  // Base UI places the positioner with floating-ui; it only needs to stay inside the viewport.
+  .popoverPositioner {
+    max-inline-size: var(--available-width);
+  }
+
+  .popoverRoot {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-none);
+    padding: var(--padding-none);
+    background: var(--color-background-primary);
+    color: var(--color-text-primary);
+    border-radius: var(--corner-radius-lg);
+    box-shadow: var(--shadow-4); // Figma Shadows/shadows.4
+    font-family: var(--font-family);
+    letter-spacing: var(--letter-spacing-default);
+
+    &[data-inverse] {
+      background: var(--color-background-primary-inverse);
+      color: var(--color-text-primary-inverse-persist);
+    }
+  }
+
+  .popoverContent {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-sm);
+    padding: var(--padding-md);
+  }
+
+  .popoverText {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-sm);
+  }
+
+  // Leaves room for the close button beside the first line (Figma title, padding/xl at the end).
+  .popoverTitle {
+    margin: 0;
+    padding: var(--padding-xxxxs) var(--padding-xl) var(--padding-xxxxs) var(--padding-none);
+    font-family: var(--font-family);
+    font-size: var(--body-md-font-size); // Figma body/md-strong
+    font-weight: var(--body-md-font-weight-strong);
+    line-height: var(--body-md-line-height);
+    letter-spacing: var(--letter-spacing-default);
+    overflow-wrap: anywhere;
+  }
+
+  .popoverDescription {
+    margin: 0;
+    font-family: var(--font-family);
+    font-size: var(--body-sm-font-size); // Figma body/sm
+    font-weight: var(--body-sm-font-weight);
+    line-height: var(--body-sm-line-height);
+    letter-spacing: var(--letter-spacing-default);
+    overflow-wrap: anywhere;
+  }
+
+  .popoverClose {
+    position: absolute;
+    inset-block-start: var(--padding-md);
+    inset-inline-end: var(--padding-md);
+  }
+
+  // The arrow is a triangle in the popup color, 8px high, pointing at the trigger. Base UI sets
+  // its position along the edge; the offset below puts it outside the popup edge.
+  .popoverArrow {
+    background: var(--color-background-primary);
+
+    .popoverRoot[data-inverse] > & {
+      background: var(--color-background-primary-inverse);
+    }
+
+    &[data-side='bottom'],
+    &[data-side='top'] {
+      inline-size: 16px;
+      block-size: 8px;
+    }
+
+    &[data-side='left'],
+    &[data-side='right'] {
+      inline-size: 8px;
+      block-size: 16px;
+    }
+
+    &[data-side='bottom'] {
+      inset-block-start: -8px;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
+
+    &[data-side='top'] {
+      inset-block-end: -8px;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+
+    &[data-side='left'] {
+      inset-inline-end: -8px;
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+    }
+
+    &[data-side='right'] {
+      inset-inline-start: -8px;
+      clip-path: polygon(100% 0, 100% 100%, 0 50%);
+    }
+  }
+}
