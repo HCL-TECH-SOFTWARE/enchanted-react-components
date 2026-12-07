@@ -19,13 +19,21 @@
 // The ring is the outside `stroke/strong` stroke, so it is a shadow, as in Badge and Avatar.
 // `inMeeting` has a fill and no symbol. The symbol is 8px of the 12px badge in Figma.
 
-// Figma `status` value -> (fill token, symbol color token).
+// Figma `status` value -> (fill token, symbol color token, symbol size as a share of the badge,
+// extra stroke width in icon units).
+// The icons are drawn on a 32px grid with padding, so the share sets how much of the badge the
+// glyph covers. It matches the Figma glyphs (7px to 8px of a 12px badge). `away` uses the clock
+// icon at 16/12 of the badge: its ring then lies outside the round badge and is clipped, so only
+// the hand shows, as in Figma. `inMeeting` has no symbol.
+// The icons have a 2 unit stroke of a 32 unit grid, which is about 0.6px at these sizes. Figma draws
+// the symbols with about 1.5px strokes, so a stroke of the same color adds the missing weight (the
+// share of the badge times the units gives the pixels).
 $statuses: (
-  'available': (--color-accent-green-bold-background-inverse, --color-accent-green-bold-foreground-inverse),
-  'inMeeting': (--color-accent-red-bold-background-inverse, --color-accent-red-bold-foreground-inverse),
-  'doNotDisturb': (--color-accent-red-bold-background-inverse, --color-accent-red-bold-foreground-inverse),
-  'appearOffline': (--color-accent-grey-subtle-background, --color-actions-disabled),
-  'away': (--color-accent-orange-bold-background-inverse, --color-accent-orange-bold-foreground-inverse),
+  'available': (--color-accent-green-bold-background-inverse, --color-accent-green-bold-foreground-inverse, 0.8333, 2.8),
+  'inMeeting': (--color-accent-red-bold-background-inverse, --color-accent-red-bold-foreground-inverse, 1, 0),
+  'doNotDisturb': (--color-accent-red-bold-background-inverse, --color-accent-red-bold-foreground-inverse, 1.3333, 1),
+  'appearOffline': (--color-accent-grey-subtle-background, --color-actions-disabled, 1, 2.1),
+  'away': (--color-accent-orange-bold-background-inverse, --color-accent-orange-bold-foreground-inverse, 1.3333, 1),
 );
 
 // Figma `background` value -> ring color token. `none` draws no ring.
@@ -44,14 +52,19 @@ $backgrounds: (
     --presence-badge-fg: var(--color-accent-green-bold-foreground-inverse);
     --presence-badge-ring: var(--color-background-canvas);
     --presence-badge-ring-width: var(--stroke-strong);
+    --presence-badge-diameter: var(--presence-badge-size, var(--avatar-badge-px32-size));
+    --presence-badge-icon-ratio: 0.8333;
+    --presence-badge-icon-stroke: 0;
 
     box-sizing: border-box;
     display: inline-flex;
     flex: none;
     align-items: center;
     justify-content: center;
-    inline-size: var(--presence-badge-size, var(--avatar-badge-px32-size));
-    block-size: var(--presence-badge-size, var(--avatar-badge-px32-size));
+    inline-size: var(--presence-badge-diameter);
+    block-size: var(--presence-badge-diameter);
+    // Clips the clock ring of `away`. The ring shadow is outside the box, so it is not clipped.
+    overflow: hidden;
     border-radius: var(--corner-radius-circular);
     box-shadow: 0 0 0 var(--presence-badge-ring-width) var(--presence-badge-ring);
     background: var(--presence-badge-fill);
@@ -59,15 +72,31 @@ $backgrounds: (
   }
 
   .presenceBadgeIcon {
-    inline-size: 100%;
-    block-size: 100%;
+    flex: none;
+    inline-size: calc(var(--presence-badge-diameter) * var(--presence-badge-icon-ratio));
+    block-size: calc(var(--presence-badge-diameter) * var(--presence-badge-icon-ratio));
     fill: currentcolor;
+  }
+
+  // Only the last path is thickened, so the clock ring of `away` (the first path) stays clipped.
+  .presenceBadgeIcon path:last-of-type {
+    stroke: currentcolor;
+    stroke-width: var(--presence-badge-icon-stroke);
+  }
+
+  // The cross symbol color is translucent (the disabled color), so a fill under a stroke would
+  // show as a darker core where they overlap. A stroke of at least the 2 unit glyph width covers
+  // the whole arm on its own, so the fill is dropped.
+  .presenceBadgeRoot[data-status='appearOffline'] .presenceBadgeIcon path:last-of-type {
+    fill: none;
   }
 
   @each $value, $tokens in $statuses {
     .presenceBadgeRoot[data-status='#{$value}'] {
       --presence-badge-fill: var(#{list.nth($tokens, 1)});
       --presence-badge-fg: var(#{list.nth($tokens, 2)});
+      --presence-badge-icon-ratio: #{list.nth($tokens, 3)};
+      --presence-badge-icon-stroke: #{list.nth($tokens, 4)};
     }
   }
 
