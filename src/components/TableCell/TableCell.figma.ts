@@ -36,18 +36,48 @@ const type = instance.getEnum('type', {
   actions: 'actions',
 });
 const size = instance.getEnum('size', { medium: 'medium', small: 'small' });
+const showAvatar = instance.getBoolean('showAvatar');
+const showAction1 = instance.getBoolean('showAction1');
+const showAction2 = instance.getBoolean('showAction2');
+const showOverflowMenu = instance.getBoolean('showOverflowMenu');
 
-// Not mapped: showAvatar, showAction1, showAction2, showOverflowMenu and the nested
-// tag/switch/textField/select/combobox/button instances (type-specific content). Map them
-// via findInstance(...).executeTemplate() once the cell's content API is defined.
-
-// NOTE: The Table components are not implemented yet. Prop names mirror the Figma properties (as in
-// Badge.figma.ts) and must be verified against the real props interface once the component exists.
+// Avatar, actions and overflow menu are nested instances shown by a boolean, so each becomes
+// the matching slot prop. The type-specific nested instances (tag, switch, textField, select,
+// combobox) are not mapped yet: they have no Code Connect template to render.
+const avatarHandle = showAvatar ? instance.findInstance('avatar') : null;
+let avatar;
+if (avatarHandle && avatarHandle.type === 'INSTANCE') {
+  avatar = avatarHandle.executeTemplate().example;
+}
+const action1Handle = showAction1 ? instance.findInstance('action1') : null;
+let action1;
+if (action1Handle && action1Handle.type === 'INSTANCE') {
+  action1 = action1Handle.executeTemplate().example;
+}
+const action2Handle = showAction2 ? instance.findInstance('action2') : null;
+let action2;
+if (action2Handle && action2Handle.type === 'INSTANCE') {
+  action2 = action2Handle.executeTemplate().example;
+}
+const overflowMenuHandle = showOverflowMenu
+  ? instance.findInstance('overflowMenu')
+  : null;
+let overflowMenu;
+if (overflowMenuHandle && overflowMenuHandle.type === 'INSTANCE') {
+  overflowMenu = overflowMenuHandle.executeTemplate().example;
+}
 
 export default {
-  example: figma.code`<TableCell type="${type}" size="${size}">
+  example: figma.code`<TableCell
+  type="${type}"
+  size="${size}"
+  ${showCaption ? figma.code`caption="${caption}"` : ''}
+  ${avatar ? figma.code`avatar={${avatar}}` : ''}
+  ${action1 ? figma.code`action1={${action1}}` : ''}
+  ${action2 ? figma.code`action2={${action2}}` : ''}
+  ${overflowMenu ? figma.code`overflowMenu={${overflowMenu}}` : ''}
+>
   ${text}
-  ${showCaption ? caption : undefined}
 </TableCell>`,
   imports: [
     'import { TableCell } from "@hcl-software/enchanted-react-components"',

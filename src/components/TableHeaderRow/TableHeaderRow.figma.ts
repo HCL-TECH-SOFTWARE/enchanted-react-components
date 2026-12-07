@@ -28,13 +28,18 @@ const size = instance.getEnum('size', {
   large: 'large',
 });
 
-// NOTE: The Table components are not implemented yet. Prop names mirror the Figma properties (as in
-// Badge.figma.ts) and must be verified against the real props interface once the component exists.
+// `showCheckbox` is the presence of the `checkbox` slot prop.
+const checkboxHandle = showCheckbox ? instance.findInstance('checkbox') : null;
+let checkbox;
+if (checkboxHandle && checkboxHandle.type === 'INSTANCE') {
+  checkbox = checkboxHandle.executeTemplate().example;
+}
 
 export default {
-  example: figma.code`<TableHeaderRow size="${size}" ${
-    showCheckbox ? 'showCheckbox' : ''
-  }>
+  example: figma.code`<TableHeaderRow
+  size="${size}"
+  ${checkbox ? figma.code`checkbox={${checkbox}}` : ''}
+>
   ${content}
 </TableHeaderRow>`,
   imports: [

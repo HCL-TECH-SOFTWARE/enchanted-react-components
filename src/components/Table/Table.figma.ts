@@ -48,10 +48,13 @@ if (pagination && pagination.type === 'INSTANCE') {
 // Badge.figma.ts) and must be verified against the real props interface once the component exists.
 
 export default {
-  example: figma.code`<Table size="${size}">
-  ${headerRowCode}
+  example: figma.code`<Table
+  aria-label="Table"
+  size="${size}"
+  header={${headerRowCode}}
+  ${paginationCode ? figma.code`pagination={${paginationCode}}` : ''}
+>
   ${rows}
-  ${paginationCode}
 </Table>`,
   imports: ['import { Table } from "@hcl-software/enchanted-react-components"'],
   id: 'table',

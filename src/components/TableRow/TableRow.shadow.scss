@@ -1,0 +1,132 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from Figma node 30477:24621 (Table/Row), read per size, state and selected. Figma
+// token names are in the comments. Row heights have no token yet, so the Figma values are
+// component variables (36px, 48px, 56px). Table rows cannot round their own corners, so the
+// fill and the radius sit on the first and last cell of the row.
+
+@layer enchanted.components {
+  .tableRowRoot {
+    --table-row-height: 48px;
+    --table-row-fill: transparent;
+
+    height: var(--table-row-height);
+    // Figma: corner-radius/lg for the hover, selected and focus fill; focus is a 2px actions/focus border.
+    border-radius: var(--corner-radius-lg);
+  }
+
+  .tableRowRoot[data-size='small'] {
+    --table-row-height: 36px;
+  }
+
+  .tableRowRoot[data-size='large'] {
+    --table-row-height: 56px;
+  }
+
+  .tableRowRoot > td {
+    position: relative;
+    background: var(--table-row-fill);
+  }
+
+  .tableRowRoot > td:first-child {
+    border-start-start-radius: var(--corner-radius-lg);
+    border-end-start-radius: var(--corner-radius-lg);
+  }
+
+  .tableRowRoot > td:last-child {
+    border-start-end-radius: var(--corner-radius-lg);
+    border-end-end-radius: var(--corner-radius-lg);
+  }
+
+  // Figma: the 8px side padding of the row (padding/sm).
+  .tableRowRoot > td:first-child:not(.tableRowCheckboxCell) {
+    padding-inline-start: calc(var(--padding-md) + var(--padding-sm));
+  }
+
+  .tableRowRoot > td:last-child {
+    padding-inline-end: calc(var(--padding-md) + var(--padding-sm));
+  }
+
+  // Figma: border/tertiary divider under the content slot. It is inset by the checkbox column and
+  // by 8px on the right, so it never cuts through the rounded corners.
+  .tableRowRoot > td:not(.tableRowCheckboxCell)::after {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: 0;
+    height: var(--stroke-default);
+    background: var(--color-border-tertiary);
+    content: '';
+  }
+
+  .tableRowRoot > td:last-child:not(.tableRowCheckboxCell)::after {
+    inset-inline-end: var(--padding-sm);
+  }
+
+  // Selection column: 40px (checkbox 24px centered), starting after the 8px row padding.
+  .tableRowRoot > .tableRowCheckboxCell {
+    box-sizing: border-box;
+    width: 48px;
+    padding-block: var(--padding-none);
+    padding-inline: var(--padding-sm) var(--padding-none);
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .tableRowRoot > .tableRowCheckboxCell > * {
+    display: flex;
+    justify-content: center;
+    width: 40px;
+  }
+
+  // Figma: hover fill actions/hover-opacity; selected fill actions/selected-opacity; both together
+  // actions/selected-opacity-hover.
+  .tableRowRoot:hover {
+    --table-row-fill: var(--color-actions-hover-opacity);
+  }
+
+  .tableRowRoot[data-selected] {
+    --table-row-fill: var(--color-actions-selected-opacity);
+  }
+
+  .tableRowRoot[data-selected]:hover {
+    --table-row-fill: var(--color-actions-selected-opacity-hover);
+  }
+
+  // Figma: focus is a 2px actions/focus border. Not verified across browsers: an outline on a table
+  // row follows the border radius only in recent engines.
+  .tableRowRoot:focus-within {
+    outline: var(--stroke-focus) solid var(--color-actions-focus);
+    outline-offset: calc(-1 * var(--stroke-focus));
+  }
+
+  // Figma: the row checkbox is hidden at rest. It keeps its space and stays in the tab order, so
+  // it is made transparent, not removed. It shows on hover and focus, when the row is selected,
+  // with `showCheckboxAtRest`, and on touch devices.
+  .tableRowRoot:not([data-selected], [data-checkbox-at-rest]) > .tableRowCheckboxCell > * {
+    opacity: 0;
+  }
+
+  .tableRowRoot:hover > .tableRowCheckboxCell > *,
+  .tableRowRoot:focus-within > .tableRowCheckboxCell > * {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    .tableRowRoot > .tableRowCheckboxCell > * {
+      opacity: 1;
+    }
+  }
+}

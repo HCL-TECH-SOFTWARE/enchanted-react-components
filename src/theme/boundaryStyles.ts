@@ -33,6 +33,13 @@ import progressStyles from '../components/Progress/Progress.shadow.scss?inline';
 import toastStyles from '../components/Toast/Toast.shadow.scss?inline';
 import meterStyles from '../components/Meter/Meter.shadow.scss?inline';
 import listSubheaderStyles from '../components/ListSubheader/ListSubheader.shadow.scss?inline';
+import tableStyles from '../components/Table/Table.shadow.scss?inline';
+import tableCellStyles from '../components/TableCell/TableCell.shadow.scss?inline';
+import tableHeaderCellStyles from '../components/TableHeaderCell/TableHeaderCell.shadow.scss?inline';
+import tableRowStyles from '../components/TableRow/TableRow.shadow.scss?inline';
+import tableHeaderRowStyles from '../components/TableHeaderRow/TableHeaderRow.shadow.scss?inline';
+import tableToolbarStyles from '../components/TableToolbar/TableToolbar.shadow.scss?inline';
+import tablePaginationStyles from '../components/TablePagination/TablePagination.shadow.scss?inline';
 
 // One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
 // that has styles, concatenated below.
@@ -57,6 +64,13 @@ const componentStyles: string[] = [
   popoverStyles,
   toastStyles,
   meterStyles,
+  tableStyles,
+  tableCellStyles,
+  tableHeaderCellStyles,
+  tableRowStyles,
+  tableHeaderRowStyles,
+  tableToolbarStyles,
+  tablePaginationStyles,
 ];
 
 /** The concatenated CSS of every component, injected by `ThemeProvider`. */

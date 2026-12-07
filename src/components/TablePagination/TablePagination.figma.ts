@@ -28,20 +28,59 @@ const showRowsPerPage = instance.getBoolean('showRowsPerPage');
 const showPageInput = instance.getBoolean('showPageInput');
 const showFirstLastButtons = instance.getBoolean('showFirstLastButtons');
 
-// selectionCount, rangeLabel and pageCount are display strings in Figma; the real component
-// will most likely derive them from numeric props (count, page, rowsPerPage). Revisit then.
-
-// NOTE: The Table components are not implemented yet. Prop names mirror the Figma properties (as in
-// Badge.figma.ts) and must be verified against the real props interface once the component exists.
+// The show* booleans are the presence of the slot props. The nested Select, TextField and
+// Buttons are rendered by their own templates.
+const rowsPerPageHandle = showRowsPerPage
+  ? instance.findInstance('rowsPerPageSelect')
+  : null;
+let rowsPerPage;
+if (rowsPerPageHandle && rowsPerPageHandle.type === 'INSTANCE') {
+  rowsPerPage = rowsPerPageHandle.executeTemplate().example;
+}
+const pageInputHandle = showPageInput
+  ? instance.findInstance('pageField')
+  : null;
+let pageInput;
+if (pageInputHandle && pageInputHandle.type === 'INSTANCE') {
+  pageInput = pageInputHandle.executeTemplate().example;
+}
+const firstPageButtonHandle = showFirstLastButtons
+  ? instance.findInstance('firstPage')
+  : null;
+let firstPageButton;
+if (firstPageButtonHandle && firstPageButtonHandle.type === 'INSTANCE') {
+  firstPageButton = firstPageButtonHandle.executeTemplate().example;
+}
+const lastPageButtonHandle = showFirstLastButtons
+  ? instance.findInstance('lastPage')
+  : null;
+let lastPageButton;
+if (lastPageButtonHandle && lastPageButtonHandle.type === 'INSTANCE') {
+  lastPageButton = lastPageButtonHandle.executeTemplate().example;
+}
+const previousPageButtonHandle = instance.findInstance('previousPage');
+let previousPageButton;
+if (previousPageButtonHandle && previousPageButtonHandle.type === 'INSTANCE') {
+  previousPageButton = previousPageButtonHandle.executeTemplate().example;
+}
+const nextPageButtonHandle = instance.findInstance('nextPage');
+let nextPageButton;
+if (nextPageButtonHandle && nextPageButtonHandle.type === 'INSTANCE') {
+  nextPageButton = nextPageButtonHandle.executeTemplate().example;
+}
 
 export default {
   example: figma.code`<TablePagination
-  selectionCount="${showSelectionCount ? selectionCount : ''}"
+  aria-label="Table pagination"
+  ${showSelectionCount ? figma.code`selectionCount="${selectionCount}"` : ''}
   rangeLabel="${rangeLabel}"
   pageCount="${pageCount}"
-  ${showRowsPerPage ? 'showRowsPerPage' : ''}
-  ${showPageInput ? 'showPageInput' : ''}
-  ${showFirstLastButtons ? 'showFirstLastButtons' : ''}
+  ${rowsPerPage ? figma.code`rowsPerPage={${rowsPerPage}}` : ''}
+  ${firstPageButton ? figma.code`firstPageButton={${firstPageButton}}` : ''}
+  previousPageButton={${previousPageButton}}
+  ${pageInput ? figma.code`pageInput={${pageInput}}` : ''}
+  nextPageButton={${nextPageButton}}
+  ${lastPageButton ? figma.code`lastPageButton={${lastPageButton}}` : ''}
 />`,
   imports: [
     'import { TablePagination } from "@hcl-software/enchanted-react-components"',

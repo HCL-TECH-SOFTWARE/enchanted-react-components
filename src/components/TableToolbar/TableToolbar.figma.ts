@@ -20,19 +20,16 @@ import figma from 'figma';
 
 const instance = figma.selectedInstance;
 
-// Table/Toolbar exposes no component properties. Its content is a nested Toolbar instance
-// (SLOT `items`, size=medium) holding ToggleButtonGroup, Divider and Button children.
+// Table/Toolbar has no component properties. Its content is a nested Toolbar instance
+// (SLOT `items`) holding ToggleButtonGroup, Divider and Button children.
 const toolbar = instance.findInstance('toolbar');
 let toolbarCode;
 if (toolbar && toolbar.type === 'INSTANCE') {
   toolbarCode = toolbar.executeTemplate().example;
 }
 
-// NOTE: The Table components are not implemented yet. Prop names mirror the Figma properties (as in
-// Badge.figma.ts) and must be verified against the real props interface once the component exists.
-
 export default {
-  example: figma.code`<TableToolbar>
+  example: figma.code`<TableToolbar aria-label="Table actions">
   ${toolbarCode}
 </TableToolbar>`,
   imports: [

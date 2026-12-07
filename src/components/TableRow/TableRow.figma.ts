@@ -30,17 +30,20 @@ const size = instance.getEnum('size', {
 });
 const selected = instance.getEnum('selected', { False: false, True: true });
 
-// The Figma `state` variant (default, hover, focus) is interaction state, not a prop.
-
-// NOTE: The Table components are not implemented yet. Prop names mirror the Figma properties (as in
-// Badge.figma.ts) and must be verified against the real props interface once the component exists.
+// `showCheckbox` is the presence of the `checkbox` slot prop. The nested Checkbox is rendered
+// by its own template. The Figma `state` variant (default, hover, focus) is CSS, not a prop.
+const checkboxHandle = showCheckbox ? instance.findInstance('checkbox') : null;
+let checkbox;
+if (checkboxHandle && checkboxHandle.type === 'INSTANCE') {
+  checkbox = checkboxHandle.executeTemplate().example;
+}
 
 export default {
   example: figma.code`<TableRow
   size="${size}"
   ${selected ? 'selected' : ''}
-  ${showCheckbox ? 'showCheckbox' : ''}
   ${showCheckboxAtRest ? 'showCheckboxAtRest' : ''}
+  ${checkbox ? figma.code`checkbox={${checkbox}}` : ''}
 >
   ${content}
 </TableRow>`,

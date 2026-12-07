@@ -1,0 +1,98 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { TableHeaderCell, TableHeaderCellAlign, TableHeaderCellSort } from './TableHeaderCell';
+
+const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>
+  Object.entries(options)
+    .filter(([key]) => key !== 'displayName' && key !== '__docgenInfo')
+    .map(([, value]) => value as T[keyof T]);
+
+const meta = {
+  title: 'Components/Data display/TableHeaderCell',
+  component: TableHeaderCell,
+  tags: ['autodocs'],
+  args: { children: 'Name', showSortIcon: true },
+  argTypes: {
+    align: { control: 'select', options: getEnumValues(TableHeaderCellAlign) },
+    sort: { control: 'select', options: getEnumValues(TableHeaderCellSort) },
+  },
+  // A header cell only makes sense inside a header row.
+  decorators: [
+    (Story) => (
+      <table style={{ tableLayout: 'fixed', width: 240 }}>
+        <thead>
+          <tr>
+            <Story />
+          </tr>
+        </thead>
+      </table>
+    ),
+  ],
+} satisfies Meta<typeof TableHeaderCell>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+const tableStyle = { tableLayout: 'fixed', width: 240 } as const;
+
+/** The default TableHeaderCell: an unsorted column. The sort icon shows on hover and focus. Start here. */
+export const Default: Story = {};
+
+/** Left for text and identifiers, right for numbers. With `right` the sort icon sits before the label. */
+export const Alignments: Story = {
+  decorators: [],
+  render: (args) => (
+    <table style={tableStyle}>
+      <thead>
+        {getEnumValues(TableHeaderCellAlign).map((align) => (
+          <tr key={align}>
+            <TableHeaderCell {...args} align={align} sort={TableHeaderCellSort.Ascending}>
+              {align}
+            </TableHeaderCell>
+          </tr>
+        ))}
+      </thead>
+    </table>
+  ),
+};
+
+/** The sort direction. A sorted column sets `aria-sort` and shows its arrow at all times. */
+export const Sorts: Story = {
+  decorators: [],
+  render: (args) => (
+    <table style={tableStyle}>
+      <thead>
+        {getEnumValues(TableHeaderCellSort).map((sort) => (
+          <tr key={sort}>
+            <TableHeaderCell {...args} sort={sort}>
+              {sort}
+            </TableHeaderCell>
+          </tr>
+        ))}
+      </thead>
+    </table>
+  ),
+};
+
+/** A column that cannot be sorted has no sort icon. */
+export const WithoutSortIcon: Story = { args: { showSortIcon: false } };
+
+/** A right-aligned column sorted from high to low, for example a numeric column. */
+export const SortedNumeric: Story = {
+  args: { align: TableHeaderCellAlign.Right, sort: TableHeaderCellSort.Descending, children: 'Orders' },
+};

@@ -1,0 +1,123 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Checkbox } from '../Checkbox';
+import { TableCell, TableCellSize, TableCellType } from '../TableCell';
+import { TableHeaderCell, TableHeaderCellAlign, TableHeaderCellSort } from '../TableHeaderCell';
+import { TableHeaderRow } from '../TableHeaderRow';
+import { TablePagination } from '../TablePagination';
+import { TableRow } from '../TableRow';
+import { Table, TableSize } from './Table';
+import type { TableSizeType } from './Table';
+
+const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>
+  Object.entries(options)
+    .filter(([key]) => key !== 'displayName' && key !== '__docgenInfo')
+    .map(([, value]) => value as T[keyof T]);
+
+const people = [
+  { name: 'Dave Jones', role: 'Administrator', orders: '1,250' },
+  { name: 'Ana Lima', role: 'Editor', orders: '982' },
+  { name: 'Kenji Sato', role: 'Viewer', orders: '74' },
+];
+
+const cellSize = (size: TableSizeType) => (size === TableSize.Small ? TableCellSize.Small : TableCellSize.Medium);
+
+const header = (size: TableSizeType) => (
+  <TableHeaderRow size={size}>
+    <TableHeaderCell sort={TableHeaderCellSort.Ascending} showSortIcon>
+      Name
+    </TableHeaderCell>
+    <TableHeaderCell>Role</TableHeaderCell>
+    <TableHeaderCell align={TableHeaderCellAlign.Right}>Orders</TableHeaderCell>
+  </TableHeaderRow>
+);
+
+const rows = (size: TableSizeType) =>
+  people.map((person) => (
+    <TableRow key={person.name} size={size}>
+      <TableCell size={cellSize(size)}>{person.name}</TableCell>
+      <TableCell size={cellSize(size)}>{person.role}</TableCell>
+      <TableCell size={cellSize(size)} type={TableCellType.Number}>
+        {person.orders}
+      </TableCell>
+    </TableRow>
+  ));
+
+const meta = {
+  title: 'Components/Data display/Table',
+  component: Table,
+  tags: ['autodocs'],
+  args: { 'aria-label': 'People', header: header(TableSize.Medium), children: rows(TableSize.Medium) },
+  argTypes: {
+    size: { control: 'select', options: getEnumValues(TableSize) },
+  },
+} satisfies Meta<typeof Table>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+/** The default Table: a header row and three rows. Start here. */
+export const Default: Story = {};
+
+/** The table sizes: small is 36px rows for dense views, medium 48px and large 56px. Set the same size on every part. */
+export const Sizes: Story = {
+  render: (args) => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+      {getEnumValues(TableSize).map((size) => (
+        <Table key={size} {...args} aria-label={`People, ${size}`} size={size} header={header(size)}>
+          {rows(size)}
+        </Table>
+      ))}
+    </div>
+  ),
+};
+
+/** A table with pagination below the rows. Turn it off when all rows fit on one page. */
+export const WithPagination: Story = {
+  args: {
+    pagination: <TablePagination aria-label="Table pagination" rangeLabel="1\u20133 of 3" pageCount="of 1" />,
+  },
+};
+
+/** Rows with checkboxes and a select-all checkbox. Two rows are selected, so every checkbox shows. */
+export const WithSelection: Story = {
+  args: {
+    header: (
+      <TableHeaderRow checkbox={<Checkbox aria-label="Select all rows" disablePadding indeterminate />}>
+        <TableHeaderCell>Name</TableHeaderCell>
+        <TableHeaderCell>Role</TableHeaderCell>
+        <TableHeaderCell align={TableHeaderCellAlign.Right}>Orders</TableHeaderCell>
+      </TableHeaderRow>
+    ),
+    children: people.map((person, index) => (
+      <TableRow
+        key={person.name}
+        selected={index < 2}
+        showCheckboxAtRest
+        checkbox={<Checkbox aria-label={`Select ${person.name}`} disablePadding checked={index < 2} />}
+      >
+        <TableCell>{person.name}</TableCell>
+        <TableCell>{person.role}</TableCell>
+        <TableCell type={TableCellType.Number}>{person.orders}</TableCell>
+      </TableRow>
+    )),
+  },
+};
+
+/** A table without a header row, for lists whose columns are obvious. Give it an accessible name. */
+export const WithoutHeader: Story = { args: { header: undefined } };
