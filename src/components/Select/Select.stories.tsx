@@ -99,8 +99,13 @@ export const Required: Story = { args: { required: true } };
 /** Supporting text under the field, for context the label alone cannot give. Figma `helperText`. */
 export const WithHelperText: Story = { args: { helperText: 'This is a helper text.' } };
 
-/** Controlled use: the parent owns `value` and updates it from `onValueChange`. */
+/**
+ * Controlled use: the parent owns `value` and updates it from `onValueChange`, for example to validate
+ * on change or enable an action once a value is chosen. It documents the API for developers and has no
+ * Figma state, so Chromatic does not snapshot it.
+ */
 export const Controlled: Story = {
+  parameters: { chromatic: { disableSnapshot: true } },
   render: (args) => {
     const [value, setValue] = useState<string | null>('item-1');
     return (
