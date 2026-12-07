@@ -14,9 +14,8 @@
  * ======================================================================== */
 
 // Values come from Figma node 1341:549439 (ListItem), read per size and state, and resolve through
-// the tokens in tokens/. Inferred, not read from Figma: the colors of the checkmark, avatar icon and
-// shortcut-less icons (they follow the text color), and the description size in the small row (the
-// caption size is kept). The avatar tile is the 24px control size, the description icon is 12px
+// the tokens in tokens/. Inferred, not read from Figma: the colors of the avatar icon (it follows
+// the text color) and the description size in the small row (the caption size is kept). The avatar tile is the 24px control size, the description icon is 12px
 // (1em of the caption text), and the drag handle sits in an 8px slot (half of its 16px icon).
 
 @layer enchanted.components {
@@ -34,6 +33,9 @@
     overflow: clip;
     border-radius: var(--corner-radius-md);
     outline: 0;
+    // Icon, checkmark and submenu arrow use the action colors, not the text color (design review).
+    --list-item-icon-color: var(--color-actions-default);
+
     color: var(--color-text-primary);
     font-family: var(--type-font-family);
     font-size: var(--list-item-font-size, var(--type-body-md-font-size));
@@ -54,10 +56,12 @@
 
     // Hover and keyboard highlight share `data-highlighted` in Base UI popups.
     &[data-highlighted] {
+      --list-item-icon-color: var(--color-actions-hover);
       background-color: var(--color-actions-hover-opacity);
     }
 
     &:active:not([data-disabled]) {
+      --list-item-icon-color: var(--color-actions-active);
       background-color: var(--color-actions-active-opacity);
     }
 
@@ -67,6 +71,7 @@
     }
 
     &[data-disabled] {
+      --list-item-icon-color: var(--color-text-disabled);
       color: var(--color-text-disabled);
       cursor: not-allowed;
       pointer-events: none;
@@ -104,6 +109,7 @@
     flex: none;
     align-items: center;
     padding: var(--padding-xxxs);
+    color: var(--list-item-icon-color);
 
     svg {
       flex: none;
