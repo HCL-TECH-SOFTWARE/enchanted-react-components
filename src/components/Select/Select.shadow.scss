@@ -241,6 +241,25 @@
     }
   }
 
+  // The label takes the focus color only while the trigger shows its focus border (keyboard focus or
+  // an open popup). Base UI's `data-focused` on the label also stays set after a mouse click and after
+  // focus returns from the popup, so it is neutralized here and the same condition as the border is used.
+  .selectRoot .formLabelRoot {
+    --form-label-focus: var(--form-label-color);
+    --select-label-focus: var(--color-brand-default);
+  }
+
+  .selectRoot .formLabelRoot[data-inverse] {
+    --form-label-focus: var(--form-label-color);
+    --select-label-focus: var(--color-brand-inverse);
+  }
+
+  .selectRoot:has(.selectTrigger:focus-visible, .selectTrigger[data-popup-open])
+    .formLabelRoot:not([data-invalid], [data-disabled])
+    .formLabelLabel {
+    color: var(--select-label-focus);
+  }
+
   // The popup surface and its rows come from Menu (`menuPopup`, `menuList`) and ListItem; it only
   // sets its own width here. It is portaled to the end of the boundary, outside `.selectRoot`, and
   // keeps the normal (light) colors in every variant, as in Figma.
