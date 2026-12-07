@@ -60,8 +60,12 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** A plain row with a label. Start here: every other story turns one Figma property on. */
-export const Default: Story = {};
+/**
+ * A plain row with a label. Start here: every other story turns one Figma property on. The story gives
+ * the row `tabIndex={0}` so you can Tab to it and see the focus ring, hover it, or hold the mouse down
+ * to see the active state. A row inside a Menu or Select is focusable on its own.
+ */
+export const Default: Story = { args: { tabIndex: 0 } };
 
 /** `medium` (36px, 14px text) is the default; `small` (30px, 12px text) suits dense lists. Figma `size`. */
 export const Sizes: Story = {
