@@ -15,8 +15,8 @@
 
 import type { ReactNode } from 'react';
 import { useRender } from '@base-ui/react/use-render';
+import CaretRightIcon from '@hcl-software/enchanted-icons-react/carbon/es/caret--right';
 import CheckmarkIcon from '@hcl-software/enchanted-icons-react/carbon/es/checkmark';
-import ChevronRightIcon from '@hcl-software/enchanted-icons-react/carbon/es/chevron--right';
 import DraggableIcon from '@hcl-software/enchanted-icons-react/carbon/es/draggable';
 import UserIcon from '@hcl-software/enchanted-icons-react/carbon/es/user';
 import { cn } from '../../utils/cn';
@@ -231,7 +231,7 @@ export const ListItem = ({
               {showShortcut && <span className="listItemShortcut">{shortcut}</span>}
               {showSubmenuIndicator && (
                 <span className="listItemSubmenu">
-                  <ChevronRightIcon />
+                  <CaretRightIcon />
                 </span>
               )}
             </span>
