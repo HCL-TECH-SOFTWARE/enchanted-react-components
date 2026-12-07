@@ -67,8 +67,10 @@ export interface MenuProps extends Omit<ComponentProps<typeof BaseMenu.Root>, 'c
    */
   showFooterAction?: boolean;
   /**
-   * Content of the footer, as in Figma a text button. It sits inside the menu, so pass a
-   * `MenuItem` (a plain button is not allowed inside `role="menu"`).
+   * Content of the footer, as in Figma a text `Button`. It sits inside `role="menu"`, where a plain
+   * button is not allowed, so render the `Button` through a Base UI menu item. That gives it
+   * `role="menuitem"` and arrow-key navigation:
+   * `<BaseMenu.Item render={<Button variant="text" />}>Action</BaseMenu.Item>`.
    */
   footerAction?: ReactNode;
   /** Class name for the menu popup. */

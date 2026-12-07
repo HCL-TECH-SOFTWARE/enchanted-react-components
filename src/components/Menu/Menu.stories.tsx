@@ -16,6 +16,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import EditIcon from '@hcl-software/enchanted-icons-react/carbon/es/edit';
+import { Menu as BaseMenu } from '@base-ui/react/menu';
 import { Button, ButtonVariant } from '../Button';
 import { ListItem } from '../ListItem';
 import { Menu, MenuSize } from './Menu';
@@ -76,7 +77,7 @@ export const Small: Story = { args: { size: MenuSize.Small } };
 export const WithFooterAction: Story = {
   args: {
     showFooterAction: true,
-    footerAction: <MenuItem>Button</MenuItem>,
+    footerAction: <BaseMenu.Item render={<Button variant={ButtonVariant.Text} />}>Button</BaseMenu.Item>,
   },
 };
 
@@ -171,7 +172,9 @@ const MenuSurfaces = () => (
           {footer && (
             <div className="menuFooter">
               <div role="separator" className="menuFooterDivider" />
-              <ListItem size={size} label="Footer action" />
+              <Button variant={ButtonVariant.Text} size={size}>
+                Button
+              </Button>
             </div>
           )}
         </div>

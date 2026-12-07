@@ -17,6 +17,8 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from '../../axe';
+import { Menu as BaseMenu } from '@base-ui/react/menu';
+import { Button } from '../../../components/Button';
 import { Menu, MenuItem, MenuSize } from '../../../components/Menu';
 import { ShadowRootType, ThemeMode, ThemeProvider } from '../../../theme';
 
@@ -89,7 +91,11 @@ describe('Menu', () => {
 
   it('shows the footer action under a divider while showFooterAction is on', () => {
     render(
-      <Menu defaultOpen showFooterAction footerAction={<MenuItem>Footer</MenuItem>}>
+      <Menu
+        defaultOpen
+        showFooterAction
+        footerAction={<BaseMenu.Item render={<Button variant="text" />}>Footer</BaseMenu.Item>}
+      >
         <MenuItem>Item 1</MenuItem>
       </Menu>,
     );
@@ -201,7 +207,11 @@ describe('Menu', () => {
 
   it('has no accessibility violations while open', async () => {
     const { baseElement } = render(
-      <Menu defaultOpen showFooterAction footerAction={<MenuItem>Footer</MenuItem>}>
+      <Menu
+        defaultOpen
+        showFooterAction
+        footerAction={<BaseMenu.Item render={<Button variant="text" />}>Footer</BaseMenu.Item>}
+      >
         <MenuItem>Item 1</MenuItem>
         <MenuItem disabled>Item 2</MenuItem>
         <MenuItem showCheckbox checked>
