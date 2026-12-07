@@ -54,7 +54,9 @@
       padding: var(--padding-none) var(--padding-sm);
     }
 
-    // Hover and keyboard highlight share `data-highlighted` in Base UI popups.
+    // Pointer hover works on any row. Keyboard highlight inside a Base UI popup is `data-highlighted`,
+    // which Base UI also sets on hover there, so both show the same look.
+    &:hover:not([data-disabled]),
     &[data-highlighted] {
       --list-item-icon-color: var(--color-actions-hover);
       background-color: var(--color-actions-hover-opacity);

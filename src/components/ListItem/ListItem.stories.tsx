@@ -129,14 +129,6 @@ export const WithDivider: Story = {
 /** `disabled` dims the row and removes it from interaction. Figma `disabled`. */
 export const Disabled: Story = { args: { disabled: true } };
 
-/**
- * The hover look. Base UI sets `data-highlighted` while the pointer is over the row or it has
- * keyboard focus; the story sets it by hand so the state shows without a pointer. Figma `state=hover`.
- */
-export const Highlighted: Story = {
-  args: { 'data-highlighted': '' } as Partial<ListItemProps>,
-};
-
 const states: Array<{ name: string; props: Partial<ListItemProps> }> = [
   { name: 'Default', props: {} },
   // Base UI sets `data-highlighted` on hover and keyboard focus; it is set by hand to show the state.
