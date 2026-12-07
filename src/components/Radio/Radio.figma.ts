@@ -1,3 +1,6 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1390-23009
+// source=src/components/Radio/Radio.tsx
+// component=Radio
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -13,9 +16,6 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1390-23009
-// source=src/components/Radio/Radio.tsx
-// component=Radio
 // Unmapped Figma properties:
 // - `state` (default, hover, focus, active): interaction states are CSS, not props.
 // - `checked`: set by the parent RadioGroup through `value` or `defaultValue`, not by a Radio prop.

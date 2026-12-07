@@ -30,10 +30,18 @@ import fabStyles from '../components/Fab/Fab.shadow.scss?inline';
 
 // One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
 // that has styles, concatenated below.
+import presenceBadgeStyles from '../components/PresenceBadge/PresenceBadge.shadow.scss?inline';
+import popoverStyles from '../components/Popover/Popover.shadow.scss?inline';
+import alertStyles from '../components/Alert/Alert.shadow.scss?inline';
+import progressStyles from '../components/Progress/Progress.shadow.scss?inline';
+import toastStyles from '../components/Toast/Toast.shadow.scss?inline';
+import meterStyles from '../components/Meter/Meter.shadow.scss?inline';
+import listSubheaderStyles from '../components/ListSubheader/ListSubheader.shadow.scss?inline';
 
 // One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
 // that has styles, concatenated below.
 const componentStyles: string[] = [
+  alertStyles,
   alertDialogStyles,
   avatarStyles,
   buttonStyles,
@@ -46,8 +54,14 @@ const componentStyles: string[] = [
   tagStyles,
   badgeStyles,
   fabStyles,
+  presenceBadgeStyles,
+  progressStyles,
+  listSubheaderStyles,
   formLabelStyles,
   textFieldStyles,
+  popoverStyles,
+  toastStyles,
+  meterStyles,
 ];
 
 /** The concatenated CSS of every component, injected by `ThemeProvider`. */
