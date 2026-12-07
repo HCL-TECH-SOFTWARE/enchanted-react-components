@@ -28,10 +28,18 @@ import radioGroupStyles from '../components/RadioGroup/RadioGroup.shadow.scss?in
 import badgeStyles from '../components/Badge/Badge.shadow.scss?inline';
 import toggleButtonStyles from '../components/ToggleButton/ToggleButton.shadow.scss?inline';
 import toggleButtonGroupStyles from '../components/ToggleButtonGroup/ToggleButtonGroup.shadow.scss?inline';
+import presenceBadgeStyles from '../components/PresenceBadge/PresenceBadge.shadow.scss?inline';
+import popoverStyles from '../components/Popover/Popover.shadow.scss?inline';
+import alertStyles from '../components/Alert/Alert.shadow.scss?inline';
+import progressStyles from '../components/Progress/Progress.shadow.scss?inline';
+import toastStyles from '../components/Toast/Toast.shadow.scss?inline';
+import meterStyles from '../components/Meter/Meter.shadow.scss?inline';
+import listSubheaderStyles from '../components/ListSubheader/ListSubheader.shadow.scss?inline';
 
 // One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
 // that has styles, concatenated below.
 const componentStyles: string[] = [
+  alertStyles,
   alertDialogStyles,
   avatarStyles,
   buttonStyles,
@@ -43,10 +51,16 @@ const componentStyles: string[] = [
   radioGroupStyles,
   tagStyles,
   badgeStyles,
+  presenceBadgeStyles,
+  progressStyles,
+  listSubheaderStyles,
   formLabelStyles,
   textFieldStyles,
   toggleButtonStyles,
   toggleButtonGroupStyles,
+  popoverStyles,
+  toastStyles,
+  meterStyles,
 ];
 
 /** The concatenated CSS of every component, injected by `ThemeProvider`. */
