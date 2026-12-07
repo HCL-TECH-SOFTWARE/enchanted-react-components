@@ -92,6 +92,7 @@
     align-items: center;
     justify-content: flex-end;
     inline-size: calc(var(--size-icon-sm) / 2);
+    color: var(--list-item-icon-color);
 
     svg {
       flex: none;
