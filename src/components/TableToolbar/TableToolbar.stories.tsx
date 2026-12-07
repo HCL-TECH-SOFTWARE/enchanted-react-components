@@ -51,9 +51,9 @@ const bulkActions = (
     </span>
     <Toolbar.Separator
       style={{
-        alignSelf: 'stretch',
+        // Figma: a 24px high, 1px wide separator.
+        height: 'var(--size-icon-lg)',
         width: 1,
-        margin: 'var(--padding-xxs) 0',
         background: 'var(--color-border-secondary)',
       }}
     />

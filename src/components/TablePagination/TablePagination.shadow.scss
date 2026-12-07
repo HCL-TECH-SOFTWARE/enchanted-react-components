@@ -23,6 +23,8 @@
     // Figma: 24px gap between the groups (padding/xl has the same value).
     gap: var(--padding-xl);
     align-items: center;
+    // Figma: the spacer pushes the range and the navigation to the end, with or without a selection count.
+    justify-content: flex-end;
     box-sizing: border-box;
     min-height: 48px;
     // Figma: padding 16px at the sides (padding/lg).
@@ -40,6 +42,28 @@
   // Figma: the spacer pushes everything after the selection count to the end.
   .tablePaginationSelection {
     margin-inline-end: auto;
+  }
+
+  // Figma: rowsPerPage, 8px between the label and the select (gap/sm).
+  .tablePaginationRowsPerPage {
+    display: flex;
+    gap: var(--gap-sm);
+    align-items: center;
+  }
+
+  // Figma: navigation, 4px between the buttons and the page group (gap/xxs).
+  .tablePaginationNavigation {
+    display: flex;
+    gap: var(--gap-xxs);
+    align-items: center;
+  }
+
+  // Figma: pageInput, 4px at the sides (padding/xxs) and 8px between "Page", the field and the count (gap/sm).
+  .tablePaginationPage {
+    display: flex;
+    gap: var(--gap-sm);
+    align-items: center;
+    padding: var(--padding-none) var(--padding-xxs);
   }
 
   // Figma: the first, previous, next and last buttons mirror under dir="rtl".

@@ -349,7 +349,9 @@ const PeopleTable = ({ size = TableSize.Medium }: PeopleTableProps) => {
           <TableCell
             type={TableCellType.Identifier}
             size={cellSize}
-            avatar={<Avatar size={AvatarSize.Size24}>{person.initials}</Avatar>}
+            avatar={
+              <Avatar size={size === TableSize.Small ? AvatarSize.Size24 : AvatarSize.Size32}>{person.initials}</Avatar>
+            }
           >
             {person.name}
           </TableCell>

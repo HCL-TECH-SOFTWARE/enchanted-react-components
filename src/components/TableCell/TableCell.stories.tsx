@@ -80,7 +80,11 @@ const typesTable = (args: Story['args'], size: TableCellSizeType = TableCellSize
             {...args}
             type={type}
             size={size}
-            avatar={type === TableCellType.Identifier ? <Avatar size={AvatarSize.Size24}>DJ</Avatar> : undefined}
+            avatar={
+              type === TableCellType.Identifier ? (
+                <Avatar size={size === TableCellSize.Small ? AvatarSize.Size24 : AvatarSize.Size32}>DJ</Avatar>
+              ) : undefined
+            }
             action1={
               type === TableCellType.Actions ? (
                 <Button

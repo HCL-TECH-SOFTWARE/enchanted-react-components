@@ -72,17 +72,25 @@ export const TablePagination = ({
     {selectionCount ? (
       <span className="tablePaginationSelection">{selectionCount}</span>
     ) : null}
-    {rowsPerPage}
+    {rowsPerPage ? (
+      <div className="tablePaginationRowsPerPage">{rowsPerPage}</div>
+    ) : null}
     {rangeLabel ? (
       <span className="tablePaginationRange">{rangeLabel}</span>
     ) : null}
-    {firstPageButton}
-    {previousPageButton}
-    {pageInput}
-    {pageCount ? (
-      <span className="tablePaginationPageCount">{pageCount}</span>
-    ) : null}
-    {nextPageButton}
-    {lastPageButton}
+    <div className="tablePaginationNavigation">
+      {firstPageButton}
+      {previousPageButton}
+      {pageInput || pageCount ? (
+        <div className="tablePaginationPage">
+          {pageInput}
+          {pageCount ? (
+            <span className="tablePaginationPageCount">{pageCount}</span>
+          ) : null}
+        </div>
+      ) : null}
+      {nextPageButton}
+      {lastPageButton}
+    </div>
   </nav>
 );
