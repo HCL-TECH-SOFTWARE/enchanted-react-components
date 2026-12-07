@@ -1,0 +1,165 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from the Figma component set "ProgressToast" (HCLED Components V3, node 3325:42432) and
+// resolve through the tokens in tokens/. Not in Figma, so inferred: the colors of the status icons on the
+// dark header (success and error use the inverse tokens of the Toast; paused uses the title color), the
+// 20px ring (the `small` Progress scaled up, with its stroke), and the scroll bar, which is the native one.
+
+@layer enchanted.components {
+  // Figma: 360px wide (toast.width), corner-radius/lg, Shadows/shadows.6.
+  .progressToastRoot {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    inline-size: var(--toast-width);
+    max-inline-size: 100%;
+    overflow: clip;
+    background: var(--color-background-primary);
+    border-radius: var(--corner-radius-lg);
+    box-shadow: var(--shadow-6);
+    font-family: var(--type-font-family);
+    letter-spacing: var(--type-letter-spacing-default);
+  }
+
+  // Figma: dark header, padding/md (12px) sides, padding/xs (6px) top and bottom, gap/md (12px).
+  .progressToastHeader {
+    display: flex;
+    gap: var(--gap-md);
+    align-items: center;
+    padding: var(--padding-xs) var(--padding-md);
+    background: var(--color-background-primary-inverse);
+  }
+
+  // Figma: gap/sm (8px), padding/xxs (4px) before the icon, at least size/control-md (36px) high.
+  .progressToastHeaderContent {
+    display: flex;
+    flex: 1 1 0;
+    gap: var(--gap-sm);
+    align-items: center;
+    min-inline-size: 0;
+    min-block-size: var(--size-control-md);
+    padding-inline-start: var(--padding-xxs);
+  }
+
+  // Figma: 20px (size/icon-md) icon, padding/xxxs (2px) above and below.
+  .progressToastStatusIcon {
+    display: flex;
+    flex: none;
+    padding-block: var(--padding-xxxs);
+    color: var(--color-actions-default-inverse);
+
+    // Only the icon itself: the rings inside `Progress` are svgs too and keep their own size and fill.
+    > svg {
+      display: block;
+      inline-size: var(--size-icon-md);
+      block-size: var(--size-icon-md);
+      fill: currentcolor;
+    }
+  }
+
+  .progressToastRoot[data-status='success'] .progressToastStatusIcon,
+  .progressToastRoot[data-status='mixed'] .progressToastStatusIcon {
+    color: var(--color-success-inverse);
+  }
+
+  .progressToastRoot[data-status='error'] .progressToastStatusIcon,
+  .progressToastRoot[data-status='stopped'] .progressToastStatusIcon {
+    color: var(--color-error-inverse);
+  }
+
+  // The ring is the 16px Progress at the 20px icon size; the selector is as specific as the Progress size rule.
+  .progressToastProgress.progressRoot[data-size] {
+    --progress-size: var(--size-icon-md);
+  }
+
+  // Figma: body/md in actions/defaultInverse; the title wraps next to the buttons.
+  .progressToastTitle {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    margin: 0;
+    padding-block: var(--padding-xxxxs);
+    color: var(--color-actions-default-inverse);
+    font-size: var(--type-body-md-font-size);
+    font-weight: var(--type-body-md-font-weight);
+    line-height: var(--type-body-md-line-height);
+    overflow-wrap: break-word;
+  }
+
+  // Figma: gap/sm (8px) between the buttons, at least size/control-md (36px) high.
+  .progressToastEnd {
+    display: flex;
+    flex: none;
+    gap: var(--gap-sm);
+    align-items: center;
+    min-block-size: var(--size-control-md);
+  }
+
+  .progressToastBody {
+    display: flex;
+    flex-direction: column;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  // Figma: background/secondary, padding/md (12px) sides, padding/xs (6px) top and bottom, a line below.
+  .progressToastSubheader {
+    display: flex;
+    gap: var(--gap-sm);
+    align-items: center;
+    padding: var(--padding-xs) var(--padding-md);
+    background: var(--color-background-secondary);
+    border-block-end: var(--stroke-default) solid var(--color-border-secondary);
+  }
+
+  // Figma: caption, padding/xxs (4px) above and below.
+  .progressToastSummary {
+    display: flex;
+    flex: 1 1 0;
+    gap: var(--gap-sm);
+    min-inline-size: 0;
+    padding-block: var(--padding-xxs);
+    color: var(--color-text-primary);
+    font-size: var(--type-caption-font-size);
+    font-weight: var(--type-caption-font-weight);
+    line-height: var(--type-caption-line-height);
+    white-space: nowrap;
+  }
+
+  .progressToastSummaryItem {
+    display: flex;
+    gap: var(--gap-xxs);
+  }
+
+  .progressToastMuted {
+    color: var(--color-text-secondary);
+  }
+
+  // Figma: padding/xxs (4px) around the items; the area is 231px high at most, then it scrolls.
+  .progressToastList {
+    box-sizing: border-box;
+    max-block-size: var(--toast-progress-list-height);
+    padding: var(--padding-xxs);
+    overflow-y: auto;
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+  }
+}
