@@ -84,15 +84,15 @@
     --fab-stroke: var(--stroke-strong);
   }
 
-  // AI. Figma: ai/background fill, text/primary label.
+  // AI. Figma: ai/background fill, brand/default icon and label.
   .fabRoot[data-variant='ai'] {
     --fab-bg: var(--color-ai-background);
-    --fab-fg: var(--color-text-primary);
+    --fab-fg: var(--color-brand-default);
   }
 
   // Hover and active. Contained: brand/hover and brand/active. Outlined: the stroke changes and
   // actions/hoverOpacity or actions/activeOpacity is painted over the fill. AI: ai/backgroundHover
-  // and ai/backgroundActive.
+  // and ai/backgroundActive for the fill, brand/hover and brand/active for the icon and label.
   .fabRoot[data-variant='contained']:not([data-disabled]):hover {
     --fab-bg: var(--color-brand-hover);
   }
@@ -117,10 +117,12 @@
 
   .fabRoot[data-variant='ai']:not([data-disabled]):hover {
     --fab-bg: var(--color-ai-background-hover);
+    --fab-fg: var(--color-brand-hover);
   }
 
   .fabRoot[data-variant='ai']:not([data-disabled]):active {
     --fab-bg: var(--color-ai-background-active);
+    --fab-fg: var(--color-brand-active);
   }
 
   // Focus ring, 3px outside the button with a 2px stroke. Figma: stroke/focus, actions/focus,
@@ -131,10 +133,10 @@
   }
 
   // Disabled looks the same for every variant, with no stroke. Figma: actions/disabledBackground,
-  // text/disabled. The shadow stays, as in Figma.
+  // actions/disabled for the icon and label. The shadow stays, as in Figma.
   .fabRoot[data-disabled] {
     --fab-bg: var(--color-actions-disabled-background);
-    --fab-fg: var(--color-text-disabled);
+    --fab-fg: var(--color-actions-disabled);
     --fab-stroke: 0px;
     background: var(--fab-bg);
     cursor: not-allowed;
