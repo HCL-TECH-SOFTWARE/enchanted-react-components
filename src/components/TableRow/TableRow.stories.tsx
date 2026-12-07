@@ -14,6 +14,7 @@
  * ======================================================================== */
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { ThemeMode } from '../../theme/ThemeProvider';
 import { Checkbox } from '../Checkbox';
 import { TableCell, TableCellType } from '../TableCell';
 import { TableSize } from '../Table';
@@ -56,6 +57,31 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
+const renderAllVariants: NonNullable<Story['render']> = (args) => (
+  <table style={{ tableLayout: 'fixed', width: '100%' }}>
+    <tbody>
+      {getEnumValues(TableSize).flatMap((size) => [
+        <TableRow key={`${size}-default`} {...args} size={size} />,
+        <TableRow
+          key={`${size}-selected`}
+          {...args}
+          size={size}
+          selected
+          showCheckboxAtRest
+          checkbox={<Checkbox aria-label="Select Dave Jones" disablePadding checked />}
+        />,
+        <TableRow
+          key={`${size}-checkbox`}
+          {...args}
+          size={size}
+          showCheckboxAtRest
+          checkbox={<Checkbox aria-label="Select Dave Jones" disablePadding />}
+        />,
+      ])}
+    </tbody>
+  </table>
+);
+
 /** The default TableRow: cells only. Hover the row to see its fill. Start here. */
 export const Default: Story = {};
 
@@ -96,4 +122,20 @@ export const CheckboxAtRest: Story = {
     showCheckboxAtRest: true,
     checkbox: <Checkbox aria-label="Select Dave Jones" disablePadding />,
   },
+};
+
+/** A visual-regression matrix for the light theme. Not documentation: see the axis stories above. */
+export const AllVariantsLight: Story = {
+  name: 'AllVariants-Light',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light },
+  render: renderAllVariants,
+};
+
+/** A visual-regression matrix for the dark theme. Not documentation: see the axis stories above. */
+export const AllVariantsDark: Story = {
+  name: 'AllVariants-Dark',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark },
+  render: renderAllVariants,
 };

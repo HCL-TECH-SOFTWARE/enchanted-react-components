@@ -15,6 +15,7 @@
 
 import { useMemo, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, within } from 'storybook/test';
 import EditIcon from '@hcl-software/enchanted-icons-react/carbon/es/edit';
 import OverflowMenuIcon from '@hcl-software/enchanted-icons-react/carbon/es/overflow-menu--vertical';
 import PageFirstIcon from '@hcl-software/enchanted-icons-react/carbon/es/page--first';
@@ -392,6 +393,14 @@ const PeopleTable = ({ size = TableSize.Medium }: PeopleTableProps) => {
   );
 };
 
+// Stories render inside the ThemeProvider boundary: with an open shadow root the content lives under
+// `host.shadowRoot`, with `none` directly under the host, and a closed root cannot be queried, so play skips.
+const queryRoot = (canvasElement: HTMLElement): HTMLElement | null => {
+  const host = canvasElement.firstElementChild as HTMLElement | null;
+  if (!host || (!host.shadowRoot && !host.firstElementChild)) return null;
+  return (host.shadowRoot ?? host) as unknown as HTMLElement;
+};
+
 const meta = {
   title: 'Patterns/Table',
   component: PeopleTable,
@@ -408,7 +417,22 @@ type Story = StoryObj<typeof meta>;
  * with the checkboxes (every checkbox shows once one row is selected) and page through the rows.
  * The rows are sample data.
  */
-export const Default: Story = {};
+export const Default: Story = {
+  play: async ({ canvasElement }) => {
+    const root = queryRoot(canvasElement);
+    if (!root) return;
+    const view = within(root);
+
+    // Selecting a row updates the selection count in the pagination (rows 2 and 4 start selected).
+    await expect(await view.findByText('2 rows selected')).toBeInTheDocument();
+    await userEvent.click(await view.findByRole('checkbox', { name: 'Select Dave Jones' }));
+    await expect(await view.findByText('3 rows selected')).toBeInTheDocument();
+
+    // Paging moves to the last two rows.
+    await userEvent.click(await view.findByRole('button', { name: 'Next page' }));
+    await expect(await view.findByText('11\u201312 of 12')).toBeInTheDocument();
+  },
+};
 
 /** The dense table: 36px rows and small cells. */
 export const Small: Story = { args: { size: TableSize.Small } };

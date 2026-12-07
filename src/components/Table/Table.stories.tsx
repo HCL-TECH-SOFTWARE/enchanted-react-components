@@ -14,6 +14,7 @@
  * ======================================================================== */
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { ThemeMode } from '../../theme/ThemeProvider';
 import { Checkbox } from '../Checkbox';
 import { TableCell, TableCellSize, TableCellType } from '../TableCell';
 import { TableHeaderCell, TableHeaderCellAlign, TableHeaderCellSort } from '../TableHeaderCell';
@@ -71,13 +72,32 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
+const renderAllVariants: NonNullable<Story['render']> = (args) => (
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--padding-xl)' }}>
+    {getEnumValues(TableSize).map((size) => (
+      <Table
+        key={size}
+        {...args}
+        aria-label={`People, ${size}`}
+        size={size}
+        header={header(size)}
+        pagination={
+          <TablePagination aria-label={`Pagination, ${size}`} rangeLabel={'1\u20133 of 3'} pageCount="of 1" />
+        }
+      >
+        {rows(size)}
+      </Table>
+    ))}
+  </div>
+);
+
 /** The default Table: a header row and three rows. Start here. */
 export const Default: Story = {};
 
 /** The table sizes: small is 36px rows for dense views, medium 48px and large 56px. Set the same size on every part. */
 export const Sizes: Story = {
   render: (args) => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--padding-xl)' }}>
       {getEnumValues(TableSize).map((size) => (
         <Table key={size} {...args} aria-label={`People, ${size}`} size={size} header={header(size)}>
           {rows(size)}
@@ -90,7 +110,7 @@ export const Sizes: Story = {
 /** A table with pagination below the rows. Turn it off when all rows fit on one page. */
 export const WithPagination: Story = {
   args: {
-    pagination: <TablePagination aria-label="Table pagination" rangeLabel="1\u20133 of 3" pageCount="of 1" />,
+    pagination: <TablePagination aria-label="Table pagination" rangeLabel={'1\u20133 of 3'} pageCount="of 1" />,
   },
 };
 
@@ -121,3 +141,19 @@ export const WithSelection: Story = {
 
 /** A table without a header row, for lists whose columns are obvious. Give it an accessible name. */
 export const WithoutHeader: Story = { args: { header: undefined } };
+
+/** A visual-regression matrix of every table size with pagination, for the light theme. Not documentation: see the axis stories above. */
+export const AllVariantsLight: Story = {
+  name: 'AllVariants-Light',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light },
+  render: renderAllVariants,
+};
+
+/** A visual-regression matrix of every table size with pagination, for the dark theme. Not documentation: see the axis stories above. */
+export const AllVariantsDark: Story = {
+  name: 'AllVariants-Dark',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark },
+  render: renderAllVariants,
+};

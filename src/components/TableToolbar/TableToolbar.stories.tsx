@@ -14,6 +14,7 @@
  * ======================================================================== */
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { ThemeMode } from '../../theme/ThemeProvider';
 import { Toolbar } from '@base-ui/react/toolbar';
 import CloseIcon from '@hcl-software/enchanted-icons-react/carbon/es/close';
 import DeleteIcon from '@hcl-software/enchanted-icons-react/carbon/es/delete';
@@ -45,11 +46,16 @@ const iconButton = (
 const bulkActions = (
   <>
     {iconButton('Clear selection', <CloseIcon />)}
-    <span role="status" style={{ padding: '0 12px 0 4px' }}>
+    <span role="status" style={{ padding: '0 var(--padding-md) 0 var(--padding-xxs)' }}>
       2 selected
     </span>
     <Toolbar.Separator
-      style={{ alignSelf: 'stretch', width: 1, margin: '4px 0', background: 'var(--color-border-secondary)' }}
+      style={{
+        alignSelf: 'stretch',
+        width: 1,
+        margin: 'var(--padding-xxs) 0',
+        background: 'var(--color-border-secondary)',
+      }}
     />
     {iconButton('Download', <DownloadIcon />)}
     {iconButton('Move', <MoveIcon />)}
@@ -69,6 +75,41 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
+const labelledActions = (
+  <>
+    <Toolbar.Button
+      render={
+        <Button variant={ButtonVariant.Text} color={ButtonColor.Neutral}>
+          Download
+        </Button>
+      }
+    />
+    <Toolbar.Button
+      render={
+        <Button variant={ButtonVariant.Text} color={ButtonColor.Neutral}>
+          Move
+        </Button>
+      }
+    />
+    <Toolbar.Button
+      render={
+        <Button variant={ButtonVariant.Text} color={ButtonColor.Error}>
+          Delete
+        </Button>
+      }
+    />
+  </>
+);
+
+const renderAllVariants: NonNullable<Story['render']> = (args) => (
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--padding-xl)' }}>
+    <TableToolbar {...args} aria-label="Icon actions" />
+    <TableToolbar {...args} aria-label="Labelled actions">
+      {labelledActions}
+    </TableToolbar>
+  </div>
+);
+
 /**
  * The bulk-action bar for the selected rows: clear selection, the selection count, a separator and
  * the actions. It is one tab stop, and the arrow keys move between the buttons. Start here.
@@ -76,32 +117,20 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 /** Actions with text labels instead of icons. */
-export const WithLabels: Story = {
-  args: {
-    children: (
-      <>
-        <Toolbar.Button
-          render={
-            <Button variant={ButtonVariant.Text} color={ButtonColor.Neutral}>
-              Download
-            </Button>
-          }
-        />
-        <Toolbar.Button
-          render={
-            <Button variant={ButtonVariant.Text} color={ButtonColor.Neutral}>
-              Move
-            </Button>
-          }
-        />
-        <Toolbar.Button
-          render={
-            <Button variant={ButtonVariant.Text} color={ButtonColor.Error}>
-              Delete
-            </Button>
-          }
-        />
-      </>
-    ),
-  },
+export const WithLabels: Story = { args: { children: labelledActions } };
+
+/** A visual-regression matrix for the light theme. Not documentation: see the axis stories above. */
+export const AllVariantsLight: Story = {
+  name: 'AllVariants-Light',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light },
+  render: renderAllVariants,
+};
+
+/** A visual-regression matrix for the dark theme. Not documentation: see the axis stories above. */
+export const AllVariantsDark: Story = {
+  name: 'AllVariants-Dark',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark },
+  render: renderAllVariants,
 };

@@ -14,6 +14,7 @@
  * ======================================================================== */
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { ThemeMode } from '../../theme/ThemeProvider';
 import { TableHeaderCell, TableHeaderCellAlign, TableHeaderCellSort } from './TableHeaderCell';
 
 const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>
@@ -50,10 +51,28 @@ type Story = StoryObj<typeof meta>;
 
 const tableStyle = { tableLayout: 'fixed', width: 240 } as const;
 
+const renderAllVariants: NonNullable<Story['render']> = (args) => (
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--padding-xl)' }}>
+    {getEnumValues(TableHeaderCellAlign).map((align) => (
+      <table key={align} style={tableStyle}>
+        <thead>
+          {getEnumValues(TableHeaderCellSort).map((sort) => (
+            <tr key={sort}>
+              <TableHeaderCell {...args} align={align} sort={sort}>
+                {align} / {sort}
+              </TableHeaderCell>
+            </tr>
+          ))}
+        </thead>
+      </table>
+    ))}
+  </div>
+);
+
 /** The default TableHeaderCell: an unsorted column. The sort icon shows on hover and focus. Start here. */
 export const Default: Story = {};
 
-/** Left for text and identifiers, right for numbers. With `right` the sort icon sits before the label. */
+/** Left for text and identifiers, right for numbers. Hover a header to see where the sort icon sits. */
 export const Alignments: Story = {
   decorators: [],
   render: (args) => (
@@ -61,7 +80,7 @@ export const Alignments: Story = {
       <thead>
         {getEnumValues(TableHeaderCellAlign).map((align) => (
           <tr key={align}>
-            <TableHeaderCell {...args} align={align} sort={TableHeaderCellSort.Ascending}>
+            <TableHeaderCell {...args} align={align}>
               {align}
             </TableHeaderCell>
           </tr>
@@ -95,4 +114,20 @@ export const WithoutSortIcon: Story = { args: { showSortIcon: false } };
 /** A right-aligned column sorted from high to low, for example a numeric column. */
 export const SortedNumeric: Story = {
   args: { align: TableHeaderCellAlign.Right, sort: TableHeaderCellSort.Descending, children: 'Orders' },
+};
+
+/** A visual-regression matrix for the light theme. Not documentation: see the axis stories above. */
+export const AllVariantsLight: Story = {
+  name: 'AllVariants-Light',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light },
+  render: renderAllVariants,
+};
+
+/** A visual-regression matrix for the dark theme. Not documentation: see the axis stories above. */
+export const AllVariantsDark: Story = {
+  name: 'AllVariants-Dark',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark },
+  render: renderAllVariants,
 };

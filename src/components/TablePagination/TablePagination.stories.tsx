@@ -14,6 +14,7 @@
  * ======================================================================== */
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { ThemeMode } from '../../theme/ThemeProvider';
 import ChevronLeftIcon from '@hcl-software/enchanted-icons-react/carbon/es/chevron--left';
 import ChevronRightIcon from '@hcl-software/enchanted-icons-react/carbon/es/chevron--right';
 import PageFirstIcon from '@hcl-software/enchanted-icons-react/carbon/es/page--first';
@@ -51,6 +52,33 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
+const renderAllVariants: NonNullable<Story['render']> = (args) => {
+  const first = pageButton('First page', <PageFirstIcon />, true);
+  const last = pageButton('Last page', <PageLastIcon />);
+  const pageInput = (
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--gap-sm)' }}>
+      Page
+      <TextField size={TextFieldSize.Small} aria-label="Page" defaultValue="1" style={{ width: 48 }} />
+    </span>
+  );
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--padding-xl)' }}>
+      <TablePagination {...args} />
+      <TablePagination {...args} selectionCount="2 rows selected" />
+      <TablePagination {...args} firstPageButton={first} lastPageButton={last} />
+      <TablePagination {...args} pageInput={pageInput} />
+      <TablePagination
+        {...args}
+        selectionCount="2 rows selected"
+        rowsPerPage={<span>Rows per page: 10</span>}
+        firstPageButton={first}
+        lastPageButton={last}
+        pageInput={pageInput}
+      />
+    </div>
+  );
+};
+
 /** The default TablePagination: the range and the previous and next buttons, on the first page. Start here. */
 export const Default: Story = {};
 
@@ -69,7 +97,7 @@ export const WithFirstAndLastButtons: Story = {
 export const WithPageInput: Story = {
   args: {
     pageInput: (
-      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--gap-sm)' }}>
         Page
         <TextField size={TextFieldSize.Small} aria-label="Page" defaultValue="1" style={{ width: 48 }} />
       </span>
@@ -85,10 +113,26 @@ export const AllControls: Story = {
     firstPageButton: pageButton('First page', <PageFirstIcon />, true),
     lastPageButton: pageButton('Last page', <PageLastIcon />),
     pageInput: (
-      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--gap-sm)' }}>
         Page
         <TextField size={TextFieldSize.Small} aria-label="Page" defaultValue="1" style={{ width: 48 }} />
       </span>
     ),
   },
+};
+
+/** A visual-regression matrix for the light theme. Not documentation: see the axis stories above. */
+export const AllVariantsLight: Story = {
+  name: 'AllVariants-Light',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light },
+  render: renderAllVariants,
+};
+
+/** A visual-regression matrix for the dark theme. Not documentation: see the axis stories above. */
+export const AllVariantsDark: Story = {
+  name: 'AllVariants-Dark',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark },
+  render: renderAllVariants,
 };

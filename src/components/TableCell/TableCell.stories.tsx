@@ -15,6 +15,7 @@
 
 import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { ThemeMode } from '../../theme/ThemeProvider';
 import EditIcon from '@hcl-software/enchanted-icons-react/carbon/es/edit';
 import OverflowMenuIcon from '@hcl-software/enchanted-icons-react/carbon/es/overflow-menu--vertical';
 import { Avatar, AvatarSize } from '../Avatar';
@@ -23,7 +24,7 @@ import { Switch } from '../Switch';
 import { Tag, TagType } from '../Tag';
 import { TextField, TextFieldSize } from '../TextField';
 import { TableCell, TableCellSize, TableCellType } from './TableCell';
-import type { TableCellTypeType } from './TableCell';
+import type { TableCellSizeType, TableCellTypeType } from './TableCell';
 
 const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>
   Object.entries(options)
@@ -70,53 +71,64 @@ const typeContent: Partial<Record<TableCellTypeType, ReactNode>> = {
   [TableCellType.TextField]: <TextField size={TextFieldSize.Small} aria-label="Name" defaultValue="Input text" />,
 };
 
+const typesTable = (args: Story['args'], size: TableCellSizeType = TableCellSize.Medium) => (
+  <table style={tableStyle}>
+    <tbody>
+      {getEnumValues(TableCellType).map((type) => (
+        <tr key={type}>
+          <TableCell
+            {...args}
+            type={type}
+            size={size}
+            avatar={type === TableCellType.Identifier ? <Avatar size={AvatarSize.Size24}>DJ</Avatar> : undefined}
+            action1={
+              type === TableCellType.Actions ? (
+                <Button
+                  variant={ButtonVariant.Text}
+                  color={ButtonColor.Neutral}
+                  size={ButtonSize.Small}
+                  iconButton
+                  aria-label="Edit"
+                  icon={<EditIcon />}
+                />
+              ) : undefined
+            }
+            overflowMenu={
+              type === TableCellType.Actions ? (
+                <Button
+                  variant={ButtonVariant.Text}
+                  color={ButtonColor.Neutral}
+                  size={ButtonSize.Small}
+                  iconButton
+                  aria-label="More actions"
+                  icon={<OverflowMenuIcon />}
+                />
+              ) : undefined
+            }
+          >
+            {typeContent[type]}
+          </TableCell>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+);
+
+const renderAllVariants: NonNullable<Story['render']> = (args) => (
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--padding-xl)' }}>
+    {getEnumValues(TableCellSize).map((size) => (
+      <div key={size}>{typesTable(args, size)}</div>
+    ))}
+  </div>
+);
+
 /** The default TableCell: one line of text. Start here. */
 export const Default: Story = {};
 
 /** Every cell type, each with the content it is made for. Numbers and actions align to the end. */
 export const Types: Story = {
   decorators: [],
-  render: (args) => (
-    <table style={tableStyle}>
-      <tbody>
-        {getEnumValues(TableCellType).map((type) => (
-          <tr key={type}>
-            <TableCell
-              {...args}
-              type={type}
-              avatar={type === TableCellType.Identifier ? <Avatar size={AvatarSize.Size24}>DJ</Avatar> : undefined}
-              action1={
-                type === TableCellType.Actions ? (
-                  <Button
-                    variant={ButtonVariant.Text}
-                    color={ButtonColor.Neutral}
-                    size={ButtonSize.Small}
-                    iconButton
-                    aria-label="Edit"
-                    icon={<EditIcon />}
-                  />
-                ) : undefined
-              }
-              overflowMenu={
-                type === TableCellType.Actions ? (
-                  <Button
-                    variant={ButtonVariant.Text}
-                    color={ButtonColor.Neutral}
-                    size={ButtonSize.Small}
-                    iconButton
-                    aria-label="More actions"
-                    icon={<OverflowMenuIcon />}
-                  />
-                ) : undefined
-              }
-            >
-              {typeContent[type]}
-            </TableCell>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  ),
+  render: (args) => typesTable(args),
 };
 
 /** The two cell sizes: medium is 48px high, small is 36px for dense tables. */
@@ -211,4 +223,20 @@ export const WithActions: Story = {
       />
     ),
   },
+};
+
+/** A visual-regression matrix for the light theme. Not documentation: see the axis stories above. */
+export const AllVariantsLight: Story = {
+  name: 'AllVariants-Light',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light },
+  render: renderAllVariants,
+};
+
+/** A visual-regression matrix for the dark theme. Not documentation: see the axis stories above. */
+export const AllVariantsDark: Story = {
+  name: 'AllVariants-Dark',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark },
+  render: renderAllVariants,
 };
