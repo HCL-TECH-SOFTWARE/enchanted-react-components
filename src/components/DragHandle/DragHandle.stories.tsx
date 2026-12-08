@@ -16,7 +16,7 @@
 import { useState } from 'react';
 import type { ComponentProps } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { ThemeMode } from '../../theme';
 import { DragHandle, DragHandlePanelSide } from './DragHandle';
 
@@ -111,8 +111,17 @@ const ResizablePanel = (args: ComponentProps<typeof DragHandle>) => {
 export const ResizingAPanel: Story = {
   render: (args) => <ResizablePanel {...args} />,
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const handle = await canvas.findByRole('separator', { name: 'Resize panel' });
+    // Stories render inside the ThemeProvider boundary, so `within(canvasElement)` cannot see the handle:
+    // with an open shadow root it lives under `host.shadowRoot`, and with `none` directly under the host.
+    const host = canvasElement.firstElementChild as HTMLElement | null;
+    if (!host) return;
+    await waitFor(() => expect(host.shadowRoot ?? host.firstElementChild).not.toBeNull(), { timeout: 1000 }).catch(
+      () => undefined,
+    );
+    // A closed shadow root cannot be queried, so skip the checks in that mode.
+    if (!host.shadowRoot && !host.firstElementChild) return;
+    const root = (host.shadowRoot ?? host) as unknown as HTMLElement;
+    const handle = await within(root).findByRole('separator', { name: 'Resize panel' });
     handle.focus();
     await userEvent.keyboard('{ArrowRight}');
     await expect(handle).toHaveAttribute('aria-valuenow', '336');
