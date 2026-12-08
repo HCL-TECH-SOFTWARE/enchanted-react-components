@@ -2734,7 +2734,7 @@
     },
     "6": {
       "$type": "shadow",
-      "$description": "Figma Shadows/shadows.6, layers in CSS paint order (top first). Used by Toast.",
+      "$description": "Figma Shadows/shadows.6, layers in CSS paint order (top first). Used by popups such as Menu and Select, and by Toast.",
       "$value": [
         {
           "color": {
@@ -2771,7 +2771,7 @@
               0,
               0
             ],
-            "alpha": 0.14
+            "alpha": 0.1412
           },
           "offsetX": {
             "value": 0,
@@ -2798,7 +2798,7 @@
               0,
               0
             ],
-            "alpha": 0.12
+            "alpha": 0.1216
           },
           "offsetX": {
             "value": 0,
@@ -3035,6 +3035,10 @@
           "value": 12,
           "unit": "px"
         }
+      },
+      "fontWeight": {
+        "$type": "fontWeight",
+        "$value": 400
       },
       "fontWeightStrong": {
         "$type": "fontWeight",
