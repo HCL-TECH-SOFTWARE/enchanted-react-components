@@ -48,3 +48,4 @@ export * from './components/TableRow';
 export * from './components/TableHeaderRow';
 export * from './components/TableToolbar';
 export * from './components/TablePagination';
+export * from './components/Tooltip';
