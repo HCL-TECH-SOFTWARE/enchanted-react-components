@@ -18,7 +18,7 @@ import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import SearchIcon from '@hcl-software/enchanted-icons-react/carbon/es/search';
-import { ThemeMode } from '../../theme';
+import { ShadowRootType, ThemeMode } from '../../theme';
 import { Combobox, ComboboxSize } from './Combobox';
 import type { ComboboxOption, ComboboxProps } from './Combobox';
 
@@ -112,6 +112,9 @@ export const Sizes: Story = {
  */
 export const FiltersAndSelects: Story = {
   args: { onValueChange: fn() },
+  // The synthetic typing of `userEvent` does not reach React's input handler inside a shadow root, so the
+  // list never filters. Render this story without the boundary; the unit tests do the same.
+  globals: { shadowRootType: ShadowRootType.None },
   play: async ({ canvasElement, args }) => {
     const root = await findRoot(canvasElement);
     if (!root) return;
