@@ -4,19 +4,15 @@
 
 ### Added
 - `ListIndent` component, the indent of a nested sidebar or tree row, with `level` (1 to 5, 28px per level) and `showLevelLines` guide lines, light/dark tokens, unit tests, Storybook stories and Figma Code Connect mapping.
-
+- `ToggleButton` component built on the Base UI `Toggle`, with `variant` (`outlined`, `text`), `size` (`medium`, `small`, `extraSmall`), `icon`, `pressedIcon`, a label, `disablePadding`, `inverse`, pressed and disabled states, light/dark tokens and Figma Code Connect mapping.
+- `ToggleButtonGroup` component built on the Base UI `ToggleGroup`, joining `ToggleButton`s under one shared border with `size`, `disablePadding`, `inverse`, single or `multiple` selection and arrow-key focus.
 - `PresenceBadge` component, a decorative availability indicator rendered as a `span` (no Base UI primitive) that extends the `Badge` props, with `status` (`available`, `inMeeting`, `doNotDisturb`, `appearOffline`, `away`) and `background` (ring color, same values as `Badge`), light/dark tokens, a Storybook story and Figma Code Connect mapping.
 
 - `Popover` component built on Base UI Popover, pointing at its trigger with an arrow, with `side` (`bottom`, `top`, `left`, `right`), `align` (`start`, `center`, `end`), `inverse`, `showArrow`, `showClose`, `title`, `description` and a children slot, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping. Adds tokens `padding.md`, `body.md.fontWeightStrong`, `body.sm` and `shadow.4`.
-
 - `Alert` component, an inline message rendered as a `div` (no Base UI primitive), with `type` (`warning`, `success`, `error`, `info`, `neutral`), `variant` (`contained`, `outlined`), optional `title`, message and close button, light/dark tokens, unit tests, Storybook stories and Figma Code Connect mapping.
-
 - `Progress` component built on the Base UI `Progress`, a circular indicator that is determinate (a ring that fills) or indeterminate (a turning arc), in four sizes with an optional percentage and an `inverse` variant.
-
 - `Toast` component built on the Base UI `Toast`: a `ToastProvider` and a `useToast()` hook that show brief notifications at the bottom right, with `type` (`warning`, `info`, `error`, `success`), `add`, `update` and `close`, an optional action button and close button, up to 3 toasts at once and swipe to dismiss.
-
 - Tokens for `padding.md`, `shadow.6` and `toast.width`.
-
 - `Button` component built on the Base UI `Button`, with contained, outlined and text variants, brand, neutral and error colors, three sizes, `inverse`, a toggle `pressed` state and an icon-only mode.
 - `Select` component built on the Base UI `Select`, with a label, helper text, error state and a `Menu` popup of `ListItem` rows.
 
