@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- `ListIndent` component, the indent of a nested sidebar or tree row, with `level` (1 to 5, 28px per level) and `showLevelLines` guide lines, light/dark tokens, unit tests, Storybook stories and Figma Code Connect mapping.
+
 - `PresenceBadge` component, a decorative availability indicator rendered as a `span` (no Base UI primitive) that extends the `Badge` props, with `status` (`available`, `inMeeting`, `doNotDisturb`, `appearOffline`, `away`) and `background` (ring color, same values as `Badge`), light/dark tokens, a Storybook story and Figma Code Connect mapping.
 
 - `Popover` component built on Base UI Popover, pointing at its trigger with an arrow, with `side` (`bottom`, `top`, `left`, `right`), `align` (`start`, `center`, `end`), `inverse`, `showArrow`, `showClose`, `title`, `description` and a children slot, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping. Adds tokens `padding.md`, `body.md.fontWeightStrong`, `body.sm` and `shadow.4`.

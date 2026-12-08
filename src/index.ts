@@ -35,6 +35,7 @@ export * from './components/Toast';
 export * from './components/Meter';
 export * from './components/ListSubheader';
 export * from './components/FormLabel';
+export * from './components/ListIndent';
 export * from './components/ListItem';
 export * from './components/Menu';
 export * from './components/Select';
