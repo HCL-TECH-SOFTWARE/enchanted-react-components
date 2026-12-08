@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- `DragHandle` component, the grip on a panel divider, rendered as a focusable `div` with `role="separator"` (no Base UI primitive), with `disabled`, `min`, `max`, `value`, `defaultValue`, `step`, `panelSide` and `onValueChange`. It follows the WAI-ARIA window splitter pattern: drag, arrow keys, `Home`, `End`, `Enter` to collapse or restore and double-click to reset. It reports the size but does not resize the panel itself. Includes hover, active and focus looks, light/dark tokens, Storybook stories, unit tests and a Figma Code Connect mapping.
+
 - `PresenceBadge` component, a decorative availability indicator rendered as a `span` (no Base UI primitive) that extends the `Badge` props, with `status` (`available`, `inMeeting`, `doNotDisturb`, `appearOffline`, `away`) and `background` (ring color, same values as `Badge`), light/dark tokens, a Storybook story and Figma Code Connect mapping.
 
 - `Popover` component built on Base UI Popover, pointing at its trigger with an arrow, with `side` (`bottom`, `top`, `left`, `right`), `align` (`start`, `center`, `end`), `inverse`, `showArrow`, `showClose`, `title`, `description` and a children slot, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping. Adds tokens `padding.md`, `body.md.fontWeightStrong`, `body.sm` and `shadow.4`.
