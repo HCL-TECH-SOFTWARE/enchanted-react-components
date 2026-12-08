@@ -1,5 +1,5 @@
 # ======================================================================== #
-# Copyright 2024 HCL America Inc.                                          #
+# Copyright 2026 HCL America Inc.                                          #
 # Licensed under the Apache License, Version 2.0 (the "License");          #
 # you may not use this file except in compliance with the License.         #
 # You may obtain a copy of the License at                                  #
@@ -17,10 +17,35 @@ on:
   workflow_dispatch:
   release:
     types: [published]
+
+# Serialize all gh-pages deploys so v2.x / main / next can't overwrite each other mid-flight
+concurrency:
+  group: gh-pages-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - name: Resolve source branch and target folder 🧭
+        id: target
+        # For release events github.ref_name is the TAG, so use the release's target branch instead.
+        run: |
+          SOURCE="${{ github.event.release.target_commitish || github.ref_name }}"
+          echo "Event: ${{ github.event_name }}, source branch: '$SOURCE'"
+          case "$SOURCE" in
+            v2.x) echo "dir=v2"   >> "$GITHUB_OUTPUT"; echo "root=false" >> "$GITHUB_OUTPUT" ;;
+            main) echo "dir=v3"   >> "$GITHUB_OUTPUT"; echo "root=true"  >> "$GITHUB_OUTPUT" ;;
+            next) echo "dir=next" >> "$GITHUB_OUTPUT"; echo "root=false" >> "$GITHUB_OUTPUT" ;;
+            *)
+              echo "::error title=No gh-pages folder mapped::Cannot publish '$SOURCE' (event: ${{ github.event_name }}). Supported source branches: v2.x, main, next. For a release, set its target to one of these branches; a commit SHA cannot be mapped."
+              exit 1 ;;
+          esac
+          echo "Resolved gh-pages target:"
+          sed 's/^/  /' "$GITHUB_OUTPUT"
       - name: Prepare 🔧
         uses: actions/setup-node@v4
         with:
@@ -31,7 +56,31 @@ jobs:
       - run: npm ci
       - run: npm run build-storybook
 
-      - name: Deploy 🚀
+      - name: Deploy version folder 🚀
         uses: JamesIves/github-pages-deploy-action@v4
         with:
-          folder: storybook-static # The folder the action should deploy.
+          folder: storybook-static
+          target-folder: ${{ steps.target.outputs.dir }}
+          clean: true               # cleans ONLY inside target-folder
+
+      # Only the branch holding the current stable line publishes the root copy + versions.json
+      - name: Add versions.json to root build 🗂️
+        if: steps.target.outputs.root == 'true'
+        run: |
+          cat > storybook-static/versions.json <<'JSON'
+          {
+            "current": "v3",
+            "versions": [
+              { "id": "v3",   "label": "v3.x",           "path": "v3/",   "status": "current" },
+              { "id": "next", "label": "next (preview)", "path": "next/", "status": "preview",
+                "landing": "/story/guides-overview--default" },
+              { "id": "v2",   "label": "v2.x",           "path": "v2/",   "status": "legacy" }
+            ]
+          }
+          JSON
+      - name: Deploy root (current stable) 🚀
+        if: steps.target.outputs.root == 'true'
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: storybook-static
+          clean: false              # MUST stay false, or v2/ v3/ next/ get deleted
