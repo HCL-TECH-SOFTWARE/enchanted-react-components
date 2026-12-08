@@ -1,0 +1,267 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from Figma node 1341:549439 (ListItem), read per size and state, and resolve through
+// the tokens in tokens/. Inferred, not read from Figma: the colors of the avatar icon (it follows
+// the text color) and the description size in the small row (the caption size is kept). The avatar tile is the 24px control size, the description icon is 12px
+// (1em of the caption text), and the drag handle sits in an 8px slot (half of its 16px icon).
+
+@layer enchanted.components {
+  .listItem {
+    // A popup sets `--list-item-font-size` and `--list-item-line-height` from its own `data-size`, so its
+    // rows follow it. They are not declared here with a default, because that would shadow the popup's
+    // value; the medium text size is the fallback. A row's own `small` size wins.
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--gap-sm);
+    inline-size: 100%;
+    margin: 0;
+    padding: var(--padding-xs) var(--padding-md);
+    overflow: clip;
+    border-radius: var(--corner-radius-md);
+    outline: 0;
+    // Icon, checkmark and submenu arrow use the action colors, not the text color (design review).
+    --list-item-icon-color: var(--color-actions-default);
+
+    color: var(--color-text-primary);
+    font-family: var(--type-font-family);
+    font-size: var(--list-item-font-size, var(--type-body-md-font-size));
+    font-weight: var(--type-body-md-font-weight);
+    line-height: var(--list-item-line-height, var(--type-body-md-line-height));
+    letter-spacing: var(--type-letter-spacing-default);
+    text-align: start;
+    user-select: none;
+
+    // The small row has no vertical padding: its height comes from the text and icon blocks (4px + 16px
+    // + 4px = 24px), so it does not grow with the content shown.
+    &[data-size='small'] {
+      --list-item-font-size: var(--type-body-sm-font-size);
+      --list-item-line-height: var(--type-body-sm-line-height);
+      gap: var(--gap-xxs);
+      padding: var(--padding-none) var(--padding-sm);
+    }
+
+    // Pointer hover works on any row. Keyboard highlight inside a Base UI popup is `data-highlighted`,
+    // which Base UI also sets on hover there, so both show the same look.
+    &:hover:not([data-disabled]),
+    &[data-highlighted] {
+      --list-item-icon-color: var(--color-actions-hover);
+      background-color: var(--color-actions-hover-opacity);
+    }
+
+    &:active:not([data-disabled]) {
+      --list-item-icon-color: var(--color-actions-active);
+      background-color: var(--color-actions-active-opacity);
+    }
+
+    // Drawn inside the row so the rounded corners and the popup edge do not clip it.
+    &:focus-visible {
+      box-shadow: inset 0 0 0 var(--stroke-focus) var(--color-actions-focus);
+    }
+
+    &[data-disabled] {
+      --list-item-icon-color: var(--color-text-disabled);
+      color: var(--color-text-disabled);
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+  }
+
+  // Rows that are interactive (inside a Base UI popup) show the pointer.
+  .listItem[role='menuitem'],
+  .listItem[role='menuitemcheckbox'],
+  .listItem[role='menuitemradio'],
+  .listItem[role='option'] {
+    cursor: pointer;
+  }
+
+  .listItemDraggable {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: flex-end;
+    inline-size: calc(var(--size-icon-sm) / 2);
+    color: var(--list-item-icon-color);
+
+    svg {
+      flex: none;
+      inline-size: var(--size-icon-sm);
+      block-size: var(--size-icon-sm);
+      fill: currentcolor;
+    }
+  }
+
+  .listItemIndicator,
+  .listItemIcon,
+  .listItemCheckbox,
+  .listItemSubmenu {
+    display: flex;
+    flex: none;
+    align-items: center;
+    padding: var(--padding-xxxs);
+    color: var(--list-item-icon-color);
+
+    svg {
+      flex: none;
+      inline-size: var(--size-icon-md);
+      block-size: var(--size-icon-md);
+      fill: currentcolor;
+    }
+  }
+
+  // Small: the icon sits in 4px of vertical padding and the checkmark has none, both at 16px.
+  .listItem[data-size='small'] {
+    .listItemIcon {
+      padding: var(--padding-xxs) var(--padding-none);
+    }
+
+    .listItemIndicator {
+      padding: var(--padding-none);
+    }
+
+    .listItemIcon svg,
+    .listItemIndicator svg {
+      inline-size: var(--size-icon-sm);
+      block-size: var(--size-icon-sm);
+    }
+
+    .listItemTitle {
+      padding: var(--padding-xxs) var(--padding-none);
+    }
+  }
+
+  // The checkbox only displays the row's state; the row is the control, so it takes no pointer input.
+  .listItemCheckbox {
+    padding: var(--padding-none);
+    pointer-events: none;
+  }
+
+  // The checkmark column is always reserved; the mark shows only for a selected or checked row.
+  .listItemCheckmark {
+    visibility: hidden;
+  }
+
+  .listItem[data-selected] .listItemCheckmark,
+  .listItem[data-checked] .listItemCheckmark {
+    visibility: visible;
+  }
+
+  .listItemAvatar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: var(--size-control-sm);
+    block-size: var(--size-control-sm);
+    overflow: clip;
+    border: var(--stroke-default) solid var(--color-accent-grey-subtle-border);
+    border-radius: var(--corner-radius-sm);
+    background-color: var(--color-accent-grey-subtle-background);
+
+    svg {
+      flex: none;
+      inline-size: var(--size-icon-sm);
+      block-size: var(--size-icon-sm);
+      fill: currentcolor;
+    }
+  }
+
+  // Avatar, icon and text. A wider gap than the row's own.
+  .listItemStart {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    gap: var(--gap-md);
+    min-inline-size: 0;
+    overflow: clip;
+  }
+
+  .listItem[data-size='small'] .listItemStart {
+    gap: var(--gap-sm);
+  }
+
+  .listItemTitle {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: center;
+    min-inline-size: 0;
+    padding: var(--padding-xxxxs) var(--padding-none);
+    word-break: break-word;
+  }
+
+  .listItemLabel {
+    display: block;
+  }
+
+  .listItemDescription {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-xxs);
+    overflow: clip;
+    color: var(--color-text-secondary);
+    font-size: var(--type-caption-font-size);
+    font-weight: var(--type-caption-font-weight);
+    line-height: var(--type-caption-line-height);
+  }
+
+  .listItemDescriptionIcon {
+    display: flex;
+    flex: none;
+
+    svg {
+      inline-size: 1em;
+      block-size: 1em;
+      fill: currentcolor;
+    }
+  }
+
+  .listItemDescriptionText {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+
+  .listItemEndActions {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--gap-xxs);
+  }
+
+  .listItemShortcut {
+    color: var(--color-text-secondary);
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  .listItem[data-disabled] .listItemDescription,
+  .listItem[data-disabled] .listItemShortcut {
+    color: var(--color-text-disabled);
+  }
+
+  .listItemDivider {
+    box-sizing: content-box;
+    block-size: var(--stroke-default);
+    // Inset by the same side padding as the row.
+    margin: var(--padding-xxs) var(--padding-md);
+    background-color: var(--color-border-secondary);
+
+    &[data-size='small'] {
+      margin-inline: var(--padding-sm);
+    }
+  }
+}
