@@ -23,6 +23,10 @@ const instance = figma.selectedInstance;
 const title = instance.getString('title');
 const description = instance.getString('description');
 const showDescription = instance.getBoolean('showDescription');
+const showCheckbox = instance.getBoolean('showCheckbox');
+const showFavoriteToggle = instance.getBoolean('showFavoriteToggle');
+const showMenuButton = instance.getBoolean('showMenuButton');
+const showPreview = instance.getBoolean('showPreview');
 const showLockNotice = instance.getBoolean('showLockNotice');
 const username = instance.getString('username');
 const showTime = instance.getBoolean('showTime');
@@ -37,40 +41,12 @@ const variant = instance.getEnum('variant', {
 const selected = instance.getEnum('selected', { False: false, True: true });
 const disabled = instance.getEnum('disabled', { False: false, True: true });
 
-// Nested, independently configurable children. They are only rendered when the matching
-// `show*` property is enabled, and are resolved through their own templates.
-const showCheckbox = instance.getBoolean('showCheckbox');
-const showFavoriteToggle = instance.getBoolean('showFavoriteToggle');
-const showMenuButton = instance.getBoolean('showMenuButton');
-const showPreview = instance.getBoolean('showPreview');
-
-const checkbox = instance.findInstance('checkbox');
-const favoriteToggle = instance.findInstance('favoriteToggle');
-const menuButton = instance.findInstance('menuButton');
-const preview = instance.findInstance('preview');
-
-let checkboxCode;
-if (showCheckbox && checkbox && checkbox.type === 'INSTANCE') {
-  checkboxCode = checkbox.executeTemplate().example;
-}
-let favoriteToggleCode;
-if (showFavoriteToggle && favoriteToggle && favoriteToggle.type === 'INSTANCE') {
-  favoriteToggleCode = favoriteToggle.executeTemplate().example;
-}
-let menuButtonCode;
-if (showMenuButton && menuButton && menuButton.type === 'INSTANCE') {
-  menuButtonCode = menuButton.executeTemplate().example;
-}
-let previewCode;
-if (showPreview && preview && preview.type === 'INSTANCE') {
-  previewCode = preview.executeTemplate().example;
-}
-
-// NOTE: AssetCard.tsx does not exist yet. Prop names mirror the Figma properties (as in
-// Badge.figma.ts and Tag.figma.ts) and must be verified against the AssetCard props interface
-// once the component is implemented. `state` (hover, focus, active) is a visual state in Figma
-// and is normally driven by interaction, so it is not emitted as a prop.
-// Do not publish this mapping until the component API is implemented and reviewed.
+// Figma `showCheckbox`, `showFavoriteToggle` map to booleans. `showDescription`, `showPreview`,
+// `showMenuButton`, `showLockNotice` and `showTime` map to the presence of `description`, `preview`,
+// `menuItems`, `lockedBy` and `time`. The `checkbox`, `favoriteToggle` and `menuButton` children are
+// rendered by AssetCard itself, so they are not resolved here. `preview` is the exposed Avatar.
+// Figma `state` (default, hover, focus, active) is CSS, not a prop.
+// Do not publish this mapping until the component API is reviewed.
 
 export default {
   example: figma.code`<AssetCard
@@ -78,15 +54,15 @@ export default {
   titlePosition="${titlePosition}"
   title="${title}"
   description={${showDescription ? description : undefined}}
+  selected={${selected}}
+  disabled={${disabled}}
+  showCheckbox={${showCheckbox}}
+  showFavoriteToggle={${showFavoriteToggle}}
+  menuItems={${showMenuButton ? '<MenuItem>…</MenuItem>' : undefined}}
+  preview={${showPreview ? '<Avatar size="thumbnail" />' : undefined}}
   lockedBy={${showLockNotice ? username : undefined}}
   time={${showTime ? time : undefined}}
   timeIcon={${showTime ? timeIcon : undefined}}
-  selected={${selected}}
-  disabled={${disabled}}
-  checkbox={${checkboxCode}}
-  favoriteToggle={${favoriteToggleCode}}
-  menuButton={${menuButtonCode}}
-  preview={${previewCode}}
 />`,
   imports: ['import { AssetCard } from "@hcl-software/enchanted-react-components"'],
   id: 'asset-card',

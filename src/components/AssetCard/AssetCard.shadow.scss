@@ -1,0 +1,300 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from Figma node 30259:20092 (AssetCard), read from the `filled` variant in the default,
+// hover, focus, active, selected and disabled states, from `outlined` and `quiet` in the default
+// state, and from `filled` with `titlePosition=bottom`. They resolve through the tokens in tokens/.
+//
+// Not read from Figma, so inferred from the `filled` variant and to be checked against the design:
+// the hover, focus, active, selected and disabled states of `outlined` and `quiet`. The tint of
+// every state is layered over the variant's own background, as the `filled` variant does.
+//
+// Not styled for lack of a Figma token: the 0.38 opacity of the preview area while the card is
+// disabled has no opacity token, so the value is written out. The Figma `body/sm` typography
+// (`type-body-sm-*`) is used for the notices as Figma names it.
+
+@layer enchanted.components {
+  .assetCardRoot {
+    --asset-card-inline-size: 240px;
+    --asset-card-block-size: 232px;
+    --asset-card-bg: transparent;
+    --asset-card-tint: transparent;
+    --asset-card-border: transparent;
+
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-none);
+    inline-size: var(--asset-card-inline-size);
+    block-size: var(--asset-card-block-size);
+    margin: 0;
+    padding: var(--padding-none);
+    overflow: clip;
+    border: var(--stroke-default) solid var(--asset-card-border);
+    border-radius: var(--corner-radius-lg);
+    // The tint is a layer over the background, so a translucent state color adds to it.
+    background:
+      linear-gradient(var(--asset-card-tint), var(--asset-card-tint)),
+      var(--asset-card-bg);
+    color: var(--color-text-primary);
+    font-family: var(--type-font-family);
+    letter-spacing: var(--type-letter-spacing-default);
+  }
+
+  // The compact card (no preview) is as tall as its header.
+  .assetCardRoot:not([data-has-preview]) {
+    block-size: auto;
+  }
+
+  // The title row stays first in the DOM; `column-reverse` only moves it below the preview.
+  .assetCardRoot[data-title-position='bottom'] {
+    flex-direction: column-reverse;
+  }
+
+  .assetCardRoot[data-variant='filled'] {
+    --asset-card-bg: var(--color-actions-background);
+    --asset-card-border: var(--color-border-secondary);
+  }
+
+  .assetCardRoot[data-variant='outlined'] {
+    --asset-card-bg: var(--color-background-primary);
+    --asset-card-border: var(--color-border-secondary);
+  }
+
+  // Quiet has no container: no background and no border.
+
+  // Selected tints before interaction, so hover and active replace the selected tint as in Figma.
+  .assetCardRoot[data-selected] {
+    --asset-card-tint: var(--color-actions-selected-opacity);
+  }
+
+  .assetCardRoot:hover {
+    --asset-card-tint: var(--color-actions-hover-opacity);
+  }
+
+  .assetCardRoot[data-selected]:hover {
+    --asset-card-tint: var(--color-actions-selected-opacity-hover);
+  }
+
+  .assetCardRoot:active {
+    --asset-card-tint: var(--color-actions-active-opacity);
+  }
+
+  .assetCardRoot[data-selected]:active {
+    --asset-card-tint: var(--color-actions-selected-opacity-active);
+  }
+
+  // The Figma focus state swaps the 1px border for a 2px `actions/focus` one. The extra pixel is an
+  // inset shadow so the content does not shift when the title takes focus.
+  .assetCardRoot:has(.assetCardTitleAction:focus-visible) {
+    --asset-card-border: var(--color-actions-focus);
+
+    box-shadow: inset 0 0 0 calc(var(--stroke-focus) - var(--stroke-default)) var(--color-actions-focus);
+  }
+
+  .assetCardRoot[data-disabled] {
+    --asset-card-bg: var(--color-actions-disabled-background);
+    --asset-card-tint: transparent;
+    --asset-card-border: var(--color-border-disabled);
+
+    color: var(--color-text-disabled);
+  }
+
+  .assetCardRoot[data-disabled][data-variant='quiet'] {
+    --asset-card-bg: transparent;
+    --asset-card-border: transparent;
+  }
+
+  .assetCardHeader {
+    box-sizing: border-box;
+    display: flex;
+    flex: none;
+    gap: var(--gap-sm);
+    align-items: flex-start;
+    inline-size: 100%;
+    padding-block: var(--padding-md);
+    padding-inline: var(--padding-sm) var(--padding-xs);
+    overflow: clip;
+  }
+
+  .assetCardText {
+    display: flex;
+    flex: 1 0 0;
+    flex-direction: column;
+    gap: var(--gap-xxxs);
+    align-items: flex-start;
+    min-inline-size: 1px;
+    overflow: clip;
+    word-break: break-word;
+    white-space: nowrap;
+  }
+
+  .assetCardTitle,
+  .assetCardDescription {
+    inline-size: 100%;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .assetCardTitle {
+    color: var(--color-text-primary);
+    font-size: var(--type-body-md-font-size);
+    font-weight: var(--type-body-md-font-weight);
+    line-height: var(--type-body-md-line-height);
+  }
+
+  .assetCardDescription {
+    color: var(--color-text-secondary);
+    font-size: var(--type-caption-font-size);
+    font-weight: var(--type-caption-font-weight);
+    line-height: var(--type-caption-line-height);
+  }
+
+  .assetCardRoot[data-disabled] .assetCardTitle,
+  .assetCardRoot[data-disabled] .assetCardDescription {
+    color: var(--color-text-disabled);
+  }
+
+  // The title is the only element that opens the asset. Its ::after covers the card so a click
+  // anywhere opens it, while the controls below sit above that layer.
+  .assetCardTitleAction {
+    all: unset;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  span.assetCardTitleAction {
+    cursor: default;
+  }
+
+  .assetCardCheckbox,
+  .assetCardActions {
+    position: relative;
+    z-index: 1;
+    flex: none;
+  }
+
+  .assetCardActions {
+    display: flex;
+    gap: var(--gap-xxs);
+    align-items: flex-start;
+  }
+
+  .assetCardPreviewWrapper {
+    box-sizing: border-box;
+    display: flex;
+    flex: 1 0 0;
+    flex-direction: column;
+    min-block-size: 1px;
+    inline-size: 100%;
+    padding-block-start: var(--padding-none);
+    padding-block-end: var(--padding-sm);
+    padding-inline: var(--padding-sm);
+    overflow: clip;
+  }
+
+  .assetCardRoot[data-title-position='bottom'] .assetCardPreviewWrapper {
+    padding-block-start: var(--padding-sm);
+    padding-block-end: var(--padding-none);
+  }
+
+  .assetCardPreviewArea {
+    position: relative;
+    display: flex;
+    flex: 1 0 0;
+    flex-direction: column;
+    min-block-size: 1px;
+    inline-size: 100%;
+    overflow: clip;
+    border-radius: var(--corner-radius-md);
+    background: var(--color-background-secondary);
+  }
+
+  // Figma dims the preview area to 38% while the card is disabled; there is no opacity token.
+  .assetCardRoot[data-disabled] .assetCardPreviewArea {
+    opacity: 0.38;
+  }
+
+  .assetCardPreview {
+    display: flex;
+    flex: 1 0 0;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 1px;
+    inline-size: 100%;
+    padding: var(--padding-none);
+
+    // The preview (an Avatar thumbnail) has a fixed size of its own; here it fills the area.
+    > [part='root'] {
+      flex: 1 0 0;
+      inline-size: auto;
+      block-size: 100%;
+      min-inline-size: 1px;
+    }
+  }
+
+  .assetCardNotice {
+    position: absolute;
+    display: flex;
+    gap: var(--gap-xxs);
+    align-items: center;
+    padding: var(--padding-xxs);
+    border-radius: var(--corner-radius-sm);
+    background: var(--color-background-overlay);
+    color: var(--color-text-secondary-inverse);
+    font-size: var(--type-body-sm-font-size);
+    font-weight: var(--type-body-sm-font-weight);
+    line-height: var(--type-body-sm-line-height);
+    white-space: nowrap;
+    word-break: break-word;
+  }
+
+  // Logical offsets, so the notices swap sides under `dir="rtl"`.
+  .assetCardLockNotice {
+    inset-block-end: var(--padding-xxs);
+    inset-inline-start: var(--padding-xxs);
+  }
+
+  .assetCardTimeNotice {
+    inset-block-start: var(--padding-xxs);
+    inset-inline-end: var(--padding-xxs);
+  }
+
+  .assetCardNoticeIcon {
+    display: inline-flex;
+    flex: none;
+    inline-size: var(--size-icon-sm);
+    block-size: var(--size-icon-sm);
+
+    svg {
+      inline-size: 100%;
+      block-size: 100%;
+      fill: currentcolor;
+    }
+  }
+}
