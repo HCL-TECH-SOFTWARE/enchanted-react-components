@@ -116,11 +116,16 @@ export const FiltersAndSelects: Story = {
     const root = await findRoot(canvasElement);
     if (!root) return;
     const view = within(root);
-    await userEvent.type(await view.findByRole('combobox', { name: 'Label' }), 'ch');
-    const option = await view.findByRole('option', { name: 'Cherry' });
+    const input = await view.findByRole('combobox', { name: 'Label' });
+    await userEvent.click(input);
+    await userEvent.type(input, 'ch');
+    // Fails here, with a clear message, if the keystrokes never reached the input.
+    await waitFor(() => expect(input).toHaveValue('ch'), { timeout: 3000 });
     // Filtering is applied after the input event, so wait for the non-matching row to leave the list.
-    await waitFor(() => expect(view.queryByRole('option', { name: 'Apple' })).toBeNull());
-    await userEvent.click(option);
+    // The longer timeout covers slower CI runners such as Chromatic.
+    await waitFor(() => expect(view.queryByRole('option', { name: 'Apple' })).toBeNull(), { timeout: 3000 });
+    // Query again so the click never lands on a node from before the re-render.
+    await userEvent.click(await view.findByRole('option', { name: 'Cherry' }));
     await expect(args.onValueChange).toHaveBeenCalledWith('cherry');
   },
 };
