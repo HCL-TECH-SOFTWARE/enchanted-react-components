@@ -28,8 +28,7 @@ jobs:
       - uses: chromaui/action@v18
         with:
           projectToken: ${{ secrets.CHROMATIC_ENCHANTED_PROJECT_TOKEN }}
-          # Disable temporary turbo snapshot
-          # onlyChanged: true
-          # externals: 'tokens/**'
+          onlyChanged: true
+          externals: 'tokens/**'
           exitOnceUploaded: false
           skip: 'dependabot/**'
