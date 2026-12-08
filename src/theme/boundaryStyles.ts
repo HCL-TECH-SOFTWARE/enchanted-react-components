@@ -32,6 +32,7 @@ import alertStyles from '../components/Alert/Alert.shadow.scss?inline';
 import progressStyles from '../components/Progress/Progress.shadow.scss?inline';
 import toastStyles from '../components/Toast/Toast.shadow.scss?inline';
 import meterStyles from '../components/Meter/Meter.shadow.scss?inline';
+import panelStyles from '../components/Panel/Panel.shadow.scss?inline';
 import listSubheaderStyles from '../components/ListSubheader/ListSubheader.shadow.scss?inline';
 
 // One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
@@ -57,6 +58,7 @@ const componentStyles: string[] = [
   popoverStyles,
   toastStyles,
   meterStyles,
+  panelStyles,
 ];
 
 /** The concatenated CSS of every component, injected by `ThemeProvider`. */

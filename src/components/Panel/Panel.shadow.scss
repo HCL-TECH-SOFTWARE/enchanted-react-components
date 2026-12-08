@@ -1,0 +1,232 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=8909-103485
+// source=src/components/Popover/Popover.tsx
+// component=Popover
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from Figma node 1509:110864 (Panel) and resolve through the tokens in tokens/.
+// Missing token: heading/sm (title of size=small). The small title therefore inherits the
+// surrounding type until the token is added; do not hard-code its 16px/24px values here.
+// Component-specific values with no design token: the 320px default width, the -12px handle
+// offset and the 24px grip height, all from the Figma Panel and DragHandle designs.
+
+@layer enchanted.components {
+  .panelRoot {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-none);
+    inline-size: 320px; // Figma default width; a resizable panel sets it inline.
+    block-size: 100%;
+    padding: var(--padding-none);
+    box-sizing: border-box;
+    background: var(--color-background-canvas);
+    color: var(--color-text-primary);
+    font-family: var(--font-family);
+    letter-spacing: var(--letter-spacing-default);
+  }
+
+  // Divider on the side facing the main view (Figma showDivider).
+  .panelRoot[data-divider]::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inline-size: var(--stroke-default);
+    background: var(--color-border-secondary);
+    pointer-events: none;
+  }
+
+  .panelRoot[data-placement='start'][data-divider]::after {
+    inset-inline-end: 0;
+  }
+
+  .panelRoot[data-placement='end'][data-divider]::after {
+    inset-inline-start: 0;
+  }
+
+  .panelHeader {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    align-items: flex-start; // A long title wraps while the buttons stay on the first line.
+    gap: var(--gap-md);
+    padding: var(--padding-lg) var(--padding-xl);
+    overflow: clip;
+    // Divider sits inside the header height (Figma header Divider).
+    border-block-end: var(--stroke-default) solid var(--color-border-secondary);
+  }
+
+  .panelRoot[data-size='small'] .panelHeader {
+    padding: var(--padding-xs) var(--padding-md);
+  }
+
+  .panelTitleGroup {
+    display: flex;
+    flex: 1 0 0;
+    align-items: flex-start;
+    gap: var(--gap-sm);
+    min-inline-size: 0;
+    overflow: clip;
+  }
+
+  .panelHeading {
+    display: flex;
+    flex: 1 0 0;
+    align-items: flex-start;
+    gap: var(--gap-sm);
+    min-inline-size: 0;
+    padding: var(--padding-xxxs) var(--padding-none);
+    overflow: clip;
+  }
+
+  .panelRoot[data-size='small'] .panelHeading {
+    padding: var(--padding-xs) var(--padding-none);
+  }
+
+  .panelIcon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    padding: var(--padding-xs) var(--padding-none);
+    box-sizing: content-box;
+    inline-size: var(--size-icon-md);
+    block-size: var(--size-icon-md);
+  }
+
+  .panelRoot[data-size='small'] .panelIcon {
+    padding: var(--padding-xxxs) var(--padding-none);
+  }
+
+  .panelTitleText {
+    display: flex;
+    flex: 1 0 0;
+    flex-direction: column;
+    min-inline-size: 0;
+    padding: var(--padding-xxxxs) var(--padding-none);
+    overflow: clip;
+  }
+
+  .panelRoot[data-size='small'] .panelTitleText {
+    padding: var(--padding-none);
+  }
+
+  .panelTitle {
+    margin: 0;
+    font-family: var(--font-family);
+    letter-spacing: var(--letter-spacing-default);
+    color: var(--color-text-primary);
+    overflow-wrap: anywhere;
+  }
+
+  // heading/md applies to the medium size only; heading/sm has no token yet (see top of file).
+  .panelRoot[data-size='medium'] .panelTitle {
+    font-size: var(--heading-md-font-size); // Figma heading/md
+    font-weight: var(--heading-md-font-weight);
+    line-height: var(--heading-md-line-height);
+  }
+
+  .panelHeaderActions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--gap-sm);
+    overflow: clip;
+  }
+
+  // Scrolls on its own so the header and footer stay in place.
+  .panelContent {
+    flex: 1 0 0;
+    min-block-size: 0;
+    overflow: auto;
+    // Padding per the Figma description: padding/xl (medium) or padding/md (small) horizontally.
+    padding-inline: var(--padding-xl);
+  }
+
+  .panelRoot[data-size='small'] .panelContent {
+    padding-inline: var(--padding-md);
+  }
+
+  .panelRoot[data-disable-padding] .panelContent {
+    padding-inline: var(--padding-none);
+  }
+
+  .panelFooter {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--gap-md);
+    padding: var(--padding-lg) var(--padding-xl);
+    overflow: clip;
+    border-block-start: var(--stroke-default) solid var(--color-border-secondary);
+  }
+
+  .panelRoot[data-size='small'] .panelFooter {
+    padding: var(--padding-md);
+  }
+
+  // Zero-width anchor on the divider; the handle is centred on it (Figma DragHandle).
+  .panelResizeArea {
+    position: absolute;
+    inset-block-start: 50%;
+    inline-size: 0;
+    translate: 0 -50%;
+  }
+
+  .panelRoot[data-placement='start'] .panelResizeArea {
+    inset-inline-end: 0;
+  }
+
+  .panelRoot[data-placement='end'] .panelResizeArea {
+    inset-inline-start: 0;
+  }
+
+  .panelResizeHandle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    // 24 x 36 hit area (size/control-sm by size/control-md), centred on the divider.
+    inline-size: var(--size-control-sm);
+    block-size: var(--size-control-md);
+    margin-inline-start: calc(var(--size-control-sm) / -2);
+    cursor: col-resize;
+    touch-action: none;
+    outline: none;
+    border-radius: var(--corner-radius-md);
+  }
+
+  .panelGrip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: calc(var(--size-control-sm) / 2);
+    block-size: var(--size-control-sm);
+    border-radius: var(--corner-radius-circular);
+    background: var(--color-background-tertiary);
+    color: var(--color-actions-default);
+
+    svg {
+      inline-size: var(--size-icon-sm);
+      block-size: var(--size-icon-sm);
+      fill: currentColor;
+    }
+  }
+
+  .panelResizeHandle:focus-visible {
+    outline: var(--stroke-focus) solid var(--color-actions-focus);
+    border-radius: var(--corner-radius-md-focus);
+  }
+}
