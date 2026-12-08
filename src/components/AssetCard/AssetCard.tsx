@@ -25,6 +25,7 @@ import { Button, ButtonColor, ButtonSize, ButtonVariant } from '../Button';
 import { Checkbox } from '../Checkbox';
 import { Menu } from '../Menu';
 import type { MenuProps } from '../Menu';
+import { ToggleButton, ToggleButtonSize, ToggleButtonVariant } from '../ToggleButton';
 
 /** Surface of an {@link AssetCard}. Maps to the Figma `variant` property. */
 export const AssetCardVariant = {
@@ -265,18 +266,17 @@ export const AssetCard = ({
         {(showFavoriteToggle || hasMenu) && (
           <div className="assetCardActions">
             {showFavoriteToggle && (
-              <Button
-                variant={ButtonVariant.Text}
-                color={ButtonColor.Neutral}
-                size={ButtonSize.Small}
-                iconButton
-                icon={isFavorite ? <StarFilledIcon aria-hidden /> : <StarIcon aria-hidden />}
+              <ToggleButton
+                variant={ToggleButtonVariant.Text}
+                size={ToggleButtonSize.Small}
+                icon={<StarIcon aria-hidden />}
+                pressedIcon={<StarFilledIcon aria-hidden />}
                 pressed={isFavorite}
                 disabled={disabled}
                 aria-label={`Favorite ${title}`}
-                onClick={() => {
-                  setFavorite(!isFavorite);
-                  onFavoriteChange?.(!isFavorite);
+                onPressedChange={(pressed) => {
+                  setFavorite(pressed);
+                  onFavoriteChange?.(pressed);
                 }}
               />
             )}
