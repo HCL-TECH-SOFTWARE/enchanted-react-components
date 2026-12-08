@@ -1,0 +1,156 @@
+import{a as e,n as t}from"./rolldown-runtime-sJBDdmOt.js";import{t as n}from"./react-DlPsW1c0.js";import{i as r,n as i,r as a}from"./iframe-CifS0uDu.js";import{n as o,t as s}from"./warning-Grp5VWgk.js";import{n as c,t as l}from"./cn-CRapKfbA.js";import{n as u,t as d}from"./useIsoLayoutEffect-OFfZZJm7.js";import{i as f,r as p,s as m,t as h}from"./useRenderElement-C8rYmKZ3.js";import{n as g,t as _}from"./useStableCallback-lbTtxp-x.js";import{n as ee,t as v}from"./useBaseUiId-ChhlIpp3.js";import{n as te,t as y}from"./useValueChanged-BztRdwEM.js";import{n as ne,t as re}from"./useControlled-BhjZCh3j.js";import{i as ie,n as ae,r as oe,t as b}from"./Checkbox-Dke97wgl.js";import{a as se,d as ce,g as le,h as ue,i as de,n as fe,o as pe,s as me,t as he,u as x,v as ge,y as S}from"./useLabelableId-B9zvMhwn.js";import{t as _e}from"./areArraysEqual-CSdUHIl_.js";import{a as ve,i as ye}from"./FieldsetRootContext-CJNQHz1q.js";import{n as C,t as be}from"./FieldRoot-CuAY0_62.js";import{i as xe,n as Se,r as Ce,t as we}from"./FieldsetLegend-9ieX7xAt.js";function Te(e){let{allValues:t=f,value:n,onValueChange:r}=e,i=w.useRef(n),a=w.useRef(new Map),[o,s]=w.useState(`mixed`),[c,l]=w.useState(()=>({registry:new Map})),u=n.length===t.length,d=n.length!==t.length&&n.length>0,p=g(r),m=g((e,t)=>{let n=c.registry;return n.set(e,(n.get(e)??f).concat(t)),l({registry:n}),()=>{let r=(n.get(e)??f).filter(e=>e!==t);r.length===0?n.delete(e):n.set(e,r),l({registry:n})}}),h=w.useCallback(()=>({indeterminate:d,checked:u,"aria-controls":t.flatMap(e=>c.registry.get(e)??f).join(` `)||void 0,onCheckedChange(e,r){let c=i.current,l=t.filter(e=>a.current.get(e)&&c.includes(e)),u=t.filter(e=>!a.current.get(e)||c.includes(e));if(c.length===u.length||c.length===0){n.length===u.length?p(l,r):p(u,r);return}let d=`mixed`,f=c;o===`mixed`?(d=`on`,f=u):o===`on`&&(d=`off`,f=l),p(f,r),r.isCanceled||s(d)}}),[t,u,c,d,p,o,n.length]),_=w.useCallback(e=>({checked:n.includes(e),onCheckedChange(t,r){let a=n.slice();t?a.push(e):a.splice(a.indexOf(e),1),p(a,r),r.isCanceled||(i.current=a,s(`mixed`))}}),[p,n]);return w.useMemo(()=>({getParentProps:h,getChildProps:_,registerChildId:m,disabledStatesRef:a}),[h,_,m])}var w;function T(){return(T=t((()=>{w=e(n(),1),_(),m()})))()}var E,Ee,D;function De(){return(De=t((()=>{E=e(n(),1),re(),d(),_(),m(),v(),h(),ie(),ye(),ue(),x(),de(),he(),S(),T(),pe(),y(),Ee=r(),D=E.forwardRef(function(e,t){let{allValues:n,className:r,defaultValue:i,disabled:a=!1,id:o,onValueChange:s,render:c,value:l,style:d,...m}=e,{disabled:h,name:_,state:v,validation:y,setFilled:re,setDirty:ie,validityData:ae}=le(),{labelId:b,registerControlId:ue,getDescriptionProps:de}=se(),{clearErrors:pe,elementRef:he}=me(),x=h||a,[S,ye]=ne({controlled:l,default:i??f,name:`CheckboxGroup`,state:`value`}),C=g((e,t)=>{s?.(e,t),t.isCanceled||ye(e)}),be=Te({allValues:n,value:S,onValueChange:C});fe({id:null});let xe=ee(o),Se=y.getInputControl,Ce=E.useMemo(()=>({get current(){return Se()}}),[Se]),we=g(()=>{let e=he.current;if(!e)return S;let t=new Set;for(let[n,r]of y.registeredInputs)r.value!==void 0&&n.checked&&ve(n,e)&&t.add(r.value);return S.filter(e=>t.has(e))});ce(Ce,xe,S,we,!!_&&!x,_),u(()=>{re(S.length>0)},[S,re]),te(S,()=>{_&&pe(_);let e=Array.isArray(ae.initialValue)?ae.initialValue:f;ie(!_e(S,e)),y.change(S)});let w={...v,disabled:x},T=E.useMemo(()=>({allValues:n,value:S,setValue:C,parent:be,disabled:x,validation:y,registerControlId:ue}),[n,S,C,be,x,y,ue]),D=p(`div`,e,{state:w,ref:t,props:[{id:o,role:`group`,"aria-labelledby":b},m,de],stateAttributesMapping:ge});return(0,Ee.jsx)(oe.Provider,{value:T,children:D})})})))()}var O,k,A,j;function Oe(){return(Oe=t((()=>{O=n(),De(),C(),xe(),Se(),s(),c(),k=r(),A={Vertical:`vertical`,Horizontal:`horizontal`},j=({className:e,children:t,label:n,showLabel:r=!0,required:i=!1,orientation:a=A.Vertical,helperText:s,showHelperText:c=!1,errorMessage:u,showErrorMessage:d=!0,invalid:f=!1,disabled:p=!1,...m})=>{let h=(0,O.useId)(),g=(0,O.useId)(),_=r&&!!n,ee=c&&!!s,v=f&&d&&!!u,te=[ee?h:null,v?g:null].filter(Boolean).join(` `);return(0,k.jsxs)(be,{className:l(`checkboxGroupRoot`,e),part:`root`,disabled:p,invalid:f,"data-orientation":a,"data-invalid":f?``:void 0,"data-disabled":p?``:void 0,children:[(0,k.jsxs)(Ce,{className:`checkboxGroupFieldset`,"aria-describedby":te||void 0,children:[_&&(0,k.jsxs)(we,{className:`checkboxGroupLabel`,children:[(0,k.jsxs)(`span`,{className:`checkboxGroupLabelText`,children:[n,i&&(0,k.jsx)(`span`,{"aria-hidden":`true`,children:` *`})]}),f&&(0,k.jsx)(o,{className:`checkboxGroupErrorIcon`,"aria-hidden":!0})]}),(0,k.jsx)(D,{...m,disabled:p,className:`checkboxGroupControls`,children:t})]}),ee&&(0,k.jsx)(`p`,{id:h,className:`checkboxGroupHelperText`,children:s}),v&&(0,k.jsx)(`p`,{id:g,className:`checkboxGroupErrorMessage`,children:u})]})};try{A.displayName=`CheckboxGroupOrientation`,A.__docgenInfo={description:"How the checkboxes of a {@link CheckboxGroup} are laid out. Figma `orientation`.",displayName:`CheckboxGroupOrientation`,filePath:`/home/runner/work/enchanted-react-components/enchanted-react-components/src/components/CheckboxGroup/CheckboxGroup.tsx`,methods:[],props:{},tags:{}}}catch{}try{j.displayName=`CheckboxGroup`,j.__docgenInfo={description:"Groups related `Checkbox` elements under one label, with shared helper text and error message.\nUse it to select several options in a form; use a single `Checkbox` for one option.\n\nBuilds on the Base UI `CheckboxGroup` inside `Field` and `Fieldset`: the label is the fieldset legend,\nand the helper text and error message are linked to the group with `aria-describedby`.\nStyles live in the `ThemeProvider` boundary; override with tokens or `::part(root)`.",displayName:`CheckboxGroup`,filePath:`/home/runner/work/enchanted-react-components/enchanted-react-components/src/components/CheckboxGroup/CheckboxGroup.tsx`,methods:[],props:{className:{defaultValue:null,declarations:[{fileName:`enchanted-react-components/src/components/CheckboxGroup/CheckboxGroup.tsx`,name:`CheckboxGroupProps`}],description:"Extra class name for the root element. Unlike the Base UI prop, it cannot be a function of the state. Figma `className`.",name:`className`,parent:{fileName:`enchanted-react-components/src/components/CheckboxGroup/CheckboxGroup.tsx`,name:`CheckboxGroupProps`},required:!1,tags:{},type:{name:`string`}},children:{defaultValue:null,declarations:[{fileName:`enchanted-react-components/src/components/CheckboxGroup/CheckboxGroup.tsx`,name:`CheckboxGroupProps`}],description:"The `Checkbox` elements of the group (the Figma `formGroup` slot). Pass each checkbox its own `value`.",name:`children`,parent:{fileName:`enchanted-react-components/src/components/CheckboxGroup/CheckboxGroup.tsx`,name:`CheckboxGroupProps`},required:!1,tags:{},type:{name:`ReactNode`}},label:{defaultValue:null,declarations:[{fileName:`enchanted-react-components/src/components/CheckboxGroup/CheckboxGroup.tsx`,name:`CheckboxGroupProps`}],description:"Text of the group label. Not a Figma property of CheckboxGroup itself: it is the `label` of the\nFormLabel nested in the design. Without it, no label is rendered and the group needs an `aria-label`.",name:`label`,parent:{fileName:`enchanted-react-components/src/components/CheckboxGroup/CheckboxGroup.tsx`,name:`CheckboxGroupProps`},required:!1,tags:{},type:{name:`string`}},showLabel:{defaultValue:{value:`true`},declarations:[{fileName:`enchanted-react-components/src/components/CheckboxGroup/CheckboxGroup.tsx`,name:`CheckboxGroupProps`}],description:"Shows the group `label`. Set to `false` for a group without visible text; then provide an `aria-label`.\nFigma `showLabel`.",name:`showLabel`,parent:{fileName:`enchanted-react-components/src/components/CheckboxGroup/CheckboxGroup.tsx`,name:`CheckboxGroupProps`},required:!1,tags:{default:`true`},type:{name:`boolean`}},required:{defaultValue:{value:`false`},declarations:[{fileName:`enchanted-react-components/src/components/CheckboxGroup/CheckboxGroup.tsx`,name:`CheckboxGroupProps`}],description:"Shows an asterisk after the label (the `required` property of the nested FormLabel). It does not\nvalidate anything; set `required` on the checkboxes for that.",name:`required`,parent:{fileName:`enchanted-react-components/src/components/CheckboxGroup/CheckboxGroup.tsx`,name:`CheckboxGroupProps`},required:!1,tags:{default:`false`},type:{name:`boolean`}},orientation:{defaultValue:{value:`vertical`},declarations:[{fileName:`enchanted-react-components/src/components/CheckboxGroup/CheckboxGroup.tsx`,name:`CheckboxGroupProps`}],description:"Lays the checkboxes out in a column or in a wrapping row. Figma `orientation`.",name:`orientation`,parent:{fileName:`enchanted-react-components/src/components/CheckboxGroup/CheckboxGroup.tsx`,name:`CheckboxGroupProps`},required:!1,tags:{default:`CheckboxGroupOrientation.Vertical`},type:{name:`enum`,raw:`CheckboxGroupOrientationType`,value:[{value:`"horizontal"`},{value:`"vertical"`}]}},helperText:{defaultValue:null,declarations:[{fileName:`enchanted-react-components/src/components/CheckboxGroup/CheckboxGroup.tsx`,name:`CheckboxGroupProps`}],description:"Supporting text under the checkboxes. Rendered only when set and `showHelperText` is `true`. Figma `helperText`.",name:`helperText`,parent:{fileName:`enchanted-react-components/src/components/CheckboxGroup/CheckboxGroup.tsx`,name:`CheckboxGroupProps`},required:!1,tags:{},type:{name:`string`}},showHelperText:{defaultValue:{value:`false`},declarations:[{fileName:`enchanted-react-components/src/components/CheckboxGroup/CheckboxGroup.tsx`,name:`CheckboxGroupProps`}],description:"Shows the `helperText`. Figma `showHelperText`.",name:`showHelperText`,parent:{fileName:`enchanted-react-components/src/components/CheckboxGroup/CheckboxGroup.tsx`,name:`CheckboxGroupProps`},required:!1,tags:{default:`false`},type:{name:`boolean`}},errorMessage:{defaultValue:null,declarations:[{fileName:`enchanted-react-components/src/components/CheckboxGroup/CheckboxGroup.tsx`,name:`CheckboxGroupProps`}],description:"Message shown under the checkboxes while `invalid` is `true`. Ignored otherwise. Figma `errorMessage`.",name:`errorMessage`,parent:{fileName:`enchanted-react-components/src/components/CheckboxGroup/CheckboxGroup.tsx`,name:`CheckboxGroupProps`},required:!1,tags:{},type:{name:`string`}},showErrorMessage:{defaultValue:{value:`true`},declarations:[{fileName:`enchanted-react-components/src/components/CheckboxGroup/CheckboxGroup.tsx`,name:`CheckboxGroupProps`}],description:"Shows the `errorMessage` while `invalid` is `true`. Figma `showErrorMessage`.",name:`showErrorMessage`,parent:{fileName:`enchanted-react-components/src/components/CheckboxGroup/CheckboxGroup.tsx`,name:`CheckboxGroupProps`},required:!1,tags:{default:`true`},type:{name:`boolean`}},invalid:{defaultValue:{value:`false`},declarations:[{fileName:`enchanted-react-components/src/components/CheckboxGroup/CheckboxGroup.tsx`,name:`CheckboxGroupProps`}],description:"Marks the group as failing validation: error label color, the error icon, and the `errorMessage`.\nSet `invalid` on the checkboxes too to color their controls. Figma `invalid`.",name:`invalid`,parent:{fileName:`enchanted-react-components/src/components/CheckboxGroup/CheckboxGroup.tsx`,name:`CheckboxGroupProps`},required:!1,tags:{default:`false`},type:{name:`boolean`}},disabled:{defaultValue:{value:`false`},declarations:[{fileName:`enchanted-react-components/src/components/CheckboxGroup/CheckboxGroup.tsx`,name:`CheckboxGroupProps`}],description:"Disables every checkbox in the group (Base UI `CheckboxGroup` `disabled`). Figma `disabled`.",name:`disabled`,parent:{fileName:`enchanted-react-components/src/components/CheckboxGroup/CheckboxGroup.tsx`,name:`CheckboxGroupProps`},required:!1,tags:{default:`false`},type:{name:`boolean`}},style:{defaultValue:null,declarations:[{fileName:`enchanted-react-components/node_modules/@base-ui/react/internals/types.d.mts`,name:`TypeLiteral`}],description:`Style applied to the element, or a function that
+returns a style object based on the component's state.`,name:`style`,required:!1,tags:{},type:{name:`CSSProperties | ((state: CheckboxGroupState) => CSSProperties)`}},render:{defaultValue:null,declarations:[{fileName:`enchanted-react-components/node_modules/@base-ui/react/internals/types.d.mts`,name:`TypeLiteral`}],description:`Allows you to replace the component's HTML element
+with a different tag, or compose it with another component.
+
+Accepts a \`ReactElement\` or a function that returns the element to render.`,name:`render`,required:!1,tags:{},type:{name:`ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, CheckboxGroupState>`}}},tags:{}}}catch{}})))()}var M,N,P,ke,F,Ae,je,Me,I,L,Ne,R,z,B,V,H,U,W,G,K,q,J,Y,X,Pe,Fe,Ie,Z,Q,$,Le;function Re(){return(Re=t((()=>{M=n(),a(),ae(),Oe(),N=r(),{expect:P,fn:ke,userEvent:F,within:Ae}=__STORYBOOK_MODULE_TEST__,je=e=>Object.entries(e).filter(([e])=>e!==`displayName`&&e!==`__docgenInfo`).map(([,e])=>e),Me={title:`Components/Inputs/CheckboxGroup`,component:j,tags:[`autodocs`],args:{label:`Label`},argTypes:{orientation:{control:`select`,options:je(A)}}},I=({invalid:e})=>(0,N.jsx)(N.Fragment,{children:[`1`,`2`,`3`,`4`].map(t=>(0,N.jsx)(b,{value:t,label:`Label`,invalid:e},t))}),L=e=>(0,N.jsx)(j,{...e,children:(0,N.jsx)(I,{invalid:e.invalid})}),Ne=e=>(0,N.jsx)(`div`,{style:{display:`grid`,gap:`var(--gap-sm)`,fontFamily:`var(--font-family)`},children:je(A).flatMap(t=>[!1,!0].flatMap(n=>[!1,!0].map(r=>(0,N.jsxs)(`div`,{children:[(0,N.jsxs)(`div`,{children:[t,` / `,n?`Disabled`:`Enabled`,` / `,r?`Invalid`:`Valid`]}),(0,N.jsx)(j,{...e,orientation:t,disabled:n,invalid:r,errorMessage:`Error message`,value:[`2`,`4`],children:(0,N.jsx)(I,{invalid:r})})]},`${t}-${n}-${r}`))))}),R={render:L},z={render:e=>(0,N.jsxs)(`div`,{style:{display:`flex`,flexWrap:`wrap`,gap:48,alignItems:`flex-start`},children:[(0,N.jsx)(j,{...e,label:`Vertical`,orientation:A.Vertical,children:(0,N.jsx)(I,{})}),(0,N.jsx)(j,{...e,label:`Horizontal`,orientation:A.Horizontal,children:(0,N.jsx)(I,{})})]})},B={args:{invalid:!0,errorMessage:`Error message`},render:L},V={args:{invalid:!0,errorMessage:`Error message`,orientation:A.Horizontal},render:L},H={args:{disabled:!0},render:L},U={args:{disabled:!0,orientation:A.Horizontal},render:L},W={args:{disabled:!0,invalid:!0,errorMessage:`Error message`},render:L},G={args:{disabled:!0,invalid:!0,errorMessage:`Error message`,orientation:A.Horizontal},render:L},K={args:{helperText:`This is a helper text.`,showHelperText:!0},render:L},q={args:{invalid:!0,errorMessage:`Error message`,showErrorMessage:!0},render:L},J={args:{required:!0},render:L},Y={args:{showLabel:!1,"aria-label":`Label`},render:L},X={args:{onValueChange:ke()},render:e=>{let[t,n]=(0,M.useState)([`2`]);return(0,N.jsx)(j,{...e,value:t,onValueChange:(t,r)=>{n(t),e.onValueChange?.(t,r)},children:(0,N.jsx)(I,{})})}},Pe=24,Fe={label:`All items`,children:[{label:`Group A`,children:[{label:`Item A1`,value:`a1`},{label:`Item A2`,value:`a2`}]},{label:`Item B`,value:`b`}]},Ie=e=>e.children?e.children.flatMap(Ie):e.value?[e.value]:[],Z={render:e=>{let[t,n]=(0,M.useState)([`a1`]),r=(e,i)=>{let a=Ie(e),o=a.filter(e=>t.includes(e)).length,s=o===a.length;return(0,N.jsxs)(`div`,{style:{display:`grid`,paddingInlineStart:i===0?0:`${Pe}px`},children:[e.children?(0,N.jsx)(b,{label:e.label,checked:s,indeterminate:o>0&&!s,onCheckedChange:e=>n(t=>{let n=t.filter(e=>!a.includes(e));return e?[...n,...a]:n})}):(0,N.jsx)(b,{value:e.value,label:e.label}),e.children?.map(e=>r(e,i+1))]},e.label)};return(0,N.jsx)(j,{...e,value:t,onValueChange:n,children:r(Fe,0)})},play:async({canvasElement:e})=>{let t=e.firstElementChild;if(!t||!t.shadowRoot&&!t.firstElementChild)return;let n=t.shadowRoot??t,[r,i,a,o,s]=await Ae(n).findAllByRole(`checkbox`);if(r&&i&&a&&o&&s){await P(r).toHaveAttribute(`aria-checked`,`mixed`),await P(i).toHaveAttribute(`aria-checked`,`mixed`),await F.click(o),await P(i).toBeChecked(),await P(r).toHaveAttribute(`aria-checked`,`mixed`),await F.click(r);for(let e of[i,a,o,s])await P(e).toBeChecked();await F.click(r);for(let e of[r,i,a,o,s])await P(e).not.toBeChecked()}}},Q={name:`AllVariants-Light`,tags:[`visual`],globals:{theme:i.Light},render:Ne},$={name:`AllVariants-Dark`,tags:[`visual`],globals:{theme:i.Dark},render:Ne},Le=[`Default`,`Orientation`,`Invalid`,`InvalidHorizontal`,`Disabled`,`DisabledHorizontal`,`DisabledInvalid`,`DisabledInvalidHorizontal`,`WithHelperText`,`WithErrorMessage`,`Required`,`WithoutLabel`,`Controlled`,`NestedIndeterminate`,`AllVariantsLight`,`AllVariantsDark`],R.parameters={...R.parameters,docs:{...R.parameters?.docs,source:{originalSource:`{
+  render: renderGroup
+}`,...R.parameters?.docs?.source},description:{story:`A labelled group of four options. Start here: every other story changes one thing about it.`,...R.parameters?.docs?.description}}},z.parameters={...z.parameters,docs:{...z.parameters?.docs,source:{originalSource:`{
+  render: args => <div style={{
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: 48,
+    alignItems: 'flex-start'
+  }}>
+      <CheckboxGroup {...args} label="Vertical" orientation={CheckboxGroupOrientation.Vertical}>
+        <Options />
+      </CheckboxGroup>
+      <CheckboxGroup {...args} label="Horizontal" orientation={CheckboxGroupOrientation.Horizontal}>
+        <Options />
+      </CheckboxGroup>
+    </div>
+}`,...z.parameters?.docs?.source},description:{story:"`orientation` lays the checkboxes out in a column (default) or a wrapping row. Figma `orientation`.",...z.parameters?.docs?.description}}},B.parameters={...B.parameters,docs:{...B.parameters?.docs,source:{originalSource:`{
+  args: {
+    invalid: true,
+    errorMessage: 'Error message'
+  },
+  render: renderGroup
+}`,...B.parameters?.docs?.source},description:{story:"`invalid` turns the label red, adds the error icon, and shows the `errorMessage`. Figma `invalid`.",...B.parameters?.docs?.description}}},V.parameters={...V.parameters,docs:{...V.parameters?.docs,source:{originalSource:`{
+  args: {
+    invalid: true,
+    errorMessage: 'Error message',
+    orientation: CheckboxGroupOrientation.Horizontal
+  },
+  render: renderGroup
+}`,...V.parameters?.docs?.source},description:{story:"`invalid` with the horizontal layout. Figma `invalid` and `orientation`.",...V.parameters?.docs?.description}}},H.parameters={...H.parameters,docs:{...H.parameters?.docs,source:{originalSource:`{
+  args: {
+    disabled: true
+  },
+  render: renderGroup
+}`,...H.parameters?.docs?.source},description:{story:"`disabled` blocks interaction on every checkbox and dims the label. Figma `disabled`.",...H.parameters?.docs?.description}}},U.parameters={...U.parameters,docs:{...U.parameters?.docs,source:{originalSource:`{
+  args: {
+    disabled: true,
+    orientation: CheckboxGroupOrientation.Horizontal
+  },
+  render: renderGroup
+}`,...U.parameters?.docs?.source},description:{story:"`disabled` with the horizontal layout. Figma `disabled` and `orientation`.",...U.parameters?.docs?.description}}},W.parameters={...W.parameters,docs:{...W.parameters?.docs,source:{originalSource:`{
+  args: {
+    disabled: true,
+    invalid: true,
+    errorMessage: 'Error message'
+  },
+  render: renderGroup
+}`,...W.parameters?.docs?.source},description:{story:"`disabled` together with `invalid`: the label is dimmed, the error icon and message keep the error color.",...W.parameters?.docs?.description}}},G.parameters={...G.parameters,docs:{...G.parameters?.docs,source:{originalSource:`{
+  args: {
+    disabled: true,
+    invalid: true,
+    errorMessage: 'Error message',
+    orientation: CheckboxGroupOrientation.Horizontal
+  },
+  render: renderGroup
+}`,...G.parameters?.docs?.source},description:{story:"`disabled` and `invalid` with the horizontal layout. Figma `disabled`, `invalid` and `orientation`.",...G.parameters?.docs?.description}}},K.parameters={...K.parameters,docs:{...K.parameters?.docs,source:{originalSource:`{
+  args: {
+    helperText: 'This is a helper text.',
+    showHelperText: true
+  },
+  render: renderGroup
+}`,...K.parameters?.docs?.source},description:{story:"Supporting text under the checkboxes. Figma `helperText` and `showHelperText`.",...K.parameters?.docs?.description}}},q.parameters={...q.parameters,docs:{...q.parameters?.docs,source:{originalSource:`{
+  args: {
+    invalid: true,
+    errorMessage: 'Error message',
+    showErrorMessage: true
+  },
+  render: renderGroup
+}`,...q.parameters?.docs?.source},description:{story:"Error text under the checkboxes while `invalid`; `showErrorMessage={false}` hides it. Figma `errorMessage` and `showErrorMessage`.",...q.parameters?.docs?.description}}},J.parameters={...J.parameters,docs:{...J.parameters?.docs,source:{originalSource:`{
+  args: {
+    required: true
+  },
+  render: renderGroup
+}`,...J.parameters?.docs?.source},description:{story:"`required` adds the asterisk after the label. Figma FormLabel `required`.",...J.parameters?.docs?.description}}},Y.parameters={...Y.parameters,docs:{...Y.parameters?.docs,source:{originalSource:`{
+  args: {
+    showLabel: false,
+    'aria-label': 'Label'
+  },
+  render: renderGroup
+}`,...Y.parameters?.docs?.source},description:{story:"`showLabel={false}` hides the label; give the group an `aria-label` so it keeps an accessible name. Figma `showLabel`.",...Y.parameters?.docs?.description}}},X.parameters={...X.parameters,docs:{...X.parameters?.docs,source:{originalSource:`{
+  args: {
+    onValueChange: fn()
+  },
+  render: args => {
+    const [value, setValue] = useState<string[]>(['2']);
+    return <CheckboxGroup {...args} value={value} onValueChange={(next, details) => {
+      setValue(next);
+      args.onValueChange?.(next, details);
+    }}>
+        <Options />
+      </CheckboxGroup>;
+  }
+}`,...X.parameters?.docs?.source},description:{story:"Controlled use: the parent owns `value` and updates it from `onValueChange`.",...X.parameters?.docs?.description}}},Z.parameters={...Z.parameters,docs:{...Z.parameters?.docs,source:{originalSource:`{
+  render: args => {
+    const [value, setValue] = useState<string[]>(['a1']);
+    const renderNode = (node: NestedNode, level: number): React.ReactNode => {
+      const leaves = leafValues(node);
+      const count = leaves.filter(leaf => value.includes(leaf)).length;
+      const all = count === leaves.length;
+      return <div key={node.label} style={{
+        display: 'grid',
+        paddingInlineStart: level === 0 ? 0 : \`\${NESTED_INDENT_PX}px\`
+      }}>
+          {node.children ?
+        // Parents have no \`value\`, so they stay out of the group's value and are controlled here.
+        <Checkbox label={node.label} checked={all} indeterminate={count > 0 && !all} onCheckedChange={next => setValue(current => {
+          const rest = current.filter(leaf => !leaves.includes(leaf));
+          return next ? [...rest, ...leaves] : rest;
+        })} /> : <Checkbox value={node.value} label={node.label} />}
+          {node.children?.map(child => renderNode(child, level + 1))}
+        </div>;
+    };
+    return <CheckboxGroup {...args} value={value} onValueChange={setValue}>
+        {renderNode(NESTED_TREE, 0)}
+      </CheckboxGroup>;
+  },
+  play: async ({
+    canvasElement
+  }) => {
+    const host = canvasElement.firstElementChild as HTMLElement | null;
+    // A closed shadow root cannot be queried, so skip the checks in that mode.
+    if (!host || !host.shadowRoot && !host.firstElementChild) return;
+    const root = (host.shadowRoot ?? host) as unknown as HTMLElement;
+    const [all, groupA, a1, a2, itemB] = await within(root).findAllByRole('checkbox');
+    if (!all || !groupA || !a1 || !a2 || !itemB) return;
+    // Only A1 is selected, so both ancestors are partly selected.
+    await expect(all).toHaveAttribute('aria-checked', 'mixed');
+    await expect(groupA).toHaveAttribute('aria-checked', 'mixed');
+    await userEvent.click(a2);
+    await expect(groupA).toBeChecked();
+    await expect(all).toHaveAttribute('aria-checked', 'mixed');
+    await userEvent.click(all);
+    for (const box of [groupA, a1, a2, itemB]) await expect(box).toBeChecked();
+    await userEvent.click(all);
+    for (const box of [all, groupA, a1, a2, itemB]) await expect(box).not.toBeChecked();
+  }
+}`,...Z.parameters?.docs?.source},description:{story:`Use nested checkboxes for hierarchical selections. Each level is indented by 24px. A parent is indeterminate
+while only some of its descendants are selected; click it to select or clear all of them.`,...Z.parameters?.docs?.description}}},Q.parameters={...Q.parameters,docs:{...Q.parameters?.docs,source:{originalSource:`{
+  name: 'AllVariants-Light',
+  tags: ['visual'],
+  globals: {
+    theme: ThemeMode.Light
+  },
+  render: renderAllVariants
+}`,...Q.parameters?.docs?.source},description:{story:`Review the full CheckboxGroup state matrix against the light theme during visual regression checks.`,...Q.parameters?.docs?.description}}},$.parameters={...$.parameters,docs:{...$.parameters?.docs,source:{originalSource:`{
+  name: 'AllVariants-Dark',
+  tags: ['visual'],
+  globals: {
+    theme: ThemeMode.Dark
+  },
+  render: renderAllVariants
+}`,...$.parameters?.docs?.source},description:{story:`Review the full CheckboxGroup state matrix against the dark theme during visual regression checks.`,...$.parameters?.docs?.description}}}})))()}Re();export{$ as AllVariantsDark,Q as AllVariantsLight,X as Controlled,R as Default,H as Disabled,U as DisabledHorizontal,W as DisabledInvalid,G as DisabledInvalidHorizontal,B as Invalid,V as InvalidHorizontal,Z as NestedIndeterminate,z as Orientation,J as Required,q as WithErrorMessage,K as WithHelperText,Y as WithoutLabel,Le as __namedExportsOrder,Me as default};

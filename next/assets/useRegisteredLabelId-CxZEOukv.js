@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{n as t,t as n}from"./useIsoLayoutEffect-OFfZZJm7.js";import{n as r,t as i}from"./useBaseUiId-ChhlIpp3.js";function a(e,n){let i=r(e);return t(()=>(n(i),()=>{n(e=>e===i?void 0:e)}),[i,n]),i}function o(){return(o=e((()=>{n(),i()})))()}export{a as n,o as t};

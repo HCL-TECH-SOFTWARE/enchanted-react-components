@@ -1,0 +1,31 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{i as t,n,r}from"./iframe-CifS0uDu.js";import{i,n as a,r as o,t as s}from"./PresenceBadge-DtSHxFfa.js";var c,l,u,d,f,p,m,h,g,_,v,y;function b(){return(b=e((()=>{r(),i(),c=t(),l=e=>Object.entries(e).filter(([e])=>e!==`displayName`&&e!==`__docgenInfo`).map(([,e])=>e),u={title:`Components/Data Display/PresenceBadge`,component:s,tags:[`autodocs`],argTypes:{status:{control:`select`,options:l(o)},background:{control:`select`,options:l(a)}}},d={},f={display:`flex`,flexWrap:`wrap`,alignItems:`center`,gap:`calc(var(--padding-sm) * 2)`},p={render:e=>(0,c.jsx)(`div`,{style:f,children:l(o).map(t=>(0,c.jsx)(s,{...e,status:t},t))})},m={render:e=>(0,c.jsx)(`div`,{style:f,children:l(a).map(t=>(0,c.jsx)(s,{...e,background:t},t))})},h={render:e=>(0,c.jsx)(`div`,{style:f,children:[`8px`,`12px`,`16px`].map(t=>(0,c.jsx)(s,{...e,style:{"--presence-badge-size":t}},t))})},g=e=>(0,c.jsxs)(`div`,{style:{display:`grid`,gridTemplateColumns:`max-content repeat(${l(a).length}, max-content)`,alignItems:`center`,justifyItems:`start`,gap:`calc(var(--padding-sm) * 2) calc(var(--padding-sm) * 3)`},children:[(0,c.jsx)(`span`,{}),l(a).map(e=>(0,c.jsx)(`span`,{children:e},e)),l(o).flatMap(t=>[(0,c.jsx)(`span`,{children:t},t),...l(a).map(n=>(0,c.jsx)(s,{...e,status:t,background:n},`${t}-${n}`))])]}),_={name:`AllVariants-Light`,tags:[`visual`],globals:{theme:n.Light},render:g},v={name:`AllVariants-Dark`,tags:[`visual`],globals:{theme:n.Dark},render:g},y=[`Default`,`Statuses`,`Backgrounds`,`Sizes`,`AllVariantsLight`,`AllVariantsDark`],d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{}`,...d.parameters?.docs?.source},description:{story:`An available status with a ring that matches the canvas background. Start here.`,...d.parameters?.docs?.description}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+  render: args => <div style={rowStyle}>
+      {getEnumValues(PresenceBadgeStatus).map(status => <PresenceBadge key={status} {...args} status={status} />)}
+    </div>
+}`,...p.parameters?.docs?.source},description:{story:"Each status has its own color and symbol, so color is never the only cue. `inMeeting` has no symbol\nyet (under review in Figma).",...p.parameters?.docs?.description}}},m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
+  render: args => <div style={rowStyle}>
+      {getEnumValues(PresenceBadgeBackground).map(background => <PresenceBadge key={background} {...args} background={background} />)}
+    </div>
+}`,...m.parameters?.docs?.source},description:{story:"`background` sets the ring color to the surface the avatar sits on. `none` draws no ring.",...m.parameters?.docs?.description}}},h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`{
+  render: args => <div style={rowStyle}>
+      {['8px', '12px', '16px'].map(size => <PresenceBadge key={size} {...args} style={{
+      '--presence-badge-size': size
+    } as object} />)}
+    </div>
+}`,...h.parameters?.docs?.source},description:{story:"Set `--presence-badge-size` to match the avatar: 8px on 24px, 12px on 32px to 56px, 16px on 72px.",...h.parameters?.docs?.description}}},_.parameters={..._.parameters,docs:{..._.parameters?.docs,source:{originalSource:`{
+  name: 'AllVariants-Light',
+  tags: ['visual'],
+  globals: {
+    theme: ThemeMode.Light
+  },
+  render: renderMatrix
+}`,..._.parameters?.docs?.source},description:{story:`Every status and background combination, in the light theme, for visual regression review. Not
+documentation: learn from the axis stories above. Statuses are rows, backgrounds are columns.`,..._.parameters?.docs?.description}}},v.parameters={...v.parameters,docs:{...v.parameters?.docs,source:{originalSource:`{
+  name: 'AllVariants-Dark',
+  tags: ['visual'],
+  globals: {
+    theme: ThemeMode.Dark
+  },
+  render: renderMatrix
+}`,...v.parameters?.docs?.source},description:{story:`Every status and background combination, in the dark theme, for visual regression review. Not
+documentation: learn from the axis stories above. Statuses are rows, backgrounds are columns.`,...v.parameters?.docs?.description}}}})))()}b();export{v as AllVariantsDark,_ as AllVariantsLight,m as Backgrounds,d as Default,h as Sizes,p as Statuses,y as __namedExportsOrder,u as default};

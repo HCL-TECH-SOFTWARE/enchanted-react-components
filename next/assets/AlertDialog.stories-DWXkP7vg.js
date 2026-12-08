@@ -1,0 +1,67 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{t}from"./react-DlPsW1c0.js";import{a as n,i as r,o as i}from"./iframe-CifS0uDu.js";import{n as a,t as o}from"./warning--alt-nw3CE68O.js";import{a as s,i as c,n as l,t as u}from"./Button-C2IfBAl3.js";import{a as d,i as f,r as p,t as m}from"./Dialog-CLBmb9Tm.js";var h,g,_;function v(){return(v=e((()=>{d(),o(),s(),p(),h=r(),g={ExtraSmall:`extraSmall`,Small:`small`},_=({size:e=g.ExtraSmall,icon:t=(0,h.jsx)(a,{}),showIcon:n=!0,footer:r,...i})=>(0,h.jsx)(m,{...i,size:e,showClose:!1,showIcon:n,icon:(0,h.jsx)(`span`,{className:`alertDialogIcon`,children:t}),disablePointerDismissal:!0,popupProps:{role:`alertdialog`},footer:r??(0,h.jsxs)(h.Fragment,{children:[(0,h.jsx)(f,{render:(0,h.jsx)(u,{variant:c.Text,color:l.Neutral}),children:`Cancel`}),(0,h.jsx)(f,{render:(0,h.jsx)(u,{variant:c.Contained,color:l.Error}),children:`Submit`})]})});try{g.displayName=`AlertDialogSize`,g.__docgenInfo={description:"Width of an {@link AlertDialog}. Maps to the Figma `size` property.",displayName:`AlertDialogSize`,filePath:`/home/runner/work/enchanted-react-components/enchanted-react-components/src/components/AlertDialog/AlertDialog.tsx`,methods:[],props:{},tags:{}}}catch{}try{_.displayName=`AlertDialog`,_.__docgenInfo={description:`Interrupts the user with a decision they must answer before continuing, such as confirming a
+destructive or irreversible action. It has no close button and a click outside does not dismiss
+it: the user picks a footer action, and Esc acts as cancel. For dismissible content or tasks,
+use {@link Dialog}. Keep the message short.
+
+It is a {@link Dialog} with \`role="alertdialog"\`, no close button, pointer dismissal off and the
+Figma alert defaults, so props, styling and customization are the same as for Dialog. Custom
+\`footer\` buttons do not close the dialog; update \`open\` yourself from their handlers.`,displayName:`AlertDialog`,filePath:`/home/runner/work/enchanted-react-components/enchanted-react-components/src/components/AlertDialog/AlertDialog.tsx`,methods:[],props:{size:{defaultValue:{value:`extraSmall`},declarations:[{fileName:`enchanted-react-components/src/components/AlertDialog/AlertDialog.tsx`,name:`AlertDialogProps`}],description:`Width of the dialog.`,name:`size`,parent:{fileName:`enchanted-react-components/src/components/AlertDialog/AlertDialog.tsx`,name:`AlertDialogProps`},required:!1,tags:{default:`AlertDialogSize.ExtraSmall`},type:{name:`enum`,raw:`AlertDialogSizeType`,value:[{value:`"small"`},{value:`"extraSmall"`}]}},icon:{defaultValue:{value:`<WarningAltIcon />`},declarations:[{fileName:`enchanted-react-components/src/components/AlertDialog/AlertDialog.tsx`,name:`AlertDialogProps`}],description:"Icon shown before the title while `showIcon` is on. Figma `icon`.",name:`icon`,parent:{fileName:`enchanted-react-components/src/components/AlertDialog/AlertDialog.tsx`,name:`AlertDialogProps`},required:!1,tags:{default:`<WarningAltIcon />`},type:{name:`ReactNode`}},showIcon:{defaultValue:{value:`true`},declarations:[{fileName:`enchanted-react-components/src/components/AlertDialog/AlertDialog.tsx`,name:`AlertDialogProps`}],description:"Shows `icon` before the title.",name:`showIcon`,parent:{fileName:`enchanted-react-components/src/components/AlertDialog/AlertDialog.tsx`,name:`AlertDialogProps`},required:!1,tags:{default:`true`},type:{name:`boolean`}},className:{defaultValue:null,declarations:[{fileName:`enchanted-react-components/src/components/Dialog/Dialog.tsx`,name:`DialogProps`}],description:`Class name for the dialog popup.`,name:`className`,parent:{fileName:`enchanted-react-components/src/components/Dialog/Dialog.tsx`,name:`DialogProps`},required:!1,tags:{},type:{name:`string`}},footer:{defaultValue:null,declarations:[{fileName:`enchanted-react-components/src/components/Dialog/Dialog.tsx`,name:`DialogProps`}],description:"Footer content, usually buttons. Omit it for the default Cancel and OK buttons.\nFigma `footer`.",name:`footer`,parent:{fileName:`enchanted-react-components/src/components/Dialog/Dialog.tsx`,name:`DialogProps`},required:!1,tags:{},type:{name:`ReactNode`}},title:{defaultValue:null,declarations:[{fileName:`enchanted-react-components/src/components/Dialog/Dialog.tsx`,name:`DialogProps`}],description:"Title text, rendered as the dialog heading. Figma `title`.",name:`title`,parent:{fileName:`enchanted-react-components/src/components/Dialog/Dialog.tsx`,name:`DialogProps`},required:!1,tags:{},type:{name:`string`}},children:{defaultValue:null,declarations:[{fileName:`enchanted-react-components/src/components/Dialog/Dialog.tsx`,name:`DialogProps`}],description:"Body of the dialog. It is the accessible description. Figma `content`.",name:`children`,parent:{fileName:`enchanted-react-components/src/components/Dialog/Dialog.tsx`,name:`DialogProps`},required:!1,tags:{},type:{name:`ReactNode`}},showFooter:{defaultValue:{value:`true`},declarations:[{fileName:`enchanted-react-components/src/components/Dialog/Dialog.tsx`,name:`DialogProps`}],description:`Shows the footer.`,name:`showFooter`,parent:{fileName:`enchanted-react-components/src/components/Dialog/Dialog.tsx`,name:`DialogProps`},required:!1,tags:{default:`true`},type:{name:`boolean`}},showHelpButton:{defaultValue:{value:`false`},declarations:[{fileName:`enchanted-react-components/src/components/Dialog/Dialog.tsx`,name:`DialogProps`}],description:"Shows a help button next to the title. Pass `onHelpClick` to react to it.",name:`showHelpButton`,parent:{fileName:`enchanted-react-components/src/components/Dialog/Dialog.tsx`,name:`DialogProps`},required:!1,tags:{default:`false`},type:{name:`boolean`}},onHelpClick:{defaultValue:null,declarations:[{fileName:`enchanted-react-components/src/components/Dialog/Dialog.tsx`,name:`DialogProps`}],description:`Called when the help button is clicked.`,name:`onHelpClick`,parent:{fileName:`enchanted-react-components/src/components/Dialog/Dialog.tsx`,name:`DialogProps`},required:!1,tags:{},type:{name:`(() => void)`}},helpLabel:{defaultValue:{value:`'Help'`},declarations:[{fileName:`enchanted-react-components/src/components/Dialog/Dialog.tsx`,name:`DialogProps`}],description:`Accessible name of the help button. Not a Figma property; it exists so the label can be translated.`,name:`helpLabel`,parent:{fileName:`enchanted-react-components/src/components/Dialog/Dialog.tsx`,name:`DialogProps`},required:!1,tags:{default:`'Help'`},type:{name:`string`}}},tags:{example:'```tsx\n<AlertDialog open={open} onOpenChange={setOpen} title="Delete file?">\n  This cannot be undone.\n</AlertDialog>\n```'}}}catch{}})))()}var y,b,x,S,C,w,T,E,D,O,k,A,j,M,N,P,F,I,L;function R(){return(R=e((()=>{y=t(),s(),n(),v(),b=r(),x=e=>Object.entries(e).filter(([e])=>e!==`displayName`&&e!==`__docgenInfo`).map(([,e])=>e),S=({children:e})=>(0,b.jsx)(`div`,{style:{display:`flex`,flexWrap:`wrap`,alignItems:`center`,gap:`calc(var(--padding-sm) * 2)`},children:e}),C=({triggerLabel:e=`Open alert dialog`,autoOpen:t=!1,...n})=>{let r=i(),[a,o]=(0,y.useState)(!1);return(0,y.useEffect)(()=>{t&&r&&o(!0)},[t,r]),(0,b.jsxs)(b.Fragment,{children:[(0,b.jsx)(u,{color:l.Error,onClick:()=>o(!0),children:e}),(0,b.jsx)(_,{...n,open:a,onOpenChange:o})]})},w=({scrollTo:e})=>{let t=(0,y.useRef)(null);return(0,y.useEffect)(()=>{if(!e)return;let n=t.current?.parentElement??null;for(;n&&n.scrollHeight<=n.clientHeight;)n=n.parentElement;if(!n)return;let r=n.scrollHeight-n.clientHeight;n.scrollTop=e===`bottom`?r:r/2},[e]),(0,b.jsxs)(b.Fragment,{children:[Array.from({length:14},(e,t)=>(0,b.jsx)(`p`,{style:{margin:0},children:`Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.`},t)),(0,b.jsx)(`span`,{ref:t})]})},T={title:`Components/Feedback/AlertDialog`,component:_,tags:[`autodocs`],args:{title:`Title`,children:`This is a copy text.`},argTypes:{size:{control:`select`,options:x(g)},footer:{control:!1},icon:{control:!1},open:{control:!1},defaultOpen:{control:!1}},render:e=>(0,b.jsx)(C,{...e})},E={},D={render:e=>(0,b.jsx)(S,{children:x(g).map(t=>(0,b.jsx)(C,{...e,size:t,triggerLabel:t,title:t},t))})},O={tags:[`visual`,`!autodocs`]},k={...O,args:{autoOpen:!0,size:g.ExtraSmall}},A={...O,args:{autoOpen:!0,size:g.ExtraSmall,children:(0,b.jsx)(w,{})}},j={...O,args:{autoOpen:!0,size:g.ExtraSmall,children:(0,b.jsx)(w,{scrollTo:`middle`})}},M={...O,args:{autoOpen:!0,size:g.ExtraSmall,children:(0,b.jsx)(w,{scrollTo:`bottom`})}},N={...O,args:{autoOpen:!0,size:g.Small}},P={...O,args:{autoOpen:!0,size:g.Small,children:(0,b.jsx)(w,{})}},F={...O,args:{autoOpen:!0,size:g.Small,children:(0,b.jsx)(w,{scrollTo:`middle`})}},I={...O,args:{autoOpen:!0,size:g.Small,children:(0,b.jsx)(w,{scrollTo:`bottom`})}},L=[`Default`,`Sizes`,`ExtraSmallScrollNoneOpen`,`ExtraSmallScrollTopOpen`,`ExtraSmallScrollMiddleOpen`,`ExtraSmallScrollBottomOpen`,`SmallScrollNoneOpen`,`SmallScrollTopOpen`,`SmallScrollMiddleOpen`,`SmallScrollBottomOpen`],E.parameters={...E.parameters,docs:{...E.parameters?.docs,source:{originalSource:`{}`,...E.parameters?.docs?.source},description:{story:`An alert dialog with a warning icon, a title, a line of message and the default Cancel and Submit
+buttons. Start here: it is the smallest use. Users must choose an action; Esc cancels.`,...E.parameters?.docs?.description}}},D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
+  render: args => <Row>
+      {values(AlertDialogSize).map(size => <Demo key={size} {...args} size={size} triggerLabel={size} title={size} />)}
+    </Row>
+}`,...D.parameters?.docs?.source},description:{story:"`extraSmall` suits short confirmations and `small` gives a longer message more room. Each button\nopens a dialog of that size.",...D.parameters?.docs?.description}}},k.parameters={...k.parameters,docs:{...k.parameters?.docs,source:{originalSource:`{
+  ...visual,
+  args: {
+    autoOpen: true,
+    size: AlertDialogSize.ExtraSmall
+  } as AlertDialogProps
+}`,...k.parameters?.docs?.source},description:{story:"Visual review: `extraSmall`, content that fits, so no divider shows (Figma `scrollPosition=none`).",...k.parameters?.docs?.description}}},A.parameters={...A.parameters,docs:{...A.parameters?.docs,source:{originalSource:`{
+  ...visual,
+  args: {
+    autoOpen: true,
+    size: AlertDialogSize.ExtraSmall,
+    children: <Paragraphs />
+  } as AlertDialogProps
+}`,...A.parameters?.docs?.source},description:{story:"Visual review: `extraSmall`, at the top, bottom divider only (Figma `scrollPosition=top`).",...A.parameters?.docs?.description}}},j.parameters={...j.parameters,docs:{...j.parameters?.docs,source:{originalSource:`{
+  ...visual,
+  args: {
+    autoOpen: true,
+    size: AlertDialogSize.ExtraSmall,
+    children: <Paragraphs scrollTo="middle" />
+  } as AlertDialogProps
+}`,...j.parameters?.docs?.source},description:{story:"Visual review: `extraSmall`, in the middle, both dividers (Figma `scrollPosition=middle`).",...j.parameters?.docs?.description}}},M.parameters={...M.parameters,docs:{...M.parameters?.docs,source:{originalSource:`{
+  ...visual,
+  args: {
+    autoOpen: true,
+    size: AlertDialogSize.ExtraSmall,
+    children: <Paragraphs scrollTo="bottom" />
+  } as AlertDialogProps
+}`,...M.parameters?.docs?.source},description:{story:"Visual review: `extraSmall`, at the bottom, top divider only (Figma `scrollPosition=bottom`).",...M.parameters?.docs?.description}}},N.parameters={...N.parameters,docs:{...N.parameters?.docs,source:{originalSource:`{
+  ...visual,
+  args: {
+    autoOpen: true,
+    size: AlertDialogSize.Small
+  } as AlertDialogProps
+}`,...N.parameters?.docs?.source},description:{story:"Visual review: `small`, content that fits, so no divider shows (Figma `scrollPosition=none`).",...N.parameters?.docs?.description}}},P.parameters={...P.parameters,docs:{...P.parameters?.docs,source:{originalSource:`{
+  ...visual,
+  args: {
+    autoOpen: true,
+    size: AlertDialogSize.Small,
+    children: <Paragraphs />
+  } as AlertDialogProps
+}`,...P.parameters?.docs?.source},description:{story:"Visual review: `small`, at the top, bottom divider only (Figma `scrollPosition=top`).",...P.parameters?.docs?.description}}},F.parameters={...F.parameters,docs:{...F.parameters?.docs,source:{originalSource:`{
+  ...visual,
+  args: {
+    autoOpen: true,
+    size: AlertDialogSize.Small,
+    children: <Paragraphs scrollTo="middle" />
+  } as AlertDialogProps
+}`,...F.parameters?.docs?.source},description:{story:"Visual review: `small`, in the middle, both dividers (Figma `scrollPosition=middle`).",...F.parameters?.docs?.description}}},I.parameters={...I.parameters,docs:{...I.parameters?.docs,source:{originalSource:`{
+  ...visual,
+  args: {
+    autoOpen: true,
+    size: AlertDialogSize.Small,
+    children: <Paragraphs scrollTo="bottom" />
+  } as AlertDialogProps
+}`,...I.parameters?.docs?.source},description:{story:"Visual review: `small`, at the bottom, top divider only (Figma `scrollPosition=bottom`).",...I.parameters?.docs?.description}}}})))()}R();export{E as Default,M as ExtraSmallScrollBottomOpen,j as ExtraSmallScrollMiddleOpen,k as ExtraSmallScrollNoneOpen,A as ExtraSmallScrollTopOpen,D as Sizes,I as SmallScrollBottomOpen,F as SmallScrollMiddleOpen,N as SmallScrollNoneOpen,P as SmallScrollTopOpen,L as __namedExportsOrder,T as default};
