@@ -18,6 +18,9 @@ import avatarStyles from '../components/Avatar/Avatar.shadow.scss?inline';
 import dialogStyles from '../components/Dialog/Dialog.shadow.scss?inline';
 import buttonStyles from '../components/Button/Button.shadow.scss?inline';
 import checkboxStyles from '../components/Checkbox/Checkbox.shadow.scss?inline';
+import listItemStyles from '../components/ListItem/ListItem.shadow.scss?inline';
+import menuStyles from '../components/Menu/Menu.shadow.scss?inline';
+import selectStyles from '../components/Select/Select.shadow.scss?inline';
 import formLabelStyles from '../components/FormLabel/FormLabel.shadow.scss?inline';
 import textFieldStyles from '../components/TextField/TextField.shadow.scss?inline';
 import checkboxGroupStyles from '../components/CheckboxGroup/CheckboxGroup.shadow.scss?inline';
@@ -28,6 +31,7 @@ import radioGroupStyles from '../components/RadioGroup/RadioGroup.shadow.scss?in
 import badgeStyles from '../components/Badge/Badge.shadow.scss?inline';
 import toggleButtonStyles from '../components/ToggleButton/ToggleButton.shadow.scss?inline';
 import toggleButtonGroupStyles from '../components/ToggleButtonGroup/ToggleButtonGroup.shadow.scss?inline';
+import fabStyles from '../components/Fab/Fab.shadow.scss?inline';
 import presenceBadgeStyles from '../components/PresenceBadge/PresenceBadge.shadow.scss?inline';
 import popoverStyles from '../components/Popover/Popover.shadow.scss?inline';
 import alertStyles from '../components/Alert/Alert.shadow.scss?inline';
@@ -51,10 +55,14 @@ const componentStyles: string[] = [
   radioGroupStyles,
   tagStyles,
   badgeStyles,
+  fabStyles,
   presenceBadgeStyles,
   progressStyles,
   listSubheaderStyles,
   formLabelStyles,
+  listItemStyles,
+  menuStyles,
+  selectStyles,
   textFieldStyles,
   toggleButtonStyles,
   toggleButtonGroupStyles,
