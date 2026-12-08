@@ -20,6 +20,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import SettingsIcon from '@hcl-software/enchanted-icons-react/carbon/es/settings';
+import { ThemeMode } from '../../theme';
 import { Badge, BadgeBackground } from '../Badge';
 import { Tab } from '../Tab';
 import { Tabs, TabsPanel } from './Tabs';
@@ -155,4 +156,40 @@ export const Controlled: Story = {
     await userEvent.click(activity);
     await expect(activity).toHaveAttribute('aria-selected', 'true');
   },
+};
+
+const renderAllVariants: NonNullable<Story['render']> = (args) => (
+  <div style={{ display: 'grid', gap: 'calc(var(--padding-xl) * 2)', fontFamily: 'var(--font-family)' }}>
+    {(['horizontal', 'vertical'] as const).flatMap((orientation) =>
+      [true, false].map((showDivider) => (
+        <Tabs key={`${orientation}-${String(showDivider)}`} {...args} orientation={orientation} showDivider={showDivider}>
+          <Tab value="overview" startIcon={<SettingsIcon />}>
+            Overview
+          </Tab>
+          <Tab value="activity" aria-label="Activity, 3 new" badge={<Badge background={BadgeBackground.None}>3</Badge>}>
+            Activity
+          </Tab>
+          <Tab value="settings" disabled>
+            Settings
+          </Tab>
+        </Tabs>
+      )),
+    )}
+  </div>
+);
+
+/** Review every Tabs variant (orientation, divider, icon, badge, disabled) against the light theme during visual regression checks. */
+export const AllVariantsLight: Story = {
+  name: 'AllVariants-Light',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light },
+  render: renderAllVariants,
+};
+
+/** Review every Tabs variant (orientation, divider, icon, badge, disabled) against the dark theme during visual regression checks. */
+export const AllVariantsDark: Story = {
+  name: 'AllVariants-Dark',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark },
+  render: renderAllVariants,
 };

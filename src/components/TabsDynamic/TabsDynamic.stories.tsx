@@ -19,6 +19,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { ThemeMode } from '../../theme';
 import { TabDynamic, TabDynamicSurface } from '../TabDynamic';
 import { TabsPanel } from '../Tabs';
 import { TabsDynamic } from './TabsDynamic';
@@ -160,4 +161,47 @@ export const Controlled: Story = {
     await userEvent.click(await canvas.findByRole('button', { name: 'New tab' }));
     await expect(await canvas.findByRole('tab', { name: /Untitled 1/ })).toHaveAttribute('aria-selected', 'true');
   },
+};
+
+const renderAllVariants: NonNullable<Story['render']> = (args) => (
+  <div style={{ display: 'grid', gap: 'var(--padding-lg)', fontFamily: 'var(--font-family)' }}>
+    {values(TabDynamicSurface).flatMap((surface) =>
+      [false, true].flatMap((showOverflowButton) =>
+        [true, false].map((showAddButton) => (
+          <div
+            key={`${surface}-${String(showOverflowButton)}-${String(showAddButton)}`}
+            style={{
+              padding: 'var(--padding-sm)',
+              background:
+                surface === TabDynamicSurface.Canvas ? 'var(--color-background-canvas)' : 'var(--color-background-primary)',
+            }}
+          >
+            <TabsDynamic {...args} surface={surface} showOverflowButton={showOverflowButton} showAddButton={showAddButton}>
+              {titles.slice(0, 3).map((title) => (
+                <TabDynamic key={title} value={title}>
+                  {title}
+                </TabDynamic>
+              ))}
+            </TabsDynamic>
+          </div>
+        )),
+      ),
+    )}
+  </div>
+);
+
+/** Review every TabsDynamic variant (surface, overflow button, add button) against the light theme during visual regression checks. */
+export const AllVariantsLight: Story = {
+  name: 'AllVariants-Light',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light },
+  render: renderAllVariants,
+};
+
+/** Review every TabsDynamic variant (surface, overflow button, add button) against the dark theme during visual regression checks. */
+export const AllVariantsDark: Story = {
+  name: 'AllVariants-Dark',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark },
+  render: renderAllVariants,
 };

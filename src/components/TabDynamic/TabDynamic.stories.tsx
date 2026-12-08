@@ -18,6 +18,7 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import SettingsIcon from '@hcl-software/enchanted-icons-react/carbon/es/settings';
+import { ThemeMode } from '../../theme';
 import { TabsDynamic } from '../TabsDynamic';
 import { TabDynamic, TabDynamicWidth } from './TabDynamic';
 import { TabDynamicSurface } from './TabDynamicSurfaceContext';
@@ -125,3 +126,62 @@ export const LongLabel: Story = { args: { children: 'A document with a very long
 
 /** A disabled tab cannot be selected or closed. */
 export const Disabled: Story = { args: { disabled: true } };
+
+const renderAllVariants: NonNullable<Story['render']> = (args) => (
+  <div style={{ display: 'grid', gap: 'var(--padding-sm)', justifyItems: 'start', fontFamily: 'var(--font-family)' }}>
+    {values(TabDynamicSurface).flatMap((surface) =>
+      values(TabDynamicWidth).flatMap((width) =>
+        [true, false].flatMap((showClose) =>
+          [false, true].flatMap((withIcon) =>
+            [false, true].map((disabled) => (
+              <div
+                key={`${surface}-${width}-${String(showClose)}-${String(withIcon)}-${String(disabled)}`}
+                style={{
+                  padding: 'var(--padding-sm)',
+                  background:
+                    surface === TabDynamicSurface.Canvas
+                      ? 'var(--color-background-canvas)'
+                      : 'var(--color-background-primary)',
+                }}
+              >
+                <TabsDynamic defaultValue="selected" showAddButton={false}>
+                  {['selected', 'unselected'].map((value) => (
+                    <TabDynamic
+                      key={value}
+                      {...args}
+                      value={value}
+                      surface={surface}
+                      width={width}
+                      showClose={showClose}
+                      startIcon={withIcon ? <SettingsIcon /> : undefined}
+                      disabled={disabled}
+                      showDivider
+                    >
+                      {value}
+                    </TabDynamic>
+                  ))}
+                </TabsDynamic>
+              </div>
+            )),
+          ),
+        ),
+      ),
+    )}
+  </div>
+);
+
+/** Review every TabDynamic variant (surface, width, close, icon, selected, disabled) against the light theme during visual regression checks. */
+export const AllVariantsLight: Story = {
+  name: 'AllVariants-Light',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light },
+  render: renderAllVariants,
+};
+
+/** Review every TabDynamic variant (surface, width, close, icon, selected, disabled) against the dark theme during visual regression checks. */
+export const AllVariantsDark: Story = {
+  name: 'AllVariants-Dark',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark },
+  render: renderAllVariants,
+};

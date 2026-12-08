@@ -18,6 +18,7 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import SettingsIcon from '@hcl-software/enchanted-icons-react/carbon/es/settings';
+import { ThemeMode } from '../../theme';
 import { Badge, BadgeBackground } from '../Badge';
 import { Tabs } from '../Tabs';
 import { Tab } from './Tab';
@@ -80,3 +81,46 @@ export const IconOnlyWithTooltip: Story = {
 
 /** A disabled tab cannot be selected. It keeps its place in the list. */
 export const Disabled: Story = { args: { disabled: true } };
+
+const renderAllVariants: NonNullable<Story['render']> = (args) => {
+  const contents = [
+    { key: 'label', props: {} },
+    { key: 'icon-label', props: { startIcon: <SettingsIcon /> } },
+    { key: 'badge-label', props: { badge: <Badge background={BadgeBackground.None}>3</Badge> } },
+    { key: 'icon-only', props: { 'aria-label': 'Settings', startIcon: <SettingsIcon />, children: undefined } },
+  ];
+  return (
+    <div style={{ display: 'grid', gap: 'var(--padding-lg)', justifyItems: 'start', fontFamily: 'var(--font-family)' }}>
+      {(['horizontal', 'vertical'] as const).flatMap((orientation) =>
+        contents.flatMap(({ key, props }) =>
+          [false, true].map((disabled) => (
+            <Tabs key={`${orientation}-${key}-${String(disabled)}`} defaultValue="selected" orientation={orientation}>
+              <Tab {...args} {...props} value="selected" disabled={disabled}>
+                Selected
+              </Tab>
+              <Tab {...args} {...props} value="unselected" disabled={disabled}>
+                Unselected
+              </Tab>
+            </Tabs>
+          )),
+        ),
+      )}
+    </div>
+  );
+};
+
+/** Review every Tab variant (orientation, content, selected, disabled) against the light theme during visual regression checks. */
+export const AllVariantsLight: Story = {
+  name: 'AllVariants-Light',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light },
+  render: renderAllVariants,
+};
+
+/** Review every Tab variant (orientation, content, selected, disabled) against the dark theme during visual regression checks. */
+export const AllVariantsDark: Story = {
+  name: 'AllVariants-Dark',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark },
+  render: renderAllVariants,
+};
