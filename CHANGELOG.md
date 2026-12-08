@@ -3,7 +3,7 @@
 ## Unreleased
 
 ### Added
-- `Tooltip` component built on the Base UI `Tooltip`, a short label that opens on hover and focus, with `title`, `size` and `side`. Light/dark tokens, Storybook stories, unit tests and a Figma Code Connect template (not published).
+- `Tooltip` component built on the Base UI `Tooltip`, a short label that opens on hover and focus, with `title`, `size` (`small`, `medium`), styled from the Tooltip component set in Figma. Light/dark tokens, Storybook stories, unit tests and a Figma Code Connect template (not published).
 
 - `PresenceBadge` component, a decorative availability indicator rendered as a `span` (no Base UI primitive) that extends the `Badge` props, with `status` (`available`, `inMeeting`, `doNotDisturb`, `appearOffline`, `away`) and `background` (ring color, same values as `Badge`), light/dark tokens, a Storybook story and Figma Code Connect mapping.
 

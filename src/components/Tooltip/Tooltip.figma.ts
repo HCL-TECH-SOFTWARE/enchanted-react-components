@@ -1,6 +1,6 @@
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=1338-465763
-// source=src/components/Button/Button.tsx
-// component=Button
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1482-50173
+// source=src/components/Tooltip/Tooltip.tsx
+// component=Tooltip
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -21,7 +21,7 @@ import figma from 'figma';
 const instance = figma.selectedInstance;
 
 const title = instance.getString('title');
-const size = instance.getEnum('size', { medium: 'medium' });
+const size = instance.getEnum('size', { small: 'small', medium: 'medium' });
 
 export default {
   example: figma.code`<Tooltip title="${title}" size="${size}">

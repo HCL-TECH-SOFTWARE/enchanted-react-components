@@ -1,6 +1,3 @@
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=1338-465763
-// source=src/components/Button/Button.tsx
-// component=Button
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -23,7 +20,9 @@ import { usePortalContainer } from '../../theme/PortalContainerContext';
 
 /** Size of a {@link Tooltip}. Maps to the Figma `size` property. */
 export const TooltipSize = {
-  /** The only size Figma defines. */
+  /** Compact tooltip: 4px vertical padding and a 4px corner radius. */
+  Small: 'small',
+  /** Default tooltip: 6px vertical padding and a 6px corner radius. */
   Medium: 'medium',
 } as const;
 
@@ -43,13 +42,6 @@ export interface TooltipProps extends Omit<ComponentProps<typeof BaseTooltip.Roo
    * @default TooltipSize.Medium
    */
   size?: TooltipSizeType;
-  /**
-   * The side of the trigger the tooltip opens on. Not a Figma property: Figma places the tooltip
-   * beside a vertical {@link Tab}, so that tab uses `right`. Passed to the Base UI positioner, which
-   * flips it when there is no room.
-   * @default 'top'
-   */
-  side?: ComponentProps<typeof BaseTooltip.Positioner>['side'];
   /**
    * The element the tooltip describes, such as a button. It is rendered as the Base UI
    * `Tooltip.Trigger`, so the tooltip opens on hover and keyboard focus.
@@ -78,7 +70,6 @@ export interface TooltipProps extends Omit<ComponentProps<typeof BaseTooltip.Roo
 export const Tooltip = ({
   title,
   size = TooltipSize.Medium,
-  side = 'top',
   children,
   className,
   ...rootProps
@@ -91,7 +82,7 @@ export const Tooltip = ({
     <BaseTooltip.Root {...rootProps}>
       <BaseTooltip.Trigger render={children} />
       <BaseTooltip.Portal container={container}>
-        <BaseTooltip.Positioner className="tooltipPositioner" side={side}>
+        <BaseTooltip.Positioner className="tooltipPositioner">
           <BaseTooltip.Popup
             // React's DOM types have no `part` attribute, so it is passed through a spread.
             {...{ part: 'root' }}
