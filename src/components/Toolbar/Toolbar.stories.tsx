@@ -132,9 +132,12 @@ export const KeyboardNavigation: Story = {
     // browser, and roving focus is what is under test, not the page tab order.
     const first = await canvas.findByRole('button', { name: 'First' });
     first.focus();
-    await expect(first).toHaveFocus();
+    // `toHaveFocus` reads `document.activeElement`, which is the shadow host for an element inside an
+    // open shadow root, so the focused element is read from the root that contains it.
+    const focused = () => (host.shadowRoot ?? document).activeElement;
+    await waitFor(() => expect(focused()).toBe(first));
     await userEvent.keyboard('{ArrowRight}');
-    await waitFor(() => expect(canvas.getByRole('button', { name: 'Second' })).toHaveFocus());
+    await waitFor(() => expect(focused()).toBe(canvas.getByRole('button', { name: 'Second' })));
   },
 };
 
