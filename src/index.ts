@@ -28,6 +28,7 @@ export * from './components/Avatar';
 export * from './components/Badge';
 export * from './components/PresenceBadge';
 export * from './components/Tag';
+export * from './components/Fab';
 export * from './components/Popover';
 export * from './components/Progress';
 export * from './components/Toast';

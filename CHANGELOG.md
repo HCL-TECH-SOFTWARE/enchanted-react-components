@@ -40,6 +40,8 @@
 - `Avatar` component built on Base UI `Avatar.Root`, representing a person, content or a location with an image, letters or an icon, with `variant` (`circular`, `rounded`), `size` (`16px` to `72px`, plus a `thumbnail` placeholder for assets), `color` (`default` plus ten colors), `emphasis` (`subtle`, `bold`), `border`, optional `src` with letters or icon fallback, and a `showBadge` presence badge, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping.
 
 - `CheckboxGroup` component built on Base UI `CheckboxGroup` inside `Field` and `Fieldset`, grouping `Checkbox` components under a shared label (the fieldset legend) with `orientation` (`vertical`, `horizontal`), optional `required`, `showLabel`, `helperText`/`showHelperText`, `errorMessage`/`showErrorMessage`, `invalid` and `disabled` (applied to every checkbox), controlled and uncontrolled `value`, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping.
+- `Button` component built on the Base UI `Button`, with contained, outlined and text variants, brand, neutral and error colors, three sizes, `inverse`, a toggle `pressed` state and an icon-only mode.
+- `Fab` component built on the Base UI `Button`, with contained, outlined and AI variants, as an icon-only button or an extended one with a label.
 
 - `Radio` component built on Base UI `Radio.Root`, with optional `label`/`showLabel` and `helperText`/`showHelperText`, `invalid`, `disablePadding` and `disabled`, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping.
 
