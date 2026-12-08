@@ -35,3 +35,8 @@ export * from './components/Meter';
 export * from './components/ListSubheader';
 export * from './components/FormLabel';
 export * from './components/TextField';
+export * from './components/Tab';
+export * from './components/Tabs';
+export * from './components/TabDynamic';
+export * from './components/TabsDynamic';
+export * from './components/Tooltip';

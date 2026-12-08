@@ -1,0 +1,82 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=1338-465763
+// source=src/components/Button/Button.tsx
+// component=Button
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import SettingsIcon from '@hcl-software/enchanted-icons-react/carbon/es/settings';
+import { Badge, BadgeBackground } from '../Badge';
+import { Tabs } from '../Tabs';
+import { Tab } from './Tab';
+
+const meta = {
+  title: 'Components/Navigation/Tab',
+  component: Tab,
+  tags: ['autodocs'],
+  args: { value: 'tab', children: 'Tab' },
+  argTypes: { startIcon: { control: false }, badge: { control: false } },
+  // A tab only works inside Tabs, which also draws the indicator under the selected one.
+  render: (args) => (
+    <Tabs defaultValue={args.value}>
+      <Tab {...args} />
+    </Tabs>
+  ),
+} satisfies Meta<typeof Tab>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+/** A selected tab with a label. Start here: every other story changes one thing about it. */
+export const Default: Story = {};
+
+/** Use `startIcon` to back up the label with a symbol. Icons are 20px. */
+export const WithStartIcon: Story = { args: { startIcon: <SettingsIcon /> } };
+
+/**
+ * Use `badge` for a short count or status of that view, such as unread items. Give the tab an
+ * `aria-label` that includes the count, because the badge is not part of the label.
+ */
+export const WithBadge: Story = {
+  args: {
+    'aria-label': 'Inbox, 3 new',
+    badge: <Badge background={BadgeBackground.None}>3</Badge>,
+    children: 'Inbox',
+  },
+};
+
+/** Omit the label for an icon-only tab, and give it an `aria-label` so it has a name. */
+export const IconOnly: Story = {
+  args: { 'aria-label': 'Settings', startIcon: <SettingsIcon />, children: undefined },
+};
+
+/**
+ * Turn on `showTooltip` for an icon-only tab in a vertical list, so the name shows beside the icon on
+ * hover and focus. The tab still needs its `aria-label`.
+ */
+export const IconOnlyWithTooltip: Story = {
+  args: { 'aria-label': 'Settings', startIcon: <SettingsIcon />, children: undefined, showTooltip: true },
+  render: (args) => (
+    <div style={{ paddingInlineEnd: 'calc(var(--padding-xl) * 4)' }}>
+      <Tabs defaultValue={args.value} orientation="vertical">
+        <Tab {...args} />
+      </Tabs>
+    </div>
+  ),
+};
+
+/** A disabled tab cannot be selected. It keeps its place in the list. */
+export const Disabled: Story = { args: { disabled: true } };
