@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- `Tab` and `Tabs` components built on the Base UI `Tabs`. `Tabs` groups `Tab`s with a moving indicator, `orientation` (`horizontal`, `vertical`), `showDivider` and a `TabsPanel`; `Tab` has `startIcon`, `badge`, a label and `showTooltip` (uses `Tooltip`). Includes light/dark tokens, Storybook stories, unit tests and Figma Code Connect templates (not published), and a `mergeClassName` util.
+
 - `Tooltip` component built on the Base UI `Tooltip`, a short label that opens on hover and focus, with `title`, `size` and `side`. Light/dark tokens, Storybook stories, unit tests and a Figma Code Connect template (not published).
 
 - `PresenceBadge` component, a decorative availability indicator rendered as a `span` (no Base UI primitive) that extends the `Badge` props, with `status` (`available`, `inMeeting`, `doNotDisturb`, `appearOffline`, `away`) and `background` (ring color, same values as `Badge`), light/dark tokens, a Storybook story and Figma Code Connect mapping.
