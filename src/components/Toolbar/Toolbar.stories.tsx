@@ -17,6 +17,7 @@ import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import AddIcon from '@hcl-software/enchanted-icons-react/carbon/es/add';
+import { ThemeMode } from '../../theme';
 import { Button, ButtonColor, ButtonVariant } from '../Button';
 import type { ButtonSizeType } from '../Button';
 import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator, ToolbarSize } from './Toolbar';
@@ -160,4 +161,47 @@ export const WithDisabledItem: Story = {
       />
     </Toolbar>
   ),
+};
+
+/** Every size with a pressed item and a disabled item, so one snapshot covers each visual state. */
+const AllVariantsMatrix = () => (
+  <div style={{ fontFamily: 'var(--font-family)', display: 'flex', flexDirection: 'column', gap: 24, padding: 16 }}>
+    {getEnumValues(ToolbarSize).map((size) => (
+      <div key={size} style={{ display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'flex-start' }}>
+        <Toolbar size={size} aria-label={`${size} toolbar`}>
+          {sampleItems(size)}
+        </Toolbar>
+        <Toolbar size={size} aria-label={`${size} toolbar with pressed and disabled items`}>
+          {iconItem(size, 'Pressed', true)}
+          <ToolbarButton
+            disabled
+            render={
+              <Button
+                variant={ButtonVariant.Text}
+                color={ButtonColor.Neutral}
+                size={size}
+                iconButton
+                icon={<AddIcon />}
+                aria-label="Disabled"
+              />
+            }
+          />
+        </Toolbar>
+      </div>
+    ))}
+  </div>
+);
+
+/** Visual regression snapshot of every toolbar size with pressed and disabled items in the light theme. */
+export const AllVariantsLight: Story = {
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light },
+  render: () => <AllVariantsMatrix />,
+};
+
+/** Visual regression snapshot of every toolbar size with pressed and disabled items in the dark theme. */
+export const AllVariantsDark: Story = {
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark },
+  render: () => <AllVariantsMatrix />,
 };
