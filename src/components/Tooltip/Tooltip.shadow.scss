@@ -1,0 +1,44 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=1338-465763
+// source=src/components/Button/Button.tsx
+// component=Button
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from the Tooltip instance inside Figma node 30111:45479 (Tab, vertical hover), read
+// through Figma MCP, and resolve through the tokens in tokens/. The 300px maximum width has no token.
+// The standalone Tooltip component set has no confirmed link yet, so recheck against it.
+
+@layer enchanted.components {
+  .tooltipPositioner {
+    z-index: 1;
+  }
+
+  .tooltipPopup {
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    max-inline-size: 300px;
+    padding: var(--padding-xs) var(--padding-sm);
+    overflow: clip;
+    border-radius: var(--corner-radius-md);
+    background: var(--color-background-primary-inverse);
+    color: var(--color-text-primary-inverse-persist);
+    font-family: var(--font-family);
+    font-size: var(--type-caption-font-size);
+    font-weight: var(--type-caption-font-weight);
+    line-height: var(--type-caption-line-height);
+    letter-spacing: var(--type-letter-spacing-default);
+  }
+}
