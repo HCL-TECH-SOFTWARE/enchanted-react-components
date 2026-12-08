@@ -22,7 +22,7 @@ import PageFirstIcon from '@hcl-software/enchanted-icons-react/carbon/es/page--f
 import PageLastIcon from '@hcl-software/enchanted-icons-react/carbon/es/page--last';
 import ChevronLeftIcon from '@hcl-software/enchanted-icons-react/carbon/es/chevron--left';
 import ChevronRightIcon from '@hcl-software/enchanted-icons-react/carbon/es/chevron--right';
-import { Avatar, AvatarSize } from '../Avatar';
+import { Avatar, AvatarColor, AvatarSize } from '../Avatar';
 import { Button, ButtonColor, ButtonSize, ButtonVariant } from '../Button';
 import { Checkbox } from '../Checkbox';
 import { Switch } from '../Switch';
@@ -38,6 +38,10 @@ import { TableRow } from '../TableRow';
 import { PEOPLE } from './Table.pattern.data';
 
 const ROWS_PER_PAGE = 10;
+
+// Every avatar color except the neutral default, assigned by id so a person keeps their color when sorting.
+const AVATAR_COLORS = Object.values(AvatarColor).filter((color) => color !== AvatarColor.Default);
+const avatarColorFor = (id: string) => AVATAR_COLORS[Number(id) % AVATAR_COLORS.length];
 
 // Column widths follow the Figma example. The table uses a fixed layout, so the header cells set them.
 const widths = {
@@ -218,7 +222,10 @@ const PeopleTable = ({ size = TableSize.Medium }: PeopleTableProps) => {
             type={TableCellType.Identifier}
             size={cellSize}
             avatar={
-              <Avatar size={size === TableSize.Small ? AvatarSize.Size24 : AvatarSize.Size32}>
+              <Avatar
+                color={avatarColorFor(person.id)}
+                size={size === TableSize.Small ? AvatarSize.Size24 : AvatarSize.Size32}
+              >
                 {person.initials}
               </Avatar>
             }
