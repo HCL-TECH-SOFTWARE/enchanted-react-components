@@ -22,6 +22,10 @@ import { ThemeMode } from '../../theme';
 import { Button, ButtonColor, ButtonVariant } from '../Button';
 import { Tooltip, TooltipSize } from './Tooltip';
 
+// Not `Object.values(TooltipSize)`: Storybook's docgen attaches an enumerable `__docgenInfo` object to
+// exported const objects, which would show up as an extra "size" and crash the render.
+const SIZES = [TooltipSize.Small, TooltipSize.Medium];
+
 const meta = {
   title: 'Components/Data Display/Tooltip',
   component: Tooltip,
@@ -35,7 +39,7 @@ const meta = {
     ),
   },
   argTypes: {
-    size: { control: 'select', options: Object.values(TooltipSize) },
+    size: { control: 'select', options: SIZES },
     children: { control: false },
   },
   // Leaves room around the trigger so the tooltip has space around it.
@@ -59,7 +63,7 @@ export const Default: Story = {};
 export const Sizes: Story = {
   render: (args) => (
     <div style={{ display: 'flex', gap: 'calc(var(--padding-xl) * 5)' }}>
-      {Object.values(TooltipSize).map((size) => (
+      {SIZES.map((size) => (
         <Tooltip key={size} {...args} size={size} title={size}>
           {args.children}
         </Tooltip>
@@ -75,7 +79,7 @@ export const LongText: Story = {
 
 const renderAllVariants: NonNullable<Story['render']> = (args) => (
   <div style={{ display: 'flex', gap: 'calc(var(--padding-xl) * 5)', fontFamily: 'var(--font-family)' }}>
-    {Object.values(TooltipSize).map((size) => (
+    {SIZES.map((size) => (
       <Tooltip key={size} {...args} size={size} title={size}>
         {args.children}
       </Tooltip>
