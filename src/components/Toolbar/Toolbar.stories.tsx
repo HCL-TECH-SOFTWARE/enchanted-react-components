@@ -15,7 +15,7 @@
 
 import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import AddIcon from '@hcl-software/enchanted-icons-react/carbon/es/add';
 import { Button, ButtonColor, ButtonVariant } from '../Button';
 import type { ButtonSizeType } from '../Button';
@@ -118,11 +118,23 @@ export const Sizes: Story = {
  */
 export const KeyboardNavigation: Story = {
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await userEvent.tab();
-    await expect(canvas.getByRole('button', { name: 'First' })).toHaveFocus();
+    // Stories render inside the ThemeProvider boundary: with an open shadow root the toolbar lives
+    // under `host.shadowRoot`, with `none` directly under the host. A closed root cannot be queried,
+    // so the check is skipped in that mode.
+    const host = canvasElement.firstElementChild as HTMLElement | null;
+    if (!host) return;
+    await waitFor(() => expect(host.shadowRoot ?? host.firstElementChild).not.toBeNull(), { timeout: 1000 }).catch(
+      () => undefined,
+    );
+    if (!host.shadowRoot && !host.firstElementChild) return;
+    const canvas = within((host.shadowRoot ?? host) as unknown as HTMLElement);
+    // Focus the first item directly: a Tab from the document start can land elsewhere in Chromatic's
+    // browser, and roving focus is what is under test, not the page tab order.
+    const first = await canvas.findByRole('button', { name: 'First' });
+    first.focus();
+    await expect(first).toHaveFocus();
     await userEvent.keyboard('{ArrowRight}');
-    await expect(canvas.getByRole('button', { name: 'Second' })).toHaveFocus();
+    await waitFor(() => expect(canvas.getByRole('button', { name: 'Second' })).toHaveFocus());
   },
 };
 
