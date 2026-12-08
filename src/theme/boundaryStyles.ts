@@ -33,7 +33,6 @@ import alertStyles from '../components/Alert/Alert.shadow.scss?inline';
 import progressStyles from '../components/Progress/Progress.shadow.scss?inline';
 import toastStyles from '../components/Toast/Toast.shadow.scss?inline';
 import meterStyles from '../components/Meter/Meter.shadow.scss?inline';
-import chipStyles from '../components/Chip/Chip.shadow.scss?inline';
 import comboboxStyles from '../components/Combobox/Combobox.shadow.scss?inline';
 import listSubheaderStyles from '../components/ListSubheader/ListSubheader.shadow.scss?inline';
 
@@ -61,7 +60,6 @@ const componentStyles: string[] = [
   popoverStyles,
   toastStyles,
   meterStyles,
-  chipStyles,
   comboboxStyles,
 ];
 
