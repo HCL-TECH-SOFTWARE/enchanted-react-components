@@ -144,6 +144,20 @@ describe('Chip', () => {
     expect(screen.getByRole('button', { name: '3 likes, show who liked this' })).toHaveTextContent('3');
   });
 
+  it('colors the count and close buttons with the brand color only while the chip is pressed', () => {
+    const { rerender } = render(<Chip label="Design" showToggleButton likeCount={3} />);
+    const count = () => screen.getByRole('button', { name: '3 likes, show who liked this' });
+    const like = () => screen.getByRole('button', { name: 'Like' });
+    const close = () => screen.getByRole('button', { name: 'Remove Design' });
+    expect(count()).toHaveAttribute('data-color', 'neutral');
+    expect(close()).toHaveAttribute('data-color', 'neutral');
+    rerender(<Chip label="Design" showToggleButton likeCount={3} pressed />);
+    expect(count()).toHaveAttribute('data-color', 'brand');
+    expect(close()).toHaveAttribute('data-color', 'brand');
+    // The like icon keeps the neutral color in Figma's pressed chip.
+    expect(like()).toHaveAttribute('data-color', 'neutral');
+  });
+
   it('toggles the like uncontrolled, calls onLikedChange, and calls onLikeCountClick', async () => {
     const user = userEvent.setup();
     const onLikedChange = vi.fn();
