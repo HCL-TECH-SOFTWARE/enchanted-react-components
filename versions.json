@@ -1,0 +1,9 @@
+{
+  "current": "v3",
+  "versions": [
+    { "id": "v3",   "label": "v3.x",           "path": "v3/",   "status": "current" },
+    { "id": "next", "label": "next (preview)", "path": "next/", "status": "preview",
+      "landing": "/story/guides-overview--default" },
+    { "id": "v2",   "label": "v2.x",           "path": "v2/",   "status": "legacy" }
+  ]
+}
