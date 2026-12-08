@@ -140,7 +140,7 @@ export const WithoutActions: Story = {
 };
 
 /**
- * Use the like action when people can endorse a value: a toggle button likes it and a count button opens the list of
+ * Use the like action when people can endorse a value: a toggle button (`aria-pressed`) likes it and a count button opens the list of
  * people who liked it. Figma `showToggleButton`.
  */
 export const WithLikeAction: Story = {
@@ -148,8 +148,11 @@ export const WithLikeAction: Story = {
   play: async ({ canvasElement, args }) => {
     const root = await findRoot(canvasElement);
     if (!root) return;
-    await userEvent.click(await within(root).findByRole('button', { name: 'Like' }));
+    const like = await within(root).findByRole('button', { name: 'Like' });
+    await expect(like).toHaveAttribute('aria-pressed', 'false');
+    await userEvent.click(like);
     await expect(args.onLikedChange).toHaveBeenCalledWith(true);
+    await expect(like).toHaveAttribute('aria-pressed', 'true');
     await userEvent.click(await within(root).findByRole('button', { name: '3 likes, show who liked this' }));
     await expect(args.onLikeCountClick).toHaveBeenCalledTimes(1);
   },

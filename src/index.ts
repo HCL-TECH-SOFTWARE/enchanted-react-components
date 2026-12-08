@@ -27,6 +27,8 @@ export * from './components/CheckboxGroup';
 export * from './components/Switch';
 export * from './components/Avatar';
 export * from './components/Badge';
+export * from './components/ToggleButton';
+export * from './components/ToggleButtonGroup';
 export * from './components/PresenceBadge';
 export * from './components/Tag';
 export * from './components/Fab';

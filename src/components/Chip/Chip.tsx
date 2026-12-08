@@ -20,6 +20,7 @@ import CloseIcon from '@hcl-software/enchanted-icons-react/carbon/es/close';
 import ThumbsUpIcon from '@hcl-software/enchanted-icons-react/carbon/es/thumbs-up';
 import ThumbsUpFilledIcon from '@hcl-software/enchanted-icons-react/carbon/es/thumbs-up--filled';
 import { Button, ButtonColor, ButtonSize, ButtonVariant } from '../Button';
+import { ToggleButton, ToggleButtonSize, ToggleButtonVariant } from '../ToggleButton';
 import { cn } from '../../utils/cn';
 
 /** Look of a {@link Chip}. Maps to the Figma `variant` property. */
@@ -101,7 +102,7 @@ export interface ChipProps extends Omit<ComponentProps<'div'>, 'children' | 'cla
    */
   closeLabel?: string;
   /**
-   * Shows the like action inside the actions: a toggle button and a count button. Figma `showToggleButton`.
+   * Shows the like action inside the actions: a `ToggleButton` and a count button. Figma `showToggleButton`.
    * @default false
    */
   showToggleButton?: boolean;
@@ -135,7 +136,7 @@ export interface ChipProps extends Omit<ComponentProps<'div'>, 'children' | 'cla
  *
  * Base UI has no standalone chip, so the root is a `div` and only the parts that need behavior are
  * interactive: the label becomes a Base UI `Toggle` when `pressed`, `defaultPressed`, or
- * `onPressedChange` is set, and the like and close actions are `Button`s. A button cannot nest
+ * `onPressedChange` is set, and the like action is a `ToggleButton` and the close and count actions are `Button`s. A button cannot nest
  * inside another button, which is why the root is not the toggle. Styles live in the `ThemeProvider`
  * boundary; override with tokens or `::part(root)`.
  *
@@ -229,20 +230,19 @@ export const Chip = ({
         <span className="chipActions">
           {showToggleButton && (
             <span className="chipLike">
-              <Button
-                variant={ButtonVariant.Text}
-                color={ButtonColor.Neutral}
-                size={ButtonSize.ExtraSmall}
+              <ToggleButton
+                variant={ToggleButtonVariant.Text}
+                size={ToggleButtonSize.ExtraSmall}
                 inverse={inverse}
                 disabled={disabled}
-                iconButton
-                icon={isLiked ? <ThumbsUpFilledIcon aria-hidden /> : <ThumbsUpIcon aria-hidden />}
+                icon={<ThumbsUpIcon aria-hidden />}
+                pressedIcon={<ThumbsUpFilledIcon aria-hidden />}
                 pressed={isLiked}
-                aria-label={likeLabel}
-                onClick={() => {
-                  setLikedState(!isLiked);
-                  onLikedChange?.(!isLiked);
+                onPressedChange={(next) => {
+                  setLikedState(next);
+                  onLikedChange?.(next);
                 }}
+                aria-label={likeLabel}
               />
               <Button
                 variant={ButtonVariant.Text}
