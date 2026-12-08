@@ -131,7 +131,7 @@ describe('Chip', () => {
     const { container, rerender } = render(<Chip label="Design" />);
     expect(container.querySelector('.chipAvatar')).not.toBeInTheDocument();
     rerender(<Chip label="Design" showAvatar />);
-    const placeholder = container.querySelector('.chipAvatarPlaceholder');
+    const placeholder = container.querySelector('.chipAvatar .avatarRoot');
     expect(placeholder).toHaveTextContent('AA');
     expect(placeholder).toHaveAttribute('aria-hidden', 'true');
   });

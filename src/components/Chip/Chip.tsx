@@ -19,6 +19,7 @@ import { Toggle as BaseToggle } from '@base-ui/react/toggle';
 import CloseIcon from '@hcl-software/enchanted-icons-react/carbon/es/close';
 import ThumbsUpIcon from '@hcl-software/enchanted-icons-react/carbon/es/thumbs-up';
 import ThumbsUpFilledIcon from '@hcl-software/enchanted-icons-react/carbon/es/thumbs-up--filled';
+import { Avatar, AvatarSize } from '../Avatar';
 import { Button, ButtonColor, ButtonSize, ButtonVariant } from '../Button';
 import { ToggleButton, ToggleButtonSize, ToggleButtonVariant } from '../ToggleButton';
 import { cn } from '../../utils/cn';
@@ -182,10 +183,11 @@ export const Chip = ({
       {showAvatar && (
         <span className="chipAvatar">
           {avatar ?? (
-            // Figma's default avatar: a grey circle with placeholder initials, hidden from assistive technology.
-            <span className="chipAvatarPlaceholder" aria-hidden="true">
+            // Figma's default avatar: a 16px grey circle with placeholder initials. It has no border,
+            // as in the Chip design, and is hidden from assistive technology.
+            <Avatar size={AvatarSize.Size16} border={false} aria-hidden="true">
               AA
-            </span>
+            </Avatar>
           )}
         </span>
       )}
