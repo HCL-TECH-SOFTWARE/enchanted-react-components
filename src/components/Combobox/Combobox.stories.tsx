@@ -118,7 +118,8 @@ export const FiltersAndSelects: Story = {
     const view = within(root);
     await userEvent.type(await view.findByRole('combobox', { name: 'Label' }), 'ch');
     const option = await view.findByRole('option', { name: 'Cherry' });
-    await expect(view.queryByRole('option', { name: 'Apple' })).toBeNull();
+    // Filtering is applied after the input event, so wait for the non-matching row to leave the list.
+    await waitFor(() => expect(view.queryByRole('option', { name: 'Apple' })).toBeNull());
     await userEvent.click(option);
     await expect(args.onValueChange).toHaveBeenCalledWith('cherry');
   },
