@@ -2388,6 +2388,20 @@
         "unit": "px"
       }
     },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "lgFocus": {
+      "$type": "dimension",
+      "$value": {
+        "value": 11,
+        "unit": "px"
+      }
+    },
     "circular": {
       "$type": "dimension",
       "$value": {
@@ -2726,6 +2740,93 @@
     }
   },
   "shadow": {
+    "16": {
+      "$type": "shadow",
+      "$description": "Figma Shadows/shadows.16, layers in CSS paint order (top first). Used by the floating action button.",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.2
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 8,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 10,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -5,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.1412
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 16,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 24,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 2,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.1216
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 6,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 30,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 5,
+            "unit": "px"
+          }
+        }
+      ]
+    },
     "4": {
       "$type": "shadow",
       "$description": "Figma Shadows/shadows.4, layers in CSS paint order (top first). Used by Popover.",
@@ -2815,7 +2916,7 @@
     },
     "6": {
       "$type": "shadow",
-      "$description": "Figma Shadows/shadows.6, layers in CSS paint order (top first). Used by Toast.",
+      "$description": "Figma Shadows/shadows.6, layers in CSS paint order (top first). Used by popups such as Menu and Select, and by Toast.",
       "$value": [
         {
           "color": {
@@ -2852,7 +2953,7 @@
               0,
               0
             ],
-            "alpha": 0.14
+            "alpha": 0.1412
           },
           "offsetX": {
             "value": 0,
@@ -2879,7 +2980,7 @@
               0,
               0
             ],
-            "alpha": 0.12
+            "alpha": 0.1216
           },
           "offsetX": {
             "value": 0,

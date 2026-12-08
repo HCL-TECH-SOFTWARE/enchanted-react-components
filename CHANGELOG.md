@@ -18,12 +18,13 @@
 - Tokens for `padding.md`, `shadow.6` and `toast.width`.
 
 - `Button` component built on the Base UI `Button`, with contained, outlined and text variants, brand, neutral and error colors, three sizes, `inverse`, a toggle `pressed` state and an icon-only mode.
+- `Select` component built on the Base UI `Select`, with a label, helper text, error state and a `Menu` popup of `ListItem` rows.
 
 - `ListSubheader` component for labelling a group of items in a list or menu, in medium and small sizes.
-
 - `TextField` component built on the Base UI `Field`, with a label, helper text, error state and a clear button.
 
 - `FormLabel` component for the label, helper text, help icon and action above a form control.
+- `Menu` and `ListItem` components built on the Base UI `Menu`, with medium and small rows, icons, avatars, checkboxes, descriptions, shortcuts and dividers.
 
 - Storybook guides under `Guides/Theming`: theming concept, isolation modes, tokens, customization, colors, and typography.
 
@@ -42,6 +43,8 @@
 - `Avatar` component built on Base UI `Avatar.Root`, representing a person, content or a location with an image, letters or an icon, with `variant` (`circular`, `rounded`), `size` (`16px` to `72px`, plus a `thumbnail` placeholder for assets), `color` (`default` plus ten colors), `emphasis` (`subtle`, `bold`), `border`, optional `src` with letters or icon fallback, and a `showBadge` presence badge, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping.
 
 - `CheckboxGroup` component built on Base UI `CheckboxGroup` inside `Field` and `Fieldset`, grouping `Checkbox` components under a shared label (the fieldset legend) with `orientation` (`vertical`, `horizontal`), optional `required`, `showLabel`, `helperText`/`showHelperText`, `errorMessage`/`showErrorMessage`, `invalid` and `disabled` (applied to every checkbox), controlled and uncontrolled `value`, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping.
+- `Button` component built on the Base UI `Button`, with contained, outlined and text variants, brand, neutral and error colors, three sizes, `inverse`, a toggle `pressed` state and an icon-only mode.
+- `Fab` component built on the Base UI `Button`, with contained, outlined and AI variants, as an icon-only button or an extended one with a label.
 
 - `Chip` component, a compact input, attribute or action, rendered as a `div` (Base UI has no standalone chip) with `variant` (`filled`, `outlined`), `inverse`, `disabled`, optional `label`, an optional `avatar` before the label, an optional toggle behavior on the label (`pressed`, `defaultPressed`, `onPressedChange`), and an actions group with a close button (`showClose`, `onClose`) and a like toggle with count (`showToggleButton`, `liked`, `likeCount`, `onLikedChange`, `onLikeCountClick`), light/dark tokens, Storybook stories and Figma Code Connect mapping.
 

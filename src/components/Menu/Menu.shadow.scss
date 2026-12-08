@@ -1,0 +1,64 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from Figma node 1343:550541 (Menu), read per size, and resolve through the tokens in
+// tokens/. The popup surface is also the Select list, which adds `menuPopup` and `menuList` to its own
+// popup. The rows are styled in ListItem; a popup `data-size` sets the row text size for all of them.
+
+@layer enchanted.components {
+  .menuPopup {
+    --list-item-font-size: var(--type-body-md-font-size);
+    --list-item-line-height: var(--type-body-md-line-height);
+
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-none);
+    min-inline-size: 240px; // Figma menu width; Select overrides it with the trigger width
+    padding: var(--padding-xxs);
+    border-radius: var(--corner-radius-lg);
+    outline: 0;
+    background-color: var(--color-background-primary);
+    box-shadow: var(--shadow-6); // Figma Shadows/shadows.6
+    color: var(--color-text-primary);
+    font-family: var(--type-font-family);
+    letter-spacing: var(--type-letter-spacing-default);
+
+    &[data-size='small'] {
+      --list-item-font-size: var(--type-body-sm-font-size);
+      --list-item-line-height: var(--type-body-sm-line-height);
+    }
+  }
+
+  .menuList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-none);
+    margin: 0;
+    padding: var(--padding-none);
+  }
+
+  .menuFooter {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--gap-xxxs);
+  }
+
+  .menuFooterDivider {
+    block-size: var(--stroke-default);
+    background-color: var(--color-border-secondary);
+  }
+}
