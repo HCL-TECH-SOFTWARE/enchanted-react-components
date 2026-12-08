@@ -23,17 +23,22 @@ import { TablePagination } from '../TablePagination';
 import { TableRow } from '../TableRow';
 import { Table, TableSize } from './Table';
 import type { TableSizeType } from './Table';
+import { PEOPLE } from './Table.pattern.data';
 
 const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>
   Object.entries(options)
     .filter(([key]) => key !== 'displayName' && key !== '__docgenInfo')
     .map(([, value]) => value as T[keyof T]);
 
-const people = [
-  { name: 'Dave Jones', role: 'Administrator', orders: '1,250' },
-  { name: 'Ana Lima', role: 'Editor', orders: '982' },
-  { name: 'Kenji Sato', role: 'Viewer', orders: '74' },
-];
+const PAGE_SIZE = 10;
+
+// The first page of the shared sample data set, with the order count formatted for display.
+const people = PEOPLE.slice(0, PAGE_SIZE).map((person) => ({
+  ...person,
+  orders: person.orders.toLocaleString('en-US'),
+}));
+const rangeLabel = `1\u2013${people.length} of ${PEOPLE.length}`;
+const pageCount = `of ${Math.ceil(PEOPLE.length / PAGE_SIZE)}`;
 
 const cellSize = (size: TableSizeType) => (size === TableSize.Small ? TableCellSize.Small : TableCellSize.Medium);
 
@@ -49,7 +54,7 @@ const header = (size: TableSizeType) => (
 
 const rows = (size: TableSizeType) =>
   people.map((person) => (
-    <TableRow key={person.name} size={size}>
+    <TableRow key={person.id} size={size}>
       <TableCell size={cellSize(size)}>{person.name}</TableCell>
       <TableCell size={cellSize(size)}>{person.role}</TableCell>
       <TableCell size={cellSize(size)} type={TableCellType.Number}>
@@ -82,7 +87,7 @@ const renderAllVariants: NonNullable<Story['render']> = (args) => (
         size={size}
         header={header(size)}
         pagination={
-          <TablePagination aria-label={`Pagination, ${size}`} rangeLabel={'1\u20133 of 3'} pageCount="of 1" />
+          <TablePagination aria-label={`Pagination, ${size}`} rangeLabel={rangeLabel} pageCount={pageCount} />
         }
       >
         {rows(size)}
@@ -91,7 +96,7 @@ const renderAllVariants: NonNullable<Story['render']> = (args) => (
   </div>
 );
 
-/** The default Table: a header row and three rows. Start here. */
+/** The default Table: a header row and the first ten sample rows. Start here. */
 export const Default: Story = {};
 
 /** The table sizes: small is 36px rows for dense views, medium 48px and large 56px. Set the same size on every part. */
@@ -110,7 +115,7 @@ export const Sizes: Story = {
 /** A table with pagination below the rows. Turn it off when all rows fit on one page. */
 export const WithPagination: Story = {
   args: {
-    pagination: <TablePagination aria-label="Table pagination" rangeLabel={'1\u20133 of 3'} pageCount="of 1" />,
+    pagination: <TablePagination aria-label="Table pagination" rangeLabel={rangeLabel} pageCount={pageCount} />,
   },
 };
 
@@ -126,7 +131,7 @@ export const WithSelection: Story = {
     ),
     children: people.map((person, index) => (
       <TableRow
-        key={person.name}
+        key={person.id}
         selected={index < 2}
         showCheckboxAtRest
         checkbox={<Checkbox aria-label={`Select ${person.name}`} disablePadding checked={index < 2} />}
