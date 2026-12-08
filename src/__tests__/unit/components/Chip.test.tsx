@@ -154,8 +154,9 @@ describe('Chip', () => {
     rerender(<Chip label="Design" showToggleButton likeCount={3} pressed />);
     expect(count()).toHaveAttribute('data-color', 'brand');
     expect(close()).toHaveAttribute('data-color', 'brand');
-    // The like icon keeps the neutral color in Figma's pressed chip.
-    expect(like()).toHaveAttribute('data-color', 'neutral');
+    // The like action is a ToggleButton, which has no color prop, so it keeps its own look in a pressed chip.
+    expect(like()).toHaveAttribute('data-variant', 'text');
+    expect(like()).toHaveAttribute('data-size', 'extraSmall');
   });
 
   it('toggles the like uncontrolled, calls onLikedChange, and calls onLikeCountClick', async () => {
