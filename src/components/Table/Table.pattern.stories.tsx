@@ -35,141 +35,7 @@ import type { TableHeaderCellSortType } from '../TableHeaderCell';
 import { TableHeaderRow } from '../TableHeaderRow';
 import { TablePagination } from '../TablePagination';
 import { TableRow } from '../TableRow';
-
-interface Person {
-  id: string;
-  name: string;
-  initials: string;
-  email: string;
-  role: string;
-  status: string;
-  active: boolean;
-  orders: number;
-}
-
-// Illustrative sample data, not real people.
-const PEOPLE: Person[] = [
-  {
-    id: '1',
-    name: 'Dave Jones',
-    initials: 'DJ',
-    email: 'dave.jones@example.com',
-    role: 'Administrator',
-    status: 'In progress',
-    active: true,
-    orders: 1250,
-  },
-  {
-    id: '2',
-    name: 'Ana Lima',
-    initials: 'AL',
-    email: 'ana.lima@example.com',
-    role: 'Editor',
-    status: 'In progress',
-    active: true,
-    orders: 982,
-  },
-  {
-    id: '3',
-    name: 'Kenji Sato',
-    initials: 'KS',
-    email: 'kenji.sato@example.com',
-    role: 'Viewer',
-    status: 'In progress',
-    active: true,
-    orders: 74,
-  },
-  {
-    id: '4',
-    name: 'Mia Weber',
-    initials: 'MW',
-    email: 'mia.weber@example.com',
-    role: 'Editor',
-    status: 'In progress',
-    active: true,
-    orders: 3410,
-  },
-  {
-    id: '5',
-    name: 'Omar Haddad',
-    initials: 'OH',
-    email: 'omar.haddad@example.com',
-    role: 'Viewer',
-    status: 'In progress',
-    active: true,
-    orders: 0,
-  },
-  {
-    id: '6',
-    name: 'Sofia Rossi',
-    initials: 'SR',
-    email: 'sofia.rossi@example.com',
-    role: 'Editor',
-    status: 'In progress',
-    active: false,
-    orders: 512,
-  },
-  {
-    id: '7',
-    name: 'Liam Novak',
-    initials: 'LN',
-    email: 'liam.novak@example.com',
-    role: 'Viewer',
-    status: 'In progress',
-    active: true,
-    orders: 18,
-  },
-  {
-    id: '8',
-    name: 'Yuki Tanaka',
-    initials: 'YT',
-    email: 'yuki.tanaka@example.com',
-    role: 'Administrator',
-    status: 'In progress',
-    active: true,
-    orders: 2204,
-  },
-  {
-    id: '9',
-    name: 'Noah Evans',
-    initials: 'NE',
-    email: 'noah.evans@example.com',
-    role: 'Viewer',
-    status: 'In progress',
-    active: false,
-    orders: 96,
-  },
-  {
-    id: '10',
-    name: 'Zara Khan',
-    initials: 'ZK',
-    email: 'zara.khan@example.com',
-    role: 'Editor',
-    status: 'In progress',
-    active: true,
-    orders: 740,
-  },
-  {
-    id: '11',
-    name: 'Hugo Martin',
-    initials: 'HM',
-    email: 'hugo.martin@example.com',
-    role: 'Viewer',
-    status: 'In progress',
-    active: true,
-    orders: 5,
-  },
-  {
-    id: '12',
-    name: 'Elena Petrova',
-    initials: 'EP',
-    email: 'elena.petrova@example.com',
-    role: 'Editor',
-    status: 'In progress',
-    active: true,
-    orders: 1630,
-  },
-];
+import { PEOPLE } from './Table.pattern.data';
 
 const ROWS_PER_PAGE = 10;
 
@@ -225,7 +91,9 @@ const PeopleTable = ({ size = TableSize.Medium }: PeopleTableProps) => {
 
   const nextSort = () =>
     setSort((current) =>
-      current === TableHeaderCellSort.Ascending ? TableHeaderCellSort.Descending : TableHeaderCellSort.Ascending
+      current === TableHeaderCellSort.Ascending
+        ? TableHeaderCellSort.Descending
+        : TableHeaderCellSort.Ascending,
     );
 
   const last = Math.min(start + ROWS_PER_PAGE, sorted.length);
@@ -350,7 +218,9 @@ const PeopleTable = ({ size = TableSize.Medium }: PeopleTableProps) => {
             type={TableCellType.Identifier}
             size={cellSize}
             avatar={
-              <Avatar size={size === TableSize.Small ? AvatarSize.Size24 : AvatarSize.Size32}>{person.initials}</Avatar>
+              <Avatar size={size === TableSize.Small ? AvatarSize.Size24 : AvatarSize.Size32}>
+                {person.initials}
+              </Avatar>
             }
           >
             {person.name}
@@ -427,12 +297,13 @@ export const Default: Story = {
 
     // Selecting a row updates the selection count in the pagination (rows 2 and 4 start selected).
     await expect(await view.findByText('2 rows selected')).toBeInTheDocument();
-    await userEvent.click(await view.findByRole('checkbox', { name: 'Select Dave Jones' }));
+    const firstRow = (await view.findAllByRole('checkbox', { name: /^Select (?!all rows)/ }))[0];
+    await userEvent.click(firstRow as HTMLElement);
     await expect(await view.findByText('3 rows selected')).toBeInTheDocument();
 
-    // Paging moves to the last two rows.
+    // Paging moves to the second page of rows.
     await userEvent.click(await view.findByRole('button', { name: 'Next page' }));
-    await expect(await view.findByText('11\u201312 of 12')).toBeInTheDocument();
+    await expect(await view.findByText(`11\u201320 of ${PEOPLE.length}`)).toBeInTheDocument();
   },
 };
 
