@@ -1,6 +1,6 @@
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=8909-103485
-// source=src/components/Popover/Popover.tsx
-// component=Popover
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1509-110864
+// source=src/components/Panel/Panel.tsx
+// component=Panel
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -21,6 +21,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import InformationIcon from '@hcl-software/enchanted-icons-react/carbon/es/information';
 import SettingsIcon from '@hcl-software/enchanted-icons-react/carbon/es/settings';
 import { Button, ButtonColor, ButtonVariant } from '../Button';
+import { ThemeMode } from '../../theme/ThemeProvider';
 import { Panel, PanelPlacement, PanelSize } from './Panel';
 
 /**
@@ -112,6 +113,17 @@ export const Resizable: Story = {
   ),
 };
 
+/** Resizable panels on both sides: the drag handle sits on the divider facing the main view and flips with `placement`. */
+export const ResizablePlacements: Story = {
+  render: (args) => (
+    <Row>
+      {values(PanelPlacement).map((placement) => (
+        <Panel key={placement} {...args} resizable placement={placement} title={placement} />
+      ))}
+    </Row>
+  ),
+};
+
 /** Use `disablePadding` for full-bleed content such as lists, trees or media. */
 export const DisablePadding: Story = {
   render: (args) => (
@@ -142,6 +154,55 @@ export const WithHeaderActions: Story = {
   args: {
     headerActions: (
       <Button variant={ButtonVariant.Text} color={ButtonColor.Neutral} iconButton icon={<SettingsIcon />} aria-label="Settings" />
+    ),
+  },
+};
+
+/** Turn `showHeaderActions` off to remove the launch button, or the actions you pass in `headerActions`. */
+export const WithoutHeaderActions: Story = {
+  args: { showHeaderActions: false },
+};
+
+/** Turn `showClose` off for a panel that cannot be closed. Not a Figma property. */
+export const WithoutClose: Story = {
+  args: { showClose: false },
+};
+
+/** Every header item at once: back button, icon, help button, header actions and close button, in both sizes. */
+export const AllHeaderItems: Story = {
+  render: (args) => (
+    <Row>
+      {values(PanelSize).map((size) => (
+        <Panel
+          key={size}
+          {...args}
+          size={size}
+          title={size}
+          showBackButton
+          showIcon
+          icon={<InformationIcon />}
+          showHelp
+          headerActions={
+            <Button variant={ButtonVariant.Text} color={ButtonColor.Neutral} iconButton icon={<SettingsIcon />} aria-label="Settings" />
+          }
+        />
+      ))}
+    </Row>
+  ),
+};
+
+/** The small size with a footer: the footer padding follows the size, like the header and content. */
+export const SmallWithFooter: Story = {
+  args: {
+    size: PanelSize.Small,
+    showFooter: true,
+    footer: (
+      <>
+        <Button variant={ButtonVariant.Text} color={ButtonColor.Neutral}>
+          Cancel
+        </Button>
+        <Button>Save</Button>
+      </>
     ),
   },
 };
@@ -188,4 +249,54 @@ export const ScrollingContent: Story = {
     footer: <Button>Save</Button>,
     children: Array.from({ length: 30 }, (_, index) => <p key={index}>Line {index + 1}</p>),
   },
+};
+
+/** Renders every combination of `disablePadding`, `size`, `resizable` and `placement` (the 16 Figma variants). */
+const renderMatrix: Story['render'] = (args) => (
+  <Row>
+    {[false, true].flatMap((disablePadding) =>
+      values(PanelSize).flatMap((size) =>
+        [false, true].flatMap((resizable) =>
+          values(PanelPlacement).map((placement) => (
+            <Panel
+              key={`${disablePadding}-${size}-${resizable}-${placement}`}
+              {...args}
+              disablePadding={disablePadding}
+              size={size}
+              resizable={resizable}
+              placement={placement}
+              title={`${size}, ${placement}`}
+            >
+              {disablePadding ? 'No padding' : 'With padding'}
+              {resizable ? ', resizable' : ''}
+            </Panel>
+          )),
+        ),
+      ),
+    )}
+  </Row>
+);
+
+/**
+ * Visual-regression matrix in the light theme: every `disablePadding`, `size`, `resizable` and
+ * `placement` combination (16 panels). It is for Chromatic review, not documentation; learn from
+ * the axis stories above.
+ */
+export const AllVariantsLight: Story = {
+  name: 'AllVariants-Light',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light },
+  render: renderMatrix,
+};
+
+/**
+ * Visual-regression matrix in the dark theme: every `disablePadding`, `size`, `resizable` and
+ * `placement` combination (16 panels). It is for Chromatic review, not documentation; learn from
+ * the axis stories above.
+ */
+export const AllVariantsDark: Story = {
+  name: 'AllVariants-Dark',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark },
+  render: renderMatrix,
 };

@@ -1,6 +1,6 @@
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=8909-103485
-// source=src/components/Popover/Popover.tsx
-// component=Popover
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1509-110864
+// source=src/components/Panel/Panel.tsx
+// component=Panel
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -47,6 +47,10 @@ const showHelp = instance.getBoolean('showHelp')
 const showHeaderActions = instance.getBoolean('showHeaderActions')
 const showFooter = instance.getBoolean('showFooter')
 const showDivider = instance.getBoolean('showDivider')
+
+// Not mapped: the content, footer, headerActions and icon slots are passed as React children and
+// props in code, so the example shows placeholder content. showClose is a code-only prop (Figma
+// always shows the close button), and the label props exist only so the labels can be translated.
 
 export default {
   example: figma.code`<Panel

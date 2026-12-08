@@ -1,6 +1,6 @@
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=8909-103485
-// source=src/components/Popover/Popover.tsx
-// component=Popover
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1509-110864
+// source=src/components/Panel/Panel.tsx
+// component=Panel
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -122,7 +122,8 @@ export interface PanelProps extends ComponentProps<'aside'> {
    */
   showHeaderActions?: boolean;
   /**
-   * Shows the close button in the header. Pass `onClose` to react to it.
+   * Shows the close button in the header. Pass `onClose` to react to it. Not a Figma property
+   * (the design always shows the close button); it exists for panels that cannot be closed.
    * @default true
    */
   showClose?: boolean;

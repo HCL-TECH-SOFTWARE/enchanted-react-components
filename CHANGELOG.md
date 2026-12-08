@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- `Panel` component, an inline, non-modal `aside` for supplementary content (no Base UI primitive), with `size` (`medium`, `small`), `placement` (`start`, `end`), `resizable` (pointer and keyboard operable `separator` handle), `disablePadding`, header items (back, icon, help, header actions, close), footer, divider, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping. Adds the `type.headingSm` token.
+
 - `PresenceBadge` component, a decorative availability indicator rendered as a `span` (no Base UI primitive) that extends the `Badge` props, with `status` (`available`, `inMeeting`, `doNotDisturb`, `appearOffline`, `away`) and `background` (ring color, same values as `Badge`), light/dark tokens, a Storybook story and Figma Code Connect mapping.
 
 - `Popover` component built on Base UI Popover, pointing at its trigger with an arrow, with `side` (`bottom`, `top`, `left`, `right`), `align` (`start`, `center`, `end`), `inverse`, `showArrow`, `showClose`, `title`, `description` and a children slot, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping. Adds tokens `padding.md`, `body.md.fontWeightStrong`, `body.sm` and `shadow.4`.
