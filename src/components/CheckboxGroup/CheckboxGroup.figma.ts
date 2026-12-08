@@ -1,3 +1,6 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=3297-35178
+// source=src/components/CheckboxGroup/CheckboxGroup.tsx
+// component=CheckboxGroup
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -13,9 +16,6 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=3297-35178
-// source=src/components/CheckboxGroup/CheckboxGroup.tsx
-// component=CheckboxGroup
 // Omitted on purpose: the `FormLabel` and `Checkbox` instances are nested components (`label`, `required` and the
 // checkboxes come from them); the `formGroup` slot maps to `children`.
 import figma from 'figma';

@@ -1,3 +1,6 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=1338-466326
+// source=src/components/Checkbox/Checkbox.tsx
+// component=Checkbox
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -13,9 +16,6 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=1338-466326
-// source=src/components/Checkbox/Checkbox.tsx
-// component=Checkbox
 // Omitted on purpose: `state` (hover/focus/active are CSS states, not props).
 import figma from 'figma';
 

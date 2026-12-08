@@ -29,6 +29,12 @@ import tagStyles from '../components/Tag/Tag.shadow.scss?inline';
 import radioStyles from '../components/Radio/Radio.shadow.scss?inline';
 import radioGroupStyles from '../components/RadioGroup/RadioGroup.shadow.scss?inline';
 import badgeStyles from '../components/Badge/Badge.shadow.scss?inline';
+import fabStyles from '../components/Fab/Fab.shadow.scss?inline';
+
+// One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
+// that has styles, concatenated below.
+import presenceBadgeStyles from '../components/PresenceBadge/PresenceBadge.shadow.scss?inline';
+import popoverStyles from '../components/Popover/Popover.shadow.scss?inline';
 import alertStyles from '../components/Alert/Alert.shadow.scss?inline';
 import progressStyles from '../components/Progress/Progress.shadow.scss?inline';
 import toastStyles from '../components/Toast/Toast.shadow.scss?inline';
@@ -50,6 +56,8 @@ const componentStyles: string[] = [
   radioGroupStyles,
   tagStyles,
   badgeStyles,
+  fabStyles,
+  presenceBadgeStyles,
   progressStyles,
   listSubheaderStyles,
   formLabelStyles,
@@ -57,6 +65,7 @@ const componentStyles: string[] = [
   menuStyles,
   selectStyles,
   textFieldStyles,
+  popoverStyles,
   toastStyles,
   meterStyles,
 ];

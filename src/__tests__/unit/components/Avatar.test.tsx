@@ -95,6 +95,22 @@ describe('Avatar', () => {
     expect(screen.queryByRole('img', { name: 'Ada Lovelace' })).not.toBeInTheDocument();
   });
 
+  it('shows the badge with the given status, `available` by default', () => {
+    const { container, rerender } = render(<Avatar showBadge />);
+    expect(container.querySelector('.avatarBadge')).toHaveAttribute('data-status', 'available');
+
+    rerender(<Avatar showBadge badgeStatus="away" />);
+    expect(container.querySelector('.avatarBadge')).toHaveAttribute('data-status', 'away');
+  });
+
+  it('gives the badge a canvas ring by default and the given background otherwise', () => {
+    const { container, rerender } = render(<Avatar showBadge />);
+    expect(container.querySelector('.avatarBadge')).toHaveAttribute('data-background', 'canvas');
+
+    rerender(<Avatar showBadge badgeBackground="secondary" />);
+    expect(container.querySelector('.avatarBadge')).toHaveAttribute('data-background', 'secondary');
+  });
+
   it('renders the badge only for circular avatars from 24px to 72px', () => {
     const { container, rerender } = render(<Avatar showBadge />);
     expect(container.querySelector('.avatarBadge')).toBeInTheDocument();
