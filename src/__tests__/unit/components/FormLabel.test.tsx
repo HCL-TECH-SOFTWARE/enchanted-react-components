@@ -54,6 +54,7 @@ describe('FormLabel', () => {
 
   it('shows the default help icon, a custom one, or none', () => {
     const { container, rerender } = render(inField(<FormLabel label="Email" showHelpIcon />));
+    expect(screen.getByRole('button', { name: 'Help' })).toHaveAttribute('data-size', 'extraSmall');
     expect(container.querySelector('.formLabelHelpIcon svg')).toHaveAttribute('aria-hidden', 'true');
 
     rerender(inField(<FormLabel label="Email" showHelpIcon helpIcon={<button type="button">Help</button>} />));
@@ -92,6 +93,20 @@ describe('FormLabel', () => {
 
     rerender(inField(<FormLabel label="Email" />));
     expect(screen.queryByText('We never share it')).not.toBeInTheDocument();
+  });
+
+  // jsdom has no layout, so the wrapping itself is checked by the `LongText` story in Chromatic.
+  it('keeps a long label and helper text whole, still naming and describing the control', () => {
+    const label = 'A label long enough that it has to wrap onto a second line';
+    const helperText = 'Helper text long enough that it has to wrap onto a second line';
+    render(
+      <Field.Root>
+        <FormLabel label={label} helperText={helperText} />
+        <Field.Control />
+      </Field.Root>,
+    );
+    const input = screen.getByRole('textbox', { name: label });
+    expect(input).toHaveAccessibleDescription(helperText);
   });
 
   it('names and describes the control inside a Field, and takes the focus state', async () => {

@@ -77,6 +77,25 @@ export const Disabled: Story = { args: { disabled: true, helperText: 'Helper tex
 /** Supporting text under the label, for context the label alone cannot give. Figma `helperText`. */
 export const WithHelperText: Story = { args: { helperText: 'Helper text' } };
 
+/** A label and helper text longer than the row wrap to a new line instead of overflowing. */
+export const LongText: Story = {
+  args: {
+    label: 'A label long enough that it has to wrap onto a second line',
+    helperText: 'Helper text long enough that it has to wrap onto a second line',
+  },
+};
+
+/** A label with no spaces breaks mid-word so it stays inside the row and the icons keep their place. */
+export const LongUnbrokenText: Story = {
+  args: {
+    label: 'Label'.repeat(40),
+    helperText: 'Helper'.repeat(30),
+    showHelpIcon: true,
+    showErrorIcon: true,
+    invalid: true,
+  },
+};
+
 /** `showHelpIcon` shows a help icon next to the label; pass `helpIcon` to swap in a button that opens a tooltip. Figma `showHelpIcon`. */
 export const WithHelpIcon: Story = { args: { showHelpIcon: true } };
 

@@ -1,0 +1,147 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from Figma node 14455:162382 (Progress), read per size and inverse, and resolve
+// through the tokens in tokens/. The `progress.*` tokens hold the ring size and thickness that
+// Figma sets directly on the component (thickness is about 9% of the size). The ring is drawn with
+// SVG circles so the arc length can animate: a registered custom property cannot do that inside the
+// shadow root. Behavior values (200ms for a value change, one turn per second for the indeterminate
+// spin, a quarter arc) come from the Figma description. Inferred, not read from Figma: the easing,
+// and the slower spin under `prefers-reduced-motion` (3x slower; the description gives no number).
+
+@layer enchanted.components {
+  .progressRoot {
+    --progress-size: var(--progress-size-medium);
+    --progress-stroke: var(--progress-stroke-medium);
+    --progress-track: var(--color-actions-hover-opacity);
+    --progress-fg: var(--color-brand-default);
+    --progress-text: var(--color-text-secondary);
+    --progress-value: 25;
+    --progress-transition: 200ms;
+    --progress-spin: 1s;
+
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: var(--progress-size);
+    block-size: var(--progress-size);
+    font-family: var(--type-font-family);
+    letter-spacing: var(--type-letter-spacing-default);
+
+    &[data-size='small'] {
+      --progress-size: var(--progress-size-small);
+      --progress-stroke: var(--progress-stroke-small);
+    }
+
+    &[data-size='large'] {
+      --progress-size: var(--progress-size-large);
+      --progress-stroke: var(--progress-stroke-large);
+    }
+
+    &[data-size='extraLarge'] {
+      --progress-size: var(--progress-size-extra-large);
+      --progress-stroke: var(--progress-stroke-extra-large);
+    }
+
+    &[data-inverse] {
+      --progress-track: var(--color-actions-hover-opacity-inverse);
+      --progress-fg: var(--color-brand-inverse);
+      --progress-text: var(--color-text-secondary-inverse);
+    }
+  }
+
+  .progressTrack,
+  .progressIndicator {
+    position: absolute;
+    inset: 0;
+  }
+
+  // The circle is drawn at the middle of the stroke, so the svg is inset by half of it: the outer
+  // edge of the ring then sits on the size of the component.
+  .progressRing {
+    position: absolute;
+    inset-block-start: calc(var(--progress-stroke) / 2);
+    inset-inline-start: calc(var(--progress-stroke) / 2);
+    inline-size: calc(100% - var(--progress-stroke));
+    block-size: calc(100% - var(--progress-stroke));
+    // The arc starts at the top and runs clockwise.
+    transform: rotate(-90deg);
+    overflow: visible;
+  }
+
+  .progressRingCircle {
+    fill: none;
+    stroke: var(--progress-track);
+    stroke-width: var(--progress-stroke);
+  }
+
+  .progressRingArc {
+    stroke: var(--progress-fg);
+    stroke-dasharray: var(--progress-value) 100;
+    transition: stroke-dasharray var(--progress-transition) ease;
+  }
+
+  .progressValue {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--progress-text);
+    font-size: var(--type-caption-font-size);
+    font-weight: var(--type-caption-font-weight);
+    line-height: var(--type-caption-line-height);
+    white-space: nowrap;
+  }
+
+  .progressRoot[data-size='large'] .progressValue {
+    font-size: var(--type-label-sm-font-size);
+    font-weight: var(--type-label-sm-font-weight);
+    line-height: var(--type-label-sm-line-height);
+  }
+
+  .progressRoot[data-size='extraLarge'] .progressValue {
+    font-size: var(--type-label-md-font-size);
+    font-weight: var(--type-label-md-font-weight);
+    line-height: var(--type-label-md-line-height);
+  }
+
+  // Indeterminate: a fixed quarter arc, and the whole indicator turns.
+  .progressRoot[data-indeterminate] {
+    .progressIndicator {
+      animation: progress-spin var(--progress-spin) linear infinite;
+    }
+
+    .progressRingArc {
+      transition: none;
+    }
+  }
+
+  // Slower, not removed, so the state stays visible.
+  @media (prefers-reduced-motion: reduce) {
+    .progressRoot[data-indeterminate] .progressIndicator {
+      animation-duration: calc(var(--progress-spin) * 3);
+    }
+  }
+
+  @keyframes progress-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

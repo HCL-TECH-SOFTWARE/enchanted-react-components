@@ -1,0 +1,127 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from the Figma component set "Toast" (HCLED Components V3, node 1519:114494) and resolve
+// through the tokens in tokens/. Not in Figma, so inferred: the gap between toasts in the viewport,
+// the 200ms enter, exit and swipe-release transition, and the narrow-screen width cap. The stacked,
+// scaled-down look of older toasts is not built yet; the viewport lists them instead.
+
+@layer enchanted.components {
+  // Figma: bottom right, padding/md (12px) from the right and bottom edges, 360px wide.
+  .toastViewport {
+    position: fixed;
+    inset-block-end: var(--padding-md);
+    inset-inline-end: var(--padding-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-sm);
+    inline-size: var(--toast-width);
+    // Keeps the viewport inside a screen narrower than the toast.
+    max-inline-size: calc(100vw - var(--padding-md) * 2);
+  }
+
+  .toastRoot {
+    --toast-background: var(--color-background-warning-inverse);
+    --toast-icon: var(--color-warning-inverse);
+    --toast-transition: 200ms;
+
+    box-sizing: border-box;
+    // The toast follows a swipe; Base UI sets the movement variables.
+    translate: var(--toast-swipe-movement-x, 0) var(--toast-swipe-movement-y, 0);
+    background: var(--toast-background);
+    // Figma: text/primaryInversePersist, so the text stays light in the light and the dark theme.
+    color: var(--color-text-primary-inverse-persist);
+    border-radius: var(--corner-radius-lg);
+    box-shadow: var(--shadow-6); // Figma Shadows/shadows.6
+    font-family: var(--type-font-family);
+    letter-spacing: var(--type-letter-spacing-default);
+    transition:
+      opacity var(--toast-transition),
+      translate var(--toast-transition);
+
+    &[data-type='info'] {
+      --toast-background: var(--color-background-info-inverse);
+      --toast-icon: var(--color-info-inverse);
+    }
+
+    &[data-type='error'] {
+      --toast-background: var(--color-background-error-inverse);
+      --toast-icon: var(--color-error-inverse);
+    }
+
+    &[data-type='success'] {
+      --toast-background: var(--color-background-success-inverse);
+      --toast-icon: var(--color-success-inverse);
+    }
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+    }
+
+    // Older toasts past the provider `limit` stay mounted for Base UI; they are not shown.
+    &[data-limited] {
+      display: none;
+    }
+
+    // The toast follows the pointer while it is swiped.
+    &[data-swiping] {
+      transition: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  // Figma: padding/md (12px) sides, padding/xs (6px) top and bottom, gap/md (12px).
+  .toastContent {
+    display: flex;
+    gap: var(--gap-md);
+    align-items: center;
+    padding: var(--padding-xs) var(--padding-md);
+  }
+
+  // Figma: 20px (size/icon-md) icon in the inverse color of the type, padding/xxxs (2px) top and bottom.
+  .toastIcon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    padding-block: var(--padding-xxxs);
+    color: var(--toast-icon);
+
+    svg {
+      display: block;
+      inline-size: var(--size-icon-md);
+      block-size: var(--size-icon-md);
+      fill: currentcolor;
+    }
+  }
+
+  // Figma: body/md, at least size/control-md (36px) high, padding/xxxxs (1px) top and bottom.
+  .toastMessage {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    min-block-size: var(--size-control-md);
+    margin: 0;
+    padding-block: var(--padding-xxxxs);
+    display: flex;
+    align-items: center;
+    font-size: var(--type-body-md-font-size);
+    font-weight: var(--type-body-md-font-weight);
+    line-height: var(--type-body-md-line-height);
+    overflow-wrap: break-word;
+  }
+}

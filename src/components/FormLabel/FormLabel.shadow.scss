@@ -63,7 +63,8 @@
     font-size: var(--type-label-sm-font-size);
     font-weight: var(--type-label-sm-font-weight);
     line-height: var(--type-label-sm-line-height);
-    white-space: nowrap;
+    // Wraps to a new line when it is longer than the row, as the design review asked.
+    overflow-wrap: anywhere;
   }
 
   .formLabelRequired {
@@ -108,6 +109,7 @@
     font-size: var(--type-caption-font-size);
     font-weight: var(--type-caption-font-weight);
     line-height: var(--type-caption-line-height);
+    overflow-wrap: anywhere;
   }
 
   // Focus: Base UI marks the label while its control has focus.
