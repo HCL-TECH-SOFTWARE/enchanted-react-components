@@ -39,9 +39,14 @@ import { PEOPLE } from './Table.pattern.data';
 
 const ROWS_PER_PAGE = 10;
 
-// Every avatar color except the neutral default, assigned by id so a person keeps their color when sorting.
+// Every avatar color except the neutral default. The color comes from a hash of the name, so a person
+// keeps their color when sorting and neighbouring rows differ (ids are too regular to spread colors).
 const AVATAR_COLORS = Object.values(AvatarColor).filter((color) => color !== AvatarColor.Default);
-const avatarColorFor = (id: string) => AVATAR_COLORS[Number(id) % AVATAR_COLORS.length];
+const avatarColorFor = (name: string) => {
+  let hash = 5381;
+  for (const char of name) hash = (hash * 33 + char.charCodeAt(0)) % 2147483647;
+  return AVATAR_COLORS[hash % AVATAR_COLORS.length];
+};
 
 // Column widths follow the Figma example. The table uses a fixed layout, so the header cells set them.
 const widths = {
@@ -223,7 +228,7 @@ const PeopleTable = ({ size = TableSize.Medium }: PeopleTableProps) => {
             size={cellSize}
             avatar={
               <Avatar
-                color={avatarColorFor(person.id)}
+                color={avatarColorFor(person.name)}
                 size={size === TableSize.Small ? AvatarSize.Size24 : AvatarSize.Size32}
               >
                 {person.initials}
