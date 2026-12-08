@@ -18,6 +18,7 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import AddIcon from '@hcl-software/enchanted-icons-react/carbon/es/add';
+import { ThemeMode } from '../../theme';
 import { Button, ButtonColor, ButtonVariant } from '../Button';
 import { Tooltip, TooltipSize } from './Tooltip';
 
@@ -71,4 +72,40 @@ export const Sides: Story = {
 /** A long text wraps at 300px. Keep tooltip text short: it is a label, not a description. */
 export const LongText: Story = {
   args: { title: 'A longer explanation that wraps onto a second line because it is wider than three hundred pixels' },
+};
+
+const renderAllVariants: NonNullable<Story['render']> = (args) => (
+  <div style={{ display: 'grid', gap: 'calc(var(--padding-xl) * 4)', fontFamily: 'var(--font-family)' }}>
+    {Object.values(TooltipSize).map((size) => (
+      <div key={size} style={{ display: 'flex', gap: 'calc(var(--padding-xl) * 5)' }}>
+        {(['top', 'bottom', 'left', 'right'] as const).map((side) => (
+          <Tooltip key={side} {...args} size={size} side={side} title={`${size} ${side}`}>
+            {args.children}
+          </Tooltip>
+        ))}
+      </div>
+    ))}
+    <Tooltip
+      {...args}
+      title="A longer explanation that wraps onto a second line because it is wider than three hundred pixels"
+    >
+      {args.children}
+    </Tooltip>
+  </div>
+);
+
+/** Review every Tooltip variant (size, side, long text) against the light theme during visual regression checks. */
+export const AllVariantsLight: Story = {
+  name: 'AllVariants-Light',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light },
+  render: renderAllVariants,
+};
+
+/** Review every Tooltip variant (size, side, long text) against the dark theme during visual regression checks. */
+export const AllVariantsDark: Story = {
+  name: 'AllVariants-Dark',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark },
+  render: renderAllVariants,
 };
