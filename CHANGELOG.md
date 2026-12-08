@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- `Toolbar` component built on the Base UI `Toolbar`, a horizontal bar of related controls that is one tab stop, in medium and small sizes, with `ToolbarButton`, `ToolbarGroup` and `ToolbarSeparator` parts, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping.
+
 - `Popover` component built on Base UI Popover, pointing at its trigger with an arrow, with `side` (`bottom`, `top`, `left`, `right`), `align` (`start`, `center`, `end`), `inverse`, `showArrow`, `showClose`, `title`, `description` and a children slot, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping. Adds tokens `padding.md`, `body.md.fontWeightStrong`, `body.sm` and `shadow.4`.
 
 - `Alert` component, an inline message rendered as a `div` (no Base UI primitive), with `type` (`warning`, `success`, `error`, `info`, `neutral`), `variant` (`contained`, `outlined`), optional `title`, message and close button, light/dark tokens, unit tests, Storybook stories and Figma Code Connect mapping.

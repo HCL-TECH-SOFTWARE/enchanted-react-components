@@ -1,0 +1,60 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from Figma node 29682:52370 (Toolbar) and resolve through the tokens in tokens/.
+// The 280px and 202px widths in Figma are example widths for the sample content, so the toolbar
+// sizes to its content instead.
+
+@layer enchanted.components {
+  .toolbarRoot {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    padding: var(--padding-xxs);
+    background: var(--color-background-primary);
+    border-radius: var(--corner-radius-lg);
+    box-shadow: var(--shadow-6); // Figma Shadows/shadows.6
+    font-family: var(--font-family);
+    letter-spacing: var(--letter-spacing-default);
+
+    &[data-size='small'] {
+      border-radius: var(--corner-radius-md);
+    }
+  }
+
+  // Figma `items` slot.
+  .toolbarItems {
+    display: flex;
+    flex: 1 0 0;
+    align-items: center;
+    gap: var(--gap-xxs);
+    min-inline-size: 0;
+    overflow: clip;
+  }
+
+  // Figma Divider (vertical): a 1px line in border/secondary, 24px high (16px in small).
+  .toolbarSeparator {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    align-self: auto;
+    inline-size: var(--stroke-default);
+    block-size: 24px; // Figma Divider height, no design token
+    background: var(--color-border-secondary);
+  }
+
+  .toolbarRoot[data-size='small'] .toolbarSeparator {
+    block-size: 16px; // Figma Divider height, no design token
+  }
+}
