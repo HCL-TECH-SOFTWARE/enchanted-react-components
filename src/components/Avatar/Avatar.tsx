@@ -17,6 +17,8 @@ import type { ComponentProps, ReactNode } from 'react';
 import { Avatar as BaseAvatar } from '@base-ui/react/avatar';
 import UserIcon from '@hcl-software/enchanted-icons-react/carbon/es/user';
 import { cn } from '../../utils/cn';
+import { PresenceBadge, PresenceBadgeBackground, PresenceBadgeStatus } from '../PresenceBadge';
+import type { PresenceBadgeBackgroundType, PresenceBadgeStatusType } from '../PresenceBadge';
 
 /** Shape of an {@link Avatar}. Maps to the Figma `variant` property. */
 export const AvatarVariant = {
@@ -137,12 +139,24 @@ export interface AvatarProps extends Omit<ComponentProps<typeof BaseAvatar.Root>
    */
   icon?: ReactNode;
   /**
-   * Shows a presence status badge (the Figma `available` status) at the bottom end of the avatar.
+   * Shows a {@link PresenceBadge} (set its status with `badgeStatus` and its ring with `badgeBackground`) at the bottom end of the avatar.
    * It applies to `circular` avatars of 24px to 72px and is ignored for the others. The badge is
    * decorative, so state the status in the text around the avatar too.
    * @default false
    */
   showBadge?: boolean;
+  /**
+   * Presence status the badge shows. It has no effect unless `showBadge` is set. It is a code-only
+   * prop: the Figma avatar only toggles the badge.
+   * @default PresenceBadgeStatus.Available
+   */
+  badgeStatus?: PresenceBadgeStatusType;
+  /**
+   * Ring color of the badge. Set it to the surface the avatar sits on. It has no effect unless
+   * `showBadge` is set. It is a code-only prop: the Figma avatar only toggles the badge.
+   * @default PresenceBadgeBackground.Canvas
+   */
+  badgeBackground?: PresenceBadgeBackgroundType;
 }
 
 /** Delay, in ms, before the fallback shows while an image loads. It avoids a flash (Figma guidance). */
@@ -177,6 +191,8 @@ export const Avatar = ({
   children,
   icon,
   showBadge = false,
+  badgeStatus = PresenceBadgeStatus.Available,
+  badgeBackground = PresenceBadgeBackground.Canvas,
   className,
   ...props
 }: AvatarProps) => {
@@ -215,7 +231,7 @@ export const Avatar = ({
           )}
         </BaseAvatar.Fallback>
       </span>
-      {badgeShown && <span className="avatarBadge" aria-hidden="true" />}
+      {badgeShown && <PresenceBadge className="avatarBadge" status={badgeStatus} background={badgeBackground} />}
     </BaseAvatar.Root>
   );
 };
