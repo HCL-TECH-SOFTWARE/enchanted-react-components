@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- `TabDynamic` and `TabsDynamic` components built on the Base UI `Tabs`. `TabDynamic` is a closable, browser-like tab with `width` (`contentBased`, `consistentWidth`), `surface` (`canvas`, `primary`), `showClose`, `showDivider`, `onClose` and Delete/Backspace to close, with a label fade under the close button. `TabsDynamic` is the strip with `surface`, an add button and an overflow button, both with a `Tooltip`. Includes light/dark tokens, Storybook stories, unit tests and Figma Code Connect templates (not published).
+
 - `Tab` and `Tabs` components built on the Base UI `Tabs`. `Tabs` groups `Tab`s with a moving indicator, `orientation` (`horizontal`, `vertical`), `showDivider` and a `TabsPanel`; `Tab` has `startIcon`, `badge`, a label and `showTooltip` (uses `Tooltip`). Includes light/dark tokens, Storybook stories, unit tests and Figma Code Connect templates (not published), and a `mergeClassName` util.
 
 - `Tooltip` component built on the Base UI `Tooltip`, a short label that opens on hover and focus, with `title`, `size` and `side`. Light/dark tokens, Storybook stories, unit tests and a Figma Code Connect template (not published).
