@@ -42,6 +42,8 @@ This table is the source of truth for the proposed first-release component set, 
 | Badge | NONE | [Badge Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=11517-142163&m=dev) |
 | Tag | NONE | [Tag Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=23760-19030&m=dev) |
 | Switch | [Base UI Switch](https://base-ui.com/react/components/switch) | [Switch Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1339-468095&m=dev) |
+| ToggleButton | [Base UI Toggle](https://base-ui.com/react/components/toggle) | [ToggleButton Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=6009-64267&m=dev) |
+| ToggleButtonGroup | [Base UI Toggle Group](https://base-ui.com/react/components/toggle-group) | [ToggleButtonGroup Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=6009-65907&m=dev) |
 | Fab | [Base UI Button](https://base-ui.com/react/components/button) | [Fab Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=19860-177710&m=dev) |
 | Popover | [Base UI Popover](https://base-ui.com/react/components/popover) | [Popover Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=8909-103485&m=dev) |
 | Alert | NONE | [Alert Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1326-452192&m=dev) |
