@@ -246,7 +246,9 @@ export const Chip = ({
               />
               <Button
                 variant={ButtonVariant.Text}
-                color={ButtonColor.Neutral}
+                // Figma colors the count with the brand color while the chip is pressed (`brand/default`,
+                // `brand/inverse` when inverse), like the close button; the like icon stays neutral.
+                color={isPressed ? ButtonColor.Brand : ButtonColor.Neutral}
                 size={ButtonSize.ExtraSmall}
                 inverse={inverse}
                 disabled={disabled}
