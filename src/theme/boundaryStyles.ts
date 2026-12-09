@@ -24,6 +24,7 @@ import selectStyles from '../components/Select/Select.shadow.scss?inline';
 import formLabelStyles from '../components/FormLabel/FormLabel.shadow.scss?inline';
 import textFieldStyles from '../components/TextField/TextField.shadow.scss?inline';
 import checkboxGroupStyles from '../components/CheckboxGroup/CheckboxGroup.shadow.scss?inline';
+import chipStyles from '../components/Chip/Chip.shadow.scss?inline';
 import switchStyles from '../components/Switch/Switch.shadow.scss?inline';
 import tagStyles from '../components/Tag/Tag.shadow.scss?inline';
 import radioStyles from '../components/Radio/Radio.shadow.scss?inline';
@@ -40,6 +41,7 @@ import progressStyles from '../components/Progress/Progress.shadow.scss?inline';
 import toastStyles from '../components/Toast/Toast.shadow.scss?inline';
 import meterStyles from '../components/Meter/Meter.shadow.scss?inline';
 import listSubheaderStyles from '../components/ListSubheader/ListSubheader.shadow.scss?inline';
+import toolbarStyles from '../components/Toolbar/Toolbar.shadow.scss?inline';
 import tooltipStyles from '../components/Tooltip/Tooltip.shadow.scss?inline';
 
 // One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
@@ -50,6 +52,7 @@ const componentStyles: string[] = [
   avatarStyles,
   buttonStyles,
   checkboxStyles,
+  chipStyles,
   dialogStyles,
   checkboxGroupStyles,
   switchStyles,
@@ -72,6 +75,7 @@ const componentStyles: string[] = [
   popoverStyles,
   toastStyles,
   meterStyles,
+  toolbarStyles,
   tooltipStyles,
 ];
 
