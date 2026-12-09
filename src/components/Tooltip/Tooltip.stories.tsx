@@ -22,8 +22,12 @@ import { ThemeMode } from '../../theme';
 import { Button, ButtonColor, ButtonVariant } from '../Button';
 import { Tooltip, TooltipSize } from './Tooltip';
 
+// Not `Object.values(TooltipSize)`: Storybook's docgen attaches an enumerable `__docgenInfo` object to
+// exported const objects, which would show up as an extra "size" and crash the render.
+const SIZES = [TooltipSize.Small, TooltipSize.Medium];
+
 const meta = {
-  title: 'Components/Feedback/Tooltip',
+  title: 'Components/Data Display/Tooltip',
   component: Tooltip,
   tags: ['autodocs'],
   args: {
@@ -35,11 +39,10 @@ const meta = {
     ),
   },
   argTypes: {
-    size: { control: 'select', options: Object.values(TooltipSize) },
-    side: { control: 'select', options: ['top', 'bottom', 'left', 'right'] },
+    size: { control: 'select', options: SIZES },
     children: { control: false },
   },
-  // Leaves room around the trigger so the tooltip has space on every side.
+  // Leaves room around the trigger so the tooltip has space around it.
   decorators: [
     (Story) => (
       <div style={{ display: 'flex', justifyContent: 'center', padding: 'calc(var(--padding-xl) * 3)' }}>
@@ -56,12 +59,12 @@ type Story = StoryObj<typeof meta>;
 /** A tooltip on an icon-only button, shown open. Start here. The button still needs its own `aria-label`. */
 export const Default: Story = {};
 
-/** `top` is the default; `bottom`, `left` and `right` place it beside the trigger. Base UI flips the side when there is no room. */
-export const Sides: Story = {
+/** `small` and `medium` differ in vertical padding and corner radius. Figma `size`. */
+export const Sizes: Story = {
   render: (args) => (
     <div style={{ display: 'flex', gap: 'calc(var(--padding-xl) * 5)' }}>
-      {(['top', 'bottom', 'left', 'right'] as const).map((side) => (
-        <Tooltip key={side} {...args} side={side} title={side}>
+      {SIZES.map((size) => (
+        <Tooltip key={size} {...args} size={size} title={size}>
           {args.children}
         </Tooltip>
       ))}
@@ -75,15 +78,11 @@ export const LongText: Story = {
 };
 
 const renderAllVariants: NonNullable<Story['render']> = (args) => (
-  <div style={{ display: 'grid', gap: 'calc(var(--padding-xl) * 4)', fontFamily: 'var(--font-family)' }}>
-    {Object.values(TooltipSize).map((size) => (
-      <div key={size} style={{ display: 'flex', gap: 'calc(var(--padding-xl) * 5)' }}>
-        {(['top', 'bottom', 'left', 'right'] as const).map((side) => (
-          <Tooltip key={side} {...args} size={size} side={side} title={`${size} ${side}`}>
-            {args.children}
-          </Tooltip>
-        ))}
-      </div>
+  <div style={{ display: 'flex', gap: 'calc(var(--padding-xl) * 5)', fontFamily: 'var(--font-family)' }}>
+    {SIZES.map((size) => (
+      <Tooltip key={size} {...args} size={size} title={size}>
+        {args.children}
+      </Tooltip>
     ))}
     <Tooltip
       {...args}
@@ -94,7 +93,7 @@ const renderAllVariants: NonNullable<Story['render']> = (args) => (
   </div>
 );
 
-/** Review every Tooltip variant (size, side, long text) against the light theme during visual regression checks. */
+/** Review every Tooltip variant (size, long text) against the light theme during visual regression checks. */
 export const AllVariantsLight: Story = {
   name: 'AllVariants-Light',
   tags: ['visual'],
@@ -102,7 +101,7 @@ export const AllVariantsLight: Story = {
   render: renderAllVariants,
 };
 
-/** Review every Tooltip variant (size, side, long text) against the dark theme during visual regression checks. */
+/** Review every Tooltip variant (size, long text) against the dark theme during visual regression checks. */
 export const AllVariantsDark: Story = {
   name: 'AllVariants-Dark',
   tags: ['visual'],

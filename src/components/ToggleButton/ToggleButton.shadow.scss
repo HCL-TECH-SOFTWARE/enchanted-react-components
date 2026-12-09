@@ -1,0 +1,243 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from Figma node 6009:64267 (ToggleButton), read for the outlined and text variants at
+// rest, hover, focus, active, pressed and disabled in medium, and resolve through the tokens in tokens/.
+// Taken from the nearest Button rules because they were not read in Figma: the small and extraSmall
+// sizes and the label padding at those sizes, the hover and active looks when pressed, the disabled
+// look when pressed, and every inverse color.
+
+@layer enchanted.components {
+  .toggleButtonRoot {
+    --toggle-bg: transparent;
+    --toggle-fg: var(--color-actions-default);
+    --toggle-border: var(--color-border-secondary);
+    --toggle-hover-bg: var(--color-actions-hover-opacity);
+    --toggle-active-bg: var(--color-actions-active-opacity);
+    --toggle-min: var(--size-control-md);
+    --toggle-padding-block: var(--padding-xs);
+    --toggle-padding-inline: var(--padding-sm);
+    --toggle-icon-padding-block: var(--padding-xxxs);
+    --toggle-radius: var(--corner-radius-md);
+    --toggle-radius-focus: var(--corner-radius-md-focus);
+    --toggle-font-size: var(--type-label-md-font-size);
+    --toggle-line-height: var(--type-label-md-line-height);
+    --toggle-label-padding: var(--padding-xxs);
+    --toggle-icon-size: var(--size-icon-md);
+    --toggle-focus: var(--color-actions-focus);
+
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gap-none);
+    min-width: var(--toggle-min);
+    min-height: var(--toggle-min);
+    margin: 0;
+    padding: var(--toggle-padding-block) var(--toggle-padding-inline);
+    // The Figma stroke sits inside the frame, so it is an inset shadow: a border would add 2px to the
+    // size and break the 36, 24 and 16px heights.
+    border: 0;
+    box-shadow: inset 0 0 0 var(--stroke-default) var(--toggle-border);
+    border-radius: var(--toggle-radius);
+    background: var(--toggle-bg);
+    color: var(--toggle-fg);
+    font-family: var(--type-font-family);
+    font-size: var(--toggle-font-size);
+    font-weight: var(--type-label-md-font-weight);
+    line-height: var(--toggle-line-height);
+    letter-spacing: var(--type-letter-spacing-default);
+    cursor: pointer;
+    appearance: none;
+  }
+
+  // The text variant has no border.
+  .toggleButtonRoot[data-variant='text'] {
+    --toggle-border: transparent;
+  }
+
+  .toggleButtonRoot[data-size='small'] {
+    --toggle-min: var(--size-control-sm);
+    --toggle-padding-block: var(--padding-none);
+    --toggle-padding-inline: var(--padding-xxs);
+    --toggle-icon-padding-block: var(--padding-xxs);
+    --toggle-radius: var(--corner-radius-sm);
+    --toggle-radius-focus: var(--corner-radius-sm-focus);
+    --toggle-font-size: var(--type-label-sm-font-size);
+    --toggle-line-height: var(--type-label-sm-line-height);
+    --toggle-label-padding: var(--padding-xxxs);
+    --toggle-icon-size: var(--size-icon-sm);
+  }
+
+  .toggleButtonRoot[data-size='extraSmall'] {
+    --toggle-min: var(--size-control-xs);
+    --toggle-padding-block: var(--padding-none);
+    --toggle-padding-inline: var(--padding-none);
+    --toggle-icon-padding-block: var(--padding-none);
+    --toggle-radius: var(--corner-radius-sm);
+    --toggle-radius-focus: var(--corner-radius-sm-focus);
+    --toggle-font-size: var(--type-label-sm-font-size);
+    --toggle-line-height: var(--type-label-sm-line-height);
+    --toggle-label-padding: var(--padding-xxxs);
+    --toggle-icon-size: var(--size-icon-sm);
+  }
+
+  // Compact version: 24px for medium (2px around the icon) and 16px for small (no padding).
+  .toggleButtonRoot[data-disable-padding][data-size='medium'] {
+    --toggle-min: var(--size-control-sm);
+    --toggle-padding-block: var(--padding-none);
+    --toggle-padding-inline: var(--padding-xxxs);
+    --toggle-radius: var(--corner-radius-sm);
+    --toggle-radius-focus: var(--corner-radius-sm-focus);
+  }
+
+  .toggleButtonRoot[data-disable-padding][data-size='small'] {
+    --toggle-min: var(--size-control-xs);
+    --toggle-padding-block: var(--padding-none);
+    --toggle-padding-inline: var(--padding-none);
+    --toggle-icon-padding-block: var(--padding-none);
+  }
+
+  .toggleButtonIcon {
+    display: inline-flex;
+    flex: none;
+    padding-block: var(--toggle-icon-padding-block);
+    overflow: clip;
+
+    svg {
+      inline-size: var(--toggle-icon-size);
+      block-size: var(--toggle-icon-size);
+      fill: currentcolor;
+    }
+  }
+
+  // With a `pressedIcon`, the icon for the other state is hidden.
+  .toggleButtonRoot[data-pressed] .toggleButtonIcon[data-state='rest'],
+  .toggleButtonRoot:not([data-pressed]) .toggleButtonIcon[data-state='pressed'] {
+    display: none;
+  }
+
+  .toggleButtonLabel {
+    padding: var(--padding-xxxs) var(--toggle-label-padding);
+    white-space: nowrap;
+  }
+
+  .toggleButtonRoot:hover {
+    background: var(--toggle-hover-bg);
+  }
+
+  .toggleButtonRoot:active {
+    background: var(--toggle-active-bg);
+  }
+
+  // Pressed: the same for both variants. The text variant has no visible border.
+  .toggleButtonRoot[data-pressed] {
+    --toggle-bg: var(--color-actions-selected-opacity);
+    --toggle-fg: var(--color-actions-selected);
+    --toggle-hover-bg: var(--color-actions-selected-opacity-hover);
+    --toggle-active-bg: var(--color-actions-selected-opacity-active);
+
+    background: var(--toggle-bg);
+  }
+
+  .toggleButtonRoot[data-pressed][data-variant='outlined'] {
+    --toggle-border: var(--color-actions-selected);
+  }
+
+  .toggleButtonRoot[data-pressed]:hover {
+    --toggle-fg: var(--color-actions-selected-hover);
+
+    background: var(--toggle-hover-bg);
+  }
+
+  .toggleButtonRoot[data-pressed]:active {
+    --toggle-fg: var(--color-actions-selected-active);
+
+    background: var(--toggle-active-bg);
+  }
+
+  // The Figma focus ring sits 3px outside the button with a 2px stroke, so its outer radius is the
+  // focus radius. The offset is derived from the tokens: focus radius - radius - stroke.
+  .toggleButtonRoot:focus-visible {
+    outline: var(--stroke-focus) solid var(--toggle-focus);
+    outline-offset: calc(var(--toggle-radius-focus) - var(--toggle-radius) - var(--stroke-focus));
+  }
+
+  .toggleButtonRoot[data-inverse] {
+    --toggle-fg: var(--color-text-primary-inverse-persist);
+    --toggle-border: var(--color-border-inverse-primary);
+    --toggle-hover-bg: var(--color-actions-hover-opacity-inverse);
+    --toggle-active-bg: var(--color-actions-active-opacity-inverse);
+    --toggle-focus: var(--color-actions-focus-inverse);
+  }
+
+  .toggleButtonRoot[data-inverse][data-variant='text'] {
+    --toggle-border: transparent;
+  }
+
+  .toggleButtonRoot[data-inverse][data-pressed] {
+    --toggle-bg: var(--color-actions-selected-opacity-inverse);
+    --toggle-fg: var(--color-actions-selected-inverse);
+    --toggle-hover-bg: var(--color-actions-selected-opacity-hover-inverse);
+    --toggle-active-bg: var(--color-actions-selected-opacity-active-inverse);
+  }
+
+  .toggleButtonRoot[data-inverse][data-pressed][data-variant='outlined'] {
+    --toggle-border: var(--color-actions-selected-inverse);
+  }
+
+  .toggleButtonRoot[data-inverse][data-pressed]:hover {
+    --toggle-fg: var(--color-actions-selected-hover-inverse);
+  }
+
+  .toggleButtonRoot[data-inverse][data-pressed]:active {
+    --toggle-fg: var(--color-actions-selected-active-inverse);
+  }
+
+  // Disabled looks the same whether or not the button is pressed, and it ignores hover and active.
+  .toggleButtonRoot[data-disabled],
+  .toggleButtonRoot[data-disabled]:hover,
+  .toggleButtonRoot[data-disabled]:active {
+    --toggle-fg: var(--color-text-disabled);
+
+    background: transparent;
+    cursor: default;
+  }
+
+  .toggleButtonRoot[data-disabled][data-variant='outlined'] {
+    --toggle-border: var(--color-border-disabled);
+  }
+
+  .toggleButtonRoot[data-disabled][data-pressed],
+  .toggleButtonRoot[data-disabled][data-pressed]:hover,
+  .toggleButtonRoot[data-disabled][data-pressed]:active {
+    background: var(--color-actions-disabled-background);
+  }
+
+  .toggleButtonRoot[data-disabled][data-inverse] {
+    --toggle-fg: var(--color-text-disabled-inverse);
+  }
+
+  .toggleButtonRoot[data-disabled][data-inverse][data-variant='outlined'] {
+    --toggle-border: var(--color-border-disabled-inverse);
+  }
+
+  .toggleButtonRoot[data-disabled][data-inverse][data-pressed],
+  .toggleButtonRoot[data-disabled][data-inverse][data-pressed]:hover,
+  .toggleButtonRoot[data-disabled][data-inverse][data-pressed]:active {
+    background: var(--color-actions-disabled-background-inverse);
+  }
+}
