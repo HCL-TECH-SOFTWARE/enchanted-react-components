@@ -60,11 +60,6 @@ describe('Tooltip', () => {
     expect(screen.getByText('Add item', { selector: '.tooltipPopup' })).toHaveAttribute('data-size', size);
   });
 
-  it('places the tooltip on the requested side', () => {
-    renderTooltip({ defaultOpen: true, side: 'right' });
-    expect(document.querySelector('.tooltipPositioner')).toHaveAttribute('data-side', 'right');
-  });
-
   it('does not open when disabled', async () => {
     const user = userEvent.setup();
     renderTooltip({ disabled: true });

@@ -1,6 +1,3 @@
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=1338-465763
-// source=src/components/Button/Button.tsx
-// component=Button
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -23,7 +20,9 @@ import { usePortalContainer } from '../../theme/PortalContainerContext';
 
 /** Size of a {@link Tooltip}. Maps to the Figma `size` property. */
 export const TooltipSize = {
-  /** The only size Figma defines. */
+  /** Compact tooltip: 4px vertical padding and a 4px corner radius. */
+  Small: 'small',
+  /** Default tooltip: 6px vertical padding and a 6px corner radius. */
   Medium: 'medium',
 } as const;
 
