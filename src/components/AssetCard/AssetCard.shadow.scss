@@ -173,9 +173,15 @@
   // anywhere opens it, while the controls below sit above that layer.
   .assetCardTitleAction {
     all: unset;
-    cursor: pointer;
+
+    // `all: unset` leaves an inline box, where `overflow` and `text-overflow` have no effect and a
+    // button stays one atomic unit. A block truncates its own text with an ellipsis.
+    display: block;
+    max-inline-size: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
 
     &::after {
       content: '';
