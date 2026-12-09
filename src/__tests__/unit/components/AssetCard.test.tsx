@@ -72,6 +72,33 @@ describe('AssetCard', () => {
   });
 
   describe('title', () => {
+    // jsdom does not load the component styles, so the ellipsis itself needs a browser check (the
+    // `LongTitle` story). These tests cover what the truncation relies on: the full name stays
+    // available and the title is one element that the styles can truncate.
+    describe.each([
+      ['plain text', {}, 'span'],
+      ['a link', { href: '/a' }, 'a'],
+      ['a button', { onOpen: () => undefined }, 'button'],
+    ])('long title as %s', (_label, props, tag) => {
+      const longTitle = 'A very long product photo file name that cannot fit on one line of the card (final, v2).jpg';
+
+      it('keeps the full name in the text and the title attribute on one truncatable element', () => {
+        const { container } = render(<AssetCard title={longTitle} {...props} />);
+        const title = container.querySelector('.assetCardTitleAction') as HTMLElement;
+        expect(title.tagName.toLowerCase()).toBe(tag);
+        expect(title).toHaveTextContent(longTitle);
+        expect(title).toHaveAttribute('title', longTitle);
+        expect(container.querySelector('.assetCardTitle')).toContainElement(title);
+      });
+
+      it('keeps the full name in the accessible names of the controls', () => {
+        render(<AssetCard title={longTitle} {...props} menuItems={<MenuItem>Rename</MenuItem>} />);
+        expect(screen.getByRole('checkbox', { name: `Select ${longTitle}` })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: `Favorite ${longTitle}` })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: `More actions for ${longTitle}` })).toBeInTheDocument();
+      });
+    });
+
     it('is plain text without href or onOpen', () => {
       render(<AssetCard title="Photo" showCheckbox={false} showFavoriteToggle={false} />);
       expect(screen.queryByRole('link')).not.toBeInTheDocument();
