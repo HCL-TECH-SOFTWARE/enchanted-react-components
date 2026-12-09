@@ -47,6 +47,7 @@ import tableRowStyles from '../components/TableRow/TableRow.shadow.scss?inline';
 import tableHeaderRowStyles from '../components/TableHeaderRow/TableHeaderRow.shadow.scss?inline';
 import tableToolbarStyles from '../components/TableToolbar/TableToolbar.shadow.scss?inline';
 import tablePaginationStyles from '../components/TablePagination/TablePagination.shadow.scss?inline';
+import toolbarStyles from '../components/Toolbar/Toolbar.shadow.scss?inline';
 import tooltipStyles from '../components/Tooltip/Tooltip.shadow.scss?inline';
 
 // One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
@@ -86,6 +87,7 @@ const componentStyles: string[] = [
   tableHeaderRowStyles,
   tableToolbarStyles,
   tablePaginationStyles,
+  toolbarStyles,
   tooltipStyles,
 ];
 

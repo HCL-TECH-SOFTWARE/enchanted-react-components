@@ -37,6 +37,7 @@ export * from './components/Progress';
 export * from './components/Toast';
 export * from './components/Meter';
 export * from './components/ListSubheader';
+export * from './components/Toolbar';
 export * from './components/FormLabel';
 export * from './components/ListItem';
 export * from './components/Menu';
