@@ -41,6 +41,7 @@ export * from './components/Meter';
 export * from './components/ListSubheader';
 export * from './components/Toolbar';
 export * from './components/FormLabel';
+export * from './components/ListIndent';
 export * from './components/ListItem';
 export * from './components/Menu';
 export * from './components/Select';
