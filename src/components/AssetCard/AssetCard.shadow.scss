@@ -198,6 +198,13 @@
     cursor: default;
   }
 
+  // Like the Link component, a title that is a link underlines on hover. The hit area is the whole
+  // card, so hovering anywhere on it underlines the title.
+  // A disabled card renders no link, so it needs no guard here.
+  .assetCardRoot:hover a.assetCardTitleAction {
+    text-decoration: underline;
+  }
+
   .assetCardCheckbox,
   .assetCardActions {
     position: relative;
