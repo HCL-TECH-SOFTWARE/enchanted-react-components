@@ -43,6 +43,13 @@ export interface TooltipProps extends Omit<ComponentProps<typeof BaseTooltip.Roo
    */
   size?: TooltipSizeType;
   /**
+   * The side of the trigger the tooltip opens on. Not a Figma property: Figma places the tooltip
+   * beside a vertical {@link Tab}, so that tab uses `right`. Passed to the Base UI positioner, which
+   * flips it when there is no room.
+   * @default 'top'
+   */
+  side?: ComponentProps<typeof BaseTooltip.Positioner>['side'];
+  /**
    * The element the tooltip describes, such as a button. It is rendered as the Base UI
    * `Tooltip.Trigger`, so the tooltip opens on hover and keyboard focus.
    */
@@ -70,6 +77,7 @@ export interface TooltipProps extends Omit<ComponentProps<typeof BaseTooltip.Roo
 export const Tooltip = ({
   title,
   size = TooltipSize.Medium,
+  side = 'top',
   children,
   className,
   ...rootProps
@@ -82,7 +90,7 @@ export const Tooltip = ({
     <BaseTooltip.Root {...rootProps}>
       <BaseTooltip.Trigger render={children} />
       <BaseTooltip.Portal container={container}>
-        <BaseTooltip.Positioner className="tooltipPositioner">
+        <BaseTooltip.Positioner className="tooltipPositioner" side={side}>
           <BaseTooltip.Popup
             // React's DOM types have no `part` attribute, so it is passed through a spread.
             {...{ part: 'root' }}
