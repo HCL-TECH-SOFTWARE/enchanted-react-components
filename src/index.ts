@@ -48,3 +48,6 @@ export * from './components/TextField';
 export * from './components/Tab';
 export * from './components/Tabs';
 export * from './components/Tooltip';
+export * from './components/Link';
+export * from './components/Breadcrumb';
+export * from './components/Breadcrumbs';
