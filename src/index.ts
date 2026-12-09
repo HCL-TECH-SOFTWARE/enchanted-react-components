@@ -45,6 +45,8 @@ export * from './components/ListItem';
 export * from './components/Menu';
 export * from './components/Select';
 export * from './components/TextField';
+export * from './components/Tab';
+export * from './components/Tabs';
 export * from './components/Tooltip';
 export * from './components/Link';
 export * from './components/Breadcrumb';
