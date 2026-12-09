@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- `Autocomplete` component built on the Base UI `Autocomplete`, a text input with a list of suggestions, with a label, helper text, error state, `size` (`medium`, `small`), `inverse`, `readOnly`, `disabled`, a start adornment, a clear button and optional trigger and search buttons, and `AutocompleteItem` rows built on `ListItem`.
+
 - `Tooltip` component built on the Base UI `Tooltip`, a short label that opens on hover and focus, with `title`, `size` (`small`, `medium`), styled from the Tooltip component set in Figma. Light/dark tokens, Storybook stories, unit tests and a Figma Code Connect template (not published).
 
 - `ToggleButton` component built on the Base UI `Toggle`, with `variant` (`outlined`, `text`), `size` (`medium`, `small`, `extraSmall`), `icon`, `pressedIcon`, a label, `disablePadding`, `inverse`, pressed and disabled states, light/dark tokens and Figma Code Connect mapping.

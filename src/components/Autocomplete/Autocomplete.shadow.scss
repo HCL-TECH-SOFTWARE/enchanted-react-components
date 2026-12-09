@@ -1,0 +1,294 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from Figma node 30227:15293 (Autocomplete), read per variant and state, and resolve
+// through the tokens in tokens/. The field has the same colors, strokes and states as Select (see
+// Select.shadow.scss); the popup is the Menu (1343:550541) and its rows are ListItems (1341:549439).
+// Not confirmed in Figma, so inferred: the error message styling (taken from TextField), the popup
+// colors in the inverse variants (Figma keeps them light), the end padding of the small size (taken
+// from its start padding), the color of the search button (the neutral inline button), and the popup
+// height limit, which scrolls a long list.
+//
+// The border is an inset box-shadow, like a Figma inside stroke, so toggling the 2px focus stroke
+// does not move the content.
+
+@layer enchanted.components {
+  .autocompleteRoot {
+    // Colors, by theme variant. The state rules below only pick from these.
+    --autocomplete-bg: var(--color-background-primary);
+    --autocomplete-border: var(--color-border-primary);
+    --autocomplete-border-hover: var(--color-border-primary-hover);
+    --autocomplete-focus: var(--color-actions-focus);
+    --autocomplete-focus-error: var(--color-actions-focus-error);
+    --autocomplete-value: var(--color-text-primary);
+    --autocomplete-hint: var(--color-text-hint);
+    --autocomplete-secondary: var(--color-text-secondary);
+    --autocomplete-disabled: var(--color-text-disabled);
+    --autocomplete-disabled-bg: var(--color-actions-disabled-background);
+    --autocomplete-error: var(--color-error-default);
+    --autocomplete-error-hover: var(--color-error-hover);
+    --autocomplete-icon: var(--color-actions-default);
+
+    // Dimensions, by size. Figma: padding/md (12px) before the text and padding/xxs (4px) after it,
+    // where the clear, trigger and search buttons bring their own padding.
+    --autocomplete-min-height: var(--size-control-md);
+    --autocomplete-radius: var(--corner-radius-md);
+    --autocomplete-padding-block: var(--padding-xs);
+    --autocomplete-padding-start: var(--padding-md);
+    --autocomplete-padding-end: var(--padding-xxs);
+    --autocomplete-gap: var(--gap-sm);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-xxs);
+    min-width: 0;
+    font-family: var(--type-font-family);
+    letter-spacing: var(--type-letter-spacing-default);
+
+    &[data-inverse] {
+      --autocomplete-bg: var(--color-background-primary-inverse);
+      --autocomplete-border: var(--color-border-inverse-primary);
+      --autocomplete-border-hover: var(--color-border-inverse-primary-hover);
+      --autocomplete-focus: var(--color-actions-focus-inverse);
+      --autocomplete-focus-error: var(--color-actions-focus-error-inverse);
+      --autocomplete-value: var(--color-text-primary-inverse);
+      --autocomplete-hint: var(--color-text-hint-inverse);
+      --autocomplete-secondary: var(--color-text-secondary-inverse);
+      --autocomplete-disabled: var(--color-text-disabled-inverse);
+      --autocomplete-disabled-bg: var(--color-actions-disabled-background-inverse);
+      --autocomplete-error: var(--color-error-inverse);
+      --autocomplete-error-hover: var(--color-error-hover-inverse);
+      --autocomplete-icon: var(--color-actions-default-inverse);
+    }
+
+    &[data-size='small'] {
+      --autocomplete-min-height: var(--size-control-sm);
+      --autocomplete-radius: var(--corner-radius-sm);
+      --autocomplete-padding-block: var(--padding-none);
+      --autocomplete-padding-start: var(--padding-xs);
+      --autocomplete-padding-end: var(--padding-xs);
+      --autocomplete-gap: var(--gap-xxxs);
+    }
+  }
+
+  .autocompleteGroup {
+    --autocomplete-ring: var(--stroke-default);
+    --autocomplete-ring-color: var(--autocomplete-border);
+
+    display: flex;
+    align-items: center;
+    gap: var(--autocomplete-gap);
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: var(--autocomplete-min-height);
+    margin: 0;
+    padding: var(--autocomplete-padding-block) var(--autocomplete-padding-end) var(--autocomplete-padding-block)
+      var(--autocomplete-padding-start);
+    border: 0;
+    border-radius: var(--autocomplete-radius);
+    background-color: var(--autocomplete-bg);
+    box-shadow: inset 0 0 0 var(--autocomplete-ring) var(--autocomplete-ring-color);
+    color: var(--autocomplete-value);
+
+    &:hover {
+      --autocomplete-ring-color: var(--autocomplete-border-hover);
+    }
+
+    // Typing focus and an open popup share the 2px stroke in the focus color.
+    &:has(.autocompleteInput:focus),
+    &:has(.autocompleteInput[data-popup-open]) {
+      --autocomplete-ring: var(--stroke-focus);
+      --autocomplete-ring-color: var(--autocomplete-focus);
+    }
+  }
+
+  .autocompleteInput {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    margin: 0;
+    padding: var(--padding-xxxxs) var(--padding-none);
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--autocomplete-value);
+    font: inherit;
+    font-size: var(--type-body-md-font-size);
+    font-weight: var(--type-body-md-font-weight);
+    line-height: var(--type-body-md-line-height);
+    text-overflow: ellipsis;
+
+    &::placeholder {
+      color: var(--autocomplete-hint);
+      font-style: italic;
+      opacity: 1;
+    }
+  }
+
+  // Figma: 16px (size/icon-sm) start adornment.
+  .autocompleteStartAdornment {
+    display: flex;
+    flex: none;
+    color: var(--autocomplete-icon);
+
+    svg {
+      display: block;
+      inline-size: var(--size-icon-sm);
+      block-size: var(--size-icon-sm);
+      fill: currentcolor;
+    }
+  }
+
+  .autocompleteIcon {
+    display: block;
+    fill: currentcolor;
+  }
+
+  // Figma: a 20px (size/icon-md) warning icon, padding/xxxs (2px) around it.
+  .autocompleteErrorIcon {
+    display: flex;
+    flex: none;
+    padding: var(--padding-xxxs);
+    color: var(--autocomplete-error);
+
+    .autocompleteIcon {
+      inline-size: var(--size-icon-md);
+      block-size: var(--size-icon-md);
+    }
+  }
+
+  // The clear button shows only while the field is focused and has text (Figma: only the focus state).
+  .autocompleteRoot:not(:focus-within) .autocompleteClear {
+    display: none;
+  }
+
+  // The trigger caret points up while the popup is open.
+  .autocompleteCaretUp,
+  .autocompleteTrigger[data-popup-open] .autocompleteCaretDown {
+    display: none;
+  }
+
+  .autocompleteTrigger[data-popup-open] .autocompleteCaretUp {
+    display: block;
+  }
+
+  .autocompleteCaretDown,
+  .autocompleteCaretUp {
+    fill: currentcolor;
+  }
+
+  .autocompleteHelperText,
+  .autocompleteErrorMessage {
+    margin: 0;
+    font-size: var(--type-caption-font-size);
+    font-weight: var(--type-caption-font-weight);
+    line-height: var(--type-caption-line-height);
+  }
+
+  .autocompleteHelperText {
+    color: var(--autocomplete-secondary);
+  }
+
+  .autocompleteErrorMessage {
+    color: var(--autocomplete-error);
+  }
+
+  // Invalid: error stroke, with its own hover and focus colors.
+  .autocompleteRoot[data-invalid] .autocompleteGroup {
+    --autocomplete-ring-color: var(--autocomplete-error);
+
+    &:hover {
+      --autocomplete-ring-color: var(--autocomplete-error-hover);
+    }
+
+    &:has(.autocompleteInput:focus),
+    &:has(.autocompleteInput[data-popup-open]) {
+      --autocomplete-ring-color: var(--autocomplete-focus-error);
+    }
+  }
+
+  // Read only: no fill or stroke, no padding, flush to the label, and no buttons.
+  .autocompleteRoot[data-read-only] .autocompleteGroup {
+    --autocomplete-ring-color: transparent;
+
+    min-block-size: 0;
+    padding: var(--padding-none);
+    background-color: transparent;
+
+    &:hover,
+    &:has(.autocompleteInput:focus) {
+      --autocomplete-ring: var(--stroke-default);
+      --autocomplete-ring-color: transparent;
+    }
+
+    .autocompleteInput {
+      padding: var(--padding-none);
+    }
+  }
+
+  // Disabled comes last so it wins over every other state: grey fill, no stroke, disabled text.
+  .autocompleteRoot[data-disabled] {
+    .autocompleteGroup {
+      --autocomplete-ring-color: transparent;
+
+      background-color: var(--autocomplete-disabled-bg);
+
+      &:hover {
+        --autocomplete-ring-color: transparent;
+      }
+    }
+
+    .autocompleteInput,
+    .autocompleteInput::placeholder,
+    .autocompleteHelperText,
+    .autocompleteStartAdornment {
+      color: var(--autocomplete-disabled);
+    }
+
+    .autocompleteInput {
+      cursor: not-allowed;
+    }
+  }
+
+  // The label takes the focus color only while the field shows its focus border (typing focus or an
+  // open popup), the same condition as the border. Base UI's `data-focused` on the label would also
+  // stay set after the popup closes, so it is neutralized here.
+  .autocompleteRoot .formLabelRoot {
+    --form-label-focus: var(--form-label-color);
+    --autocomplete-label-focus: var(--color-brand-default);
+  }
+
+  .autocompleteRoot .formLabelRoot[data-inverse] {
+    --form-label-focus: var(--form-label-color);
+    --autocomplete-label-focus: var(--color-brand-inverse);
+  }
+
+  .autocompleteRoot:has(.autocompleteInput:focus, .autocompleteInput[data-popup-open])
+    .formLabelRoot:not([data-invalid], [data-disabled])
+    .formLabelLabel {
+    color: var(--autocomplete-label-focus);
+  }
+
+  // The popup surface and its rows come from Menu (`menuPopup`, `menuList`) and ListItem; it only
+  // sets its own width here. It is portaled to the end of the boundary, outside `.autocompleteRoot`, and
+  // keeps the normal (light) colors in every variant, as in Figma.
+  .autocompletePopup {
+    min-inline-size: var(--anchor-width);
+
+    // Not in Figma, which shows four items: a long list scrolls inside the space left on screen, so the
+    // popup never runs off it. Base UI sets `--available-height` on the positioner.
+    max-block-size: var(--available-height);
+    overflow-y: auto;
+  }
+}

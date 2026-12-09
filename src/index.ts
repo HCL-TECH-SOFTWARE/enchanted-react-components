@@ -39,6 +39,7 @@ export * from './components/ListSubheader';
 export * from './components/FormLabel';
 export * from './components/ListItem';
 export * from './components/Menu';
+export * from './components/Autocomplete';
 export * from './components/Select';
 export * from './components/TextField';
 export * from './components/Tooltip';
