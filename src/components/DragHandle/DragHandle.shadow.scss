@@ -1,0 +1,93 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from the Figma component set "DragHandle" (HCLED Components V3, node 22344:21744).
+// The Figma token name is given in a comment.
+
+@layer enchanted.components {
+  // Hit area, 24 x 36px. Figma: padding/xs around the grip, gap/none. The area is transparent.
+  .dragHandleRoot {
+    --dragHandle-grip-bg: var(--color-background-tertiary);
+    --dragHandle-overlay: transparent;
+    --dragHandle-icon: var(--color-actions-default);
+
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gap-none);
+    margin: 0;
+    padding: var(--padding-xs);
+    outline: none;
+    // Description in Figma: col-resize cursor. touch-action keeps a touch drag from scrolling the page.
+    cursor: col-resize;
+    touch-action: none;
+    user-select: none;
+  }
+
+  // Grip, 12 x 24px. Figma: size/control-sm tall, corner-radius/circular, background/tertiary.
+  // The hover and active tint is painted over the fill.
+  .dragHandleGrip {
+    box-sizing: border-box;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: calc(var(--size-control-sm) / 2);
+    block-size: var(--size-control-sm);
+    border-radius: var(--corner-radius-circular);
+    background:
+      linear-gradient(var(--dragHandle-overlay), var(--dragHandle-overlay)),
+      var(--dragHandle-grip-bg);
+  }
+
+  // Grip dots. Figma: size/icon-sm (16px), actions/default.
+  .dragHandleIcon {
+    flex: none;
+    inline-size: var(--size-icon-sm);
+    block-size: var(--size-icon-sm);
+    fill: var(--dragHandle-icon);
+  }
+
+  // Figma: actions/hoverOpacity and actions/activeOpacity. `data-state` forces a look that CSS cannot
+  // trigger on its own (hover, focus, active), so stories can show every Figma state side by side.
+  .dragHandleRoot:not([data-disabled]):hover,
+  .dragHandleRoot:not([data-disabled])[data-state='hover'] {
+    --dragHandle-overlay: var(--color-actions-hover-opacity);
+  }
+
+  // The active look also holds while dragging, when the pointer has left the handle.
+  .dragHandleRoot:not([data-disabled]):active,
+  .dragHandleRoot:not([data-disabled])[data-state='active'],
+  .dragHandleRoot[data-dragging] {
+    --dragHandle-overlay: var(--color-actions-active-opacity);
+  }
+
+  // Focus ring around the grip, 2px stroke. Figma: stroke/focus, actions/focus,
+  // corner-radius/md-focus. The offset is derived from the tokens: focus radius - grip radius - stroke.
+  // The grip is a pill, so its radius is the circular token; the ring keeps the focus radius.
+  .dragHandleRoot:focus-visible .dragHandleGrip,
+  .dragHandleRoot:not([data-disabled])[data-state='focus'] .dragHandleGrip {
+    outline: var(--stroke-focus) solid var(--color-actions-focus);
+    outline-offset: calc(var(--corner-radius-md-focus) - var(--corner-radius-md) - var(--stroke-focus));
+  }
+
+  // Disabled. Figma: background/secondary grip, actions/disabled dots.
+  .dragHandleRoot[data-disabled] {
+    --dragHandle-grip-bg: var(--color-background-secondary);
+    --dragHandle-icon: var(--color-actions-disabled);
+    cursor: not-allowed;
+  }
+}
