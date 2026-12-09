@@ -25,6 +25,7 @@ import WarningIcon from '@hcl-software/enchanted-icons-react/carbon/es/warning';
 import { cn } from '../../utils/cn';
 import { Button, ButtonColor, ButtonSize, ButtonVariant } from '../Button';
 import { Progress, ProgressSize } from '../Progress';
+import { Tooltip } from '../Tooltip';
 
 /** Status of a {@link ProgressToast}. Maps to the Figma `status` property. */
 export const ProgressToastStatus = {
@@ -144,6 +145,8 @@ export interface ProgressToastProps extends Omit<ComponentProps<'div'>, 'title'>
  * upload: an overall status in the header and one item per file in a list below. Use a `Toast` for
  * actions that finish at once.
  *
+ * The expand and close buttons show their labels as a {@link Tooltip}.
+ *
  * It renders a plain `div` and does not use the Base UI `Toast`: Figma places it in the toast stack,
  * but the library toast provider shows message toasts only, so place and dismiss it from your own
  * code. Update `status`, `title` and the items in place as the operation advances. Restyle it with
@@ -222,30 +225,34 @@ export const ProgressToast = ({
             </Button>
           )}
           {showExpandButton && (
-            <Button
-              variant={ButtonVariant.Text}
-              color={ButtonColor.Neutral}
-              size={ButtonSize.Small}
-              inverse
-              iconButton
-              icon={expanded ? <ChevronUpIcon aria-hidden /> : <ChevronDownIcon aria-hidden />}
-              aria-label={expanded ? collapseLabel : expandLabel}
-              aria-expanded={expanded}
-              aria-controls={contentId}
-              onClick={() => onExpandedChange?.(!expanded)}
-            />
+            <Tooltip title={expanded ? collapseLabel : expandLabel}>
+              <Button
+                variant={ButtonVariant.Text}
+                color={ButtonColor.Neutral}
+                size={ButtonSize.Small}
+                inverse
+                iconButton
+                icon={expanded ? <ChevronUpIcon aria-hidden /> : <ChevronDownIcon aria-hidden />}
+                aria-label={expanded ? collapseLabel : expandLabel}
+                aria-expanded={expanded}
+                aria-controls={contentId}
+                onClick={() => onExpandedChange?.(!expanded)}
+              />
+            </Tooltip>
           )}
           {onClose && (
-            <Button
-              variant={ButtonVariant.Text}
-              color={ButtonColor.Neutral}
-              size={ButtonSize.Small}
-              inverse
-              iconButton
-              icon={<CloseIcon aria-hidden />}
-              aria-label={closeLabel}
-              onClick={onClose}
-            />
+            <Tooltip title={closeLabel}>
+              <Button
+                variant={ButtonVariant.Text}
+                color={ButtonColor.Neutral}
+                size={ButtonSize.Small}
+                inverse
+                iconButton
+                icon={<CloseIcon aria-hidden />}
+                aria-label={closeLabel}
+                onClick={onClose}
+              />
+            </Tooltip>
           )}
         </div>
       </div>

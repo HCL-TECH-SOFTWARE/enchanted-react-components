@@ -157,6 +157,12 @@ describe('ProgressListItem', () => {
     expect(onAction).toHaveBeenCalledTimes(2);
   });
 
+  it('shows the action label as a tooltip when the action button is focused', async () => {
+    renderItem(<ProgressListItem status={ProgressListItemStatus.Error} onAction={vi.fn()} />);
+    await userEvent.tab();
+    expect(await screen.findByText('Retry upload', { selector: '.tooltipPopup' })).toBeInTheDocument();
+  });
+
   it('merges a custom className and forwards ref and other attributes', () => {
     const ref = createRef<HTMLLIElement>();
     renderItem(<ProgressListItem ref={ref} className="custom" data-testid="item" id="i1" />);

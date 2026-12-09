@@ -24,6 +24,7 @@ import { cn } from '../../utils/cn';
 import { Avatar, AvatarSize, AvatarVariant } from '../Avatar';
 import { Button, ButtonColor, ButtonSize, ButtonVariant } from '../Button';
 import { Progress, ProgressSize } from '../Progress';
+import { Tooltip, TooltipSize } from '../Tooltip';
 
 /** Status of a {@link ProgressListItem}. Maps to the Figma `status` property. */
 export const ProgressListItemStatus = {
@@ -126,7 +127,7 @@ export interface ProgressListItemProps extends Omit<ComponentProps<'li'>, 'child
  * below a drop zone.
  *
  * It renders a native `li` and has no Base UI primitive. Keyboard focus lands on its action
- * button. Restyle it with design tokens, the `style` prop, or `::part(root)` on the `ThemeProvider`
+ * button, whose label also shows as a {@link Tooltip}. Restyle it with design tokens, the `style` prop, or `::part(root)` on the `ThemeProvider`
  * host.
  *
  * @example
@@ -152,6 +153,7 @@ export const ProgressListItem = ({
   ...props
 }: ProgressListItemProps) => {
   const text = statusText ?? defaultStatusText[status];
+  const buttonLabel = actionLabel ?? defaultActionLabel[status];
   const isError = status === ProgressListItemStatus.Error;
   const showsProgress = status === ProgressListItemStatus.Processing || status === ProgressListItemStatus.Pending;
 
@@ -188,16 +190,19 @@ export const ProgressListItem = ({
             {isError && <WarningIcon aria-hidden />}
           </span>
           {onAction && (
-            <Button
-              className="progressListItemAction"
-              variant={ButtonVariant.Text}
-              color={ButtonColor.Neutral}
-              size={ButtonSize.Small}
-              iconButton
-              icon={actionIcons[status]}
-              aria-label={actionLabel ?? defaultActionLabel[status]}
-              onClick={onAction}
-            />
+            // The tooltip repeats the accessible name of the icon-only button (Figma `actionButton`).
+            <Tooltip title={buttonLabel} size={TooltipSize.Small}>
+              <Button
+                className="progressListItemAction"
+                variant={ButtonVariant.Text}
+                color={ButtonColor.Neutral}
+                size={ButtonSize.Small}
+                iconButton
+                icon={actionIcons[status]}
+                aria-label={buttonLabel}
+                onClick={onAction}
+              />
+            </Tooltip>
           )}
         </div>
       </div>

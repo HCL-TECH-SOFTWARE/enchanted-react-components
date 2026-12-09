@@ -215,6 +215,14 @@ describe('ProgressToast', () => {
     });
   });
 
+  it('shows the label of the expand and close buttons as a tooltip on focus', async () => {
+    render(<ProgressToast onClose={vi.fn()} showPauseButton={false} />);
+    await userEvent.tab();
+    expect(await screen.findByText('Hide upload details', { selector: '.tooltipPopup' })).toBeInTheDocument();
+    await userEvent.tab();
+    expect(await screen.findByText('Close', { selector: '.tooltipPopup' })).toBeInTheDocument();
+  });
+
   it('lets keyboard users reach the buttons in order', async () => {
     render(<ProgressToast onClose={vi.fn()} />);
     await userEvent.tab();
