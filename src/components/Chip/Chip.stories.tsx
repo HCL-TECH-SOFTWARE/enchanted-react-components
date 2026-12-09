@@ -18,6 +18,7 @@ import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { Fragment } from 'react';
 import UserAvatarIcon from '@hcl-software/enchanted-icons-react/carbon/es/user--avatar';
 import { ThemeMode } from '../../theme';
+import { Avatar, AvatarSize } from '../Avatar';
 import { Chip, ChipVariant } from './Chip';
 
 const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>
@@ -105,14 +106,19 @@ export const Disabled: Story = {
 
 /**
  * Use `showAvatar` to identify a person or an owner, such as an assignee. Without an `avatar` it shows the grey
- * placeholder from Figma; pass your own `avatar` for real content. Figma `showAvatar` and `avatar`.
+ * placeholder from Figma; pass your own 16px `Avatar` for real content, with letters or an icon. Figma `showAvatar`
+ * and `avatar`.
  */
 export const WithAvatar: Story = {
   args: { showAvatar: true },
   render: (args) => (
     <Row>
       <Chip {...args} label="Placeholder" />
-      <Chip {...args} label="Custom avatar" avatar={<UserAvatarIcon aria-hidden />} />
+      <Chip
+        {...args}
+        label="Icon avatar"
+        avatar={<Avatar size={AvatarSize.Size16} border={false} icon={<UserAvatarIcon aria-hidden />} aria-hidden="true" />}
+      />
     </Row>
   ),
 };
@@ -174,7 +180,9 @@ const renderAllVariants: NonNullable<Story['render']> = (args) => (
                   pressed={pressed}
                   label="Avatar"
                   showAvatar
-                  avatar={<UserAvatarIcon aria-hidden />}
+                  avatar={
+                    <Avatar size={AvatarSize.Size16} border={false} icon={<UserAvatarIcon aria-hidden />} aria-hidden="true" />
+                  }
                 />
                 <Chip
                   {...args}

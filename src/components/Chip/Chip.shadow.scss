@@ -170,20 +170,6 @@ $disabled-inverse: (
     border-radius: var(--corner-radius-circular);
   }
 
-  // The default avatar from Figma (Avatar, 16px): grey circle with centered initials.
-  .chipAvatarPlaceholder {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    inline-size: 100%;
-    block-size: 100%;
-    background: var(--color-accent-grey-subtle-background);
-    color: var(--color-accent-grey-subtle-foreground);
-    font-size: var(--type-avatar-initials16-font-size);
-    font-weight: var(--type-avatar-initials16-font-weight);
-    line-height: var(--type-avatar-initials16-line-height);
-  }
-
   .chipActions {
     display: inline-flex;
     align-items: center;
