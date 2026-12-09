@@ -43,6 +43,7 @@ import listSubheaderStyles from '../components/ListSubheader/ListSubheader.shado
 import tabStyles from '../components/Tab/Tab.shadow.scss?inline';
 import tabsStyles from '../components/Tabs/Tabs.shadow.scss?inline';
 import tabDynamicStyles from '../components/TabDynamic/TabDynamic.shadow.scss?inline';
+import sectionHeaderStyles from '../components/SectionHeader/SectionHeader.shadow.scss?inline';
 import toolbarStyles from '../components/Toolbar/Toolbar.shadow.scss?inline';
 import tooltipStyles from '../components/Tooltip/Tooltip.shadow.scss?inline';
 import tabsDynamicStyles from '../components/TabsDynamic/TabsDynamic.shadow.scss?inline';
@@ -81,6 +82,7 @@ const componentStyles: string[] = [
   tabsStyles,
   tabDynamicStyles,
   tabsDynamicStyles,
+  sectionHeaderStyles,
   toolbarStyles,
   tooltipStyles,
 ];

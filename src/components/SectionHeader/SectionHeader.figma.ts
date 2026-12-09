@@ -16,10 +16,8 @@
 // url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30692-6888
 // source=src/components/SectionHeader/SectionHeader.tsx
 // component=SectionHeader
-// NOTE: the SectionHeader code component does not exist yet; the prop names below follow the Figma
-// component properties (same approach as Dialog). Adjust them once the component API is defined.
 // Omitted on purpose: the maximize and dock buttons have no Figma property (no visibility toggle),
-// so they are not mapped.
+// so they are not mapped; they belong in the `actions` slot.
 
 import figma from 'figma';
 

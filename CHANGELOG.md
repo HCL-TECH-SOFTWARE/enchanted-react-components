@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- `SectionHeader` component, a compact header for a work area, panel or document view rendered as a `header` (no Base UI primitive), with `size` (`small`, `medium`), `surface` (`canvas`, `primary`), `title`, `titleLevel`, back, help and close buttons, `icon`, `tabs` and `actions` slots and a bottom divider, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping. Adds the token `heading.sm`.
 - `Toolbar` component built on the Base UI `Toolbar`, a horizontal bar of related controls that is one tab stop, in medium and small sizes, with `ToolbarButton`, `ToolbarGroup` and `ToolbarSeparator` parts, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping.
 - `Tooltip` component built on the Base UI `Tooltip`, a short label that opens on hover and focus, with `title`, `size` (`small`, `medium`), styled from the Tooltip component set in Figma. Light/dark tokens, Storybook stories, unit tests and a Figma Code Connect template (not published).
 - `ToggleButton` component built on the Base UI `Toggle`, with `variant` (`outlined`, `text`), `size` (`medium`, `small`, `extraSmall`), `icon`, `pressedIcon`, a label, `disablePadding`, `inverse`, pressed and disabled states, light/dark tokens and Figma Code Connect mapping.
