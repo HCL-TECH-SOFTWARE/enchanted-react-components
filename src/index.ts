@@ -19,6 +19,7 @@ export * from './components/Alert';
 export * from './components/AlertDialog';
 export * from './components/Button';
 export * from './components/Checkbox';
+export * from './components/Chip';
 export * from './components/Radio';
 export * from './components/RadioGroup';
 export * from './components/Dialog';

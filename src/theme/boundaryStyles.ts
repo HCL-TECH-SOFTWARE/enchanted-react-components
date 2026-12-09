@@ -24,6 +24,7 @@ import selectStyles from '../components/Select/Select.shadow.scss?inline';
 import formLabelStyles from '../components/FormLabel/FormLabel.shadow.scss?inline';
 import textFieldStyles from '../components/TextField/TextField.shadow.scss?inline';
 import checkboxGroupStyles from '../components/CheckboxGroup/CheckboxGroup.shadow.scss?inline';
+import chipStyles from '../components/Chip/Chip.shadow.scss?inline';
 import switchStyles from '../components/Switch/Switch.shadow.scss?inline';
 import tagStyles from '../components/Tag/Tag.shadow.scss?inline';
 import radioStyles from '../components/Radio/Radio.shadow.scss?inline';
@@ -49,6 +50,7 @@ const componentStyles: string[] = [
   avatarStyles,
   buttonStyles,
   checkboxStyles,
+  chipStyles,
   dialogStyles,
   checkboxGroupStyles,
   switchStyles,
