@@ -17,17 +17,14 @@
 // from the ListItem (node 1341:549439) states hover, active and disabled. They resolve through the
 // tokens in tokens/.
 //
+// The small popup rows come from the small open variants (node 29422:19243) and ListItem `size=small`
+// (node 1585:151901).
+//
 // Not confirmed in Figma, so inferred:
-// - the small popup rows (padding/sm, corner-radius/sm, body/sm, size/control-sm were the only values
-//   that changed in the small open variants);
 // - the placeholder and error colors in the inverse variants (kept at the TextField inverse tokens);
 // - the look of a disabled chip (it follows the Chip component).
 // `font-style: italic` for the placeholder has no DTCG token type (Figma `type/body-md/font-style-italic`),
 // so it is a keyword here.
-//
-// MISSING TOKEN: the popup drop shadow (Figma effect style `Shadows/shadows.6`) has no token in
-// tokens/, and tokens are only added from an approved source, so the popup has no shadow yet. Add a
-// DTCG `shadow` token and use it on `.comboboxPopup` once it is approved.
 //
 // The border is an inset box-shadow, like a Figma inside stroke, so toggling the 2px focus stroke
 // does not move the content.
@@ -143,7 +140,9 @@
     }
   }
 
-  // With chips the text box sits after them, in the same wrapping row.
+  // With chips the text box sits after them, in the same wrapping row. Its `size` attribute follows the
+  // typed text, so its flex basis is only as wide as that text and it wraps to a new line only when the
+  // text no longer fits beside the chips. It then grows to fill the rest of the row.
   .comboboxChips {
     display: flex;
     flex: 1 1 0;
@@ -183,26 +182,19 @@
     flex: none;
   }
 
-  // A zero-width slot until the field is invalid, as in Figma; the flex gap still counts, as it does there.
+  // Rendered only while invalid: a 20px icon in 2px of padding (Figma `errorIcon`). When valid, Figma
+  // gives the slot no width and no gap, so the clear button and caret sit one gap apart.
   .comboboxErrorIcon {
     display: flex;
     flex: none;
-    inline-size: 0;
-    block-size: var(--size-icon-md);
     padding: var(--padding-xxxs);
-    box-sizing: content-box;
     color: var(--combobox-error);
-    overflow: clip;
 
     .comboboxIcon {
       flex: none;
       inline-size: var(--size-icon-md);
       block-size: var(--size-icon-md);
     }
-  }
-
-  .comboboxRoot .comboboxInputGroup[data-invalid] .comboboxErrorIcon {
-    inline-size: var(--size-icon-md);
   }
 
   // The caret button: a 16px icon in 4px of padding. It shows the up caret while the list is open.
@@ -292,6 +284,18 @@
     .comboboxInput {
       padding: var(--padding-none);
     }
+
+    // With chips the text box holds no text and takes no typing, so it takes no pointer input either:
+    // a press beside the chips does nothing (Figma hides it in this state).
+    .comboboxChips .comboboxInput {
+      pointer-events: none;
+    }
+  }
+
+  // Read only has no focus state in Figma, so the label keeps its resting color while the text box has
+  // focus (Base UI's `data-focused` on the label would otherwise turn it to the focus color).
+  .comboboxRoot[data-read-only] .formLabelRoot {
+    --form-label-focus: var(--form-label-color);
   }
 
   // Disabled comes last so it wins over every other state: grey fill, no stroke, disabled text.
@@ -325,19 +329,25 @@
   .comboboxPositioner {
     --combobox-item-padding-block: var(--padding-xs);
     --combobox-item-padding-inline: var(--padding-md);
-    --combobox-item-radius: var(--corner-radius-md);
-    --combobox-item-min-height: 0;
+    --combobox-item-gap: var(--gap-sm);
+    --combobox-item-text-padding-block: var(--padding-xxxxs);
+    --combobox-item-indicator-size: var(--size-icon-md);
+    --combobox-item-indicator-padding: var(--padding-xxxs);
     --combobox-item-font-size: var(--type-body-md-font-size);
     --combobox-item-line-height: var(--type-body-md-line-height);
 
     font-family: var(--type-font-family);
     letter-spacing: var(--type-letter-spacing-default);
 
+    // Figma Combobox `size=small, open=True` (node 29422:19243): rows keep the medium corner radius.
     &[data-size='small'] {
       --combobox-item-padding-block: var(--padding-none);
       --combobox-item-padding-inline: var(--padding-sm);
-      --combobox-item-radius: var(--corner-radius-sm);
-      --combobox-item-min-height: var(--size-control-sm);
+      --combobox-item-gap: var(--gap-xxs);
+      --combobox-item-text-padding-block: var(--padding-xxs);
+      // Figma ListItem `size=small` (node 1585:151901): a 16px check mark with no padding.
+      --combobox-item-indicator-size: var(--size-icon-sm);
+      --combobox-item-indicator-padding: var(--padding-none);
       --combobox-item-font-size: var(--type-body-sm-font-size);
       --combobox-item-line-height: var(--type-body-sm-line-height);
     }
@@ -351,6 +361,7 @@
     overflow-y: auto;
     border-radius: var(--corner-radius-lg);
     background-color: var(--color-background-primary);
+    box-shadow: var(--shadow-6); // Figma Shadows/shadows.6, as on the Menu popup
     color: var(--color-text-primary);
 
     // Typed text that matches nothing leaves no rows; Figma has no empty state, so the list is hidden.
@@ -369,11 +380,10 @@
   .comboboxItem {
     display: flex;
     align-items: center;
-    gap: var(--gap-sm);
+    gap: var(--combobox-item-gap);
     box-sizing: border-box;
-    min-height: var(--combobox-item-min-height);
     padding: var(--combobox-item-padding-block) var(--combobox-item-padding-inline);
-    border-radius: var(--combobox-item-radius);
+    border-radius: var(--corner-radius-md);
     color: var(--color-text-primary);
     font-size: var(--type-body-md-font-size);
     font-weight: var(--type-body-md-font-weight);
@@ -381,7 +391,7 @@
     cursor: pointer;
     user-select: none;
 
-    // Hover and keyboard highlight share this attribute in Base UI.
+    // Pointer hover: Figma ListItem `state=hover`. Base UI sets `data-highlighted` for hover too.
     &[data-highlighted] {
       background-color: var(--color-actions-hover-opacity);
     }
@@ -397,31 +407,38 @@
     }
   }
 
+  // Arrow keys: Figma ListItem `state=focus`, a 2px stroke drawn inside the row and no fill. Focus stays
+  // in the text box, so the row never matches `:focus-visible`; the popup flags keyboard highlighting.
+  .comboboxPopup[data-keyboard-highlight] .comboboxItem[data-highlighted]:not([data-disabled]) {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 var(--stroke-focus) var(--color-actions-focus);
+  }
+
   .comboboxItemLabel {
     flex: 1 1 0;
     min-width: 0;
-    padding: var(--padding-xxxxs) var(--padding-none);
+    padding: var(--combobox-item-text-padding-block) var(--padding-none);
     font-size: var(--combobox-item-font-size);
     word-break: break-word;
   }
 
-  // Reserves the check mark column (a 20px icon in 2px of padding) so labels line up whether or not a row is chosen.
+  // Reserves the check mark column (medium: a 20px icon in 2px of padding; small: 16px, no padding) so labels line up whether or not a row is chosen.
   .comboboxItemIndicatorSlot {
     display: flex;
     flex: none;
     align-items: center;
     box-sizing: content-box;
-    inline-size: var(--size-icon-md);
-    block-size: var(--size-icon-md);
-    padding: var(--padding-xxxs);
+    inline-size: var(--combobox-item-indicator-size);
+    block-size: var(--combobox-item-indicator-size);
+    padding: var(--combobox-item-indicator-padding);
   }
 
   .comboboxItemIndicator {
     display: flex;
 
     .comboboxIcon {
-      inline-size: var(--size-icon-md);
-      block-size: var(--size-icon-md);
+      inline-size: var(--combobox-item-indicator-size);
+      block-size: var(--combobox-item-indicator-size);
     }
   }
 }

@@ -299,7 +299,112 @@ describe('Combobox', () => {
     expect(screen.getByRole('combobox')).toBeDisabled();
   });
 
+  it('leaves no error-icon slot while valid, so the clear button and caret sit one gap apart (Figma)', () => {
+    const { container } = render(<Combobox label="Fruit" options={options} defaultValue="apple" />);
+    expect(container.querySelector('.comboboxErrorIcon')).not.toBeInTheDocument();
+  });
+
+  it('shows no warning icon in a read-only invalid field, only the error message (Figma)', () => {
+    const { container } = render(
+      <Combobox label="Fruit" options={options} defaultValue="apple" readOnly invalid errorMessage="Required" />,
+    );
+    expect(container.querySelector('.comboboxErrorIcon')).not.toBeInTheDocument();
+    expect(screen.getByText('Required')).toBeInTheDocument();
+  });
+
+  it('never opens the list while read only, by click or keyboard', async () => {
+    const user = userEvent.setup();
+    const onOpenChange = vi.fn();
+    render(<Combobox label="Fruit" options={options} defaultValue="apple" readOnly onOpenChange={onOpenChange} />);
+    const input = screen.getByRole('combobox', { name: 'Fruit' });
+
+    await user.click(input);
+    await user.keyboard('{ArrowDown}');
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+    expect(onOpenChange).not.toHaveBeenCalledWith(true);
+  });
+
+  it('does not focus a read-only field on a press beside its text', async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <Combobox label="Fruits" options={options} multiple defaultValue={['apple']} readOnly />,
+    );
+    await user.click(container.querySelector('.comboboxInputGroup') as HTMLElement);
+    expect(screen.getByRole('combobox', { name: 'Fruits' })).not.toHaveFocus();
+  });
+
+  it('closes the list when Tab moves focus away', async () => {
+    const user = userEvent.setup();
+    const onOpenChange = vi.fn();
+    render(<Combobox label="Fruit" options={options} onOpenChange={onOpenChange} />);
+
+    await user.click(screen.getByRole('combobox', { name: 'Fruit' }));
+    expect(await screen.findByRole('listbox')).toBeInTheDocument();
+
+    await user.tab();
+    await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
+    expect(onOpenChange).toHaveBeenLastCalledWith(false);
+  });
+
+  it('flags keyboard highlighting on the list, so rows show the focus stroke instead of the hover fill', async () => {
+    const user = userEvent.setup();
+    render(<Combobox label="Fruit" options={options} />);
+
+    await user.click(screen.getByRole('combobox', { name: 'Fruit' }));
+    await screen.findByRole('listbox');
+    const popup = document.querySelector('.comboboxPopup') as HTMLElement;
+    expect(popup).not.toHaveAttribute('data-keyboard-highlight');
+
+    await user.keyboard('{ArrowDown}');
+    await waitFor(() => expect(popup).toHaveAttribute('data-keyboard-highlight'));
+
+    await user.hover(screen.getByRole('option', { name: 'Cherry' }));
+    await waitFor(() => expect(popup).not.toHaveAttribute('data-keyboard-highlight'));
+  });
+
+  it('clears the error once the value meets the rule the parent checks', async () => {
+    const user = userEvent.setup();
+    const AtLeastOne = () => {
+      const [value, setValue] = useState<string[]>([]);
+      return (
+        <Combobox
+          label="Fruits"
+          options={options}
+          multiple
+          value={value}
+          onValueChange={setValue}
+          invalid={value.length === 0}
+          errorMessage="Choose at least one"
+        />
+      );
+    };
+    render(<AtLeastOne />);
+    const input = screen.getByRole('combobox', { name: 'Fruits' });
+    expect(input).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByText('Choose at least one')).toBeInTheDocument();
+
+    await user.click(input);
+    await user.click(await screen.findByRole('option', { name: 'Apple' }));
+    await waitFor(() => expect(input).not.toHaveAttribute('aria-invalid'));
+    expect(screen.queryByText('Choose at least one')).not.toBeInTheDocument();
+  });
+
   describe('multiple', () => {
+    it('sizes the text box beside chips to its typed text, so it only wraps when the text no longer fits', async () => {
+      const user = userEvent.setup();
+      const { unmount } = render(<Combobox label="Fruits" options={options} multiple />);
+      // Nothing chosen: the box fills the row and shows the placeholder, so no size is set.
+      expect(screen.getByRole('combobox', { name: 'Fruits' })).not.toHaveAttribute('size');
+      unmount();
+
+      render(<Combobox label="Fruits" options={options} multiple defaultValue={['apple']} />);
+      const input = screen.getByRole('combobox', { name: 'Fruits' });
+      expect(input).toHaveAttribute('size', '1');
+
+      await user.type(input, 'ban');
+      expect(input).toHaveAttribute('size', '3');
+    });
+
     it('shows each chosen option as a chip with its own part, and no placeholder once chosen', () => {
       const { container } = render(
         <Combobox label="Fruits" options={options} multiple defaultValue={['apple', 'banana']} placeholder="Pick" />,

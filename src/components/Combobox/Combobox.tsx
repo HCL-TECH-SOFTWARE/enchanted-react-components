@@ -87,8 +87,8 @@ export interface ComboboxBaseProps {
    */
   disabled?: boolean;
   /**
-   * Shows the chosen value without a border or fill. The user can read and copy it but not change it,
-   * and the list cannot be opened. Figma `readOnly`.
+   * Shows the chosen value without a border, fill or interaction states (the label keeps its color on
+   * focus). The user can read and copy it but not change it, and the list never opens. Figma `readOnly`.
    * @default false
    */
   readOnly?: boolean;
@@ -292,6 +292,26 @@ export const Combobox = (props: ComboboxProps) => {
   // State rather than a ref object so the popup is positioned once the group exists.
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
 
+  // Base UI marks the highlighted row the same way for pointer hover and arrow keys. Figma gives them
+  // different looks (hover fill, focus stroke), so the last highlight reason picks one.
+  const [keyboardHighlight, setKeyboardHighlight] = useState(false);
+
+  // The component always controls the Base UI open state, so it can keep a read-only list closed and
+  // close the list when Tab moves focus away (Base UI only closes on focus moving to another element).
+  const [internalOpen, setInternalOpen] = useState(defaultOpen ?? false);
+  const isOpen = open ?? internalOpen;
+  const changeOpen = (next: boolean) => {
+    // Read only shows the value and nothing else, as in Figma, so the list never opens.
+    if (next && readOnly) return;
+    if (!next) setKeyboardHighlight(false);
+    setInternalOpen(next);
+    onOpenChange?.(next);
+  };
+
+  // Typed text sizes the text box after the chips, so it only wraps to its own line when the text no
+  // longer fits beside them.
+  const [inputText, setInputText] = useState('');
+
   // The component always controls the Base UI value, so the chips' own remove buttons can edit it too.
   const [internalValue, setInternalValue] = useState<ComboboxValue>(props.defaultValue ?? (multiple ? [] : null));
   const value: ComboboxValue = props.value !== undefined ? props.value : internalValue;
@@ -337,6 +357,12 @@ export const Combobox = (props: ComboboxProps) => {
       // Chips stand in for the hint, so it is only shown while nothing is chosen.
       placeholder={multiple && hasValue ? undefined : placeholder}
       aria-label={ariaLabel}
+      // Beside chips the box is as wide as its text (at least one character), not the browser default
+      // of about 20 characters, which pushed it to a second line next to a single chip.
+      size={multiple && hasValue ? Math.max(inputText.length, 1) : undefined}
+      onKeyDown={(event) => {
+        if (event.key === 'Tab' && isOpen) changeOpen(false);
+      }}
     />
   );
 
@@ -381,14 +407,30 @@ export const Combobox = (props: ComboboxProps) => {
         disabled={disabled}
         readOnly={readOnly}
         required={required}
-        open={open}
-        defaultOpen={defaultOpen}
-        onOpenChange={(next) => onOpenChange?.(next)}
-        onInputValueChange={(next) => onInputValueChange?.(next)}
+        open={isOpen}
+        onOpenChange={changeOpen}
+        onInputValueChange={(next) => {
+          setInputText(next);
+          onInputValueChange?.(next);
+        }}
+        onItemHighlighted={(_item, details) => {
+          // `none` (such as the highlight moving after filtering) keeps the current look.
+          if (details.reason !== 'none') setKeyboardHighlight(details.reason === 'keyboard');
+        }}
         name={name}
         id={id}
       >
-        <BaseCombobox.InputGroup ref={setAnchor} className="comboboxInputGroup" data-invalid={invalid ? '' : undefined}>
+        <BaseCombobox.InputGroup
+          ref={setAnchor}
+          className="comboboxInputGroup"
+          data-invalid={invalid ? '' : undefined}
+          onMouseDown={(event) => {
+            // Base UI focuses the text box on any press in the group. Read only has no interaction
+            // states, so a press there neither focuses it nor colors the label. A press on the text
+            // itself still selects it, so the value can be copied.
+            if (readOnly) event.preventBaseUIHandler();
+          }}
+        >
           {showStartAdornment && startAdornment && <span className="comboboxStartAdornment">{startAdornment}</span>}
           {multiple ? (
             <BaseCombobox.Chips className="comboboxChips">
@@ -414,9 +456,12 @@ export const Combobox = (props: ComboboxProps) => {
             input
           )}
           {clearButton}
-          {!multiple && (
-            // Always present, as in Figma, where it is a zero-width slot until the field is invalid.
-            <span className="comboboxErrorIcon">{invalid && <WarningIcon className="comboboxIcon" aria-hidden />}</span>
+          {!multiple && invalid && !readOnly && (
+            // Only while invalid and editable: in Figma the slot takes no room (and no gap) otherwise, and a
+            // read-only invalid field shows only the error label and message.
+            <span className="comboboxErrorIcon">
+              <WarningIcon className="comboboxIcon" aria-hidden />
+            </span>
           )}
           {hasTrigger && (
             <BaseCombobox.Trigger className="comboboxTrigger" aria-label={triggerLabel} aria-labelledby={undefined}>
@@ -434,7 +479,11 @@ export const Combobox = (props: ComboboxProps) => {
             sideOffset={0}
             data-size={size}
           >
-            <BaseCombobox.Popup className="comboboxPopup" {...{ part: 'popup' }}>
+            <BaseCombobox.Popup
+              className="comboboxPopup"
+              {...{ part: 'popup' }}
+              data-keyboard-highlight={keyboardHighlight ? '' : undefined}
+            >
               <BaseCombobox.List className="comboboxList">
                 {(option: ComboboxOption) => (
                   <BaseCombobox.Item

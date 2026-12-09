@@ -164,7 +164,7 @@ export const InvalidMultiple: Story = {
   args: {
     multiple: true,
     invalid: true,
-    errorMessage: 'Choose at least one',
+    errorMessage: 'Error message',
     defaultValue: ['apple'],
   },
 };
