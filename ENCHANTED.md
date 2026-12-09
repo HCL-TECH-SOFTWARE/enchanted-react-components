@@ -54,6 +54,7 @@ This table is the source of truth for the proposed first-release component set, 
 | ListSubheader | [Base UI Menu](https://base-ui.com/react/components/menu) (`Menu.GroupLabel`) | [ListSubheader Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30159-160220&m=dev) |
 | Toolbar | [Base UI Toolbar](https://base-ui.com/react/components/toolbar) | [Toolbar Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=29682-52370&m=dev) |
 | PresenceBadge | NONE | [PresenceBadge Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1578-151205&m=dev) |
+| AssetCard | NONE | [AssetCard Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30259-20092&m=dev) |
 | DragHandle | NONE | [DragHandle Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=22344-21744&m=dev) |
 | Tooltip | [Base UI Tooltip](https://base-ui.com/react/components/tooltip) | [Tooltip Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1482-50173&m=dev) |
 | Link | None (native `a`; Base UI has no Link primitive) | [Link Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=10812-145652&m=dev) |
