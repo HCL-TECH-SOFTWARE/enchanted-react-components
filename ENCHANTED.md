@@ -50,6 +50,7 @@ This table is the source of truth for the proposed first-release component set, 
 | Progress | [Base UI Progress](https://base-ui.com/react/components/progress) | [Progress Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=14455-162382&m=dev) |
 | Toast | [Base UI Toast](https://base-ui.com/react/components/toast) | [Toast Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1519-114494&m=dev) |
 | Meter | [Base UI Meter](https://base-ui.com/react/components/meter) | [Meter Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=22227-19577&m=dev) |
+| Chip | NONE | [Chip Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1443-48830&m=dev) |
 | ListSubheader | [Base UI Menu](https://base-ui.com/react/components/menu) (`Menu.GroupLabel`) | [ListSubheader Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30159-160220&m=dev) |
 | Toolbar | [Base UI Toolbar](https://base-ui.com/react/components/toolbar) | [Toolbar Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=29682-52370&m=dev) |
 | PresenceBadge | NONE | [PresenceBadge Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1578-151205&m=dev) |
