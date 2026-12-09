@@ -41,6 +41,7 @@ import progressStyles from '../components/Progress/Progress.shadow.scss?inline';
 import toastStyles from '../components/Toast/Toast.shadow.scss?inline';
 import meterStyles from '../components/Meter/Meter.shadow.scss?inline';
 import listSubheaderStyles from '../components/ListSubheader/ListSubheader.shadow.scss?inline';
+import toolbarStyles from '../components/Toolbar/Toolbar.shadow.scss?inline';
 import tooltipStyles from '../components/Tooltip/Tooltip.shadow.scss?inline';
 
 // One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
@@ -74,6 +75,7 @@ const componentStyles: string[] = [
   popoverStyles,
   toastStyles,
   meterStyles,
+  toolbarStyles,
   tooltipStyles,
 ];
 
