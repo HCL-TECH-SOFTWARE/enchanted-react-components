@@ -4,9 +4,9 @@
 
 ### Added
 - `Tab` and `Tabs` components built on the Base UI `Tabs`. `Tabs` groups `Tab`s with a moving indicator, `orientation` (`horizontal`, `vertical`), `showDivider` and a `TabsPanel`; `Tab` has `startIcon`, `badge`, a label and `showTooltip` (uses `Tooltip`). Includes light/dark tokens, Storybook stories, unit tests and Figma Code Connect templates (not published), and a `mergeClassName` util.
-
 - `Tooltip` component built on the Base UI `Tooltip`, a short label that opens on hover and focus, with `title`, `size` (`small`, `medium`) and `side`, styled from the Tooltip component set in Figma. Light/dark tokens, Storybook stories, unit tests and a Figma Code Connect template (not published).
-
+- `Toolbar` component built on the Base UI `Toolbar`, a horizontal bar of related controls that is one tab stop, in medium and small sizes, with `ToolbarButton`, `ToolbarGroup` and `ToolbarSeparator` parts, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping.
+- `Tooltip` component built on the Base UI `Tooltip`, a short label that opens on hover and focus, with `title`, `size` (`small`, `medium`), styled from the Tooltip component set in Figma. Light/dark tokens, Storybook stories, unit tests and a Figma Code Connect template (not published).
 - `ToggleButton` component built on the Base UI `Toggle`, with `variant` (`outlined`, `text`), `size` (`medium`, `small`, `extraSmall`), `icon`, `pressedIcon`, a label, `disablePadding`, `inverse`, pressed and disabled states, light/dark tokens and Figma Code Connect mapping.
 - `ToggleButtonGroup` component built on the Base UI `ToggleGroup`, joining `ToggleButton`s under one shared border with `size`, `disablePadding`, `inverse`, single or `multiple` selection and arrow-key focus.
 - `PresenceBadge` component, a decorative availability indicator rendered as a `span` (no Base UI primitive) that extends the `Badge` props, with `status` (`available`, `inMeeting`, `doNotDisturb`, `appearOffline`, `away`) and `background` (ring color, same values as `Badge`), light/dark tokens, a Storybook story and Figma Code Connect mapping.
@@ -45,6 +45,9 @@
 - `Button` component built on the Base UI `Button`, with contained, outlined and text variants, brand, neutral and error colors, three sizes, `inverse`, a toggle `pressed` state and an icon-only mode.
 - `Fab` component built on the Base UI `Button`, with contained, outlined and AI variants, as an icon-only button or an extended one with a label.
 
+- `Chip` component, a compact input, attribute or action, rendered as a `div` (Base UI has no standalone chip) with `variant` (`filled`, `outlined`), `inverse`, `disabled`, optional `label`, an optional `avatar` before the label, an optional toggle behavior on the label (`pressed`, `defaultPressed`, `onPressedChange`), and an actions group with a close button (`showClose`, `onClose`) and a like toggle with count (`showToggleButton`, `liked`, `likeCount`, `onLikedChange`, `onLikeCountClick`), light/dark tokens, Storybook stories and Figma Code Connect mapping.
+
+- Tokens for `type.bodySm` (`fontSize`, `fontWeight`, `fontWeightStrong`, `lineHeight`), merged from a duplicated definition in the light and dark token files.
 - `Radio` component built on Base UI `Radio.Root`, with optional `label`/`showLabel` and `helperText`/`showHelperText`, `invalid`, `disablePadding` and `disabled`, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping.
 
 - `RadioGroup` component built on Base UI `RadioGroup` inside `Field` and `Fieldset`, grouping `Radio` components under a shared label (the fieldset legend) with `orientation` (`vertical`, `horizontal`), optional `required`, `showLabel`, `helperText`/`showHelperText`, `errorMessage`/`showErrorMessage`, `invalid` and `disabled`, controlled and uncontrolled `value`, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping.

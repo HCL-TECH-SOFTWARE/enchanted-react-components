@@ -19,7 +19,7 @@ import tseslint from 'typescript-eslint';
 export default tseslint.config(
   {
     // Code Connect templates are processed by the Code Connect CLI, not by ESLint.
-    ignores: ['dist', 'coverage', 'storybook-static', '.github/modernize', '**/*.figma.ts', 'src/styles/_tokens.generated.scss'],
+    ignores: ['dist', '.github/modernize/.runtime', 'coverage', 'storybook-static', '**/*.figma.ts', 'src/styles/_tokens.generated.scss'],
   },
   js.configs.recommended,
   tseslint.configs.recommended,

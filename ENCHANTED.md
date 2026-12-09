@@ -19,6 +19,7 @@ Enchanted is a reusable React component library for HCL products, initially focu
 - **Minimum test coverage:** 80% per file for statements, branches, functions, and lines, not for the repository as a whole. `npm test` enforces it with `coverage.thresholds` (`perFile`), so a file below it fails CI; new components have to ship with tests that meet it. See [TESTING-GUIDE.md](docs/TESTING-GUIDE.md).
 - **FormLabel:** Approved for implementation as its own component, from [FormLabel Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=22891-21455&m=dev). It is built on the Base UI Field label and description, so it sits inside a `Field.Root`, and TextField renders it for its label.
 - **Menu and ListItem:** Approved for implementation as their own components, from [Menu Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=1343-550541&m=dev) and [ListItem Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=1341-549439&m=dev). Menu is built on the [Base UI Menu](https://base-ui.com/react/components/menu); ListItem is the row, composed with the Base UI `Menu.Item` and `Select.Item` through `render`. Select uses the Menu surface and ListItem rows for its list.
+- **Toolbar:** Implemented as its own component on this branch, from [Toolbar Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=29682-52370&m=dev). It is built on the [Base UI Toolbar](https://base-ui.com/react/components/toolbar).
 - **Module federation:** It's partially out of scope for this repository. See [MODULE-FEDERATION-GUIDE.md](docs/MODULE-FEDERATION-GUIDE.md).
 
 ## First-Release Scope
@@ -49,12 +50,13 @@ This table is the source of truth for the proposed first-release component set, 
 | Progress | [Base UI Progress](https://base-ui.com/react/components/progress) | [Progress Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=14455-162382&m=dev) |
 | Toast | [Base UI Toast](https://base-ui.com/react/components/toast) | [Toast Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1519-114494&m=dev) |
 | Meter | [Base UI Meter](https://base-ui.com/react/components/meter) | [Meter Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=22227-19577&m=dev) |
+| Chip | NONE | [Chip Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1443-48830&m=dev) |
 | ListSubheader | [Base UI Menu](https://base-ui.com/react/components/menu) (`Menu.GroupLabel`) | [ListSubheader Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30159-160220&m=dev) |
+| Toolbar | [Base UI Toolbar](https://base-ui.com/react/components/toolbar) | [Toolbar Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=29682-52370&m=dev) |
 | PresenceBadge | NONE | [PresenceBadge Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1578-151205&m=dev) |
 | Tab | [Base UI Tabs](https://base-ui.com/react/components/tabs) (`Tabs.Tab`) | [Tab Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30111-45543&m=dev) |
 | Tabs | [Base UI Tabs](https://base-ui.com/react/components/tabs) | [Tabs Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30626-5420&m=dev) |
 | Tooltip | [Base UI Tooltip](https://base-ui.com/react/components/tooltip) | [Tooltip Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1482-50173&m=dev) |
-
 
 Component specifications and APIs are still deferred.
 
