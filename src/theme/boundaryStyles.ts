@@ -33,6 +33,7 @@ import badgeStyles from '../components/Badge/Badge.shadow.scss?inline';
 import toggleButtonStyles from '../components/ToggleButton/ToggleButton.shadow.scss?inline';
 import toggleButtonGroupStyles from '../components/ToggleButtonGroup/ToggleButtonGroup.shadow.scss?inline';
 import fabStyles from '../components/Fab/Fab.shadow.scss?inline';
+import dragHandleStyles from '../components/DragHandle/DragHandle.shadow.scss?inline';
 import presenceBadgeStyles from '../components/PresenceBadge/PresenceBadge.shadow.scss?inline';
 import popoverStyles from '../components/Popover/Popover.shadow.scss?inline';
 import alertStyles from '../components/Alert/Alert.shadow.scss?inline';
@@ -65,6 +66,7 @@ const componentStyles: string[] = [
   tagStyles,
   badgeStyles,
   fabStyles,
+  dragHandleStyles,
   presenceBadgeStyles,
   progressStyles,
   listSubheaderStyles,
