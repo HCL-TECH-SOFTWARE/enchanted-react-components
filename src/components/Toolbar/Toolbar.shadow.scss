@@ -41,7 +41,7 @@
     align-items: center;
     gap: var(--gap-xxs);
     min-inline-size: 0;
-    overflow: clip;
+    // No overflow clipping: the 2px focus ring sits 3px outside each control and clipping hid it.
   }
 
   // Figma Divider (vertical): a 1px line in border/secondary, 24px high (16px in small).

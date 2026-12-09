@@ -19,8 +19,10 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 import AddIcon from '@hcl-software/enchanted-icons-react/carbon/es/add';
 import { ThemeMode } from '../../theme';
 import { Button, ButtonColor, ButtonVariant } from '../Button';
+import { ToggleButton } from '../ToggleButton';
+import { ToggleButtonGroup } from '../ToggleButtonGroup';
 import type { ButtonSizeType } from '../Button';
-import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator, ToolbarSize } from './Toolbar';
+import { Toolbar, ToolbarButton, ToolbarSeparator, ToolbarSize } from './Toolbar';
 import type { ToolbarSizeType } from './Toolbar';
 
 /**
@@ -49,14 +51,19 @@ const iconItem = (size: ButtonSizeType, label: string, pressed?: boolean): React
   />
 );
 
+/** An outlined ToggleButton as a toolbar item; the group sets its size. */
+const toggleItem = (label: string, value: string): ReactNode => (
+  <ToolbarButton render={<ToggleButton value={value} icon={<AddIcon />} aria-label={label} />} />
+);
+
 /** The content of the Figma toolbar: a group of three, two single buttons and a labelled button. */
 const sampleItems = (size: ToolbarSizeType): ReactNode => (
   <>
-    <ToolbarGroup aria-label="Group">
-      {iconItem(size, 'First', false)}
-      {iconItem(size, 'Second', false)}
-      {iconItem(size, 'Third', false)}
-    </ToolbarGroup>
+    <ToggleButtonGroup aria-label="Group" size={size} multiple>
+      {toggleItem('First', 'first')}
+      {toggleItem('Second', 'second')}
+      {toggleItem('Third', 'third')}
+    </ToggleButtonGroup>
     <ToolbarSeparator />
     {iconItem(size, 'Fourth')}
     {iconItem(size, 'Fifth')}
