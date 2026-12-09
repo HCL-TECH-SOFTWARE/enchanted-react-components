@@ -52,6 +52,7 @@ This table is the source of truth for the proposed first-release component set, 
 | Chip | NONE | [Chip Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1443-48830&m=dev) |
 | ListSubheader | [Base UI Menu](https://base-ui.com/react/components/menu) (`Menu.GroupLabel`) | [ListSubheader Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30159-160220&m=dev) |
 | PresenceBadge | NONE | [PresenceBadge Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1578-151205&m=dev) |
+| Tooltip | [Base UI Tooltip](https://base-ui.com/react/components/tooltip) | [Tooltip Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1482-50173&m=dev) |
 
 
 Component specifications and APIs are still deferred.
