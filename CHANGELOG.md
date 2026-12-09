@@ -4,6 +4,7 @@
 
 ### Added
 - `Panel` component, an inline, non-modal `aside` for supplementary content (no Base UI primitive), with `size` (`medium`, `small`), `placement` (`start`, `end`), `resizable` (pointer and keyboard operable `separator` handle), `disablePadding`, header items (back, icon, help, header actions, close), footer, divider, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping. Adds the `type.headingSm` token.
+- `Tooltip` component built on the Base UI `Tooltip`, a short label that opens on hover and focus, with `title`, `size` (`small`, `medium`), styled from the Tooltip component set in Figma. Light/dark tokens, Storybook stories, unit tests and a Figma Code Connect template (not published).
 
 - `ToggleButton` component built on the Base UI `Toggle`, with `variant` (`outlined`, `text`), `size` (`medium`, `small`, `extraSmall`), `icon`, `pressedIcon`, a label, `disablePadding`, `inverse`, pressed and disabled states, light/dark tokens and Figma Code Connect mapping.
 - `ToggleButtonGroup` component built on the Base UI `ToggleGroup`, joining `ToggleButton`s under one shared border with `size`, `disablePadding`, `inverse`, single or `multiple` selection and arrow-key focus.

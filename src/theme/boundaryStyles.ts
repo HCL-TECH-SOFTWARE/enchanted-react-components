@@ -40,6 +40,7 @@ import toastStyles from '../components/Toast/Toast.shadow.scss?inline';
 import meterStyles from '../components/Meter/Meter.shadow.scss?inline';
 import panelStyles from '../components/Panel/Panel.shadow.scss?inline';
 import listSubheaderStyles from '../components/ListSubheader/ListSubheader.shadow.scss?inline';
+import tooltipStyles from '../components/Tooltip/Tooltip.shadow.scss?inline';
 
 // One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
 // that has styles, concatenated below.
@@ -71,6 +72,7 @@ const componentStyles: string[] = [
   toastStyles,
   meterStyles,
   panelStyles,
+  tooltipStyles,
 ];
 
 /** The concatenated CSS of every component, injected by `ThemeProvider`. */
