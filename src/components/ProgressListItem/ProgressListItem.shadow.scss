@@ -20,10 +20,6 @@
 
 @layer enchanted.components {
   .progressListItemRoot {
-    // The action button shows only while the row is hovered, focused or pressed (Figma `actionButton`). It
-    // is made transparent, not removed, so keyboard users can still Tab to it.
-    --progress-list-item-action: 0;
-
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -34,13 +30,6 @@
     list-style: none;
     font-family: var(--type-font-family);
     letter-spacing: var(--type-letter-spacing-default);
-
-    // Figma: hover, focus and active map to :hover, :focus-visible and :active.
-    &:hover,
-    &:has(:focus-visible),
-    &:active {
-      --progress-list-item-action: 1;
-    }
   }
 
   // Figma: gap/md (12px), padding/md (12px) sides, padding/sm (8px) top and bottom, corner-radius/md.
@@ -130,6 +119,7 @@
 
   // Figma: gap/sm (8px) between the indicator and the action button.
   .progressListItemEnd {
+    position: relative;
     display: flex;
     flex: none;
     gap: var(--gap-sm);
@@ -158,8 +148,18 @@
     color: var(--color-error-default);
   }
 
-  .progressListItemAction {
-    opacity: var(--progress-list-item-action);
+  // Figma `actionButton`: shown on hover, focus and active, where it pushes the indicator to the start so
+  // rows without an action keep their indicator aligned with it. Until then it takes no space but stays
+  // in the tab order, visually hidden, and Tab focus shows it through `:has(:focus-visible)`.
+  .progressListItemRoot:not(:hover, :active, :has(:focus-visible)) .progressListItemAction {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    min-inline-size: 0;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    pointer-events: none;
   }
 
   // Figma: an inset line, padding/md (12px) from the sides and padding/xxs (4px) above and below.

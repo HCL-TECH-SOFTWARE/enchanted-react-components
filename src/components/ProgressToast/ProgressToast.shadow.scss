@@ -161,5 +161,11 @@
       padding: 0;
       list-style: none;
     }
+
+    // The last item has no divider: a line under it reads as more items waiting below. The items are
+    // rendered by the caller, so the toast hides it instead of relying on `showDivider` on each one.
+    li:last-child .progressListItemDivider {
+      display: none;
+    }
   }
 }
