@@ -32,12 +32,195 @@ const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T]
     .filter(([key]) => key !== 'displayName' && key !== '__docgenInfo')
     .map(([, value]) => value as T[keyof T]);
 
-// Tree items belong in a `role="tree"` list. 280px is the width of the rows in the Figma set.
+// Tree items belong in a `role="tree"` list. The card matches the "Tree" frames of the Figma
+// "TreeItem – examples" (node 30615:10291): 296px wide, padding/sm, a stroke/default border/tertiary
+// border, corner-radius/lg and background/primary.
 const Tree = ({ children, label = 'Files' }: { children: ReactNode; label?: string }) => (
-  <ul role="tree" aria-label={label} style={{ inlineSize: 280, margin: 0, padding: 0, fontFamily: 'var(--font-family)' }}>
+  <ul
+    role="tree"
+    aria-label={label}
+    style={{
+      boxSizing: 'border-box',
+      inlineSize: 296,
+      margin: 0,
+      padding: 'var(--padding-sm)',
+      border: 'var(--stroke-default) solid var(--color-border-tertiary)',
+      borderRadius: 'var(--corner-radius-lg)',
+      backgroundColor: 'var(--color-background-primary)',
+      fontFamily: 'var(--font-family)',
+    }}
+  >
     {children}
   </ul>
 );
+
+/** One node of the sample trees: a folder when it has `children`, a file otherwise. */
+interface SampleNode {
+  id: string;
+  label: string;
+  details?: string;
+  disabled?: boolean;
+  children?: SampleNode[];
+}
+
+// Levels by depth, from the exported object so the stories follow the component's range.
+const LEVELS = getEnumValues(ListIndentLevel);
+
+/** Ids of the files under a node, or the node itself when it is a file. */
+const collectFiles = (node: SampleNode): string[] =>
+  node.children ? node.children.flatMap(collectFiles) : [node.id];
+
+// The tree of the Figma examples "Level lines + subSelection", "Defaults" and "Multi-selection".
+// Collapsed folders get sample contents so their chevrons work.
+const campaigns: SampleNode = {
+  id: 'campaigns',
+  label: 'Campaigns',
+  children: [
+    {
+      id: 'spring',
+      label: 'Spring 2026',
+      children: [
+        { id: 'hero', label: 'hero-banner.png' },
+        { id: 'social', label: 'social-tile.png' },
+      ],
+    },
+    { id: 'summer', label: 'Summer 2026', children: [{ id: 'teaser', label: 'teaser.mp4' }] },
+  ],
+};
+const brand: SampleNode = { id: 'brand', label: 'Brand', children: [{ id: 'logo', label: 'logo.svg' }] };
+const archive: SampleNode = { id: 'archive', label: 'Archive', children: [{ id: 'archive-2025', label: '2025.zip' }] };
+const assetsTree: SampleNode[] = [
+  {
+    id: 'assets',
+    label: 'Assets',
+    children: [campaigns, brand, { id: 'products', label: 'Products', children: [{ id: 'catalog', label: 'catalog.pdf' }] }],
+  },
+  archive,
+];
+
+// The tree of the Figma example "Five levels".
+const documentsTree: SampleNode[] = [
+  {
+    id: 'documents',
+    label: 'Documents',
+    children: [
+      {
+        id: 'legal',
+        label: 'Legal',
+        details: '124',
+        children: [
+          {
+            id: 'legal-2026',
+            label: '2026',
+            children: [
+              {
+                id: 'contracts',
+                label: 'Contracts',
+                children: [
+                  { id: 'final', label: 'final-v3-approved.pdf' },
+                  { id: 'draft', label: 'draft.pdf' },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      { id: 'marketing', label: 'Marketing', details: '38', children: [{ id: 'plan', label: 'plan.pdf' }] },
+    ],
+  },
+];
+
+interface SelectionTreeProps {
+  nodes: SampleNode[];
+  initialValue: string;
+  initialExpanded: string[];
+  showLevelLines?: boolean;
+  /** Marks the descendants of the selected folder as `subSelection`. */
+  subSelection?: boolean;
+}
+
+/**
+ * A single-selection tree: the selected row shows its quick action and overflow menu, as Figma
+ * recommends showing them on selection.
+ */
+const SelectionTree = ({ nodes, initialValue, initialExpanded, showLevelLines = false, subSelection = false }: SelectionTreeProps) => {
+  const [value, setValue] = useState(initialValue);
+  const renderNodes = (items: SampleNode[], depth: number, insideSelected: boolean): ReactNode =>
+    items.map((node) => {
+      const isSelected = node.id === value;
+      const selected: TreeItemSelectedType = isSelected
+        ? TreeItemSelected.Selected
+        : subSelection && insideSelected
+          ? TreeItemSelected.SubSelection
+          : TreeItemSelected.None;
+      return (
+        <TreeItem
+          key={node.id}
+          label={node.label}
+          level={LEVELS[depth]}
+          showLevelLines={showLevelLines}
+          icon={node.children ? undefined : <DocumentIcon />}
+          showExpandButton={Boolean(node.children)}
+          defaultExpanded={initialExpanded.includes(node.id)}
+          selected={selected}
+          onItemSelect={() => setValue(node.id)}
+          showDetails={Boolean(node.details)}
+          details={node.details}
+          showEndAction={isSelected}
+          showMenuAction={isSelected}
+          disabled={node.disabled}
+        >
+          {node.children && renderNodes(node.children, depth + 1, insideSelected || isSelected)}
+        </TreeItem>
+      );
+    });
+  return <>{renderNodes(nodes, 0, false)}</>;
+};
+
+/**
+ * A multi-selection tree with checkboxes. Every checked row is `selected`; a folder with only some
+ * files checked is `indeterminate` and not selected.
+ */
+const MultiSelectionTree = ({ nodes, initialChecked, initialExpanded }: { nodes: SampleNode[]; initialChecked: string[]; initialExpanded: string[] }) => {
+  const [checkedFiles, setCheckedFiles] = useState(new Set(initialChecked));
+  const toggle = (node: SampleNode, checked: boolean) =>
+    setCheckedFiles((previous) => {
+      const next = new Set(previous);
+      for (const id of collectFiles(node)) {
+        if (checked) next.add(id);
+        else next.delete(id);
+      }
+      return next;
+    });
+  const renderNodes = (items: SampleNode[], depth: number): ReactNode =>
+    items.map((node) => {
+      const files = collectFiles(node);
+      const checkedCount = files.filter((id) => checkedFiles.has(id)).length;
+      const checked = checkedCount === files.length;
+      const indeterminate = checkedCount > 0 && !checked;
+      return (
+        <TreeItem
+          key={node.id}
+          label={node.label}
+          level={LEVELS[depth]}
+          icon={node.children ? undefined : <DocumentIcon />}
+          showExpandButton={Boolean(node.children)}
+          defaultExpanded={initialExpanded.includes(node.id)}
+          showCheckbox
+          checkboxLabel={`Select ${node.label}`}
+          checked={checked}
+          indeterminate={indeterminate}
+          onCheckedChange={(next) => toggle(node, next)}
+          onItemSelect={() => toggle(node, !checked)}
+          selected={checked ? TreeItemSelected.Selected : TreeItemSelected.None}
+          disabled={node.disabled}
+        >
+          {node.children && renderNodes(node.children, depth + 1)}
+        </TreeItem>
+      );
+    });
+  return <>{renderNodes(nodes, 0)}</>;
+};
 
 const meta = {
   title: 'Components/Navigation/TreeItem',
@@ -143,19 +326,29 @@ export const Levels: Story = {
 };
 
 /**
- * Turn on `showLevelLines` on every row of a tree to draw a guide under each ancestor's chevron.
- * The rows stack without a gap, so the lines join into continuous guides.
+ * Figma example "Level lines + subSelection": Campaigns is selected and will be moved with its
+ * contents, so its descendants use `subSelection`. Turn on `showLevelLines` on every row of a tree
+ * to draw a guide under each ancestor's chevron; the rows stack without a gap, so the lines join.
  */
-export const WithLevelLines: Story = {
-  render: (args) => (
-    <TreeItem {...args} label="Projects" showLevelLines defaultExpanded>
-      <TreeItem label="Design" level={ListIndentLevel.Two} showLevelLines defaultExpanded>
-        <TreeItem label="Tokens.json" level={ListIndentLevel.Three} showLevelLines showExpandButton={false} icon={<DocumentIcon />} />
-        <TreeItem label="Icons.svg" level={ListIndentLevel.Three} showLevelLines showExpandButton={false} icon={<DocumentIcon />} />
-      </TreeItem>
-      <TreeItem label="Readme.md" level={ListIndentLevel.Two} showLevelLines showExpandButton={false} icon={<DocumentIcon />} />
-    </TreeItem>
+export const SubSelectionWithLevelLines: Story = {
+  render: () => (
+    <SelectionTree
+      nodes={assetsTree}
+      initialValue="campaigns"
+      initialExpanded={['assets', 'campaigns', 'spring']}
+      showLevelLines
+      subSelection
+    />
   ),
+  play: async ({ canvasElement }) => {
+    const root = await findRoot(canvasElement);
+    if (!root) return;
+    const tree = within(root);
+    const spring = await tree.findByRole('treeitem', { name: 'Spring 2026' });
+    await expect(spring).toHaveAttribute('data-selected', TreeItemSelected.SubSelection);
+    await expect(spring).toHaveAttribute('aria-selected', 'false');
+    await expect(tree.getByRole('treeitem', { name: 'Brand' })).toHaveAttribute('data-selected', TreeItemSelected.None);
+  },
 };
 
 /**
@@ -167,15 +360,45 @@ export const Leaf: Story = {
 };
 
 /**
- * Use `showCheckbox` for multi-selection. Every checked row is `selected`; a parent with only some
- * children checked is `indeterminate` and not selected. Figma `showCheckbox`.
+ * Figma example "Multi-selection": turn on `showCheckbox`. Spring 2026 and its files are checked,
+ * so all three are `selected`; Campaigns is `indeterminate` because only part of it is checked.
+ * Checking a folder checks its contents. Archive is disabled. Figma `showCheckbox`.
  */
-export const WithCheckbox: Story = {
-  render: (args) => (
-    <TreeItem {...args} label="Folder" showCheckbox indeterminate defaultExpanded checkboxLabel="Select Folder">
-      <TreeItem label="Checked" level={ListIndentLevel.Two} showExpandButton={false} showCheckbox checked selected={TreeItemSelected.Selected} checkboxLabel="Select Checked" />
-      <TreeItem label="Unchecked" level={ListIndentLevel.Two} showExpandButton={false} showCheckbox checked={false} checkboxLabel="Select Unchecked" />
-    </TreeItem>
+export const MultiSelection: Story = {
+  render: () => (
+    <MultiSelectionTree
+      nodes={[campaigns, brand, { ...archive, disabled: true }]}
+      initialChecked={['hero', 'social']}
+      initialExpanded={['campaigns', 'spring']}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const root = await findRoot(canvasElement);
+    if (!root) return;
+    const tree = within(root);
+    const campaignsBox = await tree.findByRole('checkbox', { name: 'Select Campaigns' });
+    await expect(campaignsBox).toHaveAttribute('aria-checked', 'mixed');
+    await expect(tree.getByRole('treeitem', { name: 'Spring 2026' })).toHaveAttribute('aria-selected', 'true');
+    // Checking the rest of Campaigns makes the folder fully checked and selected.
+    await userEvent.click(tree.getByRole('checkbox', { name: 'Select Summer 2026' }));
+    await expect(campaignsBox).toHaveAttribute('aria-checked', 'true');
+    await expect(tree.getByRole('treeitem', { name: 'Campaigns' })).toHaveAttribute('aria-selected', 'true');
+    await expect(tree.getByRole('treeitem', { name: 'Archive' })).toHaveAttribute('aria-disabled', 'true');
+  },
+};
+
+/**
+ * Figma example "Five levels": level lines help most in deep trees. Labels truncate, and details
+ * show counts.
+ */
+export const FiveLevels: Story = {
+  render: () => (
+    <SelectionTree
+      nodes={documentsTree}
+      initialValue="final"
+      initialExpanded={['documents', 'legal', 'legal-2026', 'contracts']}
+      showLevelLines
+    />
   ),
 };
 
@@ -210,68 +433,27 @@ export const LongLabel: Story = {
 };
 
 /**
- * A small tree with single selection: click a row or press `Enter` to select it, use the chevron,
- * `ArrowRight` and `ArrowLeft` to expand and collapse. Selecting a folder marks its contents as
- * `subSelection`.
+ * Figma example "Defaults": the same tree with `showLevelLines` off and without `subSelection`, so
+ * only the chosen item is selected. Click a row or press `Enter` to select it; use the chevron,
+ * `ArrowRight` and `ArrowLeft` to expand and collapse.
  */
 export const SingleSelection: Story = {
-  render: function Render(args) {
-    const [value, setValue] = useState('projects');
-    const selection = (id: string, parentSelected = false): TreeItemSelectedType => {
-      if (value === id) return TreeItemSelected.Selected;
-      return parentSelected ? TreeItemSelected.SubSelection : TreeItemSelected.None;
-    };
-    const designSelected = value === 'design';
-    return (
-      <TreeItem
-        {...args}
-        label="Projects"
-        defaultExpanded
-        selected={selection('projects')}
-        onItemSelect={(event) => {
-          args.onItemSelect?.(event);
-          setValue('projects');
-        }}
-      >
-        <TreeItem
-          label="Design"
-          level={ListIndentLevel.Two}
-          defaultExpanded
-          selected={selection('design')}
-          onItemSelect={() => setValue('design')}
-        >
-          <TreeItem
-            label="Tokens.json"
-            level={ListIndentLevel.Three}
-            showExpandButton={false}
-            icon={<DocumentIcon />}
-            selected={selection('tokens', designSelected)}
-            onItemSelect={() => setValue('tokens')}
-          />
-        </TreeItem>
-        <TreeItem
-          label="Readme.md"
-          level={ListIndentLevel.Two}
-          showExpandButton={false}
-          icon={<DocumentIcon />}
-          selected={selection('readme')}
-          onItemSelect={() => setValue('readme')}
-        />
-      </TreeItem>
-    );
-  },
+  render: () => (
+    <SelectionTree nodes={assetsTree} initialValue="campaigns" initialExpanded={['assets', 'campaigns', 'spring']} />
+  ),
   play: async ({ canvasElement }) => {
     const root = await findRoot(canvasElement);
     if (!root) return;
     const tree = within(root);
-    const design = await tree.findByRole('treeitem', { name: 'Design' });
-    await userEvent.click(within(design).getByText('Design'));
-    await expect(design).toHaveAttribute('aria-selected', 'true');
-    design.focus();
-    await userEvent.keyboard('{ArrowLeft}');
-    await expect(design).toHaveAttribute('aria-expanded', 'false');
+    const brandItem = await tree.findByRole('treeitem', { name: 'Brand' });
+    await userEvent.click(within(brandItem).getByText('Brand'));
+    await expect(brandItem).toHaveAttribute('aria-selected', 'true');
+    await expect(tree.getByRole('treeitem', { name: 'Campaigns' })).toHaveAttribute('aria-selected', 'false');
+    brandItem.focus();
     await userEvent.keyboard('{ArrowRight}');
-    await expect(design).toHaveAttribute('aria-expanded', 'true');
+    await expect(brandItem).toHaveAttribute('aria-expanded', 'true');
+    await userEvent.keyboard('{ArrowLeft}');
+    await expect(brandItem).toHaveAttribute('aria-expanded', 'false');
   },
 };
 
