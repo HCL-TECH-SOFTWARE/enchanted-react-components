@@ -2557,6 +2557,16 @@
       }
     }
   },
+  "breadcrumb": {
+    "labelMaxWidth": {
+      "$type": "dimension",
+      "$description": "Width at which a Breadcrumb label is cut with an ellipsis, from the Figma Breadcrumb description.",
+      "$value": {
+        "value": 240,
+        "unit": "px"
+      }
+    }
+  },
   "shadow": {
     "16": {
       "$type": "shadow",
