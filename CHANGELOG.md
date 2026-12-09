@@ -3,7 +3,7 @@
 ## Unreleased
 
 ### Added
-- `Tooltip` component built on the Base UI `Tooltip`, a short label that opens on hover and focus, with `title`, `size` (`small`, `medium`), styled from the Tooltip component set in Figma. Light/dark tokens, Storybook stories, unit tests and a Figma Code Connect template (not published).
+- `Tooltip` component built on the Base UI `Tooltip`, a short label that opens on hover and focus, with `title`, `size` (`small`, `medium`) and `side`, styled from the Tooltip component set in Figma. Light/dark tokens, Storybook stories, unit tests and a Figma Code Connect template (not published).
 
 - `ToggleButton` component built on the Base UI `Toggle`, with `variant` (`outlined`, `text`), `size` (`medium`, `small`, `extraSmall`), `icon`, `pressedIcon`, a label, `disablePadding`, `inverse`, pressed and disabled states, light/dark tokens and Figma Code Connect mapping.
 - `ToggleButtonGroup` component built on the Base UI `ToggleGroup`, joining `ToggleButton`s under one shared border with `size`, `disablePadding`, `inverse`, single or `multiple` selection and arrow-key focus.
