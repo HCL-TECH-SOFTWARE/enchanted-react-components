@@ -14,6 +14,7 @@
  * ======================================================================== */
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
 import { ThemeMode } from '../../theme/ThemeProvider';
 import { Checkbox } from '../Checkbox';
 import { TableCell, TableCellSize, TableCellType } from '../TableCell';
@@ -119,28 +120,65 @@ export const WithPagination: Story = {
   },
 };
 
-/** Rows with checkboxes and a select-all checkbox. Two rows are selected, so every checkbox shows. */
+/** Rows with checkboxes and a select-all checkbox. Select rows or use select all; two rows start selected. */
 export const WithSelection: Story = {
-  args: {
-    header: (
-      <TableHeaderRow checkbox={<Checkbox aria-label="Select all rows" disablePadding indeterminate />}>
-        <TableHeaderCell>Name</TableHeaderCell>
-        <TableHeaderCell>Role</TableHeaderCell>
-        <TableHeaderCell align={TableHeaderCellAlign.Right}>Orders</TableHeaderCell>
-      </TableHeaderRow>
-    ),
-    children: people.map((person, index) => (
-      <TableRow
-        key={person.id}
-        selected={index < 2}
-        showCheckboxAtRest
-        checkbox={<Checkbox aria-label={`Select ${person.name}`} disablePadding checked={index < 2} />}
+  render: (args) => {
+    const [selected, setSelected] = useState<ReadonlySet<string>>(() => new Set(people.slice(0, 2).map((p) => p.id)));
+    const allSelected = selected.size === people.length;
+    const someSelected = selected.size > 0 && !allSelected;
+
+    const toggleAll = (checked: boolean) => setSelected(checked ? new Set(people.map((p) => p.id)) : new Set());
+    const toggle = (id: string, checked: boolean) =>
+      setSelected((current) => {
+        const next = new Set(current);
+        if (checked) next.add(id);
+        else next.delete(id);
+        return next;
+      });
+
+    return (
+      <Table
+        {...args}
+        header={
+          <TableHeaderRow
+            checkbox={
+              <Checkbox
+                aria-label="Select all rows"
+                disablePadding
+                checked={allSelected}
+                indeterminate={someSelected}
+                onCheckedChange={toggleAll}
+              />
+            }
+          >
+            <TableHeaderCell>Name</TableHeaderCell>
+            <TableHeaderCell>Role</TableHeaderCell>
+            <TableHeaderCell align={TableHeaderCellAlign.Right}>Orders</TableHeaderCell>
+          </TableHeaderRow>
+        }
       >
-        <TableCell>{person.name}</TableCell>
-        <TableCell>{person.role}</TableCell>
-        <TableCell type={TableCellType.Number}>{person.orders}</TableCell>
-      </TableRow>
-    )),
+        {people.map((person) => (
+          <TableRow
+            key={person.id}
+            selected={selected.has(person.id)}
+            // Once any row is selected, every row shows its checkbox.
+            showCheckboxAtRest={selected.size > 0}
+            checkbox={
+              <Checkbox
+                aria-label={`Select ${person.name}`}
+                disablePadding
+                checked={selected.has(person.id)}
+                onCheckedChange={(checked) => toggle(person.id, checked)}
+              />
+            }
+          >
+            <TableCell>{person.name}</TableCell>
+            <TableCell>{person.role}</TableCell>
+            <TableCell type={TableCellType.Number}>{person.orders}</TableCell>
+          </TableRow>
+        ))}
+      </Table>
+    );
   },
 };
 
