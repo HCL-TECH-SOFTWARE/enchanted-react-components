@@ -258,11 +258,14 @@ describe('Combobox', () => {
   it('shows a check mark column only with showItemIndicator, and marks the chosen option', async () => {
     const { rerender } = render(<Combobox label="Fruit" options={options} defaultValue="banana" defaultOpen />);
     expect(await screen.findByRole('option', { name: 'Banana' })).toHaveAttribute('aria-selected', 'true');
-    expect(document.querySelector('.comboboxItemIndicatorSlot')).not.toBeInTheDocument();
+    expect(document.querySelector('.listItemIndicator')).not.toBeInTheDocument();
 
     rerender(<Combobox label="Fruit" options={options} defaultValue="banana" defaultOpen showItemIndicator />);
-    expect(document.querySelectorAll('.comboboxItemIndicatorSlot')).toHaveLength(3);
-    expect(document.querySelectorAll('.comboboxItemIndicator')).toHaveLength(1);
+    // The rows are ListItems: every row reserves the check mark column, and the mark shows on the chosen
+    // (`data-selected`) row only.
+    expect(document.querySelectorAll('.listItemIndicator')).toHaveLength(3);
+    expect(document.querySelectorAll('.listItem[data-selected]')).toHaveLength(1);
+    expect(screen.getByRole('option', { name: 'Banana' })).toHaveAttribute('data-selected');
   });
 
   it('supports controlling the list with open and onOpenChange', async () => {

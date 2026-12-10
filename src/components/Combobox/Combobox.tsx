@@ -19,7 +19,6 @@ import { Combobox as BaseCombobox } from '@base-ui/react/combobox';
 import { Field } from '@base-ui/react/field';
 import CaretDownIcon from '@hcl-software/enchanted-icons-react/carbon/es/caret--down';
 import CaretUpIcon from '@hcl-software/enchanted-icons-react/carbon/es/caret--up';
-import CheckmarkIcon from '@hcl-software/enchanted-icons-react/carbon/es/checkmark';
 import CloseIcon from '@hcl-software/enchanted-icons-react/carbon/es/close';
 import WarningIcon from '@hcl-software/enchanted-icons-react/carbon/es/warning';
 import { cn } from '../../utils/cn';
@@ -28,6 +27,7 @@ import { Button, ButtonColor, ButtonSize, ButtonVariant } from '../Button';
 import { Chip } from '../Chip';
 import { FormLabel } from '../FormLabel';
 import type { FormLabelProps } from '../FormLabel';
+import { ListItem } from '../ListItem';
 
 /** Height of a {@link Combobox}. Maps to the Figma `size` property. */
 export const ComboboxSize = {
@@ -231,8 +231,8 @@ type ComboboxValue = string | string[] | null;
  *
  * Builds on the Base UI `Combobox` inside a `Field`: the label, helper text and error message are
  * linked to the text box automatically. The chosen options of a `multiple` field are
- * {@link Chip}s. The list opens in a portal that stays inside the `ThemeProvider` boundary, so it
- * keeps its styles. Styles live in that boundary; override with tokens or `::part(root)`. Hover and
+ * {@link Chip}s. The list uses the Menu popup surface and its rows are {@link ListItem}s, as in
+ * Select. It opens in a portal that stays inside the `ThemeProvider` boundary, so it keeps its styles. Styles live in that boundary; override with tokens or `::part(root)`. Hover and
  * focus appearances (the Figma `state` property) and `filled` are CSS states, not props.
  *
  * @example
@@ -480,27 +480,26 @@ export const Combobox = (props: ComboboxProps) => {
             data-size={size}
           >
             <BaseCombobox.Popup
-              className="comboboxPopup"
+              // `menuPopup` and `menuList` give it the Menu surface, as Select does.
+              className="menuPopup comboboxPopup"
               {...{ part: 'popup' }}
+              data-size={size}
               data-keyboard-highlight={keyboardHighlight ? '' : undefined}
             >
-              <BaseCombobox.List className="comboboxList">
+              <BaseCombobox.List className="menuList comboboxList">
                 {(option: ComboboxOption) => (
-                  <BaseCombobox.Item
+                  <ListItem
                     key={option.value}
-                    value={option}
-                    disabled={option.disabled}
+                    // The Base UI item adds the option role, keyboard handling and the
+                    // `data-highlighted` / `data-selected` states the ListItem styles use.
+                    render={<BaseCombobox.Item value={option} disabled={option.disabled} />}
                     className="comboboxItem"
-                  >
-                    {showItemIndicator && (
-                      <span className="comboboxItemIndicatorSlot">
-                        <BaseCombobox.ItemIndicator className="comboboxItemIndicator">
-                          <CheckmarkIcon className="comboboxIcon" aria-hidden />
-                        </BaseCombobox.ItemIndicator>
-                      </span>
-                    )}
-                    <span className="comboboxItemLabel">{option.label}</span>
-                  </BaseCombobox.Item>
+                    label={option.label}
+                    size={size}
+                    disabled={option.disabled}
+                    // ListItem shows the check mark while the Base UI item is `data-selected`.
+                    showIndicator={showItemIndicator}
+                  />
                 )}
               </BaseCombobox.List>
             </BaseCombobox.Popup>
