@@ -1,0 +1,83 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from Figma node 30477:24739 (Table/Pagination). Figma token names are in the comments.
+// The frame is a fixed 960px wide; the bar fills its container. The 48px height and 24px gap have
+// no token yet, so the Figma values are used directly.
+
+@layer enchanted.components {
+  .tablePaginationRoot {
+    display: flex;
+    // Figma: 24px gap between the groups (padding/xl has the same value).
+    gap: var(--padding-xl);
+    align-items: center;
+    // Figma: the spacer pushes the range and the navigation to the end, with or without a selection count.
+    justify-content: flex-end;
+    box-sizing: border-box;
+    min-height: 48px;
+    // Figma: padding 16px at the sides (padding/lg).
+    padding: var(--padding-none) var(--padding-lg);
+    // Figma: text/primary, body/md (14px regular, 22px line height).
+    color: var(--color-text-primary);
+    font-family: var(--type-font-family);
+    font-size: var(--type-body-md-font-size);
+    font-weight: var(--type-body-md-font-weight);
+    line-height: var(--type-body-md-line-height);
+    letter-spacing: var(--type-letter-spacing-default);
+    white-space: nowrap;
+  }
+
+  // Figma: the spacer pushes everything after the selection count to the end.
+  .tablePaginationSelection {
+    margin-inline-end: auto;
+  }
+
+  // Figma: rowsPerPage, 8px between the label and the select (gap/sm).
+  .tablePaginationRowsPerPage {
+    display: flex;
+    gap: var(--gap-sm);
+    align-items: center;
+  }
+
+  // The select is sized for two-digit counts; Figma sets no width.
+  .tablePaginationRowsPerPageSelect {
+    width: calc(var(--padding-md) * 6);
+  }
+
+  // The input is sized for three-digit pages; Figma sets no width.
+  .tablePaginationPageInput {
+    width: calc(var(--padding-md) * 4);
+  }
+
+  // Figma: navigation, 4px between the buttons and the page group (gap/xxs).
+  .tablePaginationNavigation {
+    display: flex;
+    gap: var(--gap-xxs);
+    align-items: center;
+  }
+
+  // Figma: pageInput, 4px at the sides (padding/xxs) and 8px between "Page", the field and the count (gap/sm).
+  .tablePaginationPage {
+    display: flex;
+    gap: var(--gap-sm);
+    align-items: center;
+    padding: var(--padding-none) var(--padding-xxs);
+  }
+
+  // Figma: the first, previous, next and last buttons mirror under dir="rtl".
+  .tablePaginationRoot:dir(rtl) button svg {
+    transform: scaleX(-1);
+  }
+}

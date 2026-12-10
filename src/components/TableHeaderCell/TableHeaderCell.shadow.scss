@@ -1,0 +1,105 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from Figma node 30475:23340 (Table/HeaderCell), read per align, sort and state.
+// Figma token names are in the comments. The cell fills the height of the header row.
+
+@layer enchanted.components {
+  .tableHeaderCellRoot {
+    box-sizing: border-box;
+    // Figma: padding 12px at the sides (padding/md).
+    padding: var(--padding-none) var(--padding-md);
+    // Figma: top corners use corner-radius/md.
+    border-start-start-radius: var(--corner-radius-md);
+    border-start-end-radius: var(--corner-radius-md);
+    // Figma: actions/default at rest, body/sm-strong (12px semibold, 16px line height).
+    color: var(--color-actions-default);
+    font-family: var(--type-font-family);
+    font-size: var(--type-body-sm-font-size);
+    font-weight: var(--type-body-sm-font-weight-strong);
+    line-height: var(--type-body-sm-line-height);
+    letter-spacing: var(--type-letter-spacing-default);
+    // Left and right in Figma are LTR; start and end mirror under dir="rtl".
+    text-align: start;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+
+  .tableHeaderCellRoot[data-align='right'] {
+    text-align: end;
+  }
+
+  // Label and sort icon, 4px apart (gap/xxs). With align=right the icon sits before the label.
+  .tableHeaderCellContent {
+    display: flex;
+    gap: var(--gap-xxs);
+    align-items: center;
+    height: 100%;
+  }
+
+  .tableHeaderCellRoot[data-align='right'] .tableHeaderCellContent {
+    justify-content: flex-end;
+  }
+
+  .tableHeaderCellRoot[data-align='right'] .tableHeaderCellSortIcon {
+    order: -1;
+  }
+
+  .tableHeaderCellLabel {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  // Figma: 16px sort icon (size/icon/sm), same color as the label.
+  .tableHeaderCellSortIcon {
+    flex: none;
+    width: var(--size-icon-sm);
+    height: var(--size-icon-sm);
+    fill: currentColor;
+  }
+
+  // Figma: actions/hover on hover and focus, actions/hover-opacity fill on hover.
+  .tableHeaderCellRoot:hover,
+  .tableHeaderCellRoot:focus-within {
+    color: var(--color-actions-hover);
+  }
+
+  .tableHeaderCellRoot:hover {
+    background: var(--color-actions-hover-opacity);
+  }
+
+  // Figma: 2px actions/focus border with corner-radius/md.
+  .tableHeaderCellRoot:focus-within {
+    border-radius: var(--corner-radius-md);
+    outline: var(--stroke-focus) solid var(--color-actions-focus);
+    outline-offset: calc(-1 * var(--stroke-focus));
+  }
+
+  // Figma: actions/active when the column is sorted.
+  .tableHeaderCellRoot[data-sort='ascending'],
+  .tableHeaderCellRoot[data-sort='descending'] {
+    color: var(--color-actions-active);
+  }
+
+  // The neutral sort icon shows on hover and focus only.
+  .tableHeaderCellRoot[data-sort='none'] .tableHeaderCellSortIcon {
+    visibility: hidden;
+  }
+
+  .tableHeaderCellRoot[data-sort='none']:hover .tableHeaderCellSortIcon,
+  .tableHeaderCellRoot[data-sort='none']:focus-within .tableHeaderCellSortIcon {
+    visibility: visible;
+  }
+}
