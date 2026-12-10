@@ -47,15 +47,15 @@ const avatarColorFor = (name: string) => {
   return AVATAR_COLORS[hash % AVATAR_COLORS.length];
 };
 
-// Column widths follow the Figma example. The table uses a fixed layout, so the header cells set them.
-const widths = {
-  name: '240px',
-  role: '160px',
-  status: '140px',
-  notifications: '140px',
-  orders: '120px',
-  actions: '104px',
-};
+// // Column widths follow the Figma example. The table uses a fixed layout, so the header cells set them.
+// const widths = {
+//   name: '240px',
+//   role: '160px',
+//   status: '140px',
+//   notifications: '140px',
+//   orders: '120px',
+//   actions: '104px',
+// };
 
 interface PeopleTableProps {
   size?: TableSizeType;
@@ -145,7 +145,6 @@ const PeopleTable = ({ size = TableSize.Medium }: PeopleTableProps) => {
             }
           >
             <TableHeaderCell
-              style={{ width: widths.name }}
               sort={sort}
               showSortIcon
               onClick={nextSort}
@@ -159,13 +158,13 @@ const PeopleTable = ({ size = TableSize.Medium }: PeopleTableProps) => {
             >
               Name
             </TableHeaderCell>
-            <TableHeaderCell style={{ width: widths.role }}>Role</TableHeaderCell>
-            <TableHeaderCell style={{ width: widths.status }}>Status</TableHeaderCell>
-            <TableHeaderCell style={{ width: widths.notifications }}>Notifications</TableHeaderCell>
-            <TableHeaderCell style={{ width: widths.orders }} align={TableHeaderCellAlign.Right}>
+            <TableHeaderCell>Role</TableHeaderCell>
+            <TableHeaderCell>Status</TableHeaderCell>
+            <TableHeaderCell>Notifications</TableHeaderCell>
+            <TableHeaderCell align={TableHeaderCellAlign.Right}>
               Orders
             </TableHeaderCell>
-            <TableHeaderCell style={{ width: widths.actions }} align={TableHeaderCellAlign.Right}>
+            <TableHeaderCell align={TableHeaderCellAlign.Right}>
               Actions
             </TableHeaderCell>
           </TableHeaderRow>
