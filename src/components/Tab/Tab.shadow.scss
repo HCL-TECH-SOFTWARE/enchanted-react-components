@@ -46,12 +46,13 @@
       padding-inline: var(--padding-md);
     }
 
-    &:hover {
+    // Hover and active are scoped to enabled tabs so they never outrank the disabled look below.
+    &:not([data-disabled]):hover {
       background: var(--color-actions-hover-opacity);
       color: var(--color-actions-hover);
     }
 
-    &:active {
+    &:not([data-disabled]):active {
       background: var(--color-actions-active-opacity);
       color: var(--color-actions-active);
     }
@@ -59,11 +60,11 @@
     &[data-active] {
       color: var(--color-actions-selected);
 
-      &:hover {
+      &:not([data-disabled]):hover {
         color: var(--color-actions-selected-hover);
       }
 
-      &:active {
+      &:not([data-disabled]):active {
         color: var(--color-actions-selected-active);
       }
     }
