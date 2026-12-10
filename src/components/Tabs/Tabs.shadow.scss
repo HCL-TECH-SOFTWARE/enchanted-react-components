@@ -1,0 +1,105 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from Figma node 30626:5420 (Tabs) and the Tabs.Indicator layers of node 30111:45543
+// (Tab), and resolve through the tokens in tokens/. The 200px vertical list width is the Figma
+// `Fill` width of the vertical Tabs and has no token.
+
+@layer enchanted.components {
+  .tabsRoot {
+    --tabs-vertical-width: 200px;
+
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-family);
+
+    &[data-orientation='vertical'] {
+      flex-direction: row;
+    }
+  }
+
+  .tabsList {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--gap-xxs);
+    padding: var(--padding-none);
+
+    .tabsRoot[data-orientation='vertical'] > & {
+      flex: none;
+      flex-direction: column;
+      gap: var(--gap-none);
+      inline-size: var(--tabs-vertical-width);
+      padding-inline-end: var(--padding-xs);
+    }
+
+    // The divider is a line along the list, under the indicator.
+    &[data-divider]::after {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 0;
+      block-size: var(--stroke-default);
+      background: var(--color-border-secondary);
+      pointer-events: none;
+    }
+
+    .tabsRoot[data-orientation='vertical'] > &[data-divider]::after {
+      inset-block: 0;
+      inset-inline: auto 0;
+      inline-size: var(--stroke-default);
+      block-size: auto;
+    }
+  }
+
+  // Base UI sets the --active-tab-* custom properties to the selected tab's position and size, and
+  // updates them when the selection moves.
+  .tabsIndicator {
+    position: absolute;
+    z-index: 1;
+    background: var(--color-actions-selected);
+    pointer-events: none;
+
+    // Horizontal: an underline inset by the tab's side padding.
+    &[data-orientation='horizontal'] {
+      inset-inline-start: calc(var(--active-tab-left) + var(--padding-sm));
+      inline-size: calc(var(--active-tab-width) - var(--padding-sm) * 2);
+      inset-block-end: 0;
+      block-size: var(--stroke-strong);
+    }
+
+    // Vertical: a bar 4px from the start edge, inset 8px from the top and bottom of the tab.
+    &[data-orientation='vertical'] {
+      inset-inline-start: var(--padding-xxs);
+      inset-block-start: calc(var(--active-tab-top) + var(--padding-sm));
+      block-size: calc(var(--active-tab-height) - var(--padding-sm) * 2);
+      inline-size: var(--stroke-strong);
+    }
+  }
+
+  // The indicator follows the state of the selected tab, which is a sibling in the list.
+  .tabsList:has(.tabRoot[data-active]:hover) .tabsIndicator {
+    background: var(--color-actions-selected-hover);
+  }
+
+  .tabsList:has(.tabRoot[data-active]:active) .tabsIndicator {
+    background: var(--color-actions-selected-active);
+  }
+
+  .tabsList:has(.tabRoot[data-active][data-disabled]) .tabsIndicator {
+    background: var(--color-actions-disabled);
+  }
+}
