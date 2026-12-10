@@ -123,10 +123,14 @@ export interface TreeItemProps extends Omit<ComponentProps<'li'>, 'children' | '
    * @default false
    */
   showCheckbox?: boolean;
-  /** Whether the checkbox is checked (controlled). Figma `checked` on the exposed Checkbox. */
+  /**
+   * Whether the checkbox is checked (controlled). While `showCheckbox` is `true`, it also sets
+   * `aria-checked` on the treeitem. Figma `checked` on the exposed Checkbox.
+   */
   checked?: boolean;
   /**
-   * Shows the checkbox as partly checked. Figma `indeterminate` on the exposed Checkbox.
+   * Shows the checkbox as partly checked and sets `aria-checked="mixed"` on the treeitem. Figma
+   * `indeterminate` on the exposed Checkbox.
    * @default false
    */
   indeterminate?: boolean;
@@ -199,8 +203,9 @@ const CONTROL_SELECTOR = 'button, input, label, a, [role="checkbox"]';
  * optional checkbox, an icon, the label, optional details and two optional actions, with its child
  * items below it while expanded. For flat lists and menus, use ListItem.
  *
- * Renders an `li` with `role="treeitem"`, `aria-level`, `aria-selected` and, when it has an expand
- * button, `aria-expanded`. Place items in a `ul` with `role="tree"` and an accessible name. Base UI
+ * Renders an `li` with `role="treeitem"`, `aria-level`, `aria-selected`, `aria-expanded` when it has
+ * an expand button, and `aria-checked` when it shows a controlled checkbox. A selected, expanded item
+ * with `subSelection` children renders with them as one block with rounded outer corners. Place items in a `ul` with `role="tree"` and an accessible name. Base UI
  * has no Tree primitive, and this component does not provide the tree container: every enabled
  * item is a tab stop, and `ArrowUp` and `ArrowDown` do not move focus. On the focused item,
  * `ArrowRight` expands it or moves to its first child, `ArrowLeft` collapses it or moves to its
@@ -263,6 +268,9 @@ export const TreeItem = ({
   const expanded = showExpandButton && (isControlled ? expandedProp : uncontrolledExpanded);
   // Figma: the Buttons switch to brand on selected (and subSelection) rows.
   const buttonColor = selected === TreeItemSelected.None ? ButtonColor.Neutral : ButtonColor.Brand;
+  // Figma: aria-checked (true / false / mixed) on checkable treeitems. It mirrors the controlled
+  // checkbox state, so it is left out while the checkbox is uncontrolled.
+  const ariaChecked = showCheckbox ? (indeterminate ? 'mixed' : checked) : undefined;
 
   const setExpanded = (next: boolean, event: MouseEvent | KeyboardEvent) => {
     if (disabled || !showExpandButton || next === expanded) return;
@@ -313,6 +321,7 @@ export const TreeItem = ({
       aria-level={Number(level)}
       aria-selected={selected === TreeItemSelected.Selected}
       aria-expanded={showExpandButton ? expanded : undefined}
+      aria-checked={ariaChecked}
       aria-disabled={disabled || undefined}
       tabIndex={tabIndex ?? (disabled ? -1 : 0)}
       className={cn('treeItemRoot', className)}

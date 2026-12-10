@@ -161,6 +161,27 @@
     list-style: none;
   }
 
+  // Figma: subSelection rows are square, so they join the selected parent into one block.
+  .treeItemRoot[data-selected='subSelection'] > .treeItemSummary {
+    border-radius: 0;
+  }
+
+  // Figma: a selected, expanded parent and its subSelection children read as one block, so the parent
+  // rounds only its top corners and its children slot clips the block with corner-radius/md bottom
+  // corners. Without subSelection children (Figma example "Defaults") the row keeps all four corners.
+  .treeItemRoot[data-selected='selected']:has(> .treeItemGroup > [data-selected='subSelection']) {
+    > .treeItemSummary {
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+
+    > .treeItemGroup {
+      overflow: hidden;
+      border-end-start-radius: var(--corner-radius-md);
+      border-end-end-radius: var(--corner-radius-md);
+    }
+  }
+
   // Unselected: actions/hoverOpacity and actions/activeOpacity tint the row.
   .treeItemRoot[data-selected='none']:not([data-disabled]) > .treeItemSummary {
     &:hover {
