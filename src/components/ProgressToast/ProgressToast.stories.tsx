@@ -18,6 +18,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { ThemeMode } from '../../theme/ThemeProvider';
 import { ProgressListItem, ProgressListItemStatus } from '../ProgressListItem';
+import { Link } from '../Link';
 import { ProgressToast, ProgressToastStatus } from './ProgressToast';
 
 const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>
@@ -35,7 +36,7 @@ const MixedItems = () => (
       status={ProgressListItemStatus.Error}
       fileName="Photo.png"
       fileSize="3.4 MB"
-      link={<a href="#learn-more">Learn more</a>}
+      link={<Link href="#learn-more">Learn more</Link>}
     />
     <ProgressListItem status={ProgressListItemStatus.Processing} fileName="Video.mp4" fileSize="48 MB" />
     <ProgressListItem status={ProgressListItemStatus.Pending} fileName="Archive.zip" fileSize="12 MB" />

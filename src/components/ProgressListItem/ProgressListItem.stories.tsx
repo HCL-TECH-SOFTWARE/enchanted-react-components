@@ -18,6 +18,7 @@ import { Fragment } from 'react';
 import { fn } from 'storybook/test';
 import { ThemeMode } from '../../theme/ThemeProvider';
 import { ProgressListItem, ProgressListItemStatus } from './ProgressListItem';
+import { Link } from '../Link';
 
 const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>
   Object.entries(options)
@@ -75,7 +76,7 @@ export const WithProgress: Story = { args: { progress: 60 } };
 
 /** A failed item can offer a link, such as "Learn more", after its status text. Only `error` shows it. */
 export const WithLink: Story = {
-  args: { status: ProgressListItemStatus.Error, link: <a href="#learn-more">Learn more</a> },
+  args: { status: ProgressListItemStatus.Error, link: <Link href="#learn-more">Learn more</Link> },
 };
 
 /**
@@ -124,7 +125,7 @@ const AllVariantsGrid = (args: Parameters<typeof ProgressListItem>[0]) => (
         <span>{status}</span>
         {contentConfigs.map(({ name, props }) => (
           <ul key={name} style={{ margin: 0, padding: 0, listStyle: 'none' }}>
-            <ProgressListItem {...args} {...props} status={status} link={<a href="#learn-more">Learn more</a>} />
+            <ProgressListItem {...args} {...props} status={status} link={<Link href="#learn-more">Learn more</Link>} />
           </ul>
         ))}
       </Fragment>
