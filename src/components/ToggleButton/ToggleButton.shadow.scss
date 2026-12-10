@@ -227,7 +227,10 @@
     background: var(--color-actions-disabled-background);
   }
 
-  .toggleButtonRoot[data-disabled][data-inverse] {
+  // Listing hover and active keeps the inverse pressed hover and active colors from showing.
+  .toggleButtonRoot[data-disabled][data-inverse],
+  .toggleButtonRoot[data-disabled][data-inverse]:hover,
+  .toggleButtonRoot[data-disabled][data-inverse]:active {
     --toggle-fg: var(--color-text-disabled-inverse);
   }
 
