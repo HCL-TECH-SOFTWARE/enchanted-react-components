@@ -60,8 +60,8 @@
     padding-inline-end: calc(var(--padding-md) + var(--padding-sm));
   }
 
-  // Figma: border/tertiary divider under the content slot. It is inset by the checkbox column and
-  // by 8px on the right, so it never cuts through the rounded corners.
+  // Figma: border/tertiary divider under the content slot. It is inset by the checkbox column, or by
+  // 8px on the left without one, and by 8px on the right, so it never cuts through the rounded corners.
   .tableRowRoot > td:not(.tableRowCheckboxCell)::after {
     position: absolute;
     inset-block-end: 0;
@@ -69,6 +69,11 @@
     height: var(--stroke-default);
     background: var(--color-border-tertiary);
     content: '';
+  }
+
+  // The first content cell starts at the row edge only when the row has no checkbox column.
+  .tableRowRoot > td:first-child:not(.tableRowCheckboxCell)::after {
+    inset-inline-start: var(--padding-sm);
   }
 
   .tableRowRoot > td:last-child:not(.tableRowCheckboxCell)::after {
