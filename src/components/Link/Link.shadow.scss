@@ -1,0 +1,140 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from Figma node 10812:145652 (Link), read per state, color and inverse, and resolve
+// through the tokens in tokens/. The `actions/visited` and `actions/visitedInverse` tokens come from the
+// Figma Theme collection. Not in Figma, so inferred: the cursor of a disabled link.
+//
+// A link inherits the font of the text around it (the Figma `textStyle` is only a design preview).
+
+@layer enchanted.components {
+  .linkRoot {
+    // Colors, by theme variant. The state rules below only pick from these.
+    --link-color: var(--color-brand-default);
+    --link-hover: var(--color-brand-hover);
+    --link-focus-text: var(--color-brand-default);
+    --link-active: var(--color-brand-active);
+    --link-visited: var(--color-actions-visited);
+    --link-disabled: var(--color-text-disabled);
+    --link-focus-ring: var(--color-actions-focus);
+
+    display: inline;
+    border-radius: var(--corner-radius-sm);
+    color: var(--link-color);
+    font: inherit;
+    letter-spacing: inherit;
+    text-decoration: none;
+    text-decoration-thickness: from-font;
+    text-underline-position: from-font;
+    cursor: pointer;
+
+    &[data-color='neutral'] {
+      --link-color: var(--color-text-primary);
+    }
+
+    &[data-color='neutralSecondary'] {
+      --link-color: var(--color-text-secondary);
+    }
+
+    &[data-inverse] {
+      --link-color: var(--color-brand-inverse);
+      --link-hover: var(--color-brand-hover-inverse);
+      --link-focus-text: var(--color-brand-inverse);
+      --link-active: var(--color-brand-active-inverse);
+      --link-visited: var(--color-actions-visited-inverse);
+      --link-disabled: var(--color-text-disabled-inverse);
+      --link-focus-ring: var(--color-actions-focus-inverse);
+
+      &[data-color='neutral'] {
+        --link-color: var(--color-text-primary-inverse-persist);
+      }
+
+      &[data-color='neutralSecondary'] {
+        --link-color: var(--color-text-secondary-inverse-persist);
+      }
+    }
+
+    &[data-underline='always'] {
+      text-decoration-line: underline;
+    }
+
+    // Browsers only let `:visited` change the color. It comes first so hover, focus and active win. While
+    // the `actions/visited` tokens are missing, a visited link keeps its normal color.
+    &:visited {
+      color: var(--link-visited, var(--link-color));
+    }
+
+    &:hover {
+      color: var(--link-hover);
+    }
+
+    // Figma: the ring sits outside the text by stroke/focus + focus/offset; a parent can set the
+    // offset (Breadcrumb draws it inside its padded box).
+    &:focus-visible {
+      color: var(--link-focus-text);
+      outline: var(--stroke-focus) solid var(--link-focus-ring);
+      outline-offset: var(--link-ring-offset, var(--focus-offset));
+    }
+
+    &:active {
+      color: var(--link-active);
+    }
+
+    // Hover and active show the underline of an `underline="hover"` link.
+    &[data-underline='hover']:hover,
+    &[data-underline='hover']:active {
+      text-decoration-line: underline;
+    }
+
+    // Disabled comes last so it wins over every other state: disabled color and no hover effects.
+    &[data-disabled] {
+      color: var(--link-disabled);
+      cursor: not-allowed;
+
+      &:hover,
+      &:active,
+      &:visited {
+        color: var(--link-disabled);
+      }
+
+      &[data-underline='hover']:hover,
+      &[data-underline='hover']:active {
+        text-decoration-line: none;
+      }
+    }
+  }
+
+  // Figma: a 16px (size/icon-sm) launch icon, gap/xxxs (2px) after the label, in the color of the label.
+  .linkExternalIcon {
+    display: inline-block;
+    inline-size: var(--size-icon-sm);
+    block-size: var(--size-icon-sm);
+    margin-inline-start: var(--gap-xxxs);
+    vertical-align: middle;
+    fill: currentcolor;
+  }
+
+  // Read by assistive technology only.
+  .linkVisuallyHidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
