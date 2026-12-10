@@ -58,8 +58,12 @@ This table is the source of truth for the proposed first-release component set, 
 | Tabs | [Base UI Tabs](https://base-ui.com/react/components/tabs) | [Tabs Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30626-5420&m=dev) |
 | TabDynamic | [Base UI Tabs](https://base-ui.com/react/components/tabs) (`Tabs.Tab`) | [TabDynamic Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30111-45710&m=dev) |
 | TabsDynamic | [Base UI Tabs](https://base-ui.com/react/components/tabs) | [TabsDynamic Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30656-6597&m=dev) |
+| AssetCard | NONE | [AssetCard Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30259-20092&m=dev) |
 | DragHandle | NONE | [DragHandle Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=22344-21744&m=dev) |
 | Tooltip | [Base UI Tooltip](https://base-ui.com/react/components/tooltip) | [Tooltip Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1482-50173&m=dev) |
+| Link | None (native `a`; Base UI has no Link primitive) | [Link Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=10812-145652&m=dev) |
+| Breadcrumb | None (native `li`) | [Breadcrumb Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1388-21353&m=dev) |
+| Breadcrumbs | None (native `nav`; overflow uses [Base UI Menu](https://base-ui.com/react/components/menu)) | [Breadcrumbs Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30809-6436&m=dev) |
 
 Component specifications and APIs are still deferred.
 
