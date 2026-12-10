@@ -14,12 +14,18 @@
  * ======================================================================== */
 
 import { useMemo, useState } from 'react';
+import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
+import { Toolbar } from '@base-ui/react/toolbar';
+import CloseIcon from '@hcl-software/enchanted-icons-react/carbon/es/close';
+import DeleteIcon from '@hcl-software/enchanted-icons-react/carbon/es/delete';
+import DownloadIcon from '@hcl-software/enchanted-icons-react/carbon/es/download';
 import EditIcon from '@hcl-software/enchanted-icons-react/carbon/es/edit';
 import OverflowMenuIcon from '@hcl-software/enchanted-icons-react/carbon/es/overflow-menu--vertical';
 import { Avatar, AvatarColor, AvatarSize } from '../Avatar';
 import { Button, ButtonColor, ButtonSize, ButtonVariant } from '../Button';
+import type { ButtonColorType } from '../Button';
 import { Checkbox } from '../Checkbox';
 import { Switch } from '../Switch';
 import { Tag, TagType } from '../Tag';
@@ -31,9 +37,10 @@ import type { TableHeaderCellSortType } from '../TableHeaderCell';
 import { TableHeaderRow } from '../TableHeaderRow';
 import { TablePagination } from '../TablePagination';
 import { TableRow } from '../TableRow';
+import { TableToolbar } from '../TableToolbar';
 import { PEOPLE } from './Table.pattern.data';
 
-const ROWS_PER_PAGE = 10;
+const ROWS_PER_PAGE_OPTIONS = [10, 25, 50].map((count) => ({ value: String(count), label: String(count) }));
 
 // Every avatar color except the neutral default. The color comes from a hash of the name, so a person
 // keeps their color when sorting and neighbouring rows differ (ids are too regular to spread colors).
@@ -63,15 +70,17 @@ const PeopleTable = ({ size = TableSize.Medium }: PeopleTableProps) => {
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set(['2', '4']));
   const [sort, setSort] = useState<TableHeaderCellSortType>(TableHeaderCellSort.Ascending);
   const [page, setPage] = useState(0);
+  const [rowsPerPage, setRowsPerPage] = useState(10);
+  const [people, setPeople] = useState(PEOPLE);
 
   const sorted = useMemo(() => {
-    const rows = [...PEOPLE].sort((a, b) => a.name.localeCompare(b.name));
+    const rows = [...people].sort((a, b) => a.name.localeCompare(b.name));
     return sort === TableHeaderCellSort.Descending ? rows.reverse() : rows;
-  }, [sort]);
+  }, [people, sort]);
 
-  const pageCount = Math.ceil(sorted.length / ROWS_PER_PAGE);
-  const start = page * ROWS_PER_PAGE;
-  const pageRows = sorted.slice(start, start + ROWS_PER_PAGE);
+  const pageCount = Math.max(1, Math.ceil(sorted.length / rowsPerPage));
+  const start = page * rowsPerPage;
+  const pageRows = sorted.slice(start, start + rowsPerPage);
   const selectedOnPage = pageRows.filter((row) => selected.has(row.id)).length;
   const hasSelection = selected.size > 0;
   const cellSize = size === TableSize.Small ? TableCellSize.Small : TableCellSize.Medium;
@@ -96,136 +105,181 @@ const PeopleTable = ({ size = TableSize.Medium }: PeopleTableProps) => {
 
   const nextSort = () =>
     setSort((current) =>
-      current === TableHeaderCellSort.Ascending
-        ? TableHeaderCellSort.Descending
-        : TableHeaderCellSort.Ascending,
+      current === TableHeaderCellSort.Ascending ? TableHeaderCellSort.Descending : TableHeaderCellSort.Ascending,
     );
 
-  const last = Math.min(start + ROWS_PER_PAGE, sorted.length);
+  const last = Math.min(start + rowsPerPage, sorted.length);
 
-  return (
-    <Table
-      size={size}
-      aria-label="People"
-      header={
-        <TableHeaderRow
-          size={size}
-          checkbox={
-            <Checkbox
-              aria-label="Select all rows"
-              disablePadding
-              checked={selectedOnPage === pageRows.length}
-              indeterminate={selectedOnPage > 0 && selectedOnPage < pageRows.length}
-              onCheckedChange={toggleAll}
-            />
-          }
-        >
-          <TableHeaderCell
-            style={{ width: widths.name }}
-            sort={sort}
-            showSortIcon
-            onClick={nextSort}
-            tabIndex={0}
-            onKeyDown={(event) => {
-              if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                nextSort();
-              }
-            }}
-          >
-            Name
-          </TableHeaderCell>
-          <TableHeaderCell style={{ width: widths.role }}>Role</TableHeaderCell>
-          <TableHeaderCell style={{ width: widths.status }}>Status</TableHeaderCell>
-          <TableHeaderCell style={{ width: widths.notifications }}>Notifications</TableHeaderCell>
-          <TableHeaderCell style={{ width: widths.orders }} align={TableHeaderCellAlign.Right}>
-            Orders
-          </TableHeaderCell>
-          <TableHeaderCell style={{ width: widths.actions }} align={TableHeaderCellAlign.Right}>
-            Actions
-          </TableHeaderCell>
-        </TableHeaderRow>
-      }
-      pagination={
-        <TablePagination
-          aria-label="Table pagination"
-          selectionCount={hasSelection ? `${selected.size} rows selected` : undefined}
-          rangeLabel={`${start + 1}\u2013${last} of ${sorted.length}`}
-          pageCount={`of ${pageCount}`}
-          page={page + 1}
-          totalPages={pageCount}
-          onPageChange={(next) => setPage(next - 1)}
-          showFirstLastButtons
+  const clearSelection = () => setSelected(new Set());
+  const deleteSelected = () => {
+    setPeople((current) => current.filter((person) => !selected.has(person.id)));
+    setSelected(new Set());
+    setPage(0);
+  };
+
+  const bulkActionIcon = (
+    label: string,
+    icon: ReactNode,
+    onClick: () => void,
+    color: ButtonColorType = ButtonColor.Neutral,
+  ) => (
+    <Toolbar.Button
+      render={
+        <Button
+          variant={ButtonVariant.Text}
+          color={color}
+          size={ButtonSize.Medium}
+          iconButton
+          aria-label={label}
+          icon={icon}
+          onClick={onClick}
         />
       }
-    >
-      {pageRows.map((person) => (
-        <TableRow
-          key={person.id}
-          size={size}
-          selected={selected.has(person.id)}
-          // Once any row is selected, every row shows its checkbox.
-          showCheckboxAtRest={hasSelection}
-          checkbox={
-            <Checkbox
-              aria-label={`Select ${person.name}`}
-              disablePadding
-              checked={selected.has(person.id)}
-              onCheckedChange={(checked) => toggle(person.id, checked)}
-            />
-          }
-        >
-          <TableCell
-            type={TableCellType.Identifier}
-            size={cellSize}
-            avatar={
-              <Avatar
-                color={avatarColorFor(person.name)}
-                size={size === TableSize.Small ? AvatarSize.Size24 : AvatarSize.Size32}
-              >
-                {person.initials}
-              </Avatar>
+    />
+  );
+
+  return (
+    <>
+      {hasSelection ? (
+        // The bulk actions replace the selection count in the pagination while they are visible.
+        <TableToolbar aria-label="Table actions">
+          {bulkActionIcon('Clear selection', <CloseIcon />, clearSelection)}
+          <span role="status">{`${selected.size} rows selected`}</span>
+          {bulkActionIcon('Download selected rows', <DownloadIcon />, () => undefined)}
+          {bulkActionIcon('Delete selected rows', <DeleteIcon />, deleteSelected, ButtonColor.Error)}
+        </TableToolbar>
+      ) : null}
+      <Table
+        size={size}
+        aria-label="People"
+        header={
+          <TableHeaderRow
+            size={size}
+            checkbox={
+              <Checkbox
+                aria-label="Select all rows"
+                disablePadding
+                checked={selectedOnPage === pageRows.length}
+                indeterminate={selectedOnPage > 0 && selectedOnPage < pageRows.length}
+                onCheckedChange={toggleAll}
+              />
             }
           >
-            {person.name}
-          </TableCell>
-          <TableCell size={cellSize}>{person.role}</TableCell>
-          <TableCell type={TableCellType.Tag} size={cellSize}>
-            <Tag type={TagType.Info}>{person.status}</Tag>
-          </TableCell>
-          <TableCell type={TableCellType.Switch} size={cellSize}>
-            <Switch label="Active" defaultChecked={person.active} />
-          </TableCell>
-          <TableCell type={TableCellType.Number} size={cellSize}>
-            {person.orders.toLocaleString('en-US')}
-          </TableCell>
-          <TableCell
-            type={TableCellType.Actions}
-            size={cellSize}
-            action1={
-              <Button
-                variant={ButtonVariant.Text}
-                color={ButtonColor.Neutral}
-                size={ButtonSize.Small}
-                iconButton
-                aria-label={`Edit ${person.name}`}
-                icon={<EditIcon />}
-              />
-            }
-            overflowMenu={
-              <Button
-                variant={ButtonVariant.Text}
-                color={ButtonColor.Neutral}
-                size={ButtonSize.Small}
-                iconButton
-                aria-label={`More actions for ${person.name}`}
-                icon={<OverflowMenuIcon />}
-              />
-            }
+            <TableHeaderCell
+              style={{ width: widths.name }}
+              sort={sort}
+              showSortIcon
+              onClick={nextSort}
+              tabIndex={0}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  nextSort();
+                }
+              }}
+            >
+              Name
+            </TableHeaderCell>
+            <TableHeaderCell style={{ width: widths.role }}>Role</TableHeaderCell>
+            <TableHeaderCell style={{ width: widths.status }}>Status</TableHeaderCell>
+            <TableHeaderCell style={{ width: widths.notifications }}>Notifications</TableHeaderCell>
+            <TableHeaderCell style={{ width: widths.orders }} align={TableHeaderCellAlign.Right}>
+              Orders
+            </TableHeaderCell>
+            <TableHeaderCell style={{ width: widths.actions }} align={TableHeaderCellAlign.Right}>
+              Actions
+            </TableHeaderCell>
+          </TableHeaderRow>
+        }
+        pagination={
+          <TablePagination
+            aria-label="Table pagination"
+            rowsPerPageLabel="Rows per page"
+            rowsPerPageOptions={ROWS_PER_PAGE_OPTIONS}
+            rowsPerPageValue={String(rowsPerPage)}
+            onRowsPerPageChange={(value) => {
+              setRowsPerPage(Number(value));
+              setPage(0);
+            }}
+            rangeLabel={`${start + 1}\u2013${last} of ${sorted.length}`}
+            pageCount={`of ${pageCount}`}
+            page={page + 1}
+            totalPages={pageCount}
+            onPageChange={(next) => setPage(next - 1)}
+            showFirstLastButtons
+            showPageInput
+            pageInputLabel="Page"
           />
-        </TableRow>
-      ))}
-    </Table>
+        }
+      >
+        {pageRows.map((person) => (
+          <TableRow
+            key={person.id}
+            size={size}
+            selected={selected.has(person.id)}
+            // Once any row is selected, every row shows its checkbox.
+            showCheckboxAtRest={hasSelection}
+            checkbox={
+              <Checkbox
+                aria-label={`Select ${person.name}`}
+                disablePadding
+                checked={selected.has(person.id)}
+                onCheckedChange={(checked) => toggle(person.id, checked)}
+              />
+            }
+          >
+            <TableCell
+              type={TableCellType.Identifier}
+              size={cellSize}
+              avatar={
+                <Avatar
+                  color={avatarColorFor(person.name)}
+                  size={size === TableSize.Small ? AvatarSize.Size24 : AvatarSize.Size32}
+                >
+                  {person.initials}
+                </Avatar>
+              }
+            >
+              {person.name}
+            </TableCell>
+            <TableCell size={cellSize}>{person.role}</TableCell>
+            <TableCell type={TableCellType.Tag} size={cellSize}>
+              <Tag type={TagType.Info}>{person.status}</Tag>
+            </TableCell>
+            <TableCell type={TableCellType.Switch} size={cellSize}>
+              <Switch label="Active" defaultChecked={person.active} />
+            </TableCell>
+            <TableCell type={TableCellType.Number} size={cellSize}>
+              {person.orders.toLocaleString('en-US')}
+            </TableCell>
+            <TableCell
+              type={TableCellType.Actions}
+              size={cellSize}
+              action1={
+                <Button
+                  variant={ButtonVariant.Text}
+                  color={ButtonColor.Neutral}
+                  size={ButtonSize.Small}
+                  iconButton
+                  aria-label={`Edit ${person.name}`}
+                  icon={<EditIcon />}
+                />
+              }
+              overflowMenu={
+                <Button
+                  variant={ButtonVariant.Text}
+                  color={ButtonColor.Neutral}
+                  size={ButtonSize.Small}
+                  iconButton
+                  aria-label={`More actions for ${person.name}`}
+                  icon={<OverflowMenuIcon />}
+                />
+              }
+            />
+          </TableRow>
+        ))}
+      </Table>
+    </>
   );
 };
 
@@ -249,9 +303,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * The Figma Table example, built from the Table parts. Click the Name header to sort, select rows
- * with the checkboxes (every checkbox shows once one row is selected) and page through the rows.
- * The rows are sample data.
+ * The Figma Table example with every feature, built from the Table parts: a sortable header, row
+ * selection with select all, a bulk-action toolbar (clear, download, delete) that appears with a selection,
+ * inline row actions, and pagination with rows per page, first, previous, next and last buttons and a
+ * page input. The rows are sample data.
  */
 export const Default: Story = {
   play: async ({ canvasElement }) => {
