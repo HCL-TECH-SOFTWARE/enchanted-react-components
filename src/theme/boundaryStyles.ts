@@ -44,8 +44,13 @@ import progressStyles from '../components/Progress/Progress.shadow.scss?inline';
 import toastStyles from '../components/Toast/Toast.shadow.scss?inline';
 import meterStyles from '../components/Meter/Meter.shadow.scss?inline';
 import listSubheaderStyles from '../components/ListSubheader/ListSubheader.shadow.scss?inline';
+import tabStyles from '../components/Tab/Tab.shadow.scss?inline';
+import tabsStyles from '../components/Tabs/Tabs.shadow.scss?inline';
 import toolbarStyles from '../components/Toolbar/Toolbar.shadow.scss?inline';
 import tooltipStyles from '../components/Tooltip/Tooltip.shadow.scss?inline';
+import linkStyles from '../components/Link/Link.shadow.scss?inline';
+import breadcrumbStyles from '../components/Breadcrumb/Breadcrumb.shadow.scss?inline';
+import breadcrumbsStyles from '../components/Breadcrumbs/Breadcrumbs.shadow.scss?inline';
 
 // One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
 // that has styles, concatenated below.
@@ -81,8 +86,13 @@ const componentStyles: string[] = [
   popoverStyles,
   toastStyles,
   meterStyles,
+  tabStyles,
+  tabsStyles,
   toolbarStyles,
   tooltipStyles,
+  linkStyles,
+  breadcrumbStyles,
+  breadcrumbsStyles,
 ];
 
 /** The concatenated CSS of every component, injected by `ThemeProvider`. */

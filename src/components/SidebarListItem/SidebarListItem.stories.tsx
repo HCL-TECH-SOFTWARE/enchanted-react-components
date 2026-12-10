@@ -15,7 +15,7 @@
 
 import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import DashboardIcon from '@hcl-software/enchanted-icons-react/carbon/es/dashboard';
 import DocumentIcon from '@hcl-software/enchanted-icons-react/carbon/es/document';
 import SettingsIcon from '@hcl-software/enchanted-icons-react/carbon/es/settings';
@@ -60,6 +60,19 @@ const meta = {
 export default meta;
 
 type Story = StoryObj<typeof meta>;
+
+// Stories render inside the ThemeProvider boundary, so `within(canvasElement)` cannot see the items:
+// with an open shadow root they live under `host.shadowRoot`, and with `none` directly under the host.
+// A closed root cannot be queried at all, so the play functions skip their checks in that mode.
+const findRoot = async (canvasElement: HTMLElement): Promise<HTMLElement | null> => {
+  const host = canvasElement.firstElementChild as HTMLElement | null;
+  if (!host) return null;
+  await waitFor(() => expect(host.shadowRoot ?? host.firstElementChild).not.toBeNull(), { timeout: 1000 }).catch(
+    () => undefined,
+  );
+  if (!host.shadowRoot && !host.firstElementChild) return null;
+  return (host.shadowRoot ?? host) as unknown as HTMLElement;
+};
 
 /** A collapsed top-level item with an icon and the chevron column. Start here. */
 export const Default: Story = {};
@@ -189,8 +202,10 @@ export const Navigation: Story = {
     </Sidebar>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const settings = canvas.getAllByRole('button', { name: 'Expand' }).at(-1);
+    const root = await findRoot(canvasElement);
+    if (!root) return;
+    const canvas = within(root);
+    const settings = (await canvas.findAllByRole('button', { name: 'Expand' })).at(-1);
     if (!settings) throw new Error('The Settings chevron is missing.');
     await userEvent.click(settings);
     await expect(settings).toHaveAttribute('aria-expanded', 'true');

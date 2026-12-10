@@ -1,0 +1,86 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from Figma node 1388:21353 (Breadcrumb), read per state, and resolve through the tokens in
+// tokens/. The `breadcrumb.labelMaxWidth` token holds the 240px label limit from the Figma description.
+// The link colors, underline and focus come from Link (see Link.shadow.scss); this file only adds the
+// padded box around the label. Not in Figma, so inferred: nothing beyond the Figma values.
+
+@layer enchanted.components {
+  // Figma: gap/xxxs (2px) between the entry and the separator, padding/xxs (4px) after it.
+  .breadcrumbRoot {
+    display: flex;
+    gap: var(--gap-xxxs);
+    align-items: center;
+    margin: 0;
+    padding: var(--padding-none) var(--padding-xxs) var(--padding-none) var(--padding-none);
+    list-style: none;
+    font-family: var(--type-font-family);
+    font-size: var(--type-body-sm-font-size);
+    font-weight: var(--type-body-sm-font-weight);
+    line-height: var(--type-body-sm-line-height);
+    letter-spacing: var(--type-letter-spacing-default);
+  }
+
+  // Figma: at least size/control-sm (24px) high, padding/xxxs (2px) above and below and padding/xxs
+  // (4px) at the sides, gap/xxs (4px) between the icon and the label, corner-radius/sm.
+  .breadcrumbEntry {
+    // The 2px focus stroke sits inside the padded box, so the entry does not change size.
+    --link-ring-offset: calc(-1 * var(--stroke-focus));
+
+    box-sizing: border-box;
+    display: inline-flex;
+    gap: var(--gap-xxs);
+    align-items: center;
+    min-block-size: var(--size-control-sm);
+    // Lets a narrow trail cut the label with an ellipsis.
+    min-inline-size: 0;
+    padding: var(--padding-xxxs) var(--padding-xxs);
+    border-radius: var(--corner-radius-sm);
+  }
+
+  // The current page is plain text in the primary text color.
+  .breadcrumbCurrent {
+    color: var(--color-text-primary);
+  }
+
+  // Figma: labels are cut at 240px with an ellipsis.
+  .breadcrumbLabel {
+    min-inline-size: 0;
+    max-inline-size: var(--breadcrumb-label-max-width);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // Figma: a 16px (size/icon-sm) icon before the label and for the separator.
+  .breadcrumbStartIcon,
+  .breadcrumbSeparator {
+    display: flex;
+    flex: none;
+
+    svg {
+      display: block;
+      inline-size: var(--size-icon-sm);
+      block-size: var(--size-icon-sm);
+      fill: currentcolor;
+    }
+  }
+
+  // Figma: the separator uses actions/default.
+  .breadcrumbSeparator {
+    color: var(--color-actions-default);
+  }
+}
