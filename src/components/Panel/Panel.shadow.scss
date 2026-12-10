@@ -17,8 +17,8 @@
  * ======================================================================== */
 
 // Values come from Figma node 1509:110864 (Panel) and resolve through the tokens in tokens/.
-// Component-specific values with no design token: the 320px default width, the -12px handle
-// offset and the 24px grip height, all from the Figma Panel and DragHandle designs.
+// Component-specific value with no design token: the 320px default width from the Figma Panel
+// design. The resize handle is the DragHandle component and keeps its own styles.
 
 @layer enchanted.components {
   .panelRoot {
@@ -111,6 +111,13 @@
     box-sizing: content-box;
     inline-size: var(--size-icon-md);
     block-size: var(--size-icon-md);
+
+    // Figma: a 20x20px (size/icon-md) icon in both sizes. Icons default to 1em (16px), so the
+    // SVG fills the slot instead.
+    svg {
+      inline-size: 100%;
+      block-size: 100%;
+    }
   }
 
   .panelRoot[data-size='small'] .panelIcon {
@@ -190,10 +197,17 @@
     padding: var(--padding-md);
   }
 
-  // Zero-width anchor on the divider; the handle is centred on it (Figma DragHandle).
+  // Zero-width anchor on the divider; the DragHandle is centred on it. Figma layers the handle
+  // above the divider, and the divider is the root's ::after (painted later), so the anchor is
+  // lifted above it.
+  // Centre alignment lets the 24px-wide handle overflow the anchor equally on both sides, so it is
+  // centred on the divider without overriding any DragHandle style.
   .panelResizeArea {
     position: absolute;
+    z-index: 1;
     inset-block-start: 50%;
+    display: flex;
+    justify-content: center;
     inline-size: 0;
     translate: 0 -50%;
   }
@@ -204,42 +218,5 @@
 
   .panelRoot[data-placement='end'] .panelResizeArea {
     inset-inline-start: 0;
-  }
-
-  .panelResizeHandle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    // 24 x 36 hit area (size/control-sm by size/control-md), centred on the divider.
-    inline-size: var(--size-control-sm);
-    block-size: var(--size-control-md);
-    margin-inline-start: calc(var(--size-control-sm) / -2);
-    cursor: col-resize;
-    touch-action: none;
-    outline: none;
-    border-radius: var(--corner-radius-md);
-  }
-
-  .panelGrip {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    inline-size: calc(var(--size-control-sm) / 2);
-    block-size: var(--size-control-sm);
-    border-radius: var(--corner-radius-circular);
-    background: var(--color-background-tertiary);
-    color: var(--color-actions-default);
-
-    svg {
-      inline-size: var(--size-icon-sm);
-      block-size: var(--size-icon-sm);
-      fill: currentColor;
-    }
-  }
-
-  .panelResizeHandle:focus-visible {
-    outline: var(--stroke-focus) solid var(--color-actions-focus);
-    border-radius: var(--corner-radius-md-focus);
   }
 }

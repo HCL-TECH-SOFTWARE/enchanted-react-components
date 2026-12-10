@@ -16,15 +16,15 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-import { useCallback, useId, useRef, useState } from 'react';
-import type { ComponentProps, KeyboardEvent, PointerEvent, ReactNode } from 'react';
+import { useId, useState } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import ArrowLeftIcon from '@hcl-software/enchanted-icons-react/carbon/es/arrow--left';
 import CloseIcon from '@hcl-software/enchanted-icons-react/carbon/es/close';
-import DraggableIcon from '@hcl-software/enchanted-icons-react/carbon/es/draggable';
 import HelpIcon from '@hcl-software/enchanted-icons-react/carbon/es/help';
 import LaunchIcon from '@hcl-software/enchanted-icons-react/carbon/es/launch';
 import { cn } from '../../utils/cn';
 import { Button, ButtonColor, ButtonVariant } from '../Button';
+import { DragHandle, DragHandlePanelSide } from '../DragHandle';
 
 /** Header and spacing scale of a {@link Panel}. Maps to the Figma `size` property. */
 export const PanelSize = {
@@ -53,8 +53,6 @@ const MIN_WIDTH = 240;
 const MAX_WIDTH = 640;
 const KEYBOARD_STEP = 16;
 
-const clampWidth = (width: number) => Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, width));
-
 /**
  * Props of the {@link Panel}. Extends the native `aside` props, which are passed through. The
  * panel content is `children`. Hover, focus and active looks are applied automatically and have no prop.
@@ -72,9 +70,10 @@ export interface PanelProps extends ComponentProps<'aside'> {
    */
   placement?: PanelPlacementType;
   /**
-   * Shows a drag handle so users can change the width (240 to 640px, 320px by default). The handle
-   * is a keyboard-operable `separator`: arrow keys resize in 16px steps, Home and End jump to the
-   * limits, and a double click resets the width.
+   * Shows a {@link DragHandle} on the divider so users can change the width (240 to 640px, 320px
+   * by default). The handle is a keyboard-operable `separator`: arrow keys resize in 16px steps,
+   * Home and End jump to the limits, Enter collapses to the minimum or restores the earlier width,
+   * and a double click resets the width.
    * @default false
    */
   resizable?: boolean;
@@ -94,7 +93,7 @@ export interface PanelProps extends ComponentProps<'aside'> {
    * launch (open in new window) icon button; pass `onLaunchClick` to react to it. Figma `headerActions`.
    */
   headerActions?: ReactNode;
-  /** Icon shown before the title while `showIcon` is on. Figma `icon`. */
+  /** Icon shown before the title while `showIcon` is on, at 20×20px in both sizes. Figma `icon`. */
   icon?: ReactNode;
   /**
    * Shows the header.
@@ -226,71 +225,19 @@ export const Panel = ({
   const generatedId = useId();
   const panelId = id ?? generatedId;
   const titleId = `${panelId}-title`;
-  const panelRef = useRef<HTMLElement>(null);
   const [width, setWidth] = useState(DEFAULT_WIDTH);
   const [dragging, setDragging] = useState(false);
 
-  const updateWidth = useCallback(
-    (next: number) => {
-      const clamped = clampWidth(next);
-      setWidth(clamped);
-      onWidthChange?.(clamped);
-    },
-    [onWidthChange],
-  );
-
-  // +1 when moving the pointer towards the inline-end grows the panel. The handle sits on the
-  // side facing the main view, so the sign depends on placement and on the text direction.
-  const growSign = useCallback(() => {
-    const rtl = panelRef.current ? getComputedStyle(panelRef.current).direction === 'rtl' : false;
-    return (placement === PanelPlacement.Start) !== rtl ? 1 : -1;
-  }, [placement]);
-
-  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    event.preventDefault();
-    const startX = event.clientX;
-    const startWidth = width;
-    const sign = growSign();
-    setDragging(true);
-    const handle = event.currentTarget;
-    // Keeps the drag going when the pointer leaves the thin handle. Absent in some test environments.
-    handle.setPointerCapture?.(event.pointerId);
-    const move = (moveEvent: globalThis.PointerEvent) =>
-      updateWidth(startWidth + sign * (moveEvent.clientX - startX));
-    const end = () => {
-      setDragging(false);
-      handle.removeEventListener('pointermove', move);
-      handle.removeEventListener('pointerup', end);
-      handle.removeEventListener('pointercancel', end);
-    };
-    handle.addEventListener('pointermove', move);
-    handle.addEventListener('pointerup', end);
-    handle.addEventListener('pointercancel', end);
-  };
-
-  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    // Arrow keys follow the screen direction, so ArrowRight moves the edge to the right.
-    const sign = growSign();
-    const steps: Record<string, number | undefined> = {
-      ArrowRight: sign * KEYBOARD_STEP,
-      ArrowLeft: -sign * KEYBOARD_STEP,
-    };
-    if (event.key === 'Home') updateWidth(MIN_WIDTH);
-    else if (event.key === 'End') updateWidth(MAX_WIDTH);
-    else if (steps[event.key] !== undefined) updateWidth(width + (steps[event.key] as number));
-    else return;
-    event.preventDefault();
+  // DragHandle clamps the width and only reports changes.
+  const updateWidth = (next: number) => {
+    setWidth(next);
+    onWidthChange?.(next);
   };
 
   return (
     <aside
       {...asideProps}
-      ref={(node) => {
-        // The panel reads its own direction while resizing, so it keeps a ref next to the consumer's.
-        panelRef.current = node;
-        if (typeof ref === 'function') ref(node);
-        else if (ref) ref.current = node;
-      }}
+      ref={ref}
       id={panelId}
       aria-labelledby={showHeader ? titleId : asideProps['aria-labelledby']}
       // React's DOM types have no `part` attribute, so it is passed through a spread.
@@ -366,24 +313,24 @@ export const Panel = ({
       {showFooter && <div className="panelFooter">{footer}</div>}
       {resizable && (
         <div className="panelResizeArea">
-          <div
-            className="panelResizeHandle"
-            role="separator"
-            aria-orientation="vertical"
+          <DragHandle
             aria-label={resizeLabel ?? (title ? `Resize ${title}` : 'Resize')}
             aria-controls={panelId}
-            aria-valuenow={width}
-            aria-valuemin={MIN_WIDTH}
-            aria-valuemax={MAX_WIDTH}
-            tabIndex={0}
-            onPointerDown={onPointerDown}
-            onKeyDown={onKeyDown}
-            onDoubleClick={() => updateWidth(DEFAULT_WIDTH)}
-          >
-            <span className="panelGrip">
-              <DraggableIcon />
-            </span>
-          </div>
+            min={MIN_WIDTH}
+            max={MAX_WIDTH}
+            value={width}
+            defaultValue={DEFAULT_WIDTH}
+            step={KEYBOARD_STEP}
+            // A start panel sits before the handle; an end panel sits after it.
+            panelSide={placement === PanelPlacement.End ? DragHandlePanelSide.End : DragHandlePanelSide.Start}
+            onValueChange={updateWidth}
+            // Mirrors the handle's drag state on the panel root as `data-dragging`.
+            onPointerDown={(event) => {
+              if (event.button === 0) setDragging(true);
+            }}
+            onPointerUp={() => setDragging(false)}
+            onPointerCancel={() => setDragging(false)}
+          />
         </div>
       )}
     </aside>
