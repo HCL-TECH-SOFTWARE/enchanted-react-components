@@ -18,10 +18,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import EditIcon from '@hcl-software/enchanted-icons-react/carbon/es/edit';
 import OverflowMenuIcon from '@hcl-software/enchanted-icons-react/carbon/es/overflow-menu--vertical';
-import PageFirstIcon from '@hcl-software/enchanted-icons-react/carbon/es/page--first';
-import PageLastIcon from '@hcl-software/enchanted-icons-react/carbon/es/page--last';
-import ChevronLeftIcon from '@hcl-software/enchanted-icons-react/carbon/es/chevron--left';
-import ChevronRightIcon from '@hcl-software/enchanted-icons-react/carbon/es/chevron--right';
 import { Avatar, AvatarColor, AvatarSize } from '../Avatar';
 import { Button, ButtonColor, ButtonSize, ButtonVariant } from '../Button';
 import { Checkbox } from '../Checkbox';
@@ -156,54 +152,10 @@ const PeopleTable = ({ size = TableSize.Medium }: PeopleTableProps) => {
           selectionCount={hasSelection ? `${selected.size} rows selected` : undefined}
           rangeLabel={`${start + 1}\u2013${last} of ${sorted.length}`}
           pageCount={`of ${pageCount}`}
-          firstPageButton={
-            <Button
-              variant={ButtonVariant.Text}
-              color={ButtonColor.Neutral}
-              size={ButtonSize.Small}
-              iconButton
-              aria-label="First page"
-              icon={<PageFirstIcon />}
-              disabled={page === 0}
-              onClick={() => setPage(0)}
-            />
-          }
-          previousPageButton={
-            <Button
-              variant={ButtonVariant.Text}
-              color={ButtonColor.Neutral}
-              size={ButtonSize.Small}
-              iconButton
-              aria-label="Previous page"
-              icon={<ChevronLeftIcon />}
-              disabled={page === 0}
-              onClick={() => setPage(page - 1)}
-            />
-          }
-          nextPageButton={
-            <Button
-              variant={ButtonVariant.Text}
-              color={ButtonColor.Neutral}
-              size={ButtonSize.Small}
-              iconButton
-              aria-label="Next page"
-              icon={<ChevronRightIcon />}
-              disabled={page >= pageCount - 1}
-              onClick={() => setPage(page + 1)}
-            />
-          }
-          lastPageButton={
-            <Button
-              variant={ButtonVariant.Text}
-              color={ButtonColor.Neutral}
-              size={ButtonSize.Small}
-              iconButton
-              aria-label="Last page"
-              icon={<PageLastIcon />}
-              disabled={page >= pageCount - 1}
-              onClick={() => setPage(pageCount - 1)}
-            />
-          }
+          page={page + 1}
+          totalPages={pageCount}
+          onPageChange={(next) => setPage(next - 1)}
+          showFirstLastButtons
         />
       }
     >

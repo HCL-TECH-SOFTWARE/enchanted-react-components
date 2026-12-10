@@ -51,6 +51,16 @@
     align-items: center;
   }
 
+  // The select is sized for two-digit counts; Figma sets no width.
+  .tablePaginationRowsPerPageSelect {
+    width: calc(var(--padding-md) * 6);
+  }
+
+  // The input is sized for three-digit pages; Figma sets no width.
+  .tablePaginationPageInput {
+    width: calc(var(--padding-md) * 4);
+  }
+
   // Figma: navigation, 4px between the buttons and the page group (gap/xxs).
   .tablePaginationNavigation {
     display: flex;

@@ -15,25 +15,9 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ThemeMode } from '../../theme/ThemeProvider';
-import ChevronLeftIcon from '@hcl-software/enchanted-icons-react/carbon/es/chevron--left';
-import ChevronRightIcon from '@hcl-software/enchanted-icons-react/carbon/es/chevron--right';
-import PageFirstIcon from '@hcl-software/enchanted-icons-react/carbon/es/page--first';
-import PageLastIcon from '@hcl-software/enchanted-icons-react/carbon/es/page--last';
-import { Button, ButtonColor, ButtonSize, ButtonVariant } from '../Button';
-import { TextField, TextFieldSize } from '../TextField';
 import { TablePagination } from './TablePagination';
 
-const pageButton = (label: string, icon: React.ReactNode, disabled = false) => (
-  <Button
-    variant={ButtonVariant.Text}
-    color={ButtonColor.Neutral}
-    size={ButtonSize.Small}
-    iconButton
-    aria-label={label}
-    icon={icon}
-    disabled={disabled}
-  />
-);
+const rowsPerPageOptions = [10, 25, 50].map((count) => ({ value: String(count), label: String(count) }));
 
 const meta = {
   title: 'Components/Data display/TablePagination',
@@ -43,8 +27,7 @@ const meta = {
     'aria-label': 'Table pagination',
     rangeLabel: '1\u201310 of 21',
     pageCount: 'of 3',
-    previousPageButton: pageButton('Previous page', <ChevronLeftIcon />, true),
-    nextPageButton: pageButton('Next page', <ChevronRightIcon />),
+    totalPages: 3,
   },
 } satisfies Meta<typeof TablePagination>;
 
@@ -52,32 +35,25 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-const renderAllVariants: NonNullable<Story['render']> = (args) => {
-  const first = pageButton('First page', <PageFirstIcon />, true);
-  const last = pageButton('Last page', <PageLastIcon />);
-  const pageInput = (
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--gap-sm)' }}>
-      Page
-      <TextField size={TextFieldSize.Small} aria-label="Page" defaultValue="1" style={{ width: 48 }} />
-    </span>
-  );
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--padding-xl)' }}>
-      <TablePagination {...args} />
-      <TablePagination {...args} selectionCount="2 rows selected" />
-      <TablePagination {...args} firstPageButton={first} lastPageButton={last} />
-      <TablePagination {...args} pageInput={pageInput} />
-      <TablePagination
-        {...args}
-        selectionCount="2 rows selected"
-        rowsPerPage={<span>Rows per page: 10</span>}
-        firstPageButton={first}
-        lastPageButton={last}
-        pageInput={pageInput}
-      />
-    </div>
-  );
-};
+const renderAllVariants: NonNullable<Story['render']> = (args) => (
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--padding-xl)' }}>
+    <TablePagination {...args} />
+    <TablePagination {...args} selectionCount="2 rows selected" />
+    <TablePagination {...args} showFirstLastButtons />
+    <TablePagination {...args} showPageInput pageInputLabel="Page" />
+    <TablePagination {...args} defaultPage={2} showFirstLastButtons />
+    <TablePagination
+      {...args}
+      selectionCount="2 rows selected"
+      rowsPerPageLabel="Rows per page"
+      rowsPerPageOptions={rowsPerPageOptions}
+      defaultRowsPerPageValue="10"
+      showFirstLastButtons
+      showPageInput
+      pageInputLabel="Page"
+    />
+  </div>
+);
 
 /** The default TablePagination: the range and the previous and next buttons, on the first page. Start here. */
 export const Default: Story = {};
@@ -85,39 +61,27 @@ export const Default: Story = {};
 /** The selection count at the start. Show it in one place only: turn it off while the table toolbar is visible. */
 export const WithSelectionCount: Story = { args: { selectionCount: '2 rows selected' } };
 
-/** First and last page buttons next to the previous and next buttons. */
-export const WithFirstAndLastButtons: Story = {
-  args: {
-    firstPageButton: pageButton('First page', <PageFirstIcon />, true),
-    lastPageButton: pageButton('Last page', <PageLastIcon />),
-  },
+/** First and last page buttons next to the previous and next buttons. All buttons work and disable at the ends. */
+export const WithFirstAndLastButtons: Story = { args: { showFirstLastButtons: true } };
+
+/** A rows-per-page select before the range, for choosing how many rows a page shows. */
+export const WithRowsPerPage: Story = {
+  args: { rowsPerPageLabel: 'Rows per page', rowsPerPageOptions, defaultRowsPerPageValue: '10' },
 };
 
-/** A page number input between the buttons, for jumping to a page. */
-export const WithPageInput: Story = {
-  args: {
-    pageInput: (
-      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--gap-sm)' }}>
-        Page
-        <TextField size={TextFieldSize.Small} aria-label="Page" defaultValue="1" style={{ width: 48 }} />
-      </span>
-    ),
-  },
-};
+/** A page number input between the buttons, for jumping to a page. Enter or leaving the field applies it. */
+export const WithPageInput: Story = { args: { showPageInput: true, pageInputLabel: 'Page' } };
 
 /** Every control: selection count, rows per page, range, first, previous, page input, next and last. */
 export const AllControls: Story = {
   args: {
     selectionCount: '2 rows selected',
-    rowsPerPage: <span>Rows per page: 10</span>,
-    firstPageButton: pageButton('First page', <PageFirstIcon />, true),
-    lastPageButton: pageButton('Last page', <PageLastIcon />),
-    pageInput: (
-      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--gap-sm)' }}>
-        Page
-        <TextField size={TextFieldSize.Small} aria-label="Page" defaultValue="1" style={{ width: 48 }} />
-      </span>
-    ),
+    rowsPerPageLabel: 'Rows per page',
+    rowsPerPageOptions,
+    defaultRowsPerPageValue: '10',
+    showFirstLastButtons: true,
+    showPageInput: true,
+    pageInputLabel: 'Page',
   },
 };
 

@@ -15,15 +15,8 @@
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import type { ReactNode } from "react";
-import ChevronLeftIcon from "@hcl-software/enchanted-icons-react/carbon/es/chevron--left";
-import ChevronRightIcon from "@hcl-software/enchanted-icons-react/carbon/es/chevron--right";
-import PageFirstIcon from "@hcl-software/enchanted-icons-react/carbon/es/page--first";
-import PageLastIcon from "@hcl-software/enchanted-icons-react/carbon/es/page--last";
 import { ThemeMode } from "../../theme/ThemeProvider";
-import { Button, ButtonColor, ButtonSize, ButtonVariant } from "../Button";
 import { Checkbox } from "../Checkbox";
-import { Select, SelectSize } from "../Select";
 import { TableCell, TableCellSize, TableCellType } from "../TableCell";
 import {
   TableHeaderCell,
@@ -33,7 +26,6 @@ import {
 import { TableHeaderRow } from "../TableHeaderRow";
 import { TablePagination } from "../TablePagination";
 import { TableRow } from "../TableRow";
-import { TextField, TextFieldSize } from "../TextField";
 import { Table, TableSize } from "./Table";
 import type { TableSizeType } from "./Table";
 import { PEOPLE } from "./Table.pattern.data";
@@ -167,40 +159,10 @@ export const WithPagination: Story = {
   render: (args) => {
     const [rowsPerPage, setRowsPerPage] = useState(10);
     const [page, setPage] = useState(0);
-    const [pageText, setPageText] = useState("1");
 
     const pageTotal = Math.max(1, Math.ceil(PEOPLE.length / rowsPerPage));
     const start = page * rowsPerPage;
     const pageRows = PEOPLE.slice(start, start + rowsPerPage);
-
-    const goTo = (next: number) => {
-      const clamped = Math.min(Math.max(next, 0), pageTotal - 1);
-      setPage(clamped);
-      setPageText(String(clamped + 1));
-    };
-    // Applies the typed page on Enter or blur; an invalid entry falls back to the current page.
-    const commitPageText = () => {
-      const parsed = Number.parseInt(pageText, 10);
-      if (Number.isNaN(parsed)) setPageText(String(page + 1));
-      else goTo(parsed - 1);
-    };
-    const pageButton = (
-      label: string,
-      icon: ReactNode,
-      disabled: boolean,
-      onClick: () => void
-    ) => (
-      <Button
-        variant={ButtonVariant.Text}
-        color={ButtonColor.Neutral}
-        size={ButtonSize.Small}
-        iconButton
-        aria-label={label}
-        icon={icon}
-        disabled={disabled}
-        onClick={onClick}
-      />
-    );
 
     return (
       <Table
@@ -208,79 +170,21 @@ export const WithPagination: Story = {
         pagination={
           <TablePagination
             aria-label="Table pagination"
-            rowsPerPage={
-              <span
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "var(--gap-sm)",
-                }}
-              >
-                Rows per page
-                <Select
-                  size={SelectSize.Small}
-                  aria-label="Rows per page"
-                  value={String(rowsPerPage)}
-                  onValueChange={(value) => {
-                    if (!value) return;
-                    setRowsPerPage(Number(value));
-                    goTo(0);
-                  }}
-                  options={ROWS_PER_PAGE_OPTIONS}
-                  style={{ width: 72 }}
-                />
-              </span>
-            }
-            rangeLabel={`${start + 1}\u2013${start + pageRows.length} of ${
-              PEOPLE.length
-            }`}
-            firstPageButton={pageButton(
-              "First page",
-              <PageFirstIcon />,
-              page === 0,
-              () => goTo(0)
-            )}
-            previousPageButton={pageButton(
-              "Previous page",
-              <ChevronLeftIcon />,
-              page === 0,
-              () => goTo(page - 1)
-            )}
-            pageInput={
-              <span
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "var(--gap-sm)",
-                }}
-              >
-                Page
-                <TextField
-                  size={TextFieldSize.Small}
-                  aria-label="Page"
-                  value={pageText}
-                  onValueChange={setPageText}
-                  onBlur={commitPageText}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter") commitPageText();
-                  }}
-                  style={{ width: 48 }}
-                />
-              </span>
-            }
+            rowsPerPageLabel="Rows per page"
+            rowsPerPageOptions={ROWS_PER_PAGE_OPTIONS}
+            rowsPerPageValue={String(rowsPerPage)}
+            onRowsPerPageChange={(value) => {
+              setRowsPerPage(Number(value));
+              setPage(0);
+            }}
+            rangeLabel={`${start + 1}\u2013${start + pageRows.length} of ${PEOPLE.length}`}
+            page={page + 1}
+            totalPages={pageTotal}
+            onPageChange={(next) => setPage(next - 1)}
+            showFirstLastButtons
+            showPageInput
+            pageInputLabel="Page"
             pageCount={`of ${pageTotal}`}
-            nextPageButton={pageButton(
-              "Next page",
-              <ChevronRightIcon />,
-              page >= pageTotal - 1,
-              () => goTo(page + 1)
-            )}
-            lastPageButton={pageButton(
-              "Last page",
-              <PageLastIcon />,
-              page >= pageTotal - 1,
-              () => goTo(pageTotal - 1)
-            )}
           />
         }
       >

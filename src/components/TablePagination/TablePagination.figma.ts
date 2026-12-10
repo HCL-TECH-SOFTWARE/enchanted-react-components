@@ -28,62 +28,22 @@ const showRowsPerPage = instance.getBoolean('showRowsPerPage');
 const showPageInput = instance.getBoolean('showPageInput');
 const showFirstLastButtons = instance.getBoolean('showFirstLastButtons');
 
-// The show* booleans are the presence of the slot props. The nested Select, TextField and
-// Buttons are rendered by their own templates.
-const rowsPerPageHandle = showRowsPerPage
-  ? instance.findInstance('rowsPerPageSelect')
-  : null;
-let rowsPerPage;
-if (rowsPerPageHandle && rowsPerPageHandle.type === 'INSTANCE') {
-  rowsPerPage = rowsPerPageHandle.executeTemplate().example;
-}
-const pageInputHandle = showPageInput
-  ? instance.findInstance('pageField')
-  : null;
-let pageInput;
-if (pageInputHandle && pageInputHandle.type === 'INSTANCE') {
-  pageInput = pageInputHandle.executeTemplate().example;
-}
-const firstPageButtonHandle = showFirstLastButtons
-  ? instance.findInstance('firstPage')
-  : null;
-let firstPageButton;
-if (firstPageButtonHandle && firstPageButtonHandle.type === 'INSTANCE') {
-  firstPageButton = firstPageButtonHandle.executeTemplate().example;
-}
-const lastPageButtonHandle = showFirstLastButtons
-  ? instance.findInstance('lastPage')
-  : null;
-let lastPageButton;
-if (lastPageButtonHandle && lastPageButtonHandle.type === 'INSTANCE') {
-  lastPageButton = lastPageButtonHandle.executeTemplate().example;
-}
-const previousPageButtonHandle = instance.findInstance('previousPage');
-let previousPageButton;
-if (previousPageButtonHandle && previousPageButtonHandle.type === 'INSTANCE') {
-  previousPageButton = previousPageButtonHandle.executeTemplate().example;
-}
-const nextPageButtonHandle = instance.findInstance('nextPage');
-let nextPageButton;
-if (nextPageButtonHandle && nextPageButtonHandle.type === 'INSTANCE') {
-  nextPageButton = nextPageButtonHandle.executeTemplate().example;
-}
-
+// The show* booleans are the matching props. The rows-per-page options and the paging state are not
+// in Figma, so the example shows a placeholder list and leaves the paging to the consumer.
 export default {
   example: figma.code`<TablePagination
   aria-label="Table pagination"
   ${showSelectionCount ? figma.code`selectionCount="${selectionCount}"` : ''}
   rangeLabel="${rangeLabel}"
   pageCount="${pageCount}"
-  ${rowsPerPage ? figma.code`rowsPerPage={${rowsPerPage}}` : ''}
-  ${firstPageButton ? figma.code`firstPageButton={${firstPageButton}}` : ''}
-  previousPageButton={${previousPageButton}}
-  ${pageInput ? figma.code`pageInput={${pageInput}}` : ''}
-  nextPageButton={${nextPageButton}}
-  ${lastPageButton ? figma.code`lastPageButton={${lastPageButton}}` : ''}
+  ${
+    showRowsPerPage
+      ? figma.code`rowsPerPageLabel="Rows per page" rowsPerPageOptions={[{ value: '10', label: '10' }]}`
+      : ''
+  }
+  ${showFirstLastButtons ? 'showFirstLastButtons' : ''}
+  ${showPageInput ? figma.code`showPageInput pageInputLabel="Page"` : ''}
 />`,
-  imports: [
-    'import { TablePagination } from "@hcl-software/enchanted-react-components"',
-  ],
+  imports: ['import { TablePagination } from "@hcl-software/enchanted-react-components"'],
   id: 'tablepagination',
 };
