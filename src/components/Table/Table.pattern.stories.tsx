@@ -14,18 +14,14 @@
  * ======================================================================== */
 
 import { useMemo, useState } from 'react';
-import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
-import { Toolbar } from '@base-ui/react/toolbar';
-import CloseIcon from '@hcl-software/enchanted-icons-react/carbon/es/close';
 import DeleteIcon from '@hcl-software/enchanted-icons-react/carbon/es/delete';
 import DownloadIcon from '@hcl-software/enchanted-icons-react/carbon/es/download';
 import EditIcon from '@hcl-software/enchanted-icons-react/carbon/es/edit';
 import OverflowMenuIcon from '@hcl-software/enchanted-icons-react/carbon/es/overflow-menu--vertical';
 import { Avatar, AvatarColor, AvatarSize } from '../Avatar';
 import { Button, ButtonColor, ButtonSize, ButtonVariant } from '../Button';
-import type { ButtonColorType } from '../Button';
 import { Checkbox } from '../Checkbox';
 import { Switch } from '../Switch';
 import { Tag, TagType } from '../Tag';
@@ -117,37 +113,20 @@ const PeopleTable = ({ size = TableSize.Medium }: PeopleTableProps) => {
     setPage(0);
   };
 
-  const bulkActionIcon = (
-    label: string,
-    icon: ReactNode,
-    onClick: () => void,
-    color: ButtonColorType = ButtonColor.Neutral,
-  ) => (
-    <Toolbar.Button
-      render={
-        <Button
-          variant={ButtonVariant.Text}
-          color={color}
-          size={ButtonSize.Medium}
-          iconButton
-          aria-label={label}
-          icon={icon}
-          onClick={onClick}
-        />
-      }
-    />
-  );
-
   return (
     <>
       {hasSelection ? (
         // The bulk actions replace the selection count in the pagination while they are visible.
-        <TableToolbar aria-label="Table actions">
-          {bulkActionIcon('Clear selection', <CloseIcon />, clearSelection)}
-          <span role="status">{`${selected.size} rows selected`}</span>
-          {bulkActionIcon('Download selected rows', <DownloadIcon />, () => undefined)}
-          {bulkActionIcon('Delete selected rows', <DeleteIcon />, deleteSelected, ButtonColor.Error)}
-        </TableToolbar>
+        <TableToolbar
+          aria-label="Table actions"
+          selectionLabel={`${selected.size} rows selected`}
+          clearSelectionLabel="Clear selection"
+          onClearSelection={clearSelection}
+          actions={[
+            { label: 'Download selected rows', icon: <DownloadIcon /> },
+            { label: 'Delete selected rows', icon: <DeleteIcon />, color: ButtonColor.Error, onClick: deleteSelected },
+          ]}
+        />
       ) : null}
       <Table
         size={size}

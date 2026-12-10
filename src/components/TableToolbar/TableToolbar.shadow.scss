@@ -36,4 +36,16 @@
     line-height: var(--type-body-md-line-height);
     letter-spacing: var(--type-letter-spacing-default);
   }
+
+  // Figma: the selection count has 4px before and 12px after it (padding/xxs, padding/md).
+  .tableToolbarSelection {
+    padding: var(--padding-none) var(--padding-md) var(--padding-none) var(--padding-xxs);
+  }
+
+  // Figma: a 24px high, 1px wide separator (size/icon/lg) in border/secondary.
+  .tableToolbarSeparator {
+    width: var(--stroke-default);
+    height: var(--size-icon-lg);
+    background: var(--color-border-secondary);
+  }
 }

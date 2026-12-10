@@ -21,7 +21,8 @@ import figma from 'figma';
 const instance = figma.selectedInstance;
 
 // Table/Toolbar has no component properties. Its content is a nested Toolbar instance
-// (SLOT `items`) holding ToggleButtonGroup, Divider and Button children.
+// (SLOT `items`) holding ToggleButtonGroup, Divider and Button children. The example keeps those
+// as `children`; use `selectionLabel`, `clearSelectionLabel` and `actions` for the standard bulk bar.
 const toolbar = instance.findInstance('toolbar');
 let toolbarCode;
 if (toolbar && toolbar.type === 'INSTANCE') {

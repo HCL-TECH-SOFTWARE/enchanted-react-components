@@ -14,4 +14,4 @@
  * ======================================================================== */
 
 export { TableToolbar } from './TableToolbar';
-export type { TableToolbarProps } from './TableToolbar';
+export type { TableToolbarAction, TableToolbarProps } from './TableToolbar';

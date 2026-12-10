@@ -15,98 +15,47 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ThemeMode } from '../../theme/ThemeProvider';
-import { Toolbar } from '@base-ui/react/toolbar';
-import CloseIcon from '@hcl-software/enchanted-icons-react/carbon/es/close';
 import DeleteIcon from '@hcl-software/enchanted-icons-react/carbon/es/delete';
 import DownloadIcon from '@hcl-software/enchanted-icons-react/carbon/es/download';
 import MoveIcon from '@hcl-software/enchanted-icons-react/carbon/es/folder--move-to';
 import OverflowMenuIcon from '@hcl-software/enchanted-icons-react/carbon/es/overflow-menu--horizontal';
-import { Button, ButtonColor, ButtonSize, ButtonVariant } from '../Button';
+import { ButtonColor } from '../Button';
 import { TableToolbar } from './TableToolbar';
+import type { TableToolbarAction } from './TableToolbar';
 
-const iconButton = (
-  label: string,
-  icon: React.ReactNode,
-  color: typeof ButtonColor.Neutral | typeof ButtonColor.Error = ButtonColor.Neutral
-) => (
-  <Toolbar.Button
-    render={
-      <Button
-        variant={ButtonVariant.Text}
-        color={color}
-        size={ButtonSize.Medium}
-        iconButton
-        aria-label={label}
-        icon={icon}
-      />
-    }
-  />
-);
+const iconActions: TableToolbarAction[] = [
+  { label: 'Download', icon: <DownloadIcon /> },
+  { label: 'Move', icon: <MoveIcon /> },
+  { label: 'Delete', icon: <DeleteIcon />, color: ButtonColor.Error },
+  { label: 'More actions', icon: <OverflowMenuIcon /> },
+];
 
-const bulkActions = (
-  <>
-    {iconButton('Clear selection', <CloseIcon />)}
-    <span role="status" style={{ padding: '0 var(--padding-md) 0 var(--padding-xxs)' }}>
-      2 selected
-    </span>
-    <Toolbar.Separator
-      style={{
-        // Figma: a 24px high, 1px wide separator.
-        height: 'var(--size-icon-lg)',
-        width: 1,
-        background: 'var(--color-border-secondary)',
-      }}
-    />
-    {iconButton('Download', <DownloadIcon />)}
-    {iconButton('Move', <MoveIcon />)}
-    {iconButton('Delete', <DeleteIcon />, ButtonColor.Error)}
-    {iconButton('More actions', <OverflowMenuIcon />)}
-  </>
-);
+const labelledActions: TableToolbarAction[] = [
+  { label: 'Download' },
+  { label: 'Move' },
+  { label: 'Delete', color: ButtonColor.Error },
+];
 
 const meta = {
   title: 'Components/Data display/TableToolbar',
   component: TableToolbar,
   tags: ['autodocs'],
-  args: { 'aria-label': 'Table actions', children: bulkActions },
+  args: {
+    'aria-label': 'Table actions',
+    selectionLabel: '2 selected',
+    clearSelectionLabel: 'Clear selection',
+    actions: iconActions,
+  },
 } satisfies Meta<typeof TableToolbar>;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-const labelledActions = (
-  <>
-    <Toolbar.Button
-      render={
-        <Button variant={ButtonVariant.Text} color={ButtonColor.Neutral}>
-          Download
-        </Button>
-      }
-    />
-    <Toolbar.Button
-      render={
-        <Button variant={ButtonVariant.Text} color={ButtonColor.Neutral}>
-          Move
-        </Button>
-      }
-    />
-    <Toolbar.Button
-      render={
-        <Button variant={ButtonVariant.Text} color={ButtonColor.Error}>
-          Delete
-        </Button>
-      }
-    />
-  </>
-);
-
 const renderAllVariants: NonNullable<Story['render']> = (args) => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--padding-xl)' }}>
     <TableToolbar {...args} aria-label="Icon actions" />
-    <TableToolbar {...args} aria-label="Labelled actions">
-      {labelledActions}
-    </TableToolbar>
+    <TableToolbar {...args} aria-label="Labelled actions" actions={labelledActions} />
   </div>
 );
 
@@ -117,7 +66,7 @@ const renderAllVariants: NonNullable<Story['render']> = (args) => (
 export const Default: Story = {};
 
 /** Actions with text labels instead of icons. */
-export const WithLabels: Story = { args: { children: labelledActions } };
+export const WithLabels: Story = { args: { actions: labelledActions } };
 
 /** A visual-regression matrix for the light theme. Not documentation: see the axis stories above. */
 export const AllVariantsLight: Story = {

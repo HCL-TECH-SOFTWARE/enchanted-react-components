@@ -15,7 +15,8 @@
 
 import { createRef } from 'react';
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
 import { axe } from '../../axe';
 import { TableToolbar } from '../../../components/TableToolbar';
 
@@ -24,12 +25,48 @@ describe('TableToolbar', () => {
     render(
       <TableToolbar aria-label="Table actions">
         <button type="button">Download</button>
-      </TableToolbar>
+      </TableToolbar>,
     );
     const toolbar = screen.getByRole('toolbar', { name: 'Table actions' });
     expect(toolbar).toHaveAttribute('part', 'root');
     expect(toolbar).toHaveClass('tableToolbarRoot');
     expect(screen.getByRole('button', { name: 'Download' })).toBeInTheDocument();
+  });
+
+  it('renders the selection, the clear button and the actions from props', async () => {
+    const user = userEvent.setup();
+    const onClearSelection = vi.fn();
+    const onDelete = vi.fn();
+    render(
+      <TableToolbar
+        aria-label="Table actions"
+        selectionLabel="2 selected"
+        clearSelectionLabel="Clear selection"
+        onClearSelection={onClearSelection}
+        actions={[
+          { label: 'Download', icon: <svg aria-hidden="true" /> },
+          { label: 'Move' },
+          { label: 'Delete', icon: <svg aria-hidden="true" />, color: 'error', onClick: onDelete },
+          { label: 'Archive', disabled: true },
+        ]}
+      />,
+    );
+    expect(screen.getByRole('status')).toHaveTextContent('2 selected');
+    expect(screen.getByRole('separator')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Move' })).toHaveTextContent('Move');
+    expect(screen.getByRole('button', { name: 'Download' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Archive' })).toBeDisabled();
+    await user.click(screen.getByRole('button', { name: 'Clear selection' }));
+    expect(onClearSelection).toHaveBeenCalledOnce();
+    await user.click(screen.getByRole('button', { name: 'Delete' }));
+    expect(onDelete).toHaveBeenCalledOnce();
+  });
+
+  it('shows no separator without a selection and renders only what is given', () => {
+    render(<TableToolbar aria-label="Table actions" actions={[{ label: 'Download' }]} />);
+    expect(screen.queryByRole('separator')).toBeNull();
+    expect(screen.queryByRole('status')).toBeNull();
+    expect(screen.getAllByRole('button')).toHaveLength(1);
   });
 
   it('forwards ref, className and other props', () => {
@@ -43,7 +80,7 @@ describe('TableToolbar', () => {
     const { container } = render(
       <TableToolbar aria-label="Table actions">
         <button type="button">Download</button>
-      </TableToolbar>
+      </TableToolbar>,
     );
     expect(await axe(container)).toHaveNoViolations();
   });
