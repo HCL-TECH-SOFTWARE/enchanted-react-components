@@ -280,6 +280,8 @@
 
     .comboboxInput {
       padding: var(--padding-none);
+      caret-color: transparent;
+      cursor: default;
     }
 
     // With chips the text box holds no text and takes no typing, so it takes no pointer input either:

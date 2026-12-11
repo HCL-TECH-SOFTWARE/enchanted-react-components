@@ -172,9 +172,25 @@ export const InvalidMultiple: Story = {
 /** `disabled` blocks interaction and dims the field, label and helper text. Figma `disabled`. */
 export const Disabled: Story = { args: { disabled: true } };
 
-/** `readOnly` shows the chosen value without a border or fill, and the list cannot be opened. Figma `readOnly`. */
+/** `readOnly` shows the chosen value without a border, fill or caret; it remains selectable for copying. The list stays closed. */
 export const ReadOnly: Story = {
   args: { readOnly: true, defaultValue: 'apple' },
+  play: async ({ canvasElement }) => {
+    const root = await findRoot(canvasElement);
+    if (!root) return;
+    const view = within(root);
+    const input = await view.findByRole('combobox', { name: 'Label' });
+    await userEvent.click(input);
+    await userEvent.keyboard('x{ArrowDown}');
+    await expect(input).toHaveValue('Apple');
+    await expect(view.queryByRole('listbox')).toBeNull();
+    await expect(getComputedStyle(input).caretColor).toBe('rgba(0, 0, 0, 0)');
+    // Hiding the caret must not prevent selecting the value for copying.
+    if (!(input instanceof HTMLInputElement)) throw new Error('Expected a Combobox input');
+    input.select();
+    await expect(input.selectionStart).toBe(0);
+    await expect(input.selectionEnd).toBe(input.value.length);
+  },
 };
 
 /** `readOnly` with `multiple` shows the chips without their remove buttons. */

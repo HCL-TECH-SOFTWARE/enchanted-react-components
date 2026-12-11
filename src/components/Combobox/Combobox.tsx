@@ -88,7 +88,8 @@ export interface ComboboxBaseProps {
   disabled?: boolean;
   /**
    * Shows the chosen value without a border, fill or interaction states (the label keeps its color on
-   * focus). The user can read and copy it but not change it, and the list never opens. Figma `readOnly`.
+   * focus). The user can read and copy it but not change it; no text caret appears, and the list never
+   * opens. Figma `readOnly`.
    * @default false
    */
   readOnly?: boolean;
