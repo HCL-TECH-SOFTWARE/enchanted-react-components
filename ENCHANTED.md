@@ -56,8 +56,11 @@ This table is the source of truth for the proposed first-release component set, 
 | PresenceBadge | NONE | [PresenceBadge Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1578-151205&m=dev) |
 | ListIndent | NONE | [ListIndent Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30613-6439&m=dev) |
 | TreeItem | NONE | [TreeItem Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30614-7743&m=dev) |
+| Panel | NONE | [Panel Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1509-110864&m=dev) |
 | Tab | [Base UI Tabs](https://base-ui.com/react/components/tabs) (`Tabs.Tab`) | [Tab Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30111-45543&m=dev) |
 | Tabs | [Base UI Tabs](https://base-ui.com/react/components/tabs) | [Tabs Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30626-5420&m=dev) |
+| TabDynamic | [Base UI Tabs](https://base-ui.com/react/components/tabs) (`Tabs.Tab`) | [TabDynamic Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30111-45710&m=dev) |
+| TabsDynamic | [Base UI Tabs](https://base-ui.com/react/components/tabs) | [TabsDynamic Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30656-6597&m=dev) |
 | AssetCard | NONE | [AssetCard Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30259-20092&m=dev) |
 | DragHandle | NONE | [DragHandle Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=22344-21744&m=dev) |
 | Tooltip | [Base UI Tooltip](https://base-ui.com/react/components/tooltip) | [Tooltip Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1482-50173&m=dev) |
