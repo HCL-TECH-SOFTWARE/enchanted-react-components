@@ -50,6 +50,8 @@ export * from './components/Select';
 export * from './components/TextField';
 export * from './components/Tab';
 export * from './components/Tabs';
+export * from './components/TabDynamic';
+export * from './components/TabsDynamic';
 export * from './components/Tooltip';
 export * from './components/Link';
 export * from './components/Breadcrumb';
