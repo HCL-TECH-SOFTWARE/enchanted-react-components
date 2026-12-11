@@ -46,9 +46,11 @@ describe('Checkbox', () => {
   });
 
   it('supports defaultChecked and indeterminate', () => {
-    const { rerender } = render(<Checkbox label="A" defaultChecked />);
+    const { unmount } = render(<Checkbox label="A" defaultChecked />);
     expect(screen.getByRole('checkbox')).toBeChecked();
-    rerender(<Checkbox label="A" indeterminate />);
+    // Removing `defaultChecked` on a mounted checkbox makes Base UI warn, so mount a new one.
+    unmount();
+    render(<Checkbox label="A" indeterminate />);
     expect(screen.getByRole('checkbox')).toHaveAttribute('aria-checked', 'mixed');
   });
 
