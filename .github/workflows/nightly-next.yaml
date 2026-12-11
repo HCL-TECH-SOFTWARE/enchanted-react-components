@@ -1,0 +1,109 @@
+# ======================================================================== #
+# Copyright 2026 HCL America Inc.                                          #
+# Licensed under the Apache License, Version 2.0 (the "License");          #
+# you may not use this file except in compliance with the License.         #
+# You may obtain a copy of the License at                                  #
+#                                                                          #
+# http://www.apache.org/licenses/LICENSE-2.0                               #
+#                                                                          #
+# Unless required by applicable law or agreed to in writing, software      #
+# distributed under the License is distributed on an "AS IS" BASIS,        #
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. #
+# See the License for the specific language governing permissions and      #
+# limitations under the License.                                           #
+# ======================================================================== #
+#
+# Nightly preview of `next`: publishes it to npm under the `next` dist-tag and
+# refreshes the `next/` Storybook on gh-pages.
+#
+# - Lives on the default branch because GitHub only runs `schedule` triggers from there.
+# - Version: <version in next's package.json>-next.<YYYYMMDD>.g<sha7>, e.g.
+#   4.0.0-next.20261209.ga1b2c3d. It is computed here and never committed. Only the
+#   `next` dist-tag is written, so `latest` stays untouched. No git tag and no GitHub
+#   Release: a release would trigger publish.yaml, which publishes a stable version.
+# - Skipped when the `next` tip is already what the `next` dist-tag points to.
+# - This filename must be configured as a trusted publisher in the npm package settings.
+# - On `next`: gh-pages.yaml, no "private": true, a "repository" field like the stable
+#   branches, and "version" set to the major being prepared (4.0.0).
+name: Nightly next preview
+on:
+  schedule:
+    # Off the top of the hour, where scheduled runs are delayed the most. UTC.
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+
+# A manual run must not overlap the nightly one: two publishes could race on the tag.
+concurrency:
+  group: nightly-next
+  cancel-in-progress: false
+
+permissions:
+  id-token: write # Required for OIDC
+  contents: read
+  actions: write # Required to dispatch gh-pages.yaml
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: next
+      # Setup .npmrc file to publish to npm
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          registry-url: 'https://registry.npmjs.org'
+      # Ensure npm 11.5.1 or later is installed to support OIDC. Same as publish.yaml: the
+      # npm bundled with Node can miss the sigstore module (https://github.com/npm/cli/issues/9722)
+      - run: npm install -g npm@11
+      - name: Check whether next has new commits 🔍
+        id: check
+        run: |
+          set -euo pipefail
+          SHA="$(git rev-parse HEAD)"
+          PACKAGE="$(node -p "require('./package.json').name")"
+          BASE_VERSION="$(node -p "require('./package.json').version")"
+          # 0.0.0 is the placeholder next carried before it was published. Failing here
+          # beats permanently publishing a 0.0.0-next.* version to npm.
+          if [ "$BASE_VERSION" = "0.0.0" ]; then
+            echo "::error title=Version not set::package.json on next still says 0.0.0. Set it to the major being prepared (for example 4.0.0)."
+            exit 1
+          fi
+          # "g" prefix (as in git describe). A SHA of only digits with a leading zero is
+          # not a valid semver identifier, and npm's lenient parsing would silently drop
+          # the zero, so the skip check below would never match. About 1 SHA in 270.
+          VERSION="${BASE_VERSION}-next.$(date -u +%Y%m%d).g${SHA:0:7}"
+
+          # Version behind the `next` dist-tag; empty if the tag does not exist yet.
+          # A failing lookup fails the job: guessing could publish a duplicate.
+          TAGS="$(npm view "$PACKAGE" dist-tags --json)"
+          PUBLISHED="$(node -e 'console.log(JSON.parse(process.argv[1]).next || "")' "$TAGS")"
+
+          # The part after the last dot is g<sha7>.
+          if [ "${PUBLISHED##*.}" = "g${SHA:0:7}" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Commit $SHA is already published as $PUBLISHED. Nothing to do."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+            echo "Commit $SHA is new. Publishing $VERSION (dist-tag next currently: '${PUBLISHED:-none}')."
+          fi
+      - name: Build and publish 🚀
+        if: steps.check.outputs.changed == 'true'
+        env:
+          VERSION: ${{ steps.check.outputs.version }}
+        run: |
+          npm ci
+          npm pkg set version="$VERSION"
+          npm run build
+          # Explicit --tag: a prerelease must never move `latest`.
+          npm publish --access public --tag next
+      # Reuses the existing deploy (next/ folder). It builds the then-current tip of next,
+      # which can be a few commits newer than the published package. Fire and forget: its
+      # result shows up as its own run in the Actions tab.
+      - name: Dispatch gh-pages.yaml on next 🚀
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run gh-pages.yaml --repo "$GITHUB_REPOSITORY" --ref next
