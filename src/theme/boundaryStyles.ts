@@ -43,6 +43,7 @@ import progressListItemStyles from '../components/ProgressListItem/ProgressListI
 import progressToastStyles from '../components/ProgressToast/ProgressToast.shadow.scss?inline';
 import toastStyles from '../components/Toast/Toast.shadow.scss?inline';
 import meterStyles from '../components/Meter/Meter.shadow.scss?inline';
+import panelStyles from '../components/Panel/Panel.shadow.scss?inline';
 import listSubheaderStyles from '../components/ListSubheader/ListSubheader.shadow.scss?inline';
 import tabStyles from '../components/Tab/Tab.shadow.scss?inline';
 import tabsStyles from '../components/Tabs/Tabs.shadow.scss?inline';
@@ -86,6 +87,7 @@ const componentStyles: string[] = [
   popoverStyles,
   toastStyles,
   meterStyles,
+  panelStyles,
   tabStyles,
   tabsStyles,
   toolbarStyles,
