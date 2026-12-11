@@ -45,6 +45,7 @@ export * from './components/Panel';
 export * from './components/Toolbar';
 export * from './components/FormLabel';
 export * from './components/ListIndent';
+export * from './components/TreeItem';
 export * from './components/ListItem';
 export * from './components/Menu';
 export * from './components/Select';

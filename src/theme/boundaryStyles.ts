@@ -51,6 +51,7 @@ import tabsStyles from '../components/Tabs/Tabs.shadow.scss?inline';
 import tabDynamicStyles from '../components/TabDynamic/TabDynamic.shadow.scss?inline';
 import toolbarStyles from '../components/Toolbar/Toolbar.shadow.scss?inline';
 import tooltipStyles from '../components/Tooltip/Tooltip.shadow.scss?inline';
+import treeItemStyles from '../components/TreeItem/TreeItem.shadow.scss?inline';
 import tabsDynamicStyles from '../components/TabsDynamic/TabsDynamic.shadow.scss?inline';
 import linkStyles from '../components/Link/Link.shadow.scss?inline';
 import breadcrumbStyles from '../components/Breadcrumb/Breadcrumb.shadow.scss?inline';
@@ -98,6 +99,7 @@ const componentStyles: string[] = [
   tabsDynamicStyles,
   toolbarStyles,
   tooltipStyles,
+  treeItemStyles,
   linkStyles,
   breadcrumbStyles,
   breadcrumbsStyles,
