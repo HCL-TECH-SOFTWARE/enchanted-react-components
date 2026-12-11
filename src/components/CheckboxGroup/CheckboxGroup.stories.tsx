@@ -44,18 +44,16 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-// Four options, as in the Figma design; `invalid` is forwarded so the controls take the error color.
-const Options = ({ invalid }: Pick<CheckboxGroupProps, 'invalid'>) => (
-  <>
-    {['1', '2', '3', '4'].map((value) => (
-      <Checkbox key={value} value={value} label="Label" invalid={invalid} />
-    ))}
-  </>
+// Return the elements directly so Docs shows Checkbox children rather than a story-only helper.
+const renderOptions = (invalid?: CheckboxGroupProps['invalid']) => (
+  ['1', '2', '3', '4'].map((value) => (
+    <Checkbox key={value} value={value} label="Label" invalid={invalid} />
+  ))
 );
 
 const renderGroup: Story['render'] = (args) => (
   <CheckboxGroup {...args}>
-    <Options invalid={args.invalid} />
+    {renderOptions(args.invalid)}
   </CheckboxGroup>
 );
 
@@ -76,7 +74,7 @@ const renderAllVariants: NonNullable<Story['render']> = (args) => (
               errorMessage="Error message"
               value={['2', '4']}
             >
-              <Options invalid={invalid} />
+              {renderOptions(invalid)}
             </CheckboxGroup>
           </div>
         )),
@@ -100,10 +98,10 @@ export const Orientation: Story = {
       }}
     >
       <CheckboxGroup {...args} label="Vertical" orientation={CheckboxGroupOrientation.Vertical}>
-        <Options />
+        {renderOptions()}
       </CheckboxGroup>
       <CheckboxGroup {...args} label="Horizontal" orientation={CheckboxGroupOrientation.Horizontal}>
-        <Options />
+        {renderOptions()}
       </CheckboxGroup>
     </div>
   ),
@@ -196,7 +194,7 @@ export const Controlled: Story = {
           args.onValueChange?.(next, details);
         }}
       >
-        <Options />
+        {renderOptions()}
       </CheckboxGroup>
     );
   },

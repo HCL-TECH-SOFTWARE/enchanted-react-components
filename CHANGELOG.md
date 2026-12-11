@@ -42,6 +42,7 @@
 - `Meter` component built on Base UI `Meter`, showing a value within a known range, with `status` (`default`, `critical`, `noValue`, `warning`, `success`), `label`/`showLabel`, `valueLabel`/`showValue`, `helperText`/`showHelperText` and `showTrack`, an error or warning icon for `critical` and `warning`, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping.
 
 ### Fixed
+- Production Storybook code snippets preserve component and helper names instead of showing minified tags such as `<I />` or `<C />`; CheckboxGroup examples show their `Checkbox` children directly.
 - A disabled `Tab` no longer shows hover or active styles, including when it is the selected tab.
 - A disabled, pressed `ToggleButton` with `inverse` no longer changes its label and icon color on hover or press.
 
