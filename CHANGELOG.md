@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- Combobox component from Figma: single and multiple (chips) choice, filtering, clear, invalid, disabled, read-only, inverse and small variants, with a popup that stays inside the `ThemeProvider` boundary.
 - `Link` component, a native `a` (no Base UI primitive; `render` swaps in a router link) with `color` (`brand`, `neutral`, `neutralSecondary`), `underline` (`always`, `hover`), `inverse`, `disabled` and `external`, hover, focus, active and visited looks, light/dark tokens and Figma Code Connect mapping.
 - `Breadcrumb` and `Breadcrumbs` components for a navigation trail: `Breadcrumb` is one entry (a `Link` or the current page, with an optional start icon, separator and tooltip) and `Breadcrumbs` is the `nav` that collapses the middle levels into a `Menu` past `maxItems`. Adds the token `breadcrumb.labelMaxWidth`.
 - `Tab` and `Tabs` components built on the Base UI `Tabs`. `Tabs` groups `Tab`s with a moving indicator, `orientation` (`horizontal`, `vertical`), `showDivider` and a `TabsPanel`; `Tab` has `startIcon`, `badge`, a label and `showTooltip` (uses `Tooltip`). Includes light/dark tokens, Storybook stories, unit tests and Figma Code Connect templates (not published), and a `mergeClassName` util.
@@ -42,10 +43,12 @@
 - `Meter` component built on Base UI `Meter`, showing a value within a known range, with `status` (`default`, `critical`, `noValue`, `warning`, `success`), `label`/`showLabel`, `valueLabel`/`showValue`, `helperText`/`showHelperText` and `showTrack`, an error or warning icon for `critical` and `warning`, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping.
 
 ### Fixed
+- Read-only `Combobox` fields no longer show a blinking text caret; their values remain selectable for copying, and editable variants still support typing and filtering.
 - A disabled `Tab` no longer shows hover or active styles, including when it is the selected tab.
 - A disabled, pressed `ToggleButton` with `inverse` no longer changes its label and icon color on hover or press.
 
 ### Changed
+- Chip accepts a `part` prop (default `root`) so a component that contains chips can give them their own shadow part.
 - `Checkbox` now uses vertical padding only, so the box stays flush with the label's left edge (with or without `disablePadding`), and its label is dimmed when the checkbox is disabled by a `CheckboxGroup`.
 
 ### Breaking changes
