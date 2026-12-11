@@ -49,14 +49,20 @@ This table is the source of truth for the proposed first-release component set, 
 | Popover | [Base UI Popover](https://base-ui.com/react/components/popover) | [Popover Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=8909-103485&m=dev) |
 | Alert | NONE | [Alert Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1326-452192&m=dev) |
 | Progress | [Base UI Progress](https://base-ui.com/react/components/progress) | [Progress Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=14455-162382&m=dev) |
+| ProgressListItem | None (native `li`) | [ProgressListItem Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=20360-174498&m=dev) |
+| ProgressToast | None (native `div`; Figma specifies Base UI Toast) | [ProgressToast Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30308-2140&m=dev) |
 | Toast | [Base UI Toast](https://base-ui.com/react/components/toast) | [Toast Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1519-114494&m=dev) |
 | Meter | [Base UI Meter](https://base-ui.com/react/components/meter) | [Meter Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=22227-19577&m=dev) |
 | Chip | NONE | [Chip Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1443-48830&m=dev) |
 | ListSubheader | [Base UI Menu](https://base-ui.com/react/components/menu) (`Menu.GroupLabel`) | [ListSubheader Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30159-160220&m=dev) |
 | Toolbar | [Base UI Toolbar](https://base-ui.com/react/components/toolbar) | [Toolbar Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=29682-52370&m=dev) |
 | PresenceBadge | NONE | [PresenceBadge Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1578-151205&m=dev) |
+| ListIndent | NONE | [ListIndent Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30613-6439&m=dev) |
+| Panel | NONE | [Panel Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1509-110864&m=dev) |
 | Tab | [Base UI Tabs](https://base-ui.com/react/components/tabs) (`Tabs.Tab`) | [Tab Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30111-45543&m=dev) |
 | Tabs | [Base UI Tabs](https://base-ui.com/react/components/tabs) | [Tabs Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30626-5420&m=dev) |
+| TabDynamic | [Base UI Tabs](https://base-ui.com/react/components/tabs) (`Tabs.Tab`) | [TabDynamic Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30111-45710&m=dev) |
+| TabsDynamic | [Base UI Tabs](https://base-ui.com/react/components/tabs) | [TabsDynamic Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30656-6597&m=dev) |
 | AssetCard | NONE | [AssetCard Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30259-20092&m=dev) |
 | DragHandle | NONE | [DragHandle Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=22344-21744&m=dev) |
 | Tooltip | [Base UI Tooltip](https://base-ui.com/react/components/tooltip) | [Tooltip Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1482-50173&m=dev) |
