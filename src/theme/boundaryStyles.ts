@@ -39,6 +39,8 @@ import presenceBadgeStyles from '../components/PresenceBadge/PresenceBadge.shado
 import popoverStyles from '../components/Popover/Popover.shadow.scss?inline';
 import alertStyles from '../components/Alert/Alert.shadow.scss?inline';
 import progressStyles from '../components/Progress/Progress.shadow.scss?inline';
+import progressListItemStyles from '../components/ProgressListItem/ProgressListItem.shadow.scss?inline';
+import progressToastStyles from '../components/ProgressToast/ProgressToast.shadow.scss?inline';
 import toastStyles from '../components/Toast/Toast.shadow.scss?inline';
 import meterStyles from '../components/Meter/Meter.shadow.scss?inline';
 import panelStyles from '../components/Panel/Panel.shadow.scss?inline';
@@ -74,6 +76,8 @@ const componentStyles: string[] = [
   dragHandleStyles,
   presenceBadgeStyles,
   progressStyles,
+  progressListItemStyles,
+  progressToastStyles,
   listSubheaderStyles,
   formLabelStyles,
   listItemStyles,
