@@ -18,6 +18,7 @@ import avatarStyles from '../components/Avatar/Avatar.shadow.scss?inline';
 import dialogStyles from '../components/Dialog/Dialog.shadow.scss?inline';
 import buttonStyles from '../components/Button/Button.shadow.scss?inline';
 import checkboxStyles from '../components/Checkbox/Checkbox.shadow.scss?inline';
+import listIndentStyles from '../components/ListIndent/ListIndent.shadow.scss?inline';
 import listItemStyles from '../components/ListItem/ListItem.shadow.scss?inline';
 import menuStyles from '../components/Menu/Menu.shadow.scss?inline';
 import selectStyles from '../components/Select/Select.shadow.scss?inline';
@@ -39,8 +40,11 @@ import presenceBadgeStyles from '../components/PresenceBadge/PresenceBadge.shado
 import popoverStyles from '../components/Popover/Popover.shadow.scss?inline';
 import alertStyles from '../components/Alert/Alert.shadow.scss?inline';
 import progressStyles from '../components/Progress/Progress.shadow.scss?inline';
+import progressListItemStyles from '../components/ProgressListItem/ProgressListItem.shadow.scss?inline';
+import progressToastStyles from '../components/ProgressToast/ProgressToast.shadow.scss?inline';
 import toastStyles from '../components/Toast/Toast.shadow.scss?inline';
 import meterStyles from '../components/Meter/Meter.shadow.scss?inline';
+import panelStyles from '../components/Panel/Panel.shadow.scss?inline';
 import listSubheaderStyles from '../components/ListSubheader/ListSubheader.shadow.scss?inline';
 import tabStyles from '../components/Tab/Tab.shadow.scss?inline';
 import tabsStyles from '../components/Tabs/Tabs.shadow.scss?inline';
@@ -49,6 +53,7 @@ import tabsDynamicStyles from '../components/TabsDynamic/TabsDynamic.shadow.scss
 import sectionHeaderStyles from '../components/SectionHeader/SectionHeader.shadow.scss?inline';
 import toolbarStyles from '../components/Toolbar/Toolbar.shadow.scss?inline';
 import tooltipStyles from '../components/Tooltip/Tooltip.shadow.scss?inline';
+import tabsDynamicStyles from '../components/TabsDynamic/TabsDynamic.shadow.scss?inline';
 import linkStyles from '../components/Link/Link.shadow.scss?inline';
 import breadcrumbStyles from '../components/Breadcrumb/Breadcrumb.shadow.scss?inline';
 import breadcrumbsStyles from '../components/Breadcrumbs/Breadcrumbs.shadow.scss?inline';
@@ -74,8 +79,11 @@ const componentStyles: string[] = [
   dragHandleStyles,
   presenceBadgeStyles,
   progressStyles,
+  progressListItemStyles,
+  progressToastStyles,
   listSubheaderStyles,
   formLabelStyles,
+  listIndentStyles,
   listItemStyles,
   menuStyles,
   selectStyles,
@@ -85,6 +93,7 @@ const componentStyles: string[] = [
   popoverStyles,
   toastStyles,
   meterStyles,
+  panelStyles,
   tabStyles,
   tabsStyles,
   tabDynamicStyles,

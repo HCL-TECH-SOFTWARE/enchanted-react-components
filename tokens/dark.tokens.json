@@ -2585,6 +2585,14 @@
         "value": 360,
         "unit": "px"
       }
+    },
+    "progressListHeight": {
+      "$type": "dimension",
+      "$description": "Height of the list area of an expanded ProgressToast, from the Figma ProgressToast description. A longer list scrolls.",
+      "$value": {
+        "value": 231,
+        "unit": "px"
+      }
     }
   },
   "breadcrumb": {
@@ -3090,6 +3098,26 @@
           "value": 16,
           "unit": "px"
         }
+      }
+    },
+    "headingSm": {
+      "fontSize": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "lineHeight": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "fontWeight": {
+        "$type": "fontWeight",
+        "$value": 600
       }
     },
     "headingMd": {

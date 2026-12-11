@@ -1,0 +1,55 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from the Figma component set ".ListIndent" (HCLED Components V3, node 30613:6439).
+// Figma token names are in the comments. Level 1 has no columns; each further level adds one
+// 24px column plus a gap/xxs, which is 28px per level.
+
+@layer enchanted.components {
+  .listIndentRoot {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--gap-xxs);
+    align-items: flex-start;
+    box-sizing: border-box;
+    // Figma: size/control-md (36px) row height.
+    block-size: var(--size-control-md);
+    // Figma: padding/none top, bottom and start, padding/xxs at the end.
+    padding-block: var(--padding-none);
+    padding-inline: var(--padding-none) var(--padding-xxs);
+
+    // Level 1 is an empty indent that takes no space (Figma: 0.01px wide).
+    &[data-level='1'] {
+      padding: 0;
+    }
+  }
+
+  // Figma: size/control-sm (24px) wide column, full row height.
+  .listIndentColumn {
+    position: relative;
+    flex-shrink: 0;
+    inline-size: var(--size-control-sm);
+    block-size: 100%;
+  }
+
+  // Figma: border/secondary, stroke/default wide, on the end edge of the column, full height.
+  .listIndentLine {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: var(--stroke-default);
+    background-color: var(--color-border-secondary);
+  }
+}
