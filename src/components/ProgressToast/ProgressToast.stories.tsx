@@ -13,7 +13,7 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-import { Fragment, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { ThemeMode } from '../../theme/ThemeProvider';
@@ -43,11 +43,35 @@ const MixedItems = () => (
   </ul>
 );
 
+type ToastArgs = Parameters<typeof ProgressToast>[0];
+
+/**
+ * Story wrapper. `ProgressToast` is controlled: it only calls `onExpandedChange` and never toggles
+ * itself, so a story that passes a fixed `expanded` cannot expand or collapse. This keeps the state,
+ * starts from the story's `expanded` value (so the first render and the snapshots are unchanged), follows
+ * the Controls panel, and still reports to `onExpandedChange` so the Actions panel keeps logging.
+ */
+const InteractiveToast = ({ expanded: initialExpanded = true, onExpandedChange, ...props }: ToastArgs) => {
+  const [expanded, setExpanded] = useState(initialExpanded);
+  useEffect(() => setExpanded(initialExpanded), [initialExpanded]);
+  return (
+    <ProgressToast
+      {...props}
+      expanded={expanded}
+      onExpandedChange={(next) => {
+        setExpanded(next);
+        onExpandedChange?.(next);
+      }}
+    />
+  );
+};
+
 const meta = {
   title: 'Components/Feedback/ProgressToast',
   component: ProgressToast,
   tags: ['autodocs'],
   args: { durationLeft: '27 min 45 sec', children: <MixedItems /> },
+  render: (args) => <InteractiveToast {...args} />,
   argTypes: {
     status: { control: 'select', options: getEnumValues(ProgressToastStatus) },
     onPause: { action: 'pause' },
@@ -79,7 +103,7 @@ export const Statuses: Story = {
   render: (args) => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'calc(var(--padding-sm) * 3)' }}>
       {getEnumValues(ProgressToastStatus).map((status) => (
-        <ProgressToast key={status} {...args} status={status} />
+        <InteractiveToast key={status} {...args} status={status} />
       ))}
     </div>
   ),
@@ -90,7 +114,7 @@ export const Expanded: Story = {
   render: (args) => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'calc(var(--padding-sm) * 3)' }}>
       {[true, false].map((expanded) => (
-        <ProgressToast key={String(expanded)} {...args} expanded={expanded} />
+        <InteractiveToast key={String(expanded)} {...args} expanded={expanded} />
       ))}
     </div>
   ),
@@ -167,7 +191,7 @@ export const Controlled: Story = {
   },
 };
 
-const AllVariantsGrid = (args: Parameters<typeof ProgressToast>[0]) => (
+const AllVariantsGrid = (args: ToastArgs) => (
   <div
     style={{
       display: 'grid',
@@ -184,7 +208,7 @@ const AllVariantsGrid = (args: Parameters<typeof ProgressToast>[0]) => (
       <Fragment key={status}>
         <span>{status}</span>
         {[true, false].map((expanded) => (
-          <ProgressToast
+          <InteractiveToast
             key={String(expanded)}
             {...args}
             status={status}
