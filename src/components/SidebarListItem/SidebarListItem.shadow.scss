@@ -1,0 +1,227 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from the Figma component set "SidebarListItem" (HCLED Components V3, node 30605:7691),
+// read per expanded, current and state variant. Figma token names are in the comments. The current
+// indicator's insets (4px start, 8px top and bottom) have no token in Figma, so they are matched by
+// value to padding/xxs and padding/sm. The indent and the Buttons keep their own styles; the Buttons
+// keep their own hover, active and focus looks, independent of the row.
+
+@layer enchanted.components {
+  .sidebarListItemRoot {
+    // Label and icon colors and the row background per `current` and state, set below.
+    --sidebar-list-item-label-color: var(--color-text-primary);
+    --sidebar-list-item-icon-color: var(--color-actions-default);
+    --sidebar-list-item-background: transparent;
+    --sidebar-list-item-font-weight: var(--type-body-md-font-weight);
+
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  // Figma: min height size/control-md, corner-radius/md, full width (240px in Figma; fills the sidebar).
+  .sidebarListItemSummary {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    min-block-size: var(--size-control-md);
+    overflow: clip;
+    border-radius: var(--corner-radius-md);
+    background-color: var(--sidebar-list-item-background);
+  }
+
+  // Figma: the indent stretches to the row height so the level lines join between rows.
+  .sidebarListItemSummary > .sidebarListItemIndent {
+    align-self: stretch;
+    block-size: auto;
+  }
+
+  // Figma: padding/xs top and bottom, padding/md at the sides, gap/xxs between columns. Columns
+  // align to the first line, so a wrapped label keeps the controls at the top.
+  .sidebarListItemContent {
+    display: flex;
+    flex: 1 1 0;
+    gap: var(--gap-xxs);
+    align-items: flex-start;
+    min-inline-size: 0;
+    padding-block: var(--padding-xs);
+    padding-inline: var(--padding-md);
+  }
+
+  // Figma: 24px (size/control-sm) boxes for the chevron and the icon.
+  .sidebarListItemExpandColumn,
+  .sidebarListItemIcon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--size-control-sm);
+    block-size: var(--size-control-sm);
+  }
+
+  // The Buttons sit above the link's hit area, so they keep their own clicks and hover.
+  .sidebarListItemButton {
+    position: relative;
+    z-index: 1;
+    flex: none;
+  }
+
+  // The collapsed chevron points to the end of the line, so it flips in right-to-left layouts.
+  .sidebarListItemRoot:dir(rtl):not([data-expanded]) > .sidebarListItemSummary .sidebarListItemExpandButton svg {
+    transform: scaleX(-1);
+  }
+
+  // Figma: gap/sm between icon and label.
+  .sidebarListItemStart {
+    display: flex;
+    flex: 1 1 0;
+    gap: var(--gap-sm);
+    align-items: flex-start;
+    min-inline-size: 0;
+  }
+
+  // Figma: 20px icon (size/icon-md); actions/default on other items, the label color otherwise.
+  .sidebarListItemIcon {
+    color: var(--sidebar-list-item-icon-color);
+
+    svg {
+      flex: none;
+      inline-size: var(--size-icon-md);
+      block-size: var(--size-icon-md);
+      fill: currentcolor;
+    }
+  }
+
+  // Figma: padding/xxxxs top and bottom around the label.
+  .sidebarListItemText {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-inline-size: 0;
+    padding-block: var(--padding-xxxxs);
+  }
+
+  // The link is the row's one navigation target. Its ::after covers the row so a click anywhere
+  // follows it, while the Buttons sit above that layer.
+  .sidebarListItemLink {
+    display: block;
+    min-inline-size: 0;
+    color: inherit;
+    text-decoration: none;
+    outline: 0;
+    cursor: pointer;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
+  }
+
+  // Figma: body/md, or body/md-strong on ancestor and current rows; single line with an ellipsis.
+  .sidebarListItemLabel {
+    display: block;
+    overflow: hidden;
+    color: var(--sidebar-list-item-label-color);
+    font-family: var(--type-font-family);
+    font-size: var(--type-body-md-font-size);
+    font-weight: var(--sidebar-list-item-font-weight);
+    line-height: var(--type-body-md-line-height);
+    letter-spacing: var(--type-letter-spacing-default);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // Figma: with truncation off the label wraps.
+  .sidebarListItemRoot[data-wrap] > .sidebarListItemSummary .sidebarListItemLabel {
+    overflow: visible;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  // Figma: 2px (stroke/strong) bar with square ends, inset 4px from the start and 8px from top and
+  // bottom so the focus ring never hides it; it stretches with multiline rows.
+  .sidebarListItemCurrentIndicator {
+    position: absolute;
+    inset-block: var(--padding-sm);
+    inset-inline-start: var(--padding-xxs);
+    inline-size: var(--stroke-strong);
+    background-color: var(--sidebar-list-item-label-color);
+    pointer-events: none;
+  }
+
+  .sidebarListItemGroup {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  // Figma: ancestor and current rows use actions/selected and body/md-strong, stepping to
+  // selectedHover and selectedActive.
+  .sidebarListItemRoot:is([data-current='ancestor'], [data-current='True']) {
+    --sidebar-list-item-label-color: var(--color-actions-selected);
+    --sidebar-list-item-icon-color: var(--color-actions-selected);
+    --sidebar-list-item-font-weight: var(--body-md-font-weight-strong);
+  }
+
+  // Figma: the current row has the actions/selectedOpacity background.
+  .sidebarListItemRoot[data-current='True'] {
+    --sidebar-list-item-background: var(--color-actions-selected-opacity);
+  }
+
+  // Figma: hover. While a Button in the row is hovered, the row shows no hover.
+  .sidebarListItemSummary:hover:not(:has(.sidebarListItemButton:hover)) {
+    // actions/hoverOpacity on other and ancestor rows.
+    --sidebar-list-item-background: var(--color-actions-hover-opacity);
+
+    .sidebarListItemRoot:is([data-current='ancestor'], [data-current='True']) > & {
+      --sidebar-list-item-label-color: var(--color-actions-selected-hover);
+      --sidebar-list-item-icon-color: var(--color-actions-selected-hover);
+    }
+
+    // actions/selectedOpacityHover on the current row.
+    .sidebarListItemRoot[data-current='True'] > & {
+      --sidebar-list-item-background: var(--color-actions-selected-opacity-hover);
+    }
+  }
+
+  // Figma: active, while the link is pressed.
+  .sidebarListItemSummary:has(.sidebarListItemLink:active) {
+    // actions/activeOpacity on other and ancestor rows.
+    --sidebar-list-item-background: var(--color-actions-active-opacity);
+
+    .sidebarListItemRoot:is([data-current='ancestor'], [data-current='True']) > & {
+      --sidebar-list-item-label-color: var(--color-actions-selected-active);
+      --sidebar-list-item-icon-color: var(--color-actions-selected-active);
+    }
+
+    // actions/selectedOpacityActive on the current row.
+    .sidebarListItemRoot[data-current='True'] > & {
+      --sidebar-list-item-background: var(--color-actions-selected-opacity-active);
+    }
+  }
+
+  // Figma: focus is the link's focus. The actions/focus ring, stroke/focus wide, drawn inside the
+  // row; the Buttons show their own focus ring instead.
+  .sidebarListItemSummary:has(.sidebarListItemLink:focus-visible) {
+    box-shadow: inset 0 0 0 var(--stroke-focus) var(--color-actions-focus);
+  }
+}
