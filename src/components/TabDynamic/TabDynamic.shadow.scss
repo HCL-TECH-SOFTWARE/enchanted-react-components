@@ -1,0 +1,211 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from Figma node 30111:45710 (TabDynamic), read per state, selected, disabled, width and
+// surface, and resolve through the tokens in tokens/. Values with no token, all from the Figma
+// description of the label fade: the tab widths 80px, 160px and 200px, the divider height 20px
+// (8px inset), and the fade gradients (12px wide, ending 4px before the edge, or 4px before the close
+// button on hover).
+
+@layer enchanted.components {
+  .tabDynamicRoot {
+    --tab-dynamic-bg: transparent;
+    --tab-dynamic-fg: var(--color-actions-default);
+    --tab-dynamic-fade: linear-gradient(to left, transparent 4px, #000 16px);
+
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--gap-sm);
+    min-block-size: var(--size-control-md); // Figma size/control-md
+    margin: 0;
+    padding: var(--padding-none);
+    overflow: clip;
+    border-radius: var(--corner-radius-md);
+    background: var(--tab-dynamic-bg);
+    color: var(--tab-dynamic-fg);
+    font-family: var(--font-family);
+    font-size: var(--type-label-md-font-size);
+    font-weight: var(--type-label-md-font-weight);
+    line-height: var(--type-label-md-line-height);
+    letter-spacing: var(--type-letter-spacing-default);
+    white-space: nowrap;
+    cursor: pointer;
+    outline: none;
+
+    &:dir(rtl) {
+      --tab-dynamic-fade: linear-gradient(to right, transparent 4px, #000 16px);
+    }
+
+    &[data-width='consistentWidth'] {
+      inline-size: 160px;
+    }
+
+    // Selected tab: the surface decides the fill. Hover and active layer a tint over it.
+    &[data-surface='canvas'][data-active] {
+      --tab-dynamic-bg: var(--color-background-primary);
+      --tab-dynamic-fg: var(--color-actions-selected);
+    }
+
+    &[data-surface='primary'][data-active] {
+      --tab-dynamic-bg: var(--color-actions-selected-opacity);
+      --tab-dynamic-fg: var(--color-actions-selected);
+    }
+
+    &:hover:not([data-disabled]) {
+      --tab-dynamic-bg: var(--color-actions-hover-opacity);
+      --tab-dynamic-fg: var(--color-actions-hover);
+    }
+
+    &:active:not([data-disabled]) {
+      --tab-dynamic-bg: var(--color-actions-active-opacity);
+      --tab-dynamic-fg: var(--color-actions-active);
+    }
+
+    &[data-surface='canvas'][data-active]:hover:not([data-disabled]) {
+      --tab-dynamic-bg: linear-gradient(var(--color-actions-hover-opacity), var(--color-actions-hover-opacity)),
+        var(--color-background-primary);
+      --tab-dynamic-fg: var(--color-actions-selected-hover);
+    }
+
+    &[data-surface='canvas'][data-active]:active:not([data-disabled]) {
+      --tab-dynamic-bg: linear-gradient(var(--color-actions-active-opacity), var(--color-actions-active-opacity)),
+        var(--color-background-primary);
+      --tab-dynamic-fg: var(--color-actions-selected-active);
+    }
+
+    &[data-surface='primary'][data-active]:hover:not([data-disabled]) {
+      --tab-dynamic-bg: var(--color-actions-selected-opacity-hover);
+      --tab-dynamic-fg: var(--color-actions-selected-hover);
+    }
+
+    &[data-surface='primary'][data-active]:active:not([data-disabled]) {
+      --tab-dynamic-bg: var(--color-actions-selected-opacity-active);
+      --tab-dynamic-fg: var(--color-actions-selected-active);
+    }
+
+    // Keyboard focus keeps the resting fill (no hover tint) and adds the 2px stroke inside the tab.
+    &:focus-visible {
+      outline: var(--stroke-focus) solid var(--color-actions-focus);
+      outline-offset: calc(var(--stroke-focus) * -1);
+    }
+
+    &[data-disabled] {
+      --tab-dynamic-fg: var(--color-text-disabled);
+
+      cursor: default;
+    }
+
+    // A disabled selected tab keeps its fill, as in Figma.
+    &[data-disabled][data-surface='canvas'][data-active] {
+      --tab-dynamic-bg: var(--color-background-primary);
+    }
+
+    &[data-disabled][data-surface='primary'][data-active] {
+      --tab-dynamic-bg: var(--color-actions-selected-opacity);
+    }
+  }
+
+  // The label fades out under the close button instead of changing the tab's width.
+  .tabDynamicContent {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--gap-sm);
+    min-inline-size: 80px;
+    max-inline-size: 200px;
+    block-size: 100%;
+    padding-inline-start: var(--padding-sm);
+    overflow: clip;
+    mask-image: var(--tab-dynamic-fade);
+
+    .tabDynamicRoot[data-width='consistentWidth'] & {
+      flex: 1 1 0;
+      min-inline-size: 1px;
+      max-inline-size: none;
+    }
+  }
+
+  .tabDynamicStartIcon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    padding-block: var(--padding-xxxs);
+
+    svg {
+      inline-size: var(--size-icon-md);
+      block-size: var(--size-icon-md);
+      fill: currentcolor;
+    }
+  }
+
+  // padding/lg keeps labels that fit clear of the fade.
+  .tabDynamicText {
+    display: flex;
+    align-items: center;
+    min-inline-size: 0;
+    padding-block: var(--padding-xxxs);
+    padding-inline-end: var(--padding-lg);
+  }
+
+  .tabDynamicLabel {
+    overflow: hidden;
+  }
+
+  // The close button overlays the end of the tab, 6px from the top and end edge. It shows on hover.
+  .tabDynamicCloseWrapper {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    display: none;
+    align-items: center;
+    justify-content: flex-end;
+    padding: var(--padding-xs);
+    padding-inline-start: var(--padding-none);
+  }
+
+  .tabDynamicRoot:hover:not([data-disabled]) .tabDynamicCloseWrapper {
+    display: flex;
+  }
+
+  // On hover the fade ends 4px before the close button, so only a closable tab widens it.
+  .tabDynamicRoot[data-closable]:hover:not([data-disabled]) {
+    --tab-dynamic-fade: linear-gradient(to left, transparent 34px, #000 46px);
+
+    &:dir(rtl) {
+      --tab-dynamic-fade: linear-gradient(to right, transparent 34px, #000 46px);
+    }
+  }
+
+  // Figma: a 20px line inset 8px from the top and bottom, at the end of the tab.
+  .tabDynamicDivider {
+    position: absolute;
+    inset-block: var(--padding-sm);
+    inset-inline-end: 0;
+    inline-size: var(--stroke-default);
+    background: var(--color-border-secondary);
+    pointer-events: none;
+  }
+
+  // Figma: no line touches the selected tab, a hovered tab or the tab before either of them.
+  .tabDynamicRoot[data-active] .tabDynamicDivider,
+  .tabDynamicRoot:hover .tabDynamicDivider,
+  .tabDynamicRoot:has(+ .tabDynamicRoot[data-active]) .tabDynamicDivider,
+  .tabDynamicRoot:has(+ .tabDynamicRoot:hover) .tabDynamicDivider {
+    display: none;
+  }
+}
