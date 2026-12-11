@@ -1,0 +1,178 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from the Figma component set "ProgressListItem" (HCLED Components V3, node 3325:36787) and
+// resolve through the tokens in tokens/. Not in Figma, so inferred: the success and error colors of the
+// status icons (taken from the status text color), the action button always taking the neutral color,
+// and the hover, focus and active looks of the pending status (the same as the other statuses).
+
+@layer enchanted.components {
+  .progressListItemRoot {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    inline-size: 100%;
+    margin: 0;
+    padding: var(--padding-none);
+    list-style: none;
+    font-family: var(--type-font-family);
+    letter-spacing: var(--type-letter-spacing-default);
+  }
+
+  // Figma: gap/md (12px), padding/md (12px) sides, padding/sm (8px) top and bottom, corner-radius/md.
+  .progressListItemContent {
+    box-sizing: border-box;
+    display: flex;
+    gap: var(--gap-md);
+    align-items: center;
+    inline-size: 100%;
+    padding: var(--padding-sm) var(--padding-md);
+    border-radius: var(--corner-radius-md);
+
+    .progressListItemRoot:hover > & {
+      background-color: var(--color-actions-hover-opacity);
+    }
+
+    .progressListItemRoot:active > & {
+      background-color: var(--color-actions-active-opacity);
+    }
+
+    // Figma: a 2px focus stroke inside the row, so the row does not change size.
+    .progressListItemRoot:has(:focus-visible) > & {
+      outline: var(--stroke-focus) solid var(--color-actions-focus);
+      outline-offset: calc(-1 * var(--stroke-focus));
+    }
+  }
+
+  .progressListItemText {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  // Figma: body/md, text/primary; padding/xxxxs (1px) top and bottom.
+  .progressListItemName {
+    padding-block: var(--padding-xxxxs);
+    overflow: hidden;
+    color: var(--color-text-primary);
+    font-size: var(--type-body-md-font-size);
+    font-weight: var(--type-body-md-font-weight);
+    line-height: var(--type-body-md-line-height);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // Figma: caption, gap 4px between lines and 8px between the size and the status.
+  .progressListItemDescription {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-xxs) var(--gap-sm);
+    color: var(--color-text-secondary);
+    font-size: var(--type-caption-font-size);
+    font-weight: var(--type-caption-font-weight);
+    line-height: var(--type-caption-line-height);
+    white-space: nowrap;
+  }
+
+  .progressListItemStatus {
+    display: flex;
+    gap: var(--gap-xxs);
+  }
+
+  // Figma: the link has padding/xxxs (2px) on its sides and uses brand/default.
+  .progressListItemLink {
+    display: flex;
+    align-items: center;
+    padding-inline: var(--padding-xxxs);
+    color: var(--color-brand-default);
+  }
+
+  // Figma: pending items look disabled (text/disabled) except for the status text.
+  .progressListItemRoot[data-status='pending'] {
+    .progressListItemName,
+    .progressListItemSize {
+      color: var(--color-text-disabled);
+    }
+  }
+
+  .progressListItemRoot[data-status='success'] .progressListItemStatusText {
+    color: var(--color-success-default);
+  }
+
+  .progressListItemRoot[data-status='error'] .progressListItemStatusText {
+    color: var(--color-error-default);
+  }
+
+  // Figma: gap/sm (8px) between the indicator and the action button.
+  .progressListItemEnd {
+    position: relative;
+    display: flex;
+    flex: none;
+    gap: var(--gap-sm);
+    align-items: center;
+  }
+
+  // Figma: padding/xxxs (2px) around a 16px (size/icon-sm) ring or icon.
+  .progressListItemIndicator {
+    display: flex;
+    padding: var(--padding-xxxs);
+
+    // Only the icon itself: the rings inside `Progress` are svgs too and keep their own size and fill.
+    > svg {
+      display: block;
+      inline-size: var(--size-icon-sm);
+      block-size: var(--size-icon-sm);
+      fill: currentcolor;
+    }
+  }
+
+  .progressListItemRoot[data-status='success'] .progressListItemIndicator {
+    color: var(--color-success-default);
+  }
+
+  .progressListItemRoot[data-status='error'] .progressListItemIndicator {
+    color: var(--color-error-default);
+  }
+
+  // Figma `actionButton`: shown on hover, focus and active, where it pushes the indicator to the start so
+  // rows without an action keep their indicator aligned with it. Until then it takes no space but stays
+  // in the tab order, visually hidden, and Tab focus shows it through `:has(:focus-visible)`.
+  .progressListItemRoot:not(:hover, :active, :has(:focus-visible)) .progressListItemAction {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    min-inline-size: 0;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+
+  // Figma: an inset line, padding/md (12px) from the sides and padding/xxs (4px) above and below.
+  .progressListItemDivider {
+    box-sizing: border-box;
+    inline-size: 100%;
+    padding: var(--padding-xxs) var(--padding-md);
+
+    &::before {
+      content: '';
+      display: block;
+      block-size: var(--stroke-default);
+      background: var(--color-border-secondary);
+    }
+  }
+}

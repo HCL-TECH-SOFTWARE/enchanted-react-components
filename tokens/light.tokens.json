@@ -2555,6 +2555,14 @@
         "value": 360,
         "unit": "px"
       }
+    },
+    "progressListHeight": {
+      "$type": "dimension",
+      "$description": "Height of the list area of an expanded ProgressToast, from the Figma ProgressToast description. A longer list scrolls.",
+      "$value": {
+        "value": 231,
+        "unit": "px"
+      }
     }
   },
   "breadcrumb": {

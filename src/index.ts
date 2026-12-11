@@ -36,6 +36,8 @@ export * from './components/Fab';
 export * from './components/DragHandle';
 export * from './components/Popover';
 export * from './components/Progress';
+export * from './components/ProgressListItem';
+export * from './components/ProgressToast';
 export * from './components/Toast';
 export * from './components/Meter';
 export * from './components/ListSubheader';
