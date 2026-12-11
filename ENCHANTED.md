@@ -30,6 +30,7 @@ This table is the source of truth for the proposed first-release component set, 
 | --- | --- | --- |
 | Button | [Base UI Button](https://base-ui.com/react/components/button) | [Button Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=1338-465763&m=dev) |
 | Select | [Base UI Select](https://base-ui.com/react/components/select) | [Select Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=29412-27437&m=dev) |
+| Autocomplete | [Base UI Autocomplete](https://base-ui.com/react/components/autocomplete) | [Autocomplete Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30227-15293&m=dev) |
 | Menu | [Base UI Menu](https://base-ui.com/react/components/menu) | [Menu Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=1343-550541&m=dev) |
 | ListItem | [Base UI Menu](https://base-ui.com/react/components/menu) | [ListItem Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=1341-549439&m=dev) |
 | TextField | [Base UI Field](https://base-ui.com/react/components/field) | [TextField Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=1418-23335&m=dev) |

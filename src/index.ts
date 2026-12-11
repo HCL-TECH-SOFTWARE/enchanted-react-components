@@ -48,6 +48,7 @@ export * from './components/ListIndent';
 export * from './components/TreeItem';
 export * from './components/ListItem';
 export * from './components/Menu';
+export * from './components/Autocomplete';
 export * from './components/Select';
 export * from './components/TextField';
 export * from './components/Tab';
