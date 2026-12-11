@@ -63,6 +63,7 @@ This table is the source of truth for the proposed first-release component set, 
 | Link | None (native `a`; Base UI has no Link primitive) | [Link Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=10812-145652&m=dev) |
 | Breadcrumb | None (native `li`) | [Breadcrumb Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1388-21353&m=dev) |
 | Breadcrumbs | None (native `nav`; overflow uses [Base UI Menu](https://base-ui.com/react/components/menu)) | [Breadcrumbs Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30809-6436&m=dev) |
+| FilterButton | [Base UI Button](https://base-ui.com/react/components/button) (through the library `Button`; trigger of a [Menu](https://base-ui.com/react/components/menu) or [Popover](https://base-ui.com/react/components/popover)) | [FilterButton Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=31100-17897&m=dev) |
 
 Component specifications and APIs are still deferred.
 

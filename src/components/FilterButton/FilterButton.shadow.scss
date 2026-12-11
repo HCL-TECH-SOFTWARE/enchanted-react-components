@@ -1,0 +1,104 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from Figma node 31100:17897 (FilterButton), read per variant and state, and resolve
+// through the tokens in tokens/. FilterButton is an outlined, neutral Button, whose stylesheet gives
+// it its colors, sizes, padding, icons, focus ring and disabled look; Figma uses the same tokens for
+// both. This file adds only what differs. It is registered right after Button.shadow.scss in
+// boundaryStyles.ts, so rules with the same specificity as Button's win by source order.
+
+@layer enchanted.components {
+  .filterButtonRoot {
+    --filter-button-count-bg: var(--color-actions-background);
+
+    // Figma `gap/xxs` between the parts; Button has none.
+    gap: var(--gap-xxs);
+  }
+
+  .filterButtonRoot[data-size='small'] {
+    gap: var(--gap-none);
+  }
+
+  // The Figma stroke sits inside the frame (111×36 medium, 82×24 small, with the padding measured
+  // from the frame edge), so it is an inset shadow rather than Button's outlined border, which would
+  // make the button 38px high around the 24px count.
+  .filterButtonRoot[data-variant='outlined'] {
+    border-width: 0;
+    box-shadow: inset 0 0 0 var(--stroke-default) var(--button-border);
+  }
+
+  // Button wraps the label and the count in one label element. It becomes a row with the same gap,
+  // and the label padding moves onto the label itself, as in Figma.
+  .filterButtonRoot .buttonLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: inherit;
+    padding-inline: 0;
+    white-space: nowrap;
+  }
+
+  .filterButtonLabel {
+    padding-inline: var(--button-label-padding);
+  }
+
+  // Figma `countWrapper`; its 24px minimum is `size/control-sm`. The text takes the label color.
+  .filterButtonCount {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--size-control-sm);
+    min-block-size: var(--size-control-sm);
+    padding: var(--padding-none) var(--padding-sm);
+    overflow: clip;
+    border-radius: var(--corner-radius-sm);
+    background: var(--filter-button-count-bg);
+    font-size: var(--type-body-sm-font-size);
+    font-weight: var(--type-body-sm-font-weight);
+    line-height: var(--type-body-sm-line-height);
+  }
+
+  .filterButtonRoot[data-size='small'] .filterButtonCount {
+    min-block-size: auto;
+    padding: var(--padding-xxxs) var(--padding-xxs);
+  }
+
+  // Count background per state. It does not change on hover or active.
+  .filterButtonRoot[data-inverse] {
+    --filter-button-count-bg: var(--color-actions-background-inverse);
+  }
+
+  .filterButtonRoot:not([data-inverse])[data-pressed]:not([data-disabled]) {
+    --filter-button-count-bg: var(--color-actions-selected-opacity);
+  }
+
+  .filterButtonRoot[data-inverse][data-pressed]:not([data-disabled]) {
+    --filter-button-count-bg: var(--color-actions-selected-opacity-inverse);
+  }
+
+  .filterButtonRoot:not([data-inverse])[data-disabled] {
+    --filter-button-count-bg: var(--color-actions-disabled-background);
+  }
+
+  .filterButtonRoot[data-inverse][data-disabled] {
+    --filter-button-count-bg: var(--color-actions-disabled-background-inverse);
+  }
+
+  // Figma colors the icons `actions/disabledInverse` here, unlike the label.
+  .filterButtonRoot[data-inverse][data-disabled] :is(.buttonStartIcon, .buttonEndIcon) {
+    color: var(--color-actions-disabled-inverse);
+  }
+}
