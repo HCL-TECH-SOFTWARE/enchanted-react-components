@@ -41,6 +41,7 @@ export * from './components/ProgressToast';
 export * from './components/Toast';
 export * from './components/Meter';
 export * from './components/ListSubheader';
+export * from './components/SectionHeader';
 export * from './components/Panel';
 export * from './components/Toolbar';
 export * from './components/FormLabel';
