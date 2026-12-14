@@ -149,6 +149,8 @@ export interface ListItemProps extends ListItemOwnProps, Omit<useRender.Componen
  * through `render` (`MenuItem` and `SelectItem` do this), which adds the role, keyboard handling
  * and the `data-highlighted`, `data-selected` and `data-disabled` states the styles rely on.
  *
+ * Restyle it with tokens, the `className` prop, or `::part(root)` on the `ThemeProvider` host.
+ *
  * @example
  * ```tsx
  * <ListItem label="Rename" showIcon icon={<EditIcon />} showEndActions showShortcut shortcut="F2" />
@@ -187,6 +189,8 @@ export const ListItem = ({
     defaultTagName: 'div',
     props: {
       ...divProps,
+      // React's DOM types have no `part` attribute, so it is passed through a spread.
+      ...{ part: 'root' },
       className: cn('listItem', className),
       'data-size': size,
       // Base UI items set these themselves; they are set here for a row used on its own.
