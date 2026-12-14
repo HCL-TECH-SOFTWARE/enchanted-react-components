@@ -56,6 +56,7 @@ import tabsDynamicStyles from '../components/TabsDynamic/TabsDynamic.shadow.scss
 import linkStyles from '../components/Link/Link.shadow.scss?inline';
 import breadcrumbStyles from '../components/Breadcrumb/Breadcrumb.shadow.scss?inline';
 import breadcrumbsStyles from '../components/Breadcrumbs/Breadcrumbs.shadow.scss?inline';
+import splitButtonStyles from '../components/SplitButton/SplitButton.shadow.scss?inline';
 
 // One `import x from '../components/<Component>/<Component>.shadow.scss?inline'` per component
 // that has styles, concatenated below.
@@ -103,6 +104,8 @@ const componentStyles: string[] = [
   linkStyles,
   breadcrumbStyles,
   breadcrumbsStyles,
+  // After buttonStyles: it adjusts the nested Buttons at equal specificity.
+  splitButtonStyles,
 ];
 
 /** The concatenated CSS of every component, injected by `ThemeProvider`. */
