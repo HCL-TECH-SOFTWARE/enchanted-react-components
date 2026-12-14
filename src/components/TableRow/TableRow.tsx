@@ -62,24 +62,38 @@ const isArrowKeyTarget = (element: Element) =>
   element.matches('textarea, select') ||
   (element.matches('input') && !element.matches('[type="checkbox"], [type="radio"], [type="button"]'));
 
+const controlsOf = (row: Element) => Array.from(row.querySelectorAll<HTMLElement>(FOCUSABLE));
+
 /**
- * Moves focus to the previous or next control of the focused row with ArrowLeft and ArrowRight. The keys are
- * mirrored in a right-to-left row. The handler sits on the row, so it only runs while focus is inside it.
+ * Moves focus with the arrow keys while focus is inside the row. ArrowLeft and ArrowRight go to the previous
+ * or next control of the row (mirrored in a right-to-left row). ArrowUp and ArrowDown go to the control at the
+ * same position in the previous or next row; a row with fewer controls gets its last one, and a row without
+ * controls is skipped. The handler sits on the row, so it only runs while focus is inside it.
  */
 const moveFocusInRow = (event: KeyboardEvent<HTMLTableRowElement>) => {
   if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  const { key } = event;
+  if (key !== 'ArrowLeft' && key !== 'ArrowRight' && key !== 'ArrowUp' && key !== 'ArrowDown') return;
   const target = event.target as Element;
   if (isArrowKeyTarget(target)) return;
 
   const row = event.currentTarget;
-  const controls = Array.from(row.querySelectorAll<HTMLElement>(FOCUSABLE));
+  const controls = controlsOf(row);
   const current = controls.findIndex((control) => control === target || control.contains(target));
   if (current === -1) return;
 
-  const rtl = getComputedStyle(row).direction === 'rtl';
-  const forward = (event.key === 'ArrowRight') !== rtl;
-  const next = controls[current + (forward ? 1 : -1)];
+  let next: HTMLElement | undefined;
+  if (key === 'ArrowLeft' || key === 'ArrowRight') {
+    const rtl = getComputedStyle(row).direction === 'rtl';
+    const forward = (key === 'ArrowRight') !== rtl;
+    next = controls[current + (forward ? 1 : -1)];
+  } else {
+    const step = key === 'ArrowDown' ? 'nextElementSibling' : 'previousElementSibling';
+    for (let sibling = row[step]; sibling && !next; sibling = sibling[step]) {
+      const siblingControls = controlsOf(sibling);
+      next = siblingControls[Math.min(current, siblingControls.length - 1)];
+    }
+  }
   if (!next) return;
   event.preventDefault();
   next.focus();
@@ -87,7 +101,8 @@ const moveFocusInRow = (event: KeyboardEvent<HTMLTableRowElement>) => {
 
 /**
  * A body row. It renders a `tr`. Hover and focus looks are CSS, not props. While the row has focus, ArrowLeft and
- * ArrowRight move focus between the controls of the row (checkbox, switch, actions).
+ * ArrowRight move focus between the controls of the row (checkbox, switch, actions), and ArrowUp and ArrowDown
+ * move it to the same control in the row above or below.
  */
 export const TableRow = ({
   size = TableSize.Medium,
