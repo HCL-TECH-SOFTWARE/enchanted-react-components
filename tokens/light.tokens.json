@@ -3438,5 +3438,52 @@
         }
       }
     }
+  },
+  "zIndex": {
+    "base": {
+      "$type": "number",
+      "$description": "In-flow content. The default; no z-index is set. Paint order only; order inside one layer follows DOM order.",
+      "$value": 0
+    },
+    "raised": {
+      "$type": "number",
+      "$description": "Inside one component only: focused or selected segment, indicator, badge, thumb, dragged item. Paint order only; order inside one layer follows DOM order.",
+      "$value": 1
+    },
+    "sticky": {
+      "$type": "number",
+      "$description": "Sticky table header, Header, SectionHeader, Toolbar, filter bar. Paint order only; order inside one layer follows DOM order.",
+      "$value": 100
+    },
+    "docked": {
+      "$type": "number",
+      "$description": "Fixed app shell and floating page controls: navbar, overlay sidebar or Panel, FAB. Paint order only; order inside one layer follows DOM order.",
+      "$value": 200
+    },
+    "overlay": {
+      "$type": "number",
+      "$description": "Backdrop of modal surfaces (Dialog, Drawer). Paint order only; order inside one layer follows DOM order.",
+      "$value": 1000
+    },
+    "modal": {
+      "$type": "number",
+      "$description": "Dialog, AlertDialog, Drawer. Paint order only; order inside one layer follows DOM order.",
+      "$value": 1100
+    },
+    "popup": {
+      "$type": "number",
+      "$description": "Anchored popups, also when opened from a modal: Popover, Menu, Select list, pickers. Paint order only; order inside one layer follows DOM order.",
+      "$value": 1200
+    },
+    "toast": {
+      "$type": "number",
+      "$description": "Toast, ProgressToast. Paint order only; order inside one layer follows DOM order.",
+      "$value": 1300
+    },
+    "tooltip": {
+      "$type": "number",
+      "$description": "Tooltip, always the top layer. Paint order only; order inside one layer follows DOM order.",
+      "$value": 1400
+    }
   }
 }

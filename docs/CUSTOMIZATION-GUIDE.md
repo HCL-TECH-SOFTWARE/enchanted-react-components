@@ -41,6 +41,24 @@ All component rules are wrapped in the cascade layer `enchanted.components`. Ins
 - Trade-off: an unlayered consumer reset such as `button { padding: 0 }` also beats the layered library styles. Consumers put resets in a layer declared before ours: `@layer reset, enchanted.components;`.
 - The design tokens are not layered, so re-declaring them follows the normal cascade rules.
 
+## Layering and z-index
+
+Components never use raw `z-index` numbers. They use the `zIndex` tokens, generated as `--z-index-<layer>`:
+
+| Custom property | Value | Use |
+|---|---|---|
+| `--z-index-base` | 0 | In-flow content (default, no z-index set) |
+| `--z-index-raised` | 1 | Inside one component only: indicator, focused or pressed segment, divider, drag anchor |
+| `--z-index-sticky` | 100 | Sticky headers and toolbars |
+| `--z-index-docked` | 200 | Fixed app shell and floating page controls (`Fab`) |
+| `--z-index-overlay` | 1000 | Backdrop of modal surfaces |
+| `--z-index-modal` | 1100 | `Dialog`, `AlertDialog` |
+| `--z-index-popup` | 1200 | `Popover`, `Menu`, `Select` list (above modals, because they open from inside them) |
+| `--z-index-toast` | 1300 | `Toast` |
+| `--z-index-tooltip` | 1400 | `Tooltip`, always on top |
+
+Order inside one layer comes from DOM order; do not add `+1` or `+2`. A consumer can re-declare a token on the `ThemeProvider` or a wrapper to move a layer, for example to sit below an app shell.
+
 ## Rules for new components
 
 1. Write the styles in `<Component>.shadow.scss`, with plain, component-prefixed class names (`buttonRoot`) and tokens for every design value. Wrap every rule in `@layer enchanted.components { ... }`. No `!important`.

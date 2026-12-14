@@ -27,6 +27,7 @@
     --fab-stroke: 0px;
 
     position: relative;
+    z-index: var(--z-index-docked);
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;

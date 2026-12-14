@@ -22,6 +22,7 @@
   // Figma: bottom right, padding/md (12px) from the right and bottom edges, 360px wide.
   .toastViewport {
     position: fixed;
+    z-index: var(--z-index-toast);
     inset-block-end: var(--padding-md);
     inset-inline-end: var(--padding-md);
     display: flex;
