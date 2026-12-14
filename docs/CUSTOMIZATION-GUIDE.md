@@ -47,9 +47,9 @@ Components never use raw `z-index` numbers. They use the `zIndex` tokens, genera
 
 | Custom property | Value | Use |
 |---|---|---|
-| `--z-index-base` | 0 | In-flow content (default, no z-index set) |
+| `--z-index-base` | 0 | In-flow content (default, no z-index set; reserved, no component sets it) |
 | `--z-index-raised` | 1 | Inside one component only: indicator, focused or pressed segment, divider, drag anchor |
-| `--z-index-sticky` | 100 | Sticky headers and toolbars |
+| `--z-index-sticky` | 100 | Sticky headers and toolbars (reserved, no component uses it yet) |
 | `--z-index-docked` | 200 | Fixed app shell and floating page controls (`Fab`) |
 | `--z-index-overlay` | 1000 | Backdrop of modal surfaces |
 | `--z-index-modal` | 1100 | `Dialog`, `AlertDialog` |
@@ -57,7 +57,9 @@ Components never use raw `z-index` numbers. They use the `zIndex` tokens, genera
 | `--z-index-toast` | 1300 | `Toast` |
 | `--z-index-tooltip` | 1400 | `Tooltip`, always on top |
 
-Order inside one layer comes from DOM order; do not add `+1` or `+2`. A consumer can re-declare a token on the `ThemeProvider` or a wrapper to move a layer, for example to sit below an app shell.
+Order inside one layer comes from DOM order; do not add `+1` or `+2`. Pressed and focused `ToggleButtonGroup` buttons therefore share `--z-index-raised`.
+
+Stacking contexts: popups, tooltips and toasts are portalled into the `ThemeProvider` (its shadow root, or the host element with `shadowRootType={ShadowRootType.None}`), not into `document.body`. The provider does not create a stacking context, so the layers compete with the page's own `z-index` values. If an ancestor of the provider creates one (`transform`, `filter`, `opacity` below 1, `isolation: isolate`), every layer is scoped to it, and a popup cannot rise above page content outside that ancestor. Put the provider at the app root, or set `isolation: isolate` on it, so the layers stay inside the app. A consumer can re-declare a token on the `ThemeProvider` or a wrapper to move a layer, for example to sit below an app shell.
 
 ## Rules for new components
 
