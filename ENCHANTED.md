@@ -63,6 +63,7 @@ This table is the source of truth for the proposed first-release component set, 
 | Table/Toolbar | NONE | [Table/Toolbar Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30498-26302&m=dev) |
 | Table/Pagination | NONE | [Table/Pagination Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30477-24739&m=dev) |
 | Table | NONE | [Table Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30478-25803&m=dev) |
+| Combobox | [Base UI Combobox](https://base-ui.com/react/components/combobox) | [Combobox Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=29413-15140&m=dev) |
 | ListIndent | NONE | [ListIndent Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30613-6439&m=dev) |
 | TreeItem | NONE | [TreeItem Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30614-7743&m=dev) |
 | Panel | NONE | [Panel Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1509-110864&m=dev) |

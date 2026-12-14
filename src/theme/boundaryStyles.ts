@@ -44,6 +44,7 @@ import progressListItemStyles from '../components/ProgressListItem/ProgressListI
 import progressToastStyles from '../components/ProgressToast/ProgressToast.shadow.scss?inline';
 import toastStyles from '../components/Toast/Toast.shadow.scss?inline';
 import meterStyles from '../components/Meter/Meter.shadow.scss?inline';
+import comboboxStyles from '../components/Combobox/Combobox.shadow.scss?inline';
 import panelStyles from '../components/Panel/Panel.shadow.scss?inline';
 import listSubheaderStyles from '../components/ListSubheader/ListSubheader.shadow.scss?inline';
 import tableStyles from '../components/Table/Table.shadow.scss?inline';
@@ -106,6 +107,7 @@ const componentStyles: string[] = [
   tableHeaderRowStyles,
   tableToolbarStyles,
   tablePaginationStyles,
+  comboboxStyles,
   panelStyles,
   tabStyles,
   tabsStyles,

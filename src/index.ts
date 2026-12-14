@@ -57,6 +57,7 @@ export * from './components/TableRow';
 export * from './components/TableHeaderRow';
 export * from './components/TableToolbar';
 export * from './components/TablePagination';
+export * from './components/Combobox';
 export * from './components/Tab';
 export * from './components/Tabs';
 export * from './components/TabDynamic';
