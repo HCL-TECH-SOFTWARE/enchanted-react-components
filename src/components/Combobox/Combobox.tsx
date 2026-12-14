@@ -88,8 +88,8 @@ export interface ComboboxBaseProps {
   disabled?: boolean;
   /**
    * Shows the chosen value without a border, fill or interaction states (the label keeps its color on
-   * focus). The user can read and copy it but not change it; no text caret appears, and the list never
-   * opens. Figma `readOnly`.
+   * focus). The user can read it but not change it; a click does not focus the text box, no text caret
+   * or hover state appears, and the list never opens. Keyboard focus still reaches it. Figma `readOnly`.
    * @default false
    */
   readOnly?: boolean;
@@ -364,6 +364,11 @@ export const Combobox = (props: ComboboxProps) => {
       onKeyDown={(event) => {
         if (event.key === 'Tab' && isOpen) changeOpen(false);
       }}
+      onMouseDown={(event) => {
+        // Read only has no interaction states, so a press neither focuses the text box nor places a
+        // text caret in it (some browsers draw one despite `caret-color`). Keyboard focus still works.
+        if (readOnly) event.preventDefault();
+      }}
     />
   );
 
@@ -427,8 +432,7 @@ export const Combobox = (props: ComboboxProps) => {
           data-invalid={invalid ? '' : undefined}
           onMouseDown={(event) => {
             // Base UI focuses the text box on any press in the group. Read only has no interaction
-            // states, so a press there neither focuses it nor colors the label. A press on the text
-            // itself still selects it, so the value can be copied.
+            // states, so a press there neither focuses it nor colors the label.
             if (readOnly) event.preventBaseUIHandler();
           }}
         >

@@ -172,7 +172,7 @@ export const InvalidMultiple: Story = {
 /** `disabled` blocks interaction and dims the field, label and helper text. Figma `disabled`. */
 export const Disabled: Story = { args: { disabled: true } };
 
-/** `readOnly` shows the chosen value without a border, fill or caret; it remains selectable for copying. The list stays closed. */
+/** `readOnly` shows the chosen value without a border, fill, caret or hover state. A click does not focus the text box, and the list stays closed. */
 export const ReadOnly: Story = {
   args: { readOnly: true, defaultValue: 'apple' },
   play: async ({ canvasElement }) => {

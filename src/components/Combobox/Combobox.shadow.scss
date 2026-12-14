@@ -284,9 +284,9 @@
       cursor: default;
     }
 
-    // With chips the text box holds no text and takes no typing, so it takes no pointer input either:
-    // a press beside the chips does nothing (Figma hides it in this state).
-    .comboboxChips .comboboxInput {
+    // The chips and the text box beside them take no pointer input, so the chips show no hover or
+    // pressed colors and a press beside them does nothing (Figma has no interaction states here).
+    .comboboxChips {
       pointer-events: none;
     }
   }
