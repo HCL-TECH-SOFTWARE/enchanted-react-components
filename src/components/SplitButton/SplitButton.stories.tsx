@@ -15,7 +15,7 @@
 
 import { Fragment } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import SaveIcon from '@hcl-software/enchanted-icons-react/carbon/es/save';
 import { SplitButton, SplitButtonColor, SplitButtonSize, SplitButtonVariant } from './SplitButton';
 import { MenuItem } from '../Menu';
@@ -31,6 +31,19 @@ const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T]
     .map(([, value]) => value as T[keyof T]);
 
 const row = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'calc(var(--padding-sm) * 2)' } as const;
+
+// Stories render inside the ThemeProvider boundary, so `within(canvasElement)` cannot see the button:
+// with an open shadow root it lives under `host.shadowRoot`, and with `none` directly under the host.
+// A closed root cannot be queried at all, so the play functions skip their checks in that mode.
+const findRoot = async (canvasElement: HTMLElement): Promise<HTMLElement | null> => {
+  const host = canvasElement.firstElementChild as HTMLElement | null;
+  if (!host) return null;
+  await waitFor(() => expect(host.shadowRoot ?? host.firstElementChild).not.toBeNull(), { timeout: 1000 }).catch(
+    () => undefined,
+  );
+  if (!host.shadowRoot && !host.firstElementChild) return null;
+  return (host.shadowRoot ?? host) as unknown as HTMLElement;
+};
 
 const meta = {
   title: 'Components/Inputs/SplitButton',
@@ -122,8 +135,9 @@ export const MainActionDisabled: Story = {
 /** Clicking the trigger opens the menu of related actions; the trigger looks pressed while it is open. */
 export const OpenMenu: Story = {
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const trigger = canvas.getByRole('button', { name: 'More save options' });
+    const root = await findRoot(canvasElement);
+    if (!root) return;
+    const trigger = await within(root).findByRole('button', { name: 'More save options' });
     await userEvent.click(trigger);
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
     await expect(trigger).toHaveAttribute('data-pressed');
