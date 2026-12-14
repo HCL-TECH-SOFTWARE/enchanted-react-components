@@ -138,8 +138,17 @@ export const OpenMenu: Story = {
     const root = await findRoot(canvasElement);
     if (!root) return;
     const trigger = await within(root).findByRole('button', { name: 'More save options' });
-    await userEvent.click(trigger);
-    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    // Base UI opens the menu on mousedown and closes it again if the matching document mouseup lands
+    // outside the trigger. Across the shadow boundary that mouseup is retargeted to the host, so Base UI
+    // falls back to the pointer coordinates, which `userEvent.click` leaves at (0, 0). Press at the
+    // trigger's centre, as a real mouse would, so the menu stays open.
+    const { left, top, width, height } = trigger.getBoundingClientRect();
+    await userEvent.pointer({
+      keys: '[MouseLeft]',
+      target: trigger,
+      coords: { clientX: left + width / 2, clientY: top + height / 2 },
+    });
+    await waitFor(() => expect(trigger).toHaveAttribute('aria-expanded', 'true'));
     await expect(trigger).toHaveAttribute('data-pressed');
   },
 };
