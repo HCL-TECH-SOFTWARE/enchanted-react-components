@@ -189,9 +189,10 @@ export const ListItem = ({
       ...divProps,
       className: cn('listItem', className),
       'data-size': size,
-      // Base UI items set these themselves; they are set here for a row used on its own.
-      'data-selected': selected ? '' : undefined,
-      'data-disabled': disabled ? '' : undefined,
+      // Base UI items set these themselves; they are set here for a row used on its own. Left out,
+      // not `undefined`, when off: an `undefined` key would overwrite the Base UI item's own value.
+      ...(selected && { 'data-selected': '' }),
+      ...(disabled && { 'data-disabled': '' }),
       children: (
         <>
           {showDraggable && (
