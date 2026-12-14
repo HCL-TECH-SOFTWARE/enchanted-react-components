@@ -1,0 +1,222 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=8909-103485
+// source=src/components/Popover/Popover.tsx
+// component=Popover
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from Figma node 1509:110864 (Panel) and resolve through the tokens in tokens/.
+// Component-specific value with no design token: the 320px default width from the Figma Panel
+// design. The resize handle is the DragHandle component and keeps its own styles.
+
+@layer enchanted.components {
+  .panelRoot {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-none);
+    inline-size: 320px; // Figma default width; a resizable panel sets it inline.
+    block-size: 100%;
+    padding: var(--padding-none);
+    box-sizing: border-box;
+    background: var(--color-background-canvas);
+    color: var(--color-text-primary);
+    font-family: var(--font-family);
+    letter-spacing: var(--letter-spacing-default);
+  }
+
+  // Divider on the side facing the main view (Figma showDivider).
+  .panelRoot[data-divider]::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inline-size: var(--stroke-default);
+    background: var(--color-border-secondary);
+    pointer-events: none;
+  }
+
+  .panelRoot[data-placement='start'][data-divider]::after {
+    inset-inline-end: 0;
+  }
+
+  .panelRoot[data-placement='end'][data-divider]::after {
+    inset-inline-start: 0;
+  }
+
+  .panelHeader {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    align-items: flex-start; // A long title wraps while the buttons stay on the first line.
+    gap: var(--gap-md);
+    padding: var(--padding-lg) var(--padding-xl);
+    overflow: clip;
+  }
+
+  // Overlaid so the divider sits inside the header height (68px medium, 48px small), as in
+  // the Figma header Divider; a border would add 1px to it.
+  .panelHeader::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: var(--stroke-default);
+    background: var(--color-border-secondary);
+    pointer-events: none;
+  }
+
+  .panelRoot[data-size='small'] .panelHeader {
+    padding: var(--padding-xs) var(--padding-md);
+  }
+
+  .panelTitleGroup {
+    display: flex;
+    flex: 1 0 0;
+    align-items: flex-start;
+    gap: var(--gap-sm);
+    min-inline-size: 0;
+    overflow: clip;
+  }
+
+  .panelHeading {
+    display: flex;
+    flex: 1 0 0;
+    align-items: flex-start;
+    gap: var(--gap-sm);
+    min-inline-size: 0;
+    padding: var(--padding-xxxs) var(--padding-none);
+    overflow: clip;
+  }
+
+  .panelRoot[data-size='small'] .panelHeading {
+    padding: var(--padding-xs) var(--padding-none);
+  }
+
+  .panelIcon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    padding: var(--padding-xs) var(--padding-none);
+    box-sizing: content-box;
+    inline-size: var(--size-icon-md);
+    block-size: var(--size-icon-md);
+
+    // Figma: a 20x20px (size/icon-md) icon in both sizes. Icons default to 1em (16px), so the
+    // SVG fills the slot instead.
+    svg {
+      inline-size: 100%;
+      block-size: 100%;
+    }
+  }
+
+  .panelRoot[data-size='small'] .panelIcon {
+    padding: var(--padding-xxxs) var(--padding-none);
+  }
+
+  .panelTitleText {
+    display: flex;
+    flex: 1 0 0;
+    flex-direction: column;
+    min-inline-size: 0;
+    padding: var(--padding-xxxxs) var(--padding-none);
+    overflow: clip;
+  }
+
+  .panelRoot[data-size='small'] .panelTitleText {
+    padding: var(--padding-none);
+  }
+
+  .panelTitle {
+    margin: 0;
+    font-family: var(--font-family);
+    letter-spacing: var(--letter-spacing-default);
+    color: var(--color-text-primary);
+    overflow-wrap: anywhere;
+  }
+
+  .panelRoot[data-size='medium'] .panelTitle {
+    font-size: var(--heading-md-font-size); // Figma heading/md
+    font-weight: var(--heading-md-font-weight);
+    line-height: var(--heading-md-line-height);
+  }
+
+  .panelRoot[data-size='small'] .panelTitle {
+    font-size: var(--type-heading-sm-font-size); // Figma heading/sm
+    font-weight: var(--type-heading-sm-font-weight);
+    line-height: var(--type-heading-sm-line-height);
+  }
+
+  .panelHeaderActions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--gap-sm);
+    overflow: clip;
+  }
+
+  // Scrolls on its own so the header and footer stay in place.
+  .panelContent {
+    flex: 1 0 0;
+    min-block-size: 0;
+    overflow: auto;
+    // Padding per the Figma description: padding/xl (medium) or padding/md (small) horizontally.
+    padding-inline: var(--padding-xl);
+  }
+
+  .panelRoot[data-size='small'] .panelContent {
+    padding-inline: var(--padding-md);
+  }
+
+  .panelRoot[data-disable-padding] .panelContent {
+    padding-inline: var(--padding-none);
+  }
+
+  .panelFooter {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--gap-md);
+    padding: var(--padding-lg) var(--padding-xl);
+    overflow: clip;
+    border-block-start: var(--stroke-default) solid var(--color-border-secondary);
+  }
+
+  .panelRoot[data-size='small'] .panelFooter {
+    padding: var(--padding-md);
+  }
+
+  // Zero-width anchor on the divider; the DragHandle is centred on it. Figma layers the handle
+  // above the divider, and the divider is the root's ::after (painted later), so the anchor is
+  // lifted above it.
+  // Centre alignment lets the 24px-wide handle overflow the anchor equally on both sides, so it is
+  // centred on the divider without overriding any DragHandle style.
+  .panelResizeArea {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 50%;
+    display: flex;
+    justify-content: center;
+    inline-size: 0;
+    translate: 0 -50%;
+  }
+
+  .panelRoot[data-placement='start'] .panelResizeArea {
+    inset-inline-end: 0;
+  }
+
+  .panelRoot[data-placement='end'] .panelResizeArea {
+    inset-inline-start: 0;
+  }
+}
