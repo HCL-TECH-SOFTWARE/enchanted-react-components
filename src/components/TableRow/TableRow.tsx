@@ -13,7 +13,7 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-import type { ComponentProps, ReactNode } from 'react';
+import type { ComponentProps, KeyboardEvent, ReactNode } from 'react';
 import { cn } from '../../utils/cn';
 import { TableSize } from '../Table/Table';
 import type { TableSizeType } from '../Table/Table';
@@ -44,8 +44,50 @@ export interface TableRowProps extends ComponentProps<'tr'> {
   children?: ReactNode;
 }
 
+// Controls that are in the tab order. Base UI renders a hidden `input` next to a checkbox or switch with
+// `tabindex="-1"` and `aria-hidden`; it must not count as a stop, or the keys would land on it.
+const FOCUSABLE = [
+  'a[href]',
+  'button:not([disabled])',
+  'input:not([disabled])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  '[tabindex]',
+]
+  .map((selector) => `${selector}:not([tabindex="-1"]):not([aria-hidden="true"])`)
+  .join(', ');
+
+/** Inputs where the arrow keys move the caret or change the value, so the row must not take them. */
+const isArrowKeyTarget = (element: Element) =>
+  element.matches('textarea, select') ||
+  (element.matches('input') && !element.matches('[type="checkbox"], [type="radio"], [type="button"]'));
+
 /**
- * A body row. It renders a `tr`. Hover and focus looks are CSS, not props.
+ * Moves focus to the previous or next control of the focused row with ArrowLeft and ArrowRight. The keys are
+ * mirrored in a right-to-left row. The handler sits on the row, so it only runs while focus is inside it.
+ */
+const moveFocusInRow = (event: KeyboardEvent<HTMLTableRowElement>) => {
+  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  const target = event.target as Element;
+  if (isArrowKeyTarget(target)) return;
+
+  const row = event.currentTarget;
+  const controls = Array.from(row.querySelectorAll<HTMLElement>(FOCUSABLE));
+  const current = controls.findIndex((control) => control === target || control.contains(target));
+  if (current === -1) return;
+
+  const rtl = getComputedStyle(row).direction === 'rtl';
+  const forward = (event.key === 'ArrowRight') !== rtl;
+  const next = controls[current + (forward ? 1 : -1)];
+  if (!next) return;
+  event.preventDefault();
+  next.focus();
+};
+
+/**
+ * A body row. It renders a `tr`. Hover and focus looks are CSS, not props. While the row has focus, ArrowLeft and
+ * ArrowRight move focus between the controls of the row (checkbox, switch, actions).
  */
 export const TableRow = ({
   size = TableSize.Medium,
@@ -54,6 +96,7 @@ export const TableRow = ({
   showCheckboxAtRest = false,
   children,
   className,
+  onKeyDown,
   ...props
 }: TableRowProps) => (
   <tr
@@ -64,6 +107,10 @@ export const TableRow = ({
     data-size={size}
     data-selected={selected ? '' : undefined}
     data-checkbox-at-rest={showCheckboxAtRest ? '' : undefined}
+    onKeyDown={(event) => {
+      onKeyDown?.(event);
+      moveFocusInRow(event);
+    }}
   >
     {checkbox ? <td className="tableRowCheckboxCell">{checkbox}</td> : null}
     {children}
