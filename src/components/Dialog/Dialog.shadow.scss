@@ -22,11 +22,13 @@
     position: fixed;
     inset: 0;
     background: var(--color-background-overlay); // Figma Overlay
+    z-index: var(--z-index-overlay);
   }
 
   .dialogRoot {
     // Structural centering; Base UI gives the popup no position of its own.
     position: fixed;
+    z-index: var(--z-index-modal);
     inset-block-start: 50%;
     inset-inline-start: 50%;
     translate: -50% -50%;
@@ -163,7 +165,7 @@
       background: var(--color-border-secondary);
       opacity: 0;
       pointer-events: none;
-      z-index: 1;
+      z-index: var(--z-index-raised);
     }
 
     &::before {

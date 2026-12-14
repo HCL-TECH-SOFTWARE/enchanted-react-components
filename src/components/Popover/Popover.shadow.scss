@@ -19,6 +19,7 @@
 @layer enchanted.components {
   // Base UI places the positioner with floating-ui; it only needs to stay inside the viewport.
   .popoverPositioner {
+    z-index: var(--z-index-popup);
     max-inline-size: var(--available-width);
   }
 
