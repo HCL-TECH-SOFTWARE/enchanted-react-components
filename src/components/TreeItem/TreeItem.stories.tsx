@@ -23,6 +23,9 @@ import { ListIndentLevel } from '../ListIndent';
 import { TreeItem, TreeItemSelected } from './TreeItem';
 import type { TreeItemSelectedType } from './TreeItem';
 
+// Width of the demo tree; not a design value.
+const DEMO_WIDTH = 280;
+
 /**
  * Values of an `as const` object, without the keys Storybook's docgen adds to it.
  * Used so a new option shows up in the controls and the stories by itself.
@@ -38,7 +41,7 @@ const Tree = ({ children, label = 'Files' }: { children: ReactNode; label?: stri
   <ul
     role="tree"
     aria-label={label}
-    style={{ inlineSize: 280, margin: 0, padding: 0, fontFamily: 'var(--font-family)' }}
+    style={{ inlineSize: DEMO_WIDTH, margin: 0, padding: 0, fontFamily: 'var(--font-family)' }}
   >
     {children}
   </ul>

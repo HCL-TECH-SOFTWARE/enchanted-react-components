@@ -134,6 +134,14 @@ describe('CheckboxGroup', () => {
     expect(ref.current).toContainElement(screen.getAllByRole('checkbox')[0] ?? null);
   });
 
+  it('applies style to the root, not to the checkbox container', () => {
+    const ref = createRef<HTMLDivElement>();
+    const { container } = renderGroup({ style: { width: '123px' }, ref });
+    expect(container.firstElementChild).toHaveAttribute('part', 'root');
+    expect(container.firstElementChild).toHaveStyle({ width: '123px' });
+    expect(ref.current).not.toHaveStyle({ width: '123px' });
+  });
+
   it('has no accessibility violations in its main states', async () => {
     const { container } = render(
       <>

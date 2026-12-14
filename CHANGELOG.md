@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- `style` prop on `Menu`, `Tooltip` and `AlertDialog`, applied to the popup (the `part="root"` element), so one instance can be changed with tokens or inline styles. Unit tests cover each.
 - `TreeItem` component, one row of a hierarchical tree rendered as an `li` with `role="treeitem"` (no Base UI primitive), built from `ListIndent`, `Button` and `Checkbox`. It has `selected` (`none`, `selected`, `subSelection`), controlled or uncontrolled `expanded`, `disabled` (which also disables every descendant), `level` and `showLevelLines`, an optional icon, checkbox, details, quick action and overflow menu button, and a `role="group"` children slot. It sets `aria-checked` (`true`, `false`, `mixed`) when it shows a controlled checkbox, and a selected, expanded item with `subSelection` children renders with them as one block with rounded outer corners, while `subSelection` rows are square. `ArrowRight` and `ArrowLeft` expand, collapse and move between parent and child, and `Enter` and `Space` call `onItemSelect`. Includes light/dark tokens, Storybook stories, unit tests and a Figma Code Connect template (not published).
 - `ListIndent` component, the indent of a nested sidebar or tree row, with `level` (1 to 5, 28px per level) and `showLevelLines` guide lines, light/dark tokens, unit tests, Storybook stories and Figma Code Connect mapping.
 - `ListIndent` component, the indent of a nested sidebar or tree row, with `level` (1 to 5, 28px per level) and `showLevelLines` guide lines, light/dark tokens, unit tests, Storybook stories and Figma Code Connect mapping.
@@ -48,10 +49,12 @@
 - `Meter` component built on Base UI `Meter`, showing a value within a known range, with `status` (`default`, `critical`, `noValue`, `warning`, `success`), `label`/`showLabel`, `valueLabel`/`showValue`, `helperText`/`showHelperText` and `showTrack`, an error or warning icon for `critical` and `warning`, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping.
 
 ### Fixed
+- Inline styles in Storybook stories no longer hard-code spacing or sizes: Toolbar, ListIndent and CheckboxGroup use spacing tokens, and the fixed demo-frame sizes in ListSubheader, Panel, DragHandle, ProgressListItem, TreeItem and Alert are named constants.
 - A disabled `Tab` no longer shows hover or active styles, including when it is the selected tab.
 - A disabled, pressed `ToggleButton` with `inverse` no longer changes its label and icon color on hover or press.
 
 ### Changed
+- `style` on `Checkbox`, `Radio`, `CheckboxGroup` and `RadioGroup` is now an explicit prop applied to the root element (`part="root"`), as on `Switch` and `Select`, instead of the inner control or group. Use `::part(root)` or tokens to style the inner element. Unit tests cover each.
 - `Checkbox` now uses vertical padding only, so the box stays flush with the label's left edge (with or without `disablePadding`), and its label is dimmed when the checkbox is disabled by a `CheckboxGroup`.
 
 ### Breaking changes

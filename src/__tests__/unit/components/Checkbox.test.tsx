@@ -126,6 +126,12 @@ describe('Checkbox', () => {
     expect(new FormData(container.querySelector('form')!).get('terms')).toBe('yes');
   });
 
+  it('applies style to the root, not to the control', () => {
+    render(<Checkbox label="A" style={{ width: '123px' }} />);
+    expect(screen.getByRole('checkbox').closest('[part="root"]')).toHaveStyle({ width: '123px' });
+    expect(screen.getByRole('checkbox')).not.toHaveStyle({ width: '123px' });
+  });
+
   it('has no accessibility violations in its main states', async () => {
     const { container } = render(
       <>
