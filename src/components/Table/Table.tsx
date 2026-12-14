@@ -77,6 +77,7 @@ export const Table = ({
     className={cn('tableRoot', className)}
     style={style}
     data-size={size}
+    data-pagination={pagination ? '' : undefined}
   >
     <table {...props} className="tableElement">
       {header ? <thead>{header}</thead> : null}

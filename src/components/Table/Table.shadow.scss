@@ -38,4 +38,10 @@
     border-collapse: separate;
     border-spacing: 0;
   }
+
+  // The divider under the last row separates it from the pagination. Without pagination the table
+  // border closes the table, so the last divider would double it up and is hidden.
+  .tableRoot:not([data-pagination]) .tableElement > tbody > tr:last-child > td::after {
+    display: none;
+  }
 }
