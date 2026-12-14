@@ -48,9 +48,11 @@ describe('CheckboxGroup', () => {
 
   it('supports defaultValue and controlled value', async () => {
     const user = userEvent.setup();
-    const { rerender } = renderGroup({ defaultValue: ['apple'] });
+    const { unmount } = renderGroup({ defaultValue: ['apple'] });
     expect(screen.getByRole('checkbox', { name: 'Apple' })).toBeChecked();
-    rerender(
+    // A group cannot switch from uncontrolled to controlled, so mount the controlled one separately.
+    unmount();
+    render(
       <CheckboxGroup label="Fruits" value={[]}>
         <Checkbox value="apple" label="Apple" />
       </CheckboxGroup>

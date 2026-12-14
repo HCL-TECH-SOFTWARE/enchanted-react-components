@@ -22,3 +22,19 @@ expect.extend(axeMatchers);
 
 // Vitest globals are off, so Testing Library cannot register its own cleanup.
 afterEach(cleanup);
+
+// jsdom has no canvas, so `getContext` logs "Not implemented" to stderr and returns `undefined`.
+// axe-core's icon-ligature check (it runs on text such as "+") calls it and then reads `.canvas` from
+// the result, which throws inside axe. This minimal 2D context measures a glyph as 30px wide and
+// draws one opaque pixel, so axe treats the text as a real character and not as an icon ligature.
+HTMLCanvasElement.prototype.getContext = function getContext(this: HTMLCanvasElement) {
+  return {
+    canvas: this,
+    font: '',
+    textAlign: '',
+    textBaseline: '',
+    measureText: () => ({ width: 30 }),
+    fillText: () => undefined,
+    getImageData: () => ({ data: new Uint8ClampedArray([255, 255, 255, 255]) }),
+  };
+} as unknown as typeof HTMLCanvasElement.prototype.getContext;
