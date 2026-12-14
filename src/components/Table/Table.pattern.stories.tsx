@@ -16,7 +16,7 @@
 import { useMemo, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
-import DeleteIcon from '@hcl-software/enchanted-icons-react/carbon/es/delete';
+import TrashCanIcon from '@hcl-software/enchanted-icons-react/carbon/es/trash-can';
 import DownloadIcon from '@hcl-software/enchanted-icons-react/carbon/es/download';
 import EditIcon from '@hcl-software/enchanted-icons-react/carbon/es/edit';
 import OverflowMenuIcon from '@hcl-software/enchanted-icons-react/carbon/es/overflow-menu--vertical';
@@ -124,7 +124,7 @@ const PeopleTable = ({ size = TableSize.Medium }: PeopleTableProps) => {
           onClearSelection={clearSelection}
           actions={[
             { label: 'Download selected rows', icon: <DownloadIcon /> },
-            { label: 'Delete selected rows', icon: <DeleteIcon />, color: ButtonColor.Error, onClick: deleteSelected },
+            { label: 'Delete selected rows', icon: <TrashCanIcon />, color: ButtonColor.Error, onClick: deleteSelected },
           ]}
         />
       ) : null}
