@@ -49,7 +49,7 @@ const people = PEOPLE.slice(0, PAGE_SIZE).map((person) => ({
   orders: person.orders.toLocaleString("en-US"),
 }));
 const rangeLabel = `1\u2013${people.length} of ${PEOPLE.length}`;
-const pageCount = `of ${Math.ceil(PEOPLE.length / PAGE_SIZE)}`;
+const pageCount = Math.ceil(PEOPLE.length / PAGE_SIZE);
 
 const cellSize = (size: TableSizeType) =>
   size === TableSize.Small ? TableCellSize.Small : TableCellSize.Medium;
@@ -112,7 +112,7 @@ const renderAllVariants: NonNullable<Story["render"]> = (args) => (
           <TablePagination
             aria-label={`Pagination, ${size}`}
             rangeLabel={rangeLabel}
-            pageCount={pageCount}
+            totalPages={pageCount}
           />
         }
       >
@@ -184,7 +184,6 @@ export const WithPagination: Story = {
             showFirstLastButtons
             showPageInput
             pageInputLabel="Page"
-            pageCount={`of ${pageTotal}`}
           />
         }
       >

@@ -182,7 +182,6 @@ const PeopleTable = ({ size = TableSize.Medium }: PeopleTableProps) => {
               setPage(0);
             }}
             rangeLabel={`${start + 1}\u2013${last} of ${sorted.length}`}
-            pageCount={`of ${pageCount}`}
             page={page + 1}
             totalPages={pageCount}
             onPageChange={(next) => setPage(next - 1)}

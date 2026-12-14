@@ -23,7 +23,6 @@ const instance = figma.selectedInstance;
 const selectionCount = instance.getString('selectionCount');
 const showSelectionCount = instance.getBoolean('showSelectionCount');
 const rangeLabel = instance.getString('rangeLabel');
-const pageCount = instance.getString('pageCount');
 const showRowsPerPage = instance.getBoolean('showRowsPerPage');
 const showPageInput = instance.getBoolean('showPageInput');
 const showFirstLastButtons = instance.getBoolean('showFirstLastButtons');
@@ -35,7 +34,7 @@ export default {
   aria-label="Table pagination"
   ${showSelectionCount ? figma.code`selectionCount="${selectionCount}"` : ''}
   rangeLabel="${rangeLabel}"
-  pageCount="${pageCount}"
+  totalPages={10}
   ${
     showRowsPerPage
       ? figma.code`rowsPerPageLabel="Rows per page" rowsPerPageOptions={[{ value: '10', label: '10' }]}`

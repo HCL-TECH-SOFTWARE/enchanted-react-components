@@ -56,9 +56,9 @@
     width: calc(var(--padding-md) * 6);
   }
 
-  // The input is sized for three-digit pages; Figma sets no width.
+  // The combobox is sized for three-digit pages plus its caret button; Figma sets no width.
   .tablePaginationPageInput {
-    width: calc(var(--padding-md) * 4);
+    width: calc(var(--padding-md) * 6);
   }
 
   // Figma: navigation, 4px between the buttons and the page group (gap/xxs).

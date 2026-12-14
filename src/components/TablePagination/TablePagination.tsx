@@ -13,7 +13,7 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { ComponentProps } from 'react';
 import ChevronLeftIcon from '@hcl-software/enchanted-icons-react/carbon/es/chevron--left';
 import ChevronRightIcon from '@hcl-software/enchanted-icons-react/carbon/es/chevron--right';
@@ -21,9 +21,9 @@ import PageFirstIcon from '@hcl-software/enchanted-icons-react/carbon/es/page--f
 import PageLastIcon from '@hcl-software/enchanted-icons-react/carbon/es/page--last';
 import { cn } from '../../utils/cn';
 import { Button, ButtonColor, ButtonSize, ButtonVariant } from '../Button';
+import { Combobox, ComboboxSize } from '../Combobox';
 import { Select, SelectSize } from '../Select';
 import type { SelectOption } from '../Select';
-import { TextField, TextFieldSize } from '../TextField';
 
 /**
  * Props of the {@link TablePagination}. Extends the props of a `nav`. The Figma `show*` booleans
@@ -50,13 +50,13 @@ export interface TablePaginationProps extends ComponentProps<'nav'> {
   page?: number;
   /** Page shown at the start, for an uncontrolled bar. Defaults to 1. */
   defaultPage?: number;
-  /** Number of pages. The buttons that cannot go further are disabled, and typed pages are limited to it. */
+  /** Number of pages. The buttons that cannot go further are disabled, and the page choices run from 1 to it. Without it the combobox lists only the current page. */
   totalPages?: number;
   /** Called with the new page, starting at 1, when the user uses a button or enters a page. */
   onPageChange?: (page: number) => void;
   /** Shows the buttons that go to the first and the last page. Maps to `showFirstLastButtons`. */
   showFirstLastButtons?: boolean;
-  /** Shows the page number input, for jumping to a page. Maps to `showPageInput`. */
+  /** Shows the page combobox, for jumping to a page by choosing or typing it. Maps to `showPageInput`. */
   showPageInput?: boolean;
   /** Accessible name of the first page button. */
   firstPageLabel?: string;
@@ -66,10 +66,14 @@ export interface TablePaginationProps extends ComponentProps<'nav'> {
   nextPageLabel?: string;
   /** Accessible name of the last page button. */
   lastPageLabel?: string;
-  /** Text before the page input, for example `Page`. Also names the input for assistive technology. */
+  /** Text before the page combobox, for example `Page`. Also names the combobox for assistive technology. */
   pageInputLabel?: string;
-  /** Total page text, for example `of 10`. */
-  pageCount?: string;
+  /**
+   * Word before the total number of pages, which is shown as `of 10` and follows `totalPages`. Pass a
+   * translated string in non-English UIs. The total is not shown without `totalPages`.
+   * @default 'of'
+   */
+  pageCountLabel?: string;
 }
 
 /**
@@ -83,7 +87,6 @@ export interface TablePaginationProps extends ComponentProps<'nav'> {
  *   aria-label="Table pagination"
  *   rangeLabel="1-10 of 100"
  *   totalPages={10}
- *   pageCount="of 10"
  *   onPageChange={setPage}
  * />
  * ```
@@ -107,12 +110,11 @@ export const TablePagination = ({
   nextPageLabel = 'Next page',
   lastPageLabel = 'Last page',
   pageInputLabel,
-  pageCount,
+  pageCountLabel = 'of',
   className,
   ...props
 }: TablePaginationProps) => {
   const [ownPage, setOwnPage] = useState(defaultPage);
-  const [pageText, setPageText] = useState<string | null>(null);
   const page = pageProp ?? ownPage;
   const lastPage = totalPages ?? Number.POSITIVE_INFINITY;
 
@@ -121,12 +123,15 @@ export const TablePagination = ({
     if (pageProp === undefined) setOwnPage(clamped);
     if (clamped !== page) onPageChange?.(clamped);
   };
-  // Applies the typed page on Enter or blur. An entry that is not a number falls back to the current page.
-  const commitPageText = () => {
-    const parsed = Number.parseInt(pageText ?? '', 10);
-    setPageText(null);
-    if (!Number.isNaN(parsed)) goTo(parsed);
-  };
+  // One option per page. Without `totalPages` the list is unknown, so it holds the current page only.
+  const pageOptions = useMemo(
+    () =>
+      Array.from({ length: totalPages ?? 1 }, (_, index) => {
+        const value = String(totalPages === undefined ? page : index + 1);
+        return { value, label: value };
+      }),
+    [totalPages, page],
+  );
   const pageButton = (
     label: string,
     icon: ComponentProps<typeof Button>['icon'],
@@ -175,25 +180,28 @@ export const TablePagination = ({
       <div className="tablePaginationNavigation">
         {showFirstLastButtons ? pageButton(firstPageLabel, <PageFirstIcon />, atStart, 1) : null}
         {pageButton(previousPageLabel, <ChevronLeftIcon />, atStart, page - 1)}
-        {showPageInput || pageCount ? (
+        {showPageInput || totalPages !== undefined ? (
           <div className="tablePaginationPage">
             {showPageInput ? (
               <>
                 {pageInputLabel}
-                <TextField
+                <Combobox
                   className="tablePaginationPageInput"
-                  size={TextFieldSize.Small}
+                  size={ComboboxSize.Small}
+                  showClearIcon={false}
                   aria-label={pageInputLabel}
-                  value={pageText ?? String(page)}
-                  onValueChange={setPageText}
-                  onBlur={commitPageText}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Enter') commitPageText();
+                  options={pageOptions}
+                  value={String(page)}
+                  // A page is always chosen, so the combobox has no clear button. `null` is ignored just in case.
+                  onValueChange={(value) => {
+                    if (value !== null) goTo(Number.parseInt(value, 10));
                   }}
                 />
               </>
             ) : null}
-            {pageCount ? <span className="tablePaginationPageCount">{pageCount}</span> : null}
+            {totalPages !== undefined ? (
+              <span className="tablePaginationPageCount">{`${pageCountLabel} ${totalPages}`}</span>
+            ) : null}
           </div>
         ) : null}
         {pageButton(nextPageLabel, <ChevronRightIcon />, atEnd, page + 1)}

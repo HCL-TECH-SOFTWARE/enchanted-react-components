@@ -26,7 +26,6 @@ const meta = {
   args: {
     'aria-label': 'Table pagination',
     rangeLabel: '1\u201310 of 21',
-    pageCount: 'of 3',
     totalPages: 3,
   },
 } satisfies Meta<typeof TablePagination>;
@@ -69,7 +68,7 @@ export const WithRowsPerPage: Story = {
   args: { rowsPerPageLabel: 'Rows per page', rowsPerPageOptions, defaultRowsPerPageValue: '10' },
 };
 
-/** A page number input between the buttons, for jumping to a page. Enter or leaving the field applies it. */
+/** A page combobox between the buttons, for jumping to a page. Choose a page from the list or type its number. */
 export const WithPageInput: Story = { args: { showPageInput: true, pageInputLabel: 'Page' } };
 
 /** Every control: selection count, rows per page, range, first, previous, page input, next and last. */
