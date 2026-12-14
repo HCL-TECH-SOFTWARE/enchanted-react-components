@@ -77,7 +77,7 @@ export const Small: Story = { args: { size: MenuSize.Small } };
 export const WithFooterAction: Story = {
   args: {
     showFooterAction: true,
-    footerAction: <BaseMenu.Item render={<Button variant={ButtonVariant.Text} />}>Button</BaseMenu.Item>,
+    footerAction: <BaseMenu.Item nativeButton render={<Button variant={ButtonVariant.Text} />}>Button</BaseMenu.Item>,
   },
 };
 
