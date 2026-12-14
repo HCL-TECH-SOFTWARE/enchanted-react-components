@@ -41,6 +41,8 @@ import presenceBadgeStyles from '../components/PresenceBadge/PresenceBadge.shado
 import popoverStyles from '../components/Popover/Popover.shadow.scss?inline';
 import alertStyles from '../components/Alert/Alert.shadow.scss?inline';
 import progressStyles from '../components/Progress/Progress.shadow.scss?inline';
+import progressListItemStyles from '../components/ProgressListItem/ProgressListItem.shadow.scss?inline';
+import progressToastStyles from '../components/ProgressToast/ProgressToast.shadow.scss?inline';
 import toastStyles from '../components/Toast/Toast.shadow.scss?inline';
 import meterStyles from '../components/Meter/Meter.shadow.scss?inline';
 import panelStyles from '../components/Panel/Panel.shadow.scss?inline';
@@ -50,6 +52,7 @@ import tabsStyles from '../components/Tabs/Tabs.shadow.scss?inline';
 import tabDynamicStyles from '../components/TabDynamic/TabDynamic.shadow.scss?inline';
 import toolbarStyles from '../components/Toolbar/Toolbar.shadow.scss?inline';
 import tooltipStyles from '../components/Tooltip/Tooltip.shadow.scss?inline';
+import treeItemStyles from '../components/TreeItem/TreeItem.shadow.scss?inline';
 import tabsDynamicStyles from '../components/TabsDynamic/TabsDynamic.shadow.scss?inline';
 import linkStyles from '../components/Link/Link.shadow.scss?inline';
 import breadcrumbStyles from '../components/Breadcrumb/Breadcrumb.shadow.scss?inline';
@@ -76,6 +79,8 @@ const componentStyles: string[] = [
   dragHandleStyles,
   presenceBadgeStyles,
   progressStyles,
+  progressListItemStyles,
+  progressToastStyles,
   listSubheaderStyles,
   formLabelStyles,
   listIndentStyles,
@@ -96,6 +101,7 @@ const componentStyles: string[] = [
   tabsDynamicStyles,
   toolbarStyles,
   tooltipStyles,
+  treeItemStyles,
   linkStyles,
   breadcrumbStyles,
   breadcrumbsStyles,
