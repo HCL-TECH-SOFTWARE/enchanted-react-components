@@ -80,6 +80,8 @@ const PeopleTable = ({ size = TableSize.Medium }: PeopleTableProps) => {
   const selectedOnPage = pageRows.filter((row) => selected.has(row.id)).length;
   const hasSelection = selected.size > 0;
   const cellSize = size === TableSize.Small ? TableCellSize.Small : TableCellSize.Medium;
+  // Figma: action buttons are 24px in small rows and 36px in medium rows.
+  const buttonSize = size === TableSize.Small ? ButtonSize.Small : ButtonSize.Medium;
 
   const toggle = (id: string, checked: boolean) =>
     setSelected((current) => {
@@ -237,7 +239,7 @@ const PeopleTable = ({ size = TableSize.Medium }: PeopleTableProps) => {
                 <Button
                   variant={ButtonVariant.Text}
                   color={ButtonColor.Neutral}
-                  size={ButtonSize.Small}
+                  size={buttonSize}
                   iconButton
                   aria-label={`Edit ${person.name}`}
                   icon={<EditIcon />}
@@ -247,7 +249,7 @@ const PeopleTable = ({ size = TableSize.Medium }: PeopleTableProps) => {
                 <Button
                   variant={ButtonVariant.Text}
                   color={ButtonColor.Neutral}
-                  size={ButtonSize.Small}
+                  size={buttonSize}
                   iconButton
                   aria-label={`More actions for ${person.name}`}
                   icon={<OverflowMenuIcon />}
