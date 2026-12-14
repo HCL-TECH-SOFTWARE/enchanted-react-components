@@ -103,7 +103,7 @@ describe('Menu', () => {
       <Menu
         defaultOpen
         showFooterAction
-        footerAction={<BaseMenu.Item render={<Button variant="text" />}>Footer</BaseMenu.Item>}
+        footerAction={<BaseMenu.Item nativeButton render={<Button variant="text" />}>Footer</BaseMenu.Item>}
       >
         <MenuItem>Item 1</MenuItem>
       </Menu>,
@@ -219,7 +219,7 @@ describe('Menu', () => {
       <Menu
         defaultOpen
         showFooterAction
-        footerAction={<BaseMenu.Item render={<Button variant="text" />}>Footer</BaseMenu.Item>}
+        footerAction={<BaseMenu.Item nativeButton render={<Button variant="text" />}>Footer</BaseMenu.Item>}
       >
         <MenuItem>Item 1</MenuItem>
         <MenuItem disabled>Item 2</MenuItem>
