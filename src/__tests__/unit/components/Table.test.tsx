@@ -51,6 +51,20 @@ describe('Table', () => {
     expect(root.lastElementChild).toBe(screen.getByRole('navigation'));
   });
 
+  it('marks the root with data-pagination only when pagination is given', () => {
+    const { container, rerender } = renderTable();
+    const root = container.firstElementChild as HTMLElement;
+    expect(root).not.toHaveAttribute('data-pagination');
+    rerender(
+      <Table aria-label="People" pagination={<nav aria-label="Pagination">Page 1</nav>}>
+        <tr>
+          <td>Body</td>
+        </tr>
+      </Table>
+    );
+    expect(container.firstElementChild).toHaveAttribute('data-pagination');
+  });
+
   it('omits the thead and the pagination when they are not given', () => {
     const { container } = renderTable();
     expect(container.querySelector('thead')).toBeNull();
