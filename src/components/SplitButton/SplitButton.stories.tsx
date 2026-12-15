@@ -132,7 +132,7 @@ export const MainActionDisabled: Story = {
   args: { buttonProps: { disabled: true, focusableWhenDisabled: true } },
 };
 
-/** Clicking the trigger opens the menu of related actions; the trigger looks pressed while it is open. */
+/** Clicking the trigger opens the menu of related actions; while it is open the trigger keeps its active look and shows a caret up. */
 export const OpenMenu: Story = {
   play: async ({ canvasElement }) => {
     const root = await findRoot(canvasElement);
@@ -149,7 +149,9 @@ export const OpenMenu: Story = {
       coords: { clientX: left + width / 2, clientY: top + height / 2 },
     });
     await waitFor(() => expect(trigger).toHaveAttribute('aria-expanded', 'true'));
-    await expect(trigger).toHaveAttribute('data-pressed');
+    await expect(trigger).toHaveAttribute('data-active');
+    // The trigger opens a menu and is not a toggle, so it is never pressed.
+    await expect(trigger).not.toHaveAttribute('aria-pressed');
   },
 };
 

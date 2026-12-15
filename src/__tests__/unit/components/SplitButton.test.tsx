@@ -14,8 +14,11 @@
  * ======================================================================== */
 
 import { createRef } from 'react';
+import type { ReactElement } from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import CaretDownIcon from '@hcl-software/enchanted-icons-react/carbon/es/caret--down';
+import CaretUpIcon from '@hcl-software/enchanted-icons-react/carbon/es/caret--up';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from '../../axe';
 import { MenuItem, MenuSize } from '../../../components/Menu';
@@ -46,6 +49,11 @@ const renderSplit = (props: Partial<SplitButtonProps> = {}) =>
 
 const getMain = () => screen.getByRole('button', { name: 'Save' });
 const getTrigger = () => screen.getByRole('button', { name: 'More save options' });
+// The icons have no accessible name, so the trigger's icon is compared by its markup. Rendering into
+// a detached container keeps the reference icon out of the `screen` queries.
+const iconMarkup = (icon: ReactElement) =>
+  render(icon, { container: document.createElement('div') }).container.innerHTML;
+const triggerIconMarkup = () => getTrigger().querySelector('.buttonStartIcon')?.innerHTML;
 
 describe('SplitButton', () => {
   it('renders a group with the main action and a menu trigger, with the Figma defaults', () => {
@@ -77,10 +85,16 @@ describe('SplitButton', () => {
     render(<SplitButton>Save</SplitButton>);
     const trigger = screen.getByRole('button', { name: 'More options' });
     expect(trigger.querySelector('.buttonStartIcon svg')).toBeInTheDocument();
+    expect(trigger.querySelector('.buttonStartIcon')?.innerHTML).toBe(iconMarkup(<CaretDownIcon />));
   });
 
   it('uses a custom trigger icon', () => {
     renderSplit({ triggerIcon: <span data-testid="trigger-icon" /> });
+    expect(getTrigger()).toContainElement(screen.getByTestId('trigger-icon'));
+  });
+
+  it('keeps a custom trigger icon while the menu is open', () => {
+    renderSplit({ triggerIcon: <span data-testid="trigger-icon" />, menuProps: { defaultOpen: true } });
     expect(getTrigger()).toContainElement(screen.getByTestId('trigger-icon'));
   });
 
@@ -151,7 +165,7 @@ describe('SplitButton', () => {
     expect(getMain().lastElementChild).toContainElement(screen.getByTestId('end'));
   });
 
-  it('opens the menu from the trigger, shows the trigger pressed and closes on Escape', async () => {
+  it('opens the menu from the trigger, shows it active with a caret up and closes on Escape', async () => {
     const user = userEvent.setup();
     renderSplit();
     await user.click(getTrigger());
@@ -161,12 +175,16 @@ describe('SplitButton', () => {
       'Save as template',
     ]);
     expect(getTrigger()).toHaveAttribute('aria-expanded', 'true');
-    expect(getTrigger()).toHaveAttribute('data-pressed', 'true');
+    expect(getTrigger()).toHaveAttribute('data-active', 'true');
+    expect(triggerIconMarkup()).toBe(iconMarkup(<CaretUpIcon />));
+    // The trigger opens a menu and is not a toggle, so it is never pressed.
+    expect(getTrigger()).not.toHaveAttribute('data-pressed');
+    expect(getTrigger()).not.toHaveAttribute('aria-pressed');
 
     await user.keyboard('{Escape}');
     await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());
-    expect(getTrigger()).not.toHaveAttribute('data-pressed');
-    expect(getTrigger()).not.toHaveAttribute('aria-pressed');
+    expect(getTrigger()).not.toHaveAttribute('data-active');
+    expect(triggerIconMarkup()).toBe(iconMarkup(<CaretDownIcon />));
   });
 
   it('moves focus from the main action to the trigger with Tab and opens the menu with Enter', async () => {
@@ -196,7 +214,8 @@ describe('SplitButton', () => {
   it('supports an uncontrolled menu that starts open', () => {
     renderSplit({ menuProps: { defaultOpen: true } });
     expect(screen.getByRole('menu')).toBeInTheDocument();
-    expect(getTrigger()).toHaveAttribute('data-pressed', 'true');
+    expect(getTrigger()).toHaveAttribute('data-active', 'true');
+    expect(getTrigger()).not.toHaveAttribute('aria-pressed');
   });
 
   it('supports a controlled menu and reports open changes', async () => {
@@ -205,7 +224,7 @@ describe('SplitButton', () => {
     const items = <MenuItem>Save as draft</MenuItem>;
     const { rerender } = renderSplit({ menuProps: { open: false, onOpenChange } });
     expect(screen.queryByRole('menu')).not.toBeInTheDocument();
-    expect(getTrigger()).not.toHaveAttribute('data-pressed');
+    expect(getTrigger()).not.toHaveAttribute('data-active');
 
     rerender(
       <SplitButton triggerLabel="More save options" menuProps={{ open: true, onOpenChange }} menuItems={items}>
@@ -213,7 +232,7 @@ describe('SplitButton', () => {
       </SplitButton>,
     );
     expect(await screen.findByRole('menu')).toBeInTheDocument();
-    expect(getTrigger()).toHaveAttribute('data-pressed', 'true');
+    expect(getTrigger()).toHaveAttribute('data-active', 'true');
 
     // The parent owns `open`, so the menu reports the request to close and stays open.
     await user.keyboard('{Escape}');
