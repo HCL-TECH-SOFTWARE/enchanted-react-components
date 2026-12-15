@@ -349,6 +349,35 @@ describe('Autocomplete', () => {
       expect(screen.getByRole('combobox')).toHaveValue('Paris');
       expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
     });
+
+    it('never opens the list while read only, not even with openOnInputClick or the arrow keys', async () => {
+      const user = userEvent.setup();
+      const onOpenChange = vi.fn();
+      render(
+        <Autocomplete label="City" items={items} openOnInputClick readOnly defaultValue="Paris" onOpenChange={onOpenChange} />,
+      );
+      await user.click(screen.getByRole('combobox'));
+      await user.keyboard('{ArrowDown}');
+      expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+      expect(onOpenChange).not.toHaveBeenCalled();
+    });
+
+    it('is not focused by a press, so it shows no interaction state, but keyboard focus still reaches it', async () => {
+      const user = userEvent.setup();
+      render(<Autocomplete label="City" items={items} readOnly defaultValue="Paris" />);
+      const input = screen.getByRole('combobox');
+      await user.click(input);
+      expect(input).not.toHaveFocus();
+      await user.tab();
+      expect(input).toHaveFocus();
+    });
+
+    it('still opens the list on a press while editable, so the read-only rule does not leak', async () => {
+      const user = userEvent.setup();
+      render(<Autocomplete label="City" items={items} openOnInputClick defaultValue="Paris" />);
+      await user.click(screen.getByRole('combobox'));
+      expect(await screen.findByRole('listbox')).toBeInTheDocument();
+    });
   });
 
   it('merges a custom className and style and forwards other attributes', () => {

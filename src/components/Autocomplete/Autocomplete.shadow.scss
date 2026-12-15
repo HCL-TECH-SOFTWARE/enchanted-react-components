@@ -263,7 +263,8 @@
 
   // The label takes the focus color only while the field shows its focus border (typing focus or an
   // open popup), the same condition as the border. Base UI's `data-focused` on the label would also
-  // stay set after the popup closes, so it is neutralized here.
+  // stay set after the popup closes, so it is neutralized here. A read-only field has no focus border, so
+  // its label keeps its normal color too, whether it is focused by a click or by the keyboard.
   .autocompleteRoot .formLabelRoot {
     --form-label-focus: var(--form-label-color);
     --autocomplete-label-focus: var(--color-brand-default);
@@ -274,7 +275,7 @@
     --autocomplete-label-focus: var(--color-brand-inverse);
   }
 
-  .autocompleteRoot:has(.autocompleteInput:focus, .autocompleteInput[data-popup-open])
+  .autocompleteRoot:not([data-read-only]):has(.autocompleteInput:focus, .autocompleteInput[data-popup-open])
     .formLabelRoot:not([data-invalid], [data-disabled])
     .formLabelLabel {
     color: var(--autocomplete-label-focus);

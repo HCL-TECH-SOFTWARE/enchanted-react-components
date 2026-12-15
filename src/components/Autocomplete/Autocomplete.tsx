@@ -211,6 +211,7 @@ export const Autocomplete = ({
   className,
   style,
   'aria-label': ariaLabel,
+  onOpenChange,
   ...props
 }: AutocompleteProps) => {
   const container = usePortalContainer();
@@ -232,7 +233,22 @@ export const Autocomplete = ({
       data-inverse={inverse ? '' : undefined}
       data-read-only={readOnly ? '' : undefined}
     >
-      <BaseAutocomplete.Root {...props} items={items} disabled={disabled} readOnly={readOnly} required={required}>
+      <BaseAutocomplete.Root
+        {...props}
+        items={items}
+        disabled={disabled}
+        readOnly={readOnly}
+        required={required}
+        onOpenChange={(open, eventDetails) => {
+          // Read only shows the value and nothing else, as in Figma, so the list never opens, not even
+          // from a click (`openOnInputClick`) or the arrow keys.
+          if (open && readOnly) {
+            eventDetails.cancel();
+            return;
+          }
+          onOpenChange?.(open, eventDetails);
+        }}
+      >
         {hasLabel && (
           <FormLabel
             {...labelProps}
@@ -245,9 +261,25 @@ export const Autocomplete = ({
             inverse={inverse}
           />
         )}
-        <BaseAutocomplete.InputGroup className="autocompleteGroup">
+        <BaseAutocomplete.InputGroup
+          className="autocompleteGroup"
+          onMouseDown={(event) => {
+            // Base UI focuses the text box on any press in the group. Read only has no interaction
+            // states, so a press there neither focuses it nor colors the label. Keyboard focus still works.
+            if (readOnly) event.preventBaseUIHandler();
+          }}
+        >
           {showStartAdornment && startAdornment && <span className="autocompleteStartAdornment">{startAdornment}</span>}
-          <BaseAutocomplete.Input className="autocompleteInput" placeholder={placeholder} aria-label={ariaLabel} />
+          <BaseAutocomplete.Input
+            className="autocompleteInput"
+            placeholder={placeholder}
+            aria-label={ariaLabel}
+            onMouseDown={(event) => {
+              // A press neither focuses the text box nor places a text caret in it (some browsers draw one
+              // despite `caret-color`).
+              if (readOnly) event.preventDefault();
+            }}
+          />
           {editable && (
             <BaseAutocomplete.Clear
               className="autocompleteClear"
