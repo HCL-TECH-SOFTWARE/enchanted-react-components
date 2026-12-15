@@ -187,8 +187,10 @@
     --sidebar-list-item-background: var(--color-actions-selected-opacity);
   }
 
-  // Figma: hover. While a Button in the row is hovered, the row shows no hover.
-  .sidebarListItemSummary:hover:not(:has(.sidebarListItemButton:hover)) {
+  // Figma: hover. While a Button in the row is hovered, the row shows no hover. A pressed row is
+  // also hovered, and this selector outranks the active one below, so hover steps aside while the
+  // link is pressed and the active look shows.
+  .sidebarListItemSummary:hover:not(:has(.sidebarListItemButton:hover, .sidebarListItemLink:active)) {
     // actions/hoverOpacity on other and ancestor rows.
     --sidebar-list-item-background: var(--color-actions-hover-opacity);
 
