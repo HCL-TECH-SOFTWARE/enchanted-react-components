@@ -227,6 +227,11 @@ describe('Combobox', () => {
     expect(screen.getByRole('combobox')).toHaveValue('Banana');
   });
 
+  it('hides the clear button of a single choice when showClearIcon is off', () => {
+    render(<Combobox label="Fruit" options={options} defaultValue="apple" showClearIcon={false} />);
+    expect(screen.queryByRole('button', { name: 'Clear' })).not.toBeInTheDocument();
+  });
+
   it('does not offer the clear button when empty, read only or disabled', () => {
     const { rerender } = render(<Combobox label="Fruit" options={options} />);
     expect(screen.queryByRole('button', { name: 'Clear' })).not.toBeInTheDocument();
