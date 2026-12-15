@@ -207,7 +207,45 @@ export const TypographyTokens = () => {
   );
 };
 
-/** Lists the non-color, non-type tokens (size, gap, padding, radius, stroke, focus) with their value. */
+/** Formats a DTCG shadow layer list the way the generator does: `x y blur spread color`, comma separated. */
+const shadowValue = (value: unknown) =>
+  (Array.isArray(value) ? value : [value])
+    .map(
+      (layer: { offsetX: unknown; offsetY: unknown; blur: unknown; spread: unknown; color: ColorValue; inset?: boolean }) =>
+        `${layer.inset ? 'inset ' : ''}${[layer.offsetX, layer.offsetY, layer.blur, layer.spread].map(dimension).join(' ')} ${cssColor(layer.color)}`,
+    )
+    .join(', ');
+
+/** Lists every `shadow` token with a live sample. Shadow values are the same in light and dark. */
+export const ShadowTokens = () => (
+  <table style={table}>
+    <thead>
+      <tr>
+        <th style={cell}>CSS custom property</th>
+        <th style={cell}>Value</th>
+        <th style={cell}>Sample</th>
+      </tr>
+    </thead>
+    <tbody>
+      {[...lightTokens.values()]
+        .filter((token) => token.type === 'shadow')
+        .map((token) => (
+          <tr key={token.path.join('.')}>
+            <td style={{ ...cell, ...mono }}>{cssVar(token.path)}</td>
+            <td style={{ ...cell, ...mono }}>{shadowValue(token.value)}</td>
+            <td style={cell}>
+              <span style={{ display: 'inline-block', width: 56, height: 32, borderRadius: 4, boxShadow: shadowValue(token.value) }} />
+            </td>
+          </tr>
+        ))}
+    </tbody>
+  </table>
+);
+
+/** Roots that hold type-style values; the Typography page lists them, so the dimension table skips them. */
+const TYPE_ROOTS = new Set(['type', 'label', 'body', 'heading', 'letterSpacing']);
+
+/** Lists the `dimension` tokens that are not type styles (padding, gap, size, radius, stroke, focus, component sizes). */
 export const DimensionTokens = () => (
   <table style={table}>
     <thead>
@@ -218,7 +256,7 @@ export const DimensionTokens = () => (
     </thead>
     <tbody>
       {[...lightTokens.values()]
-        .filter((token) => token.type === 'dimension' && token.path[0] !== 'type')
+        .filter((token) => token.type === 'dimension' && !TYPE_ROOTS.has(token.path[0]) && !token.path.includes('initials'))
         .map((token) => (
           <tr key={token.path.join('.')}>
             <td style={{ ...cell, ...mono }}>{cssVar(token.path)}</td>

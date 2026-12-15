@@ -69,7 +69,7 @@
   // updates them when the selection moves.
   .tabsIndicator {
     position: absolute;
-    z-index: 1;
+    z-index: var(--z-index-raised);
     background: var(--color-actions-selected);
     pointer-events: none;
 
