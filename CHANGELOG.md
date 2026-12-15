@@ -4,6 +4,7 @@
 
 ### Added
 - `Autocomplete` component built on the Base UI `Autocomplete`, a text input with a list of suggestions, with a label, helper text, error state, `size` (`medium`, `small`), `inverse`, `readOnly`, `disabled`, a start adornment, a clear button and optional trigger and search buttons, and `AutocompleteItem` rows built on `ListItem`.
+- `style` prop on `Menu`, `Tooltip` and `AlertDialog`, applied to the popup (the `part="root"` element), so one instance can be changed with tokens or inline styles. Unit tests cover each.
 - `SplitButton` component, a main action joined to a menu of related actions in a `role="group"` root (there is no Base UI split button). It composes the library `Button` for the main action and a `Menu` whose trigger is an icon-only `Button` with a caret, named by `triggerLabel`. It has `variant` (`contained`, `outlined`), `color` (`brand`, `neutral`, `error`), `size` (`medium`, `small`), `inverse` and `disabled` (both segments), `startIcon`, `endIcon`, `menuItems`, and `buttonProps` and `menuProps` pass-throughs (for example to disable only the main action, or to control the menu). Contained variants have a divider at the seam, outlined ones a single seam border, the trigger keeps its active look and switches its caret from down to up while the menu is open (it reports the open state with `aria-expanded`, not `aria-pressed`), and a focused segment sits above its neighbour so its focus ring shows in full. Includes Storybook stories, unit tests and a Figma Code Connect template (not published). No new tokens.
 - Layering scale: `zIndex` number tokens (`--z-index-base` to `--z-index-tooltip`, 0 to 1400) in the light and dark themes, documented in the Customization Guide. `Dialog` (backdrop and popup), `Popover`, `Menu`, `Select`, `Toast`, `Tooltip` and `Fab` now set their layer, and the raw `z-index` values in `Tabs`, `ToggleButtonGroup`, `Panel`, `Dialog` and `AssetCard` use `--z-index-raised`. The `ToggleButtonGroup` focused button no longer has its own higher value; it relies on the same layer as pressed buttons.
 - `SectionHeader` component, a compact header for a work area, panel or document view rendered as a `header` (no Base UI primitive), with `size` (`small`, `medium`), `surface` (`canvas`, `primary`), `title`, `titleLevel`, back, help and close buttons, `icon`, `tabs` and `actions` slots and a bottom divider, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping. Adds the token `heading.sm`.
@@ -52,11 +53,13 @@
 - `Meter` component built on Base UI `Meter`, showing a value within a known range, with `status` (`default`, `critical`, `noValue`, `warning`, `success`), `label`/`showLabel`, `valueLabel`/`showValue`, `helperText`/`showHelperText` and `showTrack`, an error or warning icon for `critical` and `warning`, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping.
 
 ### Fixed
+- Inline styles in Storybook stories no longer hard-code spacing or sizes: Toolbar, ListIndent and CheckboxGroup use spacing tokens, the PresenceBadge `Sizes` story uses the avatar badge size tokens, and the fixed demo-frame sizes in ListSubheader, Panel, DragHandle, ProgressListItem, TreeItem, Alert, TableCell and TableHeaderCell are named constants.
 - Read-only `Combobox` fields no longer show a blinking text caret or hover states: a click no longer focuses the text box, and chips take no pointer input. Editable variants still support typing and filtering.
 - A disabled `Tab` no longer shows hover or active styles, including when it is the selected tab.
 - A disabled, pressed `ToggleButton` with `inverse` no longer changes its label and icon color on hover or press.
 
 ### Changed
+- `style` on `Checkbox`, `Radio`, `CheckboxGroup` and `RadioGroup` is now an explicit prop applied to the root element (`part="root"`), as on `Switch` and `Select`, instead of the inner control or group. Use `::part(root)` or tokens to style the inner element. Unit tests cover each.
 - Chip accepts a `part` prop (default `root`) so a component that contains chips can give them their own shadow part.
 - `Checkbox` now uses vertical padding only, so the box stays flush with the label's left edge (with or without `disablePadding`), and its label is dimmed when the checkbox is disabled by a `CheckboxGroup`.
 

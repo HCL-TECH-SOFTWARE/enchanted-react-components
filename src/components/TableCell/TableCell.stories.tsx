@@ -31,6 +31,10 @@ const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T]
     .filter(([key]) => key !== 'displayName' && key !== '__docgenInfo')
     .map(([, value]) => value as T[keyof T]);
 
+// Widths of the demo tables that force a cell to truncate or wrap. Frame sizes for the stories, not design values.
+const TRUNCATED_DEMO_WIDTH = 160;
+const MULTILINE_DEMO_WIDTH = 200;
+
 const meta = {
   title: 'Components/Data display/TableCell',
   component: TableCell,
@@ -171,7 +175,7 @@ export const Truncated: Story = {
   args: { children: 'A very long text that does not fit into the width of the column and is cut off' },
   decorators: [
     (Story) => (
-      <table style={{ tableLayout: 'fixed', width: 160 }}>
+      <table style={{ tableLayout: 'fixed', width: TRUNCATED_DEMO_WIDTH }}>
         <tbody>
           <tr>
             <Story />
@@ -190,7 +194,7 @@ export const Multiline: Story = {
   },
   decorators: [
     (Story) => (
-      <table style={{ tableLayout: 'fixed', width: 200 }}>
+      <table style={{ tableLayout: 'fixed', width: MULTILINE_DEMO_WIDTH }}>
         <tbody>
           <tr>
             <Story />

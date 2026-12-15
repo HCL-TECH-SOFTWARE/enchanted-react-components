@@ -13,7 +13,7 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { Dialog as BaseDialog } from '@base-ui/react/dialog';
 import WarningAltIcon from '@hcl-software/enchanted-icons-react/carbon/es/warning--alt';
 import { Button, ButtonColor, ButtonVariant } from '../Button';
@@ -64,6 +64,8 @@ export interface AlertDialogProps
    * @default true
    */
   showIcon?: boolean;
+  /** Inline style for the dialog popup; use it to override tokens for one instance. */
+  style?: CSSProperties;
 }
 
 /**
@@ -88,6 +90,7 @@ export const AlertDialog = ({
   icon = <WarningAltIcon />,
   showIcon = true,
   footer,
+  style,
   ...props
 }: AlertDialogProps) => (
   <Dialog
@@ -98,7 +101,7 @@ export const AlertDialog = ({
     // Wrapped so the stylesheet can color it; the icon fill follows `currentColor`.
     icon={<span className="alertDialogIcon">{icon}</span>}
     disablePointerDismissal
-    popupProps={{ role: 'alertdialog' }}
+    popupProps={{ role: 'alertdialog', style }}
     footer={
       footer ?? (
         <>

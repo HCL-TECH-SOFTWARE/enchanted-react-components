@@ -88,7 +88,7 @@ export const WithLevelLines: Story = {
 
 // Every level, with and without guide lines.
 const AllVariantsMatrix = () => (
-  <div style={{ display: 'flex', gap: 48 }}>
+  <div style={{ display: 'flex', gap: 'calc(var(--padding-xl) * 2)' }}>
     {[false, true].map((showLevelLines) => (
       <div key={String(showLevelLines)} style={{ display: 'flex', flexDirection: 'column' }}>
         {getEnumValues(ListIndentLevel).map((level) => (
