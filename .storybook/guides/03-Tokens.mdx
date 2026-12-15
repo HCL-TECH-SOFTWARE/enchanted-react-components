@@ -1,7 +1,7 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { ColorGroups, DimensionTokens } from './TokenTables';
+import { ColorGroups, DimensionTokens, ShadowTokens } from './TokenTables';
 
-<Meta title="Guides/Theming/Tokens" summary="Light and dark design tokens: DTCG sources, the generated CSS custom properties, naming, and the Inverse and Persist variants." />
+<Meta title="Guides/Theming/Tokens" summary="Light and dark design tokens: DTCG sources, the generated CSS custom properties, naming, token families, and the Inverse and Persist variants." />
 
 # Tokens
 
@@ -14,7 +14,8 @@ Tokens are the only place design values live. The same token paths exist in a **
 | Source | `tokens/light.tokens.json` and `tokens/dark.tokens.json`, in the [DTCG Design Tokens Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/#abstract). Every token has an explicit `$type`. Token paths and types match between the two files. |
 | Transformation | `npm run tokens:build` runs `scripts/build-tokens.mjs`. It runs automatically before `build` and `storybook`. |
 | Output | CSS custom properties in `src/styles/_tokens.generated.scss`, scoped to `[data-theme='light']` and `[data-theme='dark']`. The file is generated and git-ignored. |
-| Supported types | `color`, `dimension`, `fontFamily`, `fontWeight`, `number` |
+| Supported types | `color`, `dimension`, `fontFamily`, `fontWeight`, `number`, `shadow`. Aliases such as `{path.to.token}` are resolved, including inside shadow layers. Any other `$type` fails the build. |
+| Checks | The build fails when a token has no `$type`, an alias does not resolve, or the token paths of the light and dark files differ. |
 
 Never edit the generated file or copy token values into SCSS. A value is changed in the DTCG source, from an approved design, and regenerated.
 
@@ -28,6 +29,10 @@ The custom property name is the token path with every segment turned into kebab-
 | `color.text.primaryInverse` | `--color-text-primary-inverse` |
 | `cornerRadius.smFocus` | `--corner-radius-sm-focus` |
 | `type.bodyMd.lineHeight` | `--type-body-md-line-height` |
+| `shadow.16` | `--shadow-16` |
+| `avatar.size.px16` | `--avatar-size-px16` |
+
+A number is not split from its prefix: `px16` and `16` stay as written. Two token paths that kebab-case to the same name emit the same custom property twice, and the later one wins. See **Token families** for the one case that exists today.
 
 ## Light and dark
 
@@ -36,19 +41,20 @@ The custom property name is the token path with every segment turned into kebab-
 - **Switching the mode** changes every token at once. Components do not change.
 - **Components use tokens only.** A component that needs a color the tokens do not offer waits for an approved token; it does not hard-code the value.
 - **Alpha is part of the token.** Many text, border, and action tokens are black or white with an alpha value, and are emitted as `rgb(r g b / alpha)`. The two themes use different alpha values for the same role, so do not assume an alpha from the color.
+- **Shadows and sizes do not change.** Every non-color token has the same value in light and dark, including `shadow`. Only `color` tokens differ.
 - **Same paths, different values.** For example, `--color-brand-default` is a dark blue in light mode and a light blue in dark mode, so it keeps its contrast on the page background.
 
-### `Inverse` and `Persist` suffixes
+### `Inverse` and `Persist` variants
 
 Some tokens come in variants named after the Figma design:
 
-| Suffix | Intended use | What the token files show |
+| Variant | Intended use | What the token files show |
 | --- | --- | --- |
 | *(none)* | Content on the theme's normal surfaces (`background.primary`, `background.canvas`). | Differs between light and dark. |
-| `Inverse` | Content on an inverse surface, for example text on a filled brand button. | Most Inverse tokens have the same value in both themes (for example color.brand.inverse). Check the table for the token you use. |
-| `Persist` | A value that must not change with the theme. | The same value in light and dark. |
+| `Inverse` | Content on an inverse surface, for example text on a filled brand button. Most are a suffix (`brand.hoverInverse`); a few put the word first (`background.inverse`, `border.inversePrimary`, `border.inversePrimaryHover`). | 49 tokens. 42 have the same value in both themes, for example `color.brand.inverse`. The 7 that differ are `color.text.primaryInverse` and the `boldBackgroundInverse` / `boldForegroundInverse` tokens of `accent.green`, `accent.orange`, and `accent.red`. |
+| `Persist` | A value that must not change with the theme. | 4 tokens, identical in light and dark: `color.error.defaultPersist`, `color.text.primaryPersist`, `color.text.primaryInversePersist`, and `color.text.secondaryInversePersist`. |
 
-The token files carry no `$description`, so this table records the naming intent from the Figma design and what the values show. It is not a specification. Confirm intent with the design source before relying on a variant that looks unexpected.
+The counts are read from the token files at the time of writing and are not enforced by the build. The token files carry no `$description`, so this table records the naming intent from the Figma design and what the values show. It is not a specification. Confirm intent with the design source before relying on a variant that looks unexpected.
 
 ## Groups
 
@@ -58,15 +64,35 @@ Every token under `color` belongs to one semantic group. The pages **Colors** an
 
 ## Non-color tokens
 
-These do not change between light and dark.
+These do not change between light and dark. The table lists every `dimension` token that is not a type style: padding, gap, size, corner radius, stroke, focus offset, and the component sizes for avatar, progress, toast, and breadcrumb.
 
 <DimensionTokens />
 
-Typography tokens are on the **Typography** page.
+### Shadows
+
+The `shadow` tokens are the elevation levels `4`, `6`, `16`, and `24`. Each is a list of layers, emitted as one `box-shadow` value.
+
+<ShadowTokens />
+
+Typography tokens, including the `fontFamily`, `fontWeight`, and `type.*` tokens, are on the **Typography** page.
+
+## Token families
+
+The token files hold more than one family for the same purpose:
+
+| Family | Example | Notes |
+| --- | --- | --- |
+| `type.<style>.*` | `--type-body-md-font-size` | The type styles from the Figma text styles. Documented on **Typography**. Most component styles read these. |
+| `<role>.<size>.*` | `--body-md-font-size`, `--heading-md-line-height`, `--label-md-font-size` | A parallel set with the same values for `body`, `heading`, and `label`. Some components read the `body` and `heading` forms. |
+| `font.family`, `fontFamily`, `type.fontFamily` | `--font-family`, `--type-font-family` | `font.family` and `fontFamily` both generate `--font-family`. Both are `Inter`, so the result is the same, but the name is declared twice. |
+| `letterSpacing.default`, `type.letterSpacingDefault` | `--letter-spacing-default`, `--type-letter-spacing-default` | Both `0px`. |
+
+Prefer the `type.*` family in new code. Do not remove or rename a token in the other families without checking which components read it. Which family a component should use is a design-source question, not a rule enforced in code.
 
 ## Adding or changing a token
 
 1. Get the value from an approved design source. Do not invent values.
 2. Change both `light.tokens.json` and `dark.tokens.json`, keeping path and `$type` identical, with an explicit `$type` on the token.
-3. Run `npm run tokens:build`.
+3. Run `npm run tokens:build`. It stops on a missing `$type`, an unresolved alias, or a path that exists in only one theme.
 4. Consume it in SCSS as `var(--...)`.
+5. If the token adds a new group or type style, check that the tables on this page and on **Colors** and **Typography** still show it. They read the token files, so a value never needs to be copied into the guide.

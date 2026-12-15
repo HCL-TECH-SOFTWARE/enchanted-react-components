@@ -1,0 +1,129 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from Figma node 30692:6888 (SectionHeader) and resolve through the tokens in tokens/.
+// The 960px width in Figma is an example width, so the header fills its container instead.
+
+@layer enchanted.components {
+  .sectionHeaderRoot {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    // Figma aligns the header to the top so a wrapping title keeps the icon and the buttons on its
+    // first line.
+    align-items: flex-start;
+    gap: var(--gap-md);
+    inline-size: 100%;
+    // Every control is 36px, so the content lines up at both sizes; a wrapping title grows the header.
+    min-block-size: 48px; // Figma small header height, no design token
+    padding: var(--padding-xs) var(--padding-md);
+    background: var(--color-background-canvas);
+    font-family: var(--font-family);
+    letter-spacing: var(--letter-spacing-default);
+
+    &[data-size='medium'] {
+      min-block-size: 68px; // Figma medium header height, no design token
+      padding: var(--padding-lg) var(--padding-xl);
+    }
+
+    &[data-surface='primary'] {
+      background: var(--color-background-primary);
+    }
+
+    // Figma Divider: a 1px line in border/secondary along the bottom edge, over the content box.
+    &[data-divider]::after {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 0;
+      block-size: var(--stroke-default);
+      background: var(--color-border-secondary);
+      pointer-events: none;
+    }
+  }
+
+  // Figma `start`: back button, heading group and help button.
+  .sectionHeaderStart {
+    display: flex;
+    flex: 0 1 auto;
+    align-items: flex-start;
+    gap: var(--gap-sm);
+    min-inline-size: 0;
+  }
+
+  .sectionHeaderHeading {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--gap-sm);
+    min-inline-size: 0;
+    padding: var(--padding-xs) var(--padding-none);
+  }
+
+  .sectionHeaderRoot[data-size='medium'] .sectionHeaderHeading {
+    padding-block: var(--padding-xxxs);
+  }
+
+  .sectionHeaderIcon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    box-sizing: content-box;
+    inline-size: var(--size-icon-md);
+    block-size: var(--size-icon-md);
+    // Centres the 20px icon on the first title line (Figma icon wrapper, padding/xxxs vertical).
+    padding: var(--padding-xxxs) var(--padding-none);
+  }
+
+  .sectionHeaderRoot[data-size='medium'] .sectionHeaderIcon {
+    padding-block: var(--padding-xs);
+  }
+
+  .sectionHeaderTitle {
+    margin: 0;
+    min-inline-size: 0;
+    font-family: var(--font-family);
+    font-size: var(--heading-sm-font-size); // Figma heading/sm
+    font-weight: var(--heading-sm-font-weight);
+    line-height: var(--heading-sm-line-height);
+    letter-spacing: var(--letter-spacing-default);
+    color: var(--color-text-primary);
+    overflow-wrap: anywhere;
+  }
+
+  .sectionHeaderRoot[data-size='medium'] .sectionHeaderTitle {
+    font-size: var(--heading-md-font-size); // Figma heading/md
+    font-weight: var(--heading-md-font-weight);
+    line-height: var(--heading-md-line-height);
+  }
+
+  // Figma `tabs` slot: fills the free space. No overflow clipping, so the focus rings of the tabs
+  // stay visible.
+  .sectionHeaderTabs {
+    display: flex;
+    flex: 1 0 0;
+    align-items: center;
+    min-inline-size: 0;
+    min-block-size: var(--size-control-md);
+  }
+
+  // Figma `actions` slot: icon-only Buttons.
+  .sectionHeaderActions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--gap-sm);
+    min-block-size: var(--size-control-md);
+  }
+}

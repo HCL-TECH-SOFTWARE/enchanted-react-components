@@ -23,6 +23,10 @@
 // does not move the content.
 
 @layer enchanted.components {
+  .selectPositioner {
+    z-index: var(--z-index-popup);
+  }
+
   .selectRoot {
     // Colors, by theme variant. The state rules below only pick from these.
     --select-bg: var(--color-background-primary);
