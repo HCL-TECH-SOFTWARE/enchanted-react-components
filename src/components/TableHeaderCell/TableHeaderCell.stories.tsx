@@ -22,6 +22,9 @@ const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T]
     .filter(([key]) => key !== 'displayName' && key !== '__docgenInfo')
     .map(([, value]) => value as T[keyof T]);
 
+// Width of the demo table around a header cell. A frame size for the story, not a design value.
+const DEMO_WIDTH = 240;
+
 const meta = {
   title: 'Components/Data display/TableHeaderCell',
   component: TableHeaderCell,
@@ -34,7 +37,7 @@ const meta = {
   // A header cell only makes sense inside a header row.
   decorators: [
     (Story) => (
-      <table style={{ tableLayout: 'fixed', width: 240 }}>
+      <table style={{ tableLayout: 'fixed', width: DEMO_WIDTH }}>
         <thead>
           <tr>
             <Story />
@@ -49,7 +52,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-const tableStyle = { tableLayout: 'fixed', width: 240 } as const;
+const tableStyle = { tableLayout: 'fixed', width: DEMO_WIDTH } as const;
 
 const renderAllVariants: NonNullable<Story['render']> = (args) => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--padding-xl)' }}>

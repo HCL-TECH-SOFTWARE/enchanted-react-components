@@ -53,7 +53,7 @@
 - `Meter` component built on Base UI `Meter`, showing a value within a known range, with `status` (`default`, `critical`, `noValue`, `warning`, `success`), `label`/`showLabel`, `valueLabel`/`showValue`, `helperText`/`showHelperText` and `showTrack`, an error or warning icon for `critical` and `warning`, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping.
 
 ### Fixed
-- Inline styles in Storybook stories no longer hard-code spacing or sizes: Toolbar, ListIndent and CheckboxGroup use spacing tokens, the PresenceBadge `Sizes` story uses the avatar badge size tokens, and the fixed demo-frame sizes in ListSubheader, Panel, DragHandle, ProgressListItem, TreeItem and Alert are named constants.
+- Inline styles in Storybook stories no longer hard-code spacing or sizes: Toolbar, ListIndent and CheckboxGroup use spacing tokens, the PresenceBadge `Sizes` story uses the avatar badge size tokens, and the fixed demo-frame sizes in ListSubheader, Panel, DragHandle, ProgressListItem, TreeItem, Alert, TableCell and TableHeaderCell are named constants.
 - Read-only `Combobox` fields no longer show a blinking text caret or hover states: a click no longer focuses the text box, and chips take no pointer input. Editable variants still support typing and filtering.
 - A disabled `Tab` no longer shows hover or active styles, including when it is the selected tab.
 - A disabled, pressed `ToggleButton` with `inverse` no longer changes its label and icon color on hover or press.
