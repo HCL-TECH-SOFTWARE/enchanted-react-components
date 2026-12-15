@@ -24,6 +24,9 @@ import { Button, ButtonColor, ButtonVariant } from '../Button';
 import { ThemeMode } from '../../theme/ThemeProvider';
 import { Panel, PanelPlacement, PanelSize } from './Panel';
 
+// Height of the demo frame; not a design value.
+const DEMO_HEIGHT = 387;
+
 /**
  * Values of an `as const` object. Storybook's docgen plugin adds `displayName` (a string) and
  * `__docgenInfo` (an object) to these exports, and `Object.values` would return both as extra values.
@@ -40,7 +43,7 @@ const Row = ({ children }: { children: ReactNode }) => (
       display: 'flex',
       flexWrap: 'wrap',
       gap: 'calc(var(--padding-md) * 4)',
-      blockSize: 387,
+      blockSize: DEMO_HEIGHT,
       fontFamily: 'var(--font-family)',
     }}
   >
@@ -67,7 +70,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div style={{ blockSize: 387, inlineSize: 'fit-content', fontFamily: 'var(--font-family)' }}>
+      <div style={{ blockSize: DEMO_HEIGHT, inlineSize: 'fit-content', fontFamily: 'var(--font-family)' }}>
         <Story />
       </div>
     ),

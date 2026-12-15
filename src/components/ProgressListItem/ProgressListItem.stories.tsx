@@ -20,6 +20,9 @@ import { ThemeMode } from '../../theme/ThemeProvider';
 import { ProgressListItem, ProgressListItemStatus } from './ProgressListItem';
 import { Link } from '../Link';
 
+// Width of the demo list; not a design value.
+const DEMO_WIDTH = '320px';
+
 const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>
   Object.entries(options)
     .filter(([key]) => key !== 'displayName' && key !== '__docgenInfo')
@@ -31,7 +34,7 @@ const inList: Decorator = (Story, { tags }) =>
   tags.includes('visual') ? (
     <Story />
   ) : (
-    <ul style={{ margin: 0, padding: 0, listStyle: 'none', inlineSize: '320px', fontFamily: 'var(--font-family)' }}>
+    <ul style={{ margin: 0, padding: 0, listStyle: 'none', inlineSize: DEMO_WIDTH, fontFamily: 'var(--font-family)' }}>
       <Story />
     </ul>
   );
@@ -110,7 +113,7 @@ const AllVariantsGrid = (args: Parameters<typeof ProgressListItem>[0]) => (
   <div
     style={{
       display: 'grid',
-      gridTemplateColumns: `max-content repeat(${contentConfigs.length}, 320px)`,
+      gridTemplateColumns: `max-content repeat(${contentConfigs.length}, ${DEMO_WIDTH})`,
       alignItems: 'start',
       gap: 'calc(var(--padding-sm) * 3)',
       fontFamily: 'var(--font-family)',

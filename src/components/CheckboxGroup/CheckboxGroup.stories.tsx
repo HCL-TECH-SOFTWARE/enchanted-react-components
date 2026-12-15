@@ -95,7 +95,7 @@ export const Orientation: Story = {
       style={{
         display: 'flex',
         flexWrap: 'wrap',
-        gap: 48,
+        gap: 'calc(var(--padding-xl) * 2)',
         alignItems: 'flex-start',
       }}
     >
