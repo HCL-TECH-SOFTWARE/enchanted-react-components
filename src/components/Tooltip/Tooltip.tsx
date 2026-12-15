@@ -13,7 +13,7 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-import type { ComponentProps, ReactElement, ReactNode } from 'react';
+import type { ComponentProps, CSSProperties, ReactElement, ReactNode } from 'react';
 import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip';
 import { cn } from '../../utils/cn';
 import { usePortalContainer } from '../../theme/PortalContainerContext';
@@ -56,6 +56,8 @@ export interface TooltipProps extends Omit<ComponentProps<typeof BaseTooltip.Roo
   children: ReactElement;
   /** Class name for the tooltip popup. */
   className?: string;
+  /** Inline style for the tooltip popup; use it to override tokens for one instance. */
+  style?: CSSProperties;
 }
 
 /**
@@ -80,6 +82,7 @@ export const Tooltip = ({
   side = 'top',
   children,
   className,
+  style,
   ...rootProps
 }: TooltipProps) => {
   // Null before the provider has mounted, or without one. Base UI treats an explicit `null` as
@@ -95,6 +98,7 @@ export const Tooltip = ({
             // React's DOM types have no `part` attribute, so it is passed through a spread.
             {...{ part: 'root' }}
             className={cn('tooltipPopup', className)}
+            style={style}
             data-size={size}
           >
             {title}

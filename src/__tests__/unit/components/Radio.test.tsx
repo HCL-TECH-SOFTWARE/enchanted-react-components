@@ -125,6 +125,16 @@ describe('Radio', () => {
     expect(screen.getByRole('radio').closest('label')).toHaveAttribute('part', 'root');
   });
 
+  it('applies style to the root, not to the radio control', () => {
+    render(
+      <RadioGroup>
+        <Radio value="a" label="Option A" style={{ width: '123px' }} />
+      </RadioGroup>,
+    );
+    expect(screen.getByRole('radio').closest('[part="root"]')).toHaveStyle({ width: '123px' });
+    expect(screen.getByRole('radio')).not.toHaveStyle({ width: '123px' });
+  });
+
   it('works without a ThemeProvider and inside one without a shadow root', () => {
     const { unmount } = render(
       <RadioGroup>
