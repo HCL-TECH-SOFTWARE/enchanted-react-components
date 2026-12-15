@@ -44,15 +44,17 @@ import progressListItemStyles from '../components/ProgressListItem/ProgressListI
 import progressToastStyles from '../components/ProgressToast/ProgressToast.shadow.scss?inline';
 import toastStyles from '../components/Toast/Toast.shadow.scss?inline';
 import meterStyles from '../components/Meter/Meter.shadow.scss?inline';
+import comboboxStyles from '../components/Combobox/Combobox.shadow.scss?inline';
 import panelStyles from '../components/Panel/Panel.shadow.scss?inline';
 import listSubheaderStyles from '../components/ListSubheader/ListSubheader.shadow.scss?inline';
 import tabStyles from '../components/Tab/Tab.shadow.scss?inline';
 import tabsStyles from '../components/Tabs/Tabs.shadow.scss?inline';
 import tabDynamicStyles from '../components/TabDynamic/TabDynamic.shadow.scss?inline';
+import tabsDynamicStyles from '../components/TabsDynamic/TabsDynamic.shadow.scss?inline';
+import sectionHeaderStyles from '../components/SectionHeader/SectionHeader.shadow.scss?inline';
 import toolbarStyles from '../components/Toolbar/Toolbar.shadow.scss?inline';
 import tooltipStyles from '../components/Tooltip/Tooltip.shadow.scss?inline';
 import treeItemStyles from '../components/TreeItem/TreeItem.shadow.scss?inline';
-import tabsDynamicStyles from '../components/TabsDynamic/TabsDynamic.shadow.scss?inline';
 import linkStyles from '../components/Link/Link.shadow.scss?inline';
 import breadcrumbStyles from '../components/Breadcrumb/Breadcrumb.shadow.scss?inline';
 import breadcrumbsStyles from '../components/Breadcrumbs/Breadcrumbs.shadow.scss?inline';
@@ -92,11 +94,13 @@ const componentStyles: string[] = [
   popoverStyles,
   toastStyles,
   meterStyles,
+  comboboxStyles,
   panelStyles,
   tabStyles,
   tabsStyles,
   tabDynamicStyles,
   tabsDynamicStyles,
+  sectionHeaderStyles,
   toolbarStyles,
   tooltipStyles,
   treeItemStyles,
