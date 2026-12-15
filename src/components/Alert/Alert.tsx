@@ -150,7 +150,7 @@ export const Alert = ({
     <span className="alertIcon" aria-hidden="true">
       {typeIcons[type]}
     </span>
-    <div className="alertText">
+    <div className="alertText" aria-hidden="true">
       {showTitle && title && <span className="alertTitle">{title}</span>}
       {showMessage && children && <span className="alertMessage">{children}</span>}
     </div>
