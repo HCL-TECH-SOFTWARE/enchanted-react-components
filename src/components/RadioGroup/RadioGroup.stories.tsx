@@ -13,7 +13,10 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
+import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Button, ButtonVariant } from '../Button';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { ThemeMode } from '../../theme';
 import { Radio } from '../Radio';
 import { RadioGroup, RadioGroupInvalid, RadioGroupOrientation } from './RadioGroup';
@@ -119,6 +122,73 @@ export const Disabled: Story = {
 /** Without a visible label, name the group with `aria-label` instead. */
 export const WithoutLabel: Story = {
   args: { showLabel: false, 'aria-label': 'Options' },
+};
+
+// Stories render inside the ThemeProvider boundary, so `within(canvasElement)` cannot see the component:
+// with an open shadow root it lives under `host.shadowRoot`, and with `none` directly under the host.
+// A closed root cannot be queried at all, so the play functions skip their checks in that mode.
+const findRoot = async (canvasElement: HTMLElement): Promise<HTMLElement | null> => {
+  const host = canvasElement.firstElementChild as HTMLElement | null;
+  if (!host) return null;
+  await waitFor(() => expect(host.shadowRoot ?? host.firstElementChild).not.toBeNull(), { timeout: 1000 }).catch(
+    () => undefined,
+  );
+  if (!host.shadowRoot && !host.firstElementChild) return null;
+  return (host.shadowRoot ?? host) as unknown as HTMLElement;
+};
+
+/**
+ * Controlled use: the parent owns `value` and updates it from `onValueChange`. The buttons outside the group
+ * stand for other code that chooses an option, and the group follows without calling `onValueChange`.
+ */
+export const Controlled: Story = {
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { onValueChange: fn() },
+  render: (args) => {
+    const [value, setValue] = useState('b');
+    return (
+      <div style={{ display: 'grid', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--gap-sm)' }}>
+          <Button variant={ButtonVariant.Contained} onClick={() => setValue('c')}>Choose C from outside</Button>
+          <Button variant={ButtonVariant.Contained} onClick={() => setValue('a')}>Choose A from outside</Button>
+          <output>Parent state: {value}</output>
+        </div>
+        <RadioGroup
+          {...args}
+          value={value}
+          onValueChange={(next, event) => {
+            setValue(String(next));
+            args.onValueChange?.(next, event);
+          }}
+        />
+      </div>
+    );
+  },
+  play: async ({ canvasElement, args }) => {
+    const root = await findRoot(canvasElement);
+    if (!root) return;
+    const view = within(root);
+    // The four options have the same label, so they are told apart by their order: a, b, c, d.
+    const radios = await view.findAllByRole('radio');
+    const checked = () => radios.map((radio) => radio.getAttribute('aria-checked'));
+    await expect(checked()).toEqual(['false', 'true', 'false', 'false']);
+
+    // The parent changes the value: the group follows, and `onValueChange` is not called.
+    await userEvent.click(view.getByRole('button', { name: 'Choose C from outside' }));
+    await expect(checked()).toEqual(['false', 'false', 'true', 'false']);
+    await expect(view.getByText('Parent state: c')).toBeInTheDocument();
+    await userEvent.click(view.getByRole('button', { name: 'Choose A from outside' }));
+    await expect(checked()).toEqual(['true', 'false', 'false', 'false']);
+    await expect(args.onValueChange).not.toHaveBeenCalled();
+
+    // The user changes the value: the callback runs and the parent state follows.
+    const last = radios[3];
+    if (!last) return;
+    await userEvent.click(last);
+    await expect(args.onValueChange).toHaveBeenCalledWith('d', expect.anything());
+    await expect(checked()).toEqual(['false', 'false', 'false', 'true']);
+    await expect(view.getByText('Parent state: d')).toBeInTheDocument();
+  },
 };
 
 /** Review the full RadioGroup state matrix against the light theme during visual regression checks. */

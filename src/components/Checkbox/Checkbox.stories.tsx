@@ -18,6 +18,7 @@ import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { useState } from 'react';
 import { ThemeMode } from '../../theme';
 import { Checkbox } from './Checkbox';
+import { Button, ButtonVariant } from '../Button';
 
 const meta = {
   title: 'Components/Inputs/Checkbox',
@@ -164,28 +165,55 @@ export const Focused: Story = {
   },
 };
 
-/** Use controlled state when the parent must coordinate this selection with other form state. */
+/**
+ * Use controlled state when the parent must coordinate this selection with other form state. The buttons outside
+ * the checkbox stand for that other code: they set the state, and the checkbox follows without calling
+ * `onCheckedChange`.
+ */
 export const Controlled: Story = {
+  parameters: { chromatic: { disableSnapshot: true } },
   args: { onCheckedChange: fn() },
   render: (args) => {
     const [checked, setChecked] = useState(false);
     return (
-      <Checkbox
-        {...args}
-        checked={checked}
-        onCheckedChange={(value, event) => {
-          setChecked(value);
-          args.onCheckedChange?.(value, event);
-        }}
-      />
+      <div style={{ display: 'grid', justifyItems: 'start', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>
+        <Checkbox
+          {...args}
+          checked={checked}
+          onCheckedChange={(value, event) => {
+            setChecked(value);
+            args.onCheckedChange?.(value, event);
+          }}
+        />
+        {/* Plain buttons outside the checkbox: they change the state the checkbox is given. */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--gap-sm)' }}>
+          <Button variant={ButtonVariant.Contained} onClick={() => setChecked(true)}>Check from outside</Button>
+          <Button variant={ButtonVariant.Contained} onClick={() => setChecked(false)}>Clear from outside</Button>
+          <output>Parent state: {checked ? 'checked' : 'unchecked'}</output>
+        </div>
+      </div>
     );
   },
   play: async ({ canvasElement, args }) => {
     const checkbox = await findCheckbox(canvasElement);
     if (!checkbox) return;
+    // The outside buttons live in the same root as the checkbox (shadow root, or the document for `none`).
+    const outside = within(checkbox.getRootNode() as unknown as HTMLElement);
+    await expect(checkbox).not.toBeChecked();
+
+    // The parent changes the value: the checkbox follows, and `onCheckedChange` is not called.
+    await userEvent.click(outside.getByRole('button', { name: 'Check from outside' }));
+    await expect(checkbox).toBeChecked();
+    await expect(outside.getByText('Parent state: checked')).toBeInTheDocument();
+    await expect(args.onCheckedChange).not.toHaveBeenCalled();
+    await userEvent.click(outside.getByRole('button', { name: 'Clear from outside' }));
+    await expect(checkbox).not.toBeChecked();
+
+    // The user changes the value: the callback runs and the parent state follows.
     await userEvent.click(checkbox);
     await expect(args.onCheckedChange).toHaveBeenCalledWith(true, expect.anything());
     await expect(checkbox).toBeChecked();
+    await expect(outside.getByText('Parent state: checked')).toBeInTheDocument();
   },
 };
 

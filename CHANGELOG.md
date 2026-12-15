@@ -56,6 +56,7 @@
 - A disabled, pressed `ToggleButton` with `inverse` no longer changes its label and icon color on hover or press.
 
 ### Changed
+- The `Controlled` stories of Checkbox, CheckboxGroup, TextField, Select, Combobox, Menu, Tabs, TabsDynamic, AssetCard and ProgressToast now have Enchanted `Button`s outside the component that set its value, a read-out of the parent state, and a `play` function that checks the component follows the parent and the parent follows the user. The Storybook Guide requires this for `Controlled` stories. Switch, RadioGroup, ToggleButton, ToggleButtonGroup, Chip, Dialog, AlertDialog, Popover, Tooltip and TreeItem gain a `Controlled` story with the same pattern. The two modal dialogs open and close from outside after a delay, because a modal blocks the buttons behind it. These stories are excluded from Chromatic snapshots, as they test behavior and not appearance.
 - Chip accepts a `part` prop (default `root`) so a component that contains chips can give them their own shadow part.
 - `Checkbox` now uses vertical padding only, so the box stays flush with the label's left edge (with or without `disablePadding`), and its label is dimmed when the checkbox is disabled by a `CheckboxGroup`.
 

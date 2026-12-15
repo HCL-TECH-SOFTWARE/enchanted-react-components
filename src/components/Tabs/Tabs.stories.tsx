@@ -24,6 +24,7 @@ import { ThemeMode } from '../../theme';
 import { Badge, BadgeBackground } from '../Badge';
 import { Tab } from '../Tab';
 import { Tabs, TabsPanel } from './Tabs';
+import { Button, ButtonVariant } from '../Button';
 
 const meta = {
   title: 'Components/Navigation/Tabs',
@@ -139,22 +140,57 @@ export const DisabledTab: Story = {
   ),
 };
 
-/** Control the selected tab with `value` and `onValueChange`, for example to sync it with the URL. */
+/**
+ * Control the selected tab with `value` and `onValueChange`, for example to sync it with the URL. The buttons
+ * outside the tabs stand for that other code: they change the tab from the parent, and the tabs follow.
+ */
 export const Controlled: Story = {
+  parameters: { chromatic: { disableSnapshot: true } },
   render: (args) => {
     const [value, setValue] = useState('overview');
     return (
-      <Tabs {...args} value={value} onValueChange={(next) => setValue(String(next))}>
-        <Tab value="overview">Overview</Tab>
-        <Tab value="activity">Activity</Tab>
-      </Tabs>
+      <div style={{ display: 'grid', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--gap-sm)' }}>
+          <Button variant={ButtonVariant.Contained} onClick={() => setValue('overview')}>Show Overview from outside</Button>
+          <Button variant={ButtonVariant.Contained} onClick={() => setValue('activity')}>Show Activity from outside</Button>
+          <output>Parent state: {value}</output>
+        </div>
+        <Tabs
+          {...args}
+          value={value}
+          onValueChange={(next) => setValue(String(next))}
+          panels={
+            <>
+              <TabsPanel value="overview">Overview content</TabsPanel>
+              <TabsPanel value="activity">Activity content</TabsPanel>
+            </>
+          }
+        >
+          <Tab value="overview">Overview</Tab>
+          <Tab value="activity">Activity</Tab>
+        </Tabs>
+      </div>
     );
   },
   play: async ({ canvasElement }) => {
+    const overview = await findTab(canvasElement, 'Overview');
     const activity = await findTab(canvasElement, 'Activity');
-    if (!activity) return;
+    if (!overview || !activity) return;
+    // The outside buttons live in the same root as the tabs (shadow root, or the document for `none`).
+    const outside = within(activity.getRootNode() as unknown as HTMLElement);
+    await expect(overview).toHaveAttribute('aria-selected', 'true');
+
+    // The parent changes the value: the tabs follow.
+    await userEvent.click(outside.getByRole('button', { name: 'Show Activity from outside' }));
+    await expect(activity).toHaveAttribute('aria-selected', 'true');
+    await expect(outside.getByText('Parent state: activity')).toBeInTheDocument();
+    await userEvent.click(outside.getByRole('button', { name: 'Show Overview from outside' }));
+    await expect(overview).toHaveAttribute('aria-selected', 'true');
+
+    // The user changes the value: the parent state follows.
     await userEvent.click(activity);
     await expect(activity).toHaveAttribute('aria-selected', 'true');
+    await expect(outside.getByText('Parent state: activity')).toBeInTheDocument();
   },
 };
 

@@ -16,6 +16,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import CloseIcon from '@hcl-software/enchanted-icons-react/carbon/es/close';
 import DocumentIcon from '@hcl-software/enchanted-icons-react/carbon/es/document';
 import QuotesIcon from '@hcl-software/enchanted-icons-react/carbon/es/quotes';
@@ -204,11 +205,54 @@ export const WithContentBottom: Story = { args: { multiline: true, contentBottom
 /** `showDragHandle` lets the user resize a multiline field vertically by dragging its corner. Figma `showDragHandle`. */
 export const WithDragHandle: Story = { args: { multiline: true, showDragHandle: true } };
 
-/** Controlled use: the parent owns `value` and updates it from `onValueChange`. */
+// Stories render inside the ThemeProvider boundary, so `within(canvasElement)` cannot see the component:
+// with an open shadow root it lives under `host.shadowRoot`, and with `none` directly under the host.
+// A closed root cannot be queried at all, so the play functions skip their checks in that mode.
+const findRoot = async (canvasElement: HTMLElement): Promise<HTMLElement | null> => {
+  const host = canvasElement.firstElementChild as HTMLElement | null;
+  if (!host) return null;
+  await waitFor(() => expect(host.shadowRoot ?? host.firstElementChild).not.toBeNull(), { timeout: 1000 }).catch(
+    () => undefined,
+  );
+  if (!host.shadowRoot && !host.firstElementChild) return null;
+  return (host.shadowRoot ?? host) as unknown as HTMLElement;
+};
+
+/**
+ * Controlled use: the parent owns `value` and updates it from `onValueChange`. The buttons outside the field
+ * stand for other code that sets the text, such as a reset or a suggestion, and the field follows.
+ */
 export const Controlled: Story = {
+  parameters: { chromatic: { disableSnapshot: true } },
   render: (args) => {
     const [value, setValue] = useState('Input text');
-    return <TextField {...args} value={value} onValueChange={setValue} helperText={`${value.length} characters`} />;
+    return (
+      <div style={{ display: 'grid', justifyItems: 'start', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--gap-sm)' }}>
+          <Button variant={ButtonVariant.Contained} onClick={() => setValue('Set from outside')}>Set text from outside</Button>
+          <Button variant={ButtonVariant.Contained} onClick={() => setValue('')}>Clear from outside</Button>
+          <output>Parent state: {value === '' ? 'empty' : value}</output>
+        </div>
+        <TextField {...args} value={value} onValueChange={setValue} helperText={`${value.length} characters`} />
+      </div>
+    );
+  },
+  // Typing is not part of this check: the synthetic typing of `userEvent` does not reach React's input
+  // handler inside a shadow root (see the Combobox `FiltersAndSelects` story). The unit tests cover typing.
+  play: async ({ canvasElement }) => {
+    const root = await findRoot(canvasElement);
+    if (!root) return;
+    const view = within(root);
+    const input = await view.findByRole('textbox');
+    await expect(input).toHaveValue('Input text');
+
+    // The parent changes the value: the field and its helper text follow.
+    await userEvent.click(view.getByRole('button', { name: 'Set text from outside' }));
+    await expect(input).toHaveValue('Set from outside');
+    await expect(view.getByText('16 characters')).toBeInTheDocument();
+    await userEvent.click(view.getByRole('button', { name: 'Clear from outside' }));
+    await expect(input).toHaveValue('');
+    await expect(view.getByText('Parent state: empty')).toBeInTheDocument();
   },
 };
 

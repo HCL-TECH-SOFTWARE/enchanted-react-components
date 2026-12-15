@@ -13,8 +13,10 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-import { Fragment } from 'react';
+import { Fragment, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Button, ButtonVariant } from '../Button';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import StarIcon from '@hcl-software/enchanted-icons-react/carbon/es/star';
 import StarFilledIcon from '@hcl-software/enchanted-icons-react/carbon/es/star--filled';
 import { ToggleButton, ToggleButtonSize, ToggleButtonVariant } from './ToggleButton';
@@ -182,6 +184,69 @@ const AllVariantsTable = ({ inverse }: { inverse: boolean }) => {
       ))}
     </div>
   );
+};
+
+// Stories render inside the ThemeProvider boundary, so `within(canvasElement)` cannot see the component:
+// with an open shadow root it lives under `host.shadowRoot`, and with `none` directly under the host.
+// A closed root cannot be queried at all, so the play functions skip their checks in that mode.
+const findRoot = async (canvasElement: HTMLElement): Promise<HTMLElement | null> => {
+  const host = canvasElement.firstElementChild as HTMLElement | null;
+  if (!host) return null;
+  await waitFor(() => expect(host.shadowRoot ?? host.firstElementChild).not.toBeNull(), { timeout: 1000 }).catch(
+    () => undefined,
+  );
+  if (!host.shadowRoot && !host.firstElementChild) return null;
+  return (host.shadowRoot ?? host) as unknown as HTMLElement;
+};
+
+/**
+ * Use controlled state when the parent must coordinate the toggle with other state. The buttons outside the
+ * toggle stand for that other code: they set `pressed`, and the toggle follows without calling `onPressedChange`.
+ */
+export const Controlled: Story = {
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { onPressedChange: fn() },
+  render: (args) => {
+    const [pressed, setPressed] = useState(false);
+    return (
+      <div style={{ display: 'grid', justifyItems: 'start', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--gap-sm)' }}>
+          <Button variant={ButtonVariant.Contained} onClick={() => setPressed(true)}>Press from outside</Button>
+          <Button variant={ButtonVariant.Contained} onClick={() => setPressed(false)}>Release from outside</Button>
+          <output>Parent state: {pressed ? 'pressed' : 'not pressed'}</output>
+        </div>
+        <ToggleButton
+          {...args}
+          pressed={pressed}
+          onPressedChange={(value, event) => {
+            setPressed(value);
+            args.onPressedChange?.(value, event);
+          }}
+        />
+      </div>
+    );
+  },
+  play: async ({ canvasElement, args }) => {
+    const root = await findRoot(canvasElement);
+    if (!root) return;
+    const view = within(root);
+    const toggle = await view.findByRole('button', { name: 'Favorite' });
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+
+    // The parent changes the value: the toggle follows, and `onPressedChange` is not called.
+    await userEvent.click(view.getByRole('button', { name: 'Press from outside' }));
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(view.getByText('Parent state: pressed')).toBeInTheDocument();
+    await userEvent.click(view.getByRole('button', { name: 'Release from outside' }));
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    await expect(args.onPressedChange).not.toHaveBeenCalled();
+
+    // The user changes the value: the callback runs and the parent state follows.
+    await userEvent.click(toggle);
+    await expect(args.onPressedChange).toHaveBeenCalledWith(true, expect.anything());
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(view.getByText('Parent state: pressed')).toBeInTheDocument();
+  },
 };
 
 /**

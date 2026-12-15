@@ -14,8 +14,9 @@
  * ======================================================================== */
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Button, ButtonVariant } from '../Button';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
-import { Fragment } from 'react';
+import { Fragment, useState } from 'react';
 import UserAvatarIcon from '@hcl-software/enchanted-icons-react/carbon/es/user--avatar';
 import { ThemeMode } from '../../theme';
 import { Avatar, AvatarSize } from '../Avatar';
@@ -201,6 +202,57 @@ const renderAllVariants: NonNullable<Story['render']> = (args) => (
     ))}
   </div>
 );
+
+/**
+ * Use controlled state when the parent must coordinate a filter chip with other state. The buttons outside the
+ * chip stand for that other code: they set `pressed`, and the chip follows without calling `onPressedChange`.
+ */
+export const Controlled: Story = {
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { onPressedChange: fn(), showClose: false },
+  render: (args) => {
+    const [pressed, setPressed] = useState(false);
+    return (
+      <div style={{ display: 'grid', justifyItems: 'start', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--gap-sm)' }}>
+          <Button variant={ButtonVariant.Contained} onClick={() => setPressed(true)}>Press from outside</Button>
+          <Button variant={ButtonVariant.Contained} onClick={() => setPressed(false)}>Release from outside</Button>
+          <output>Parent state: {pressed ? 'pressed' : 'not pressed'}</output>
+        </div>
+        <Chip
+          {...args}
+          label="Filter"
+          pressed={pressed}
+          onPressedChange={(value) => {
+            setPressed(value);
+            args.onPressedChange?.(value);
+          }}
+        />
+      </div>
+    );
+  },
+  play: async ({ canvasElement, args }) => {
+    const root = await findRoot(canvasElement);
+    if (!root) return;
+    const view = within(root);
+    const toggle = await view.findByRole('button', { name: 'Filter' });
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+
+    // The parent changes the value: the chip follows, and `onPressedChange` is not called.
+    await userEvent.click(view.getByRole('button', { name: 'Press from outside' }));
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(view.getByText('Parent state: pressed')).toBeInTheDocument();
+    await userEvent.click(view.getByRole('button', { name: 'Release from outside' }));
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    await expect(args.onPressedChange).not.toHaveBeenCalled();
+
+    // The user changes the value: the callback runs and the parent state follows.
+    await userEvent.click(toggle);
+    await expect(args.onPressedChange).toHaveBeenCalledWith(true);
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(view.getByText('Parent state: pressed')).toBeInTheDocument();
+  },
+};
 
 /** Every variant, pressed and disabled combination, in the light theme, for visual regression review. Not documentation. */
 export const AllVariantsLight: Story = {

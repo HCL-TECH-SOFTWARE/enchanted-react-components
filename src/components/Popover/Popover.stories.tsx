@@ -16,7 +16,8 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button, ButtonSize, ButtonVariant, ButtonColor } from '../Button';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { Button, ButtonColor, ButtonSize, ButtonVariant } from '../Button';
 import { ThemeMode, usePortalContainer } from '../../theme';
 import { Popover, PopoverAlign, PopoverSide } from './Popover';
 import type { PopoverProps } from './Popover';
@@ -203,6 +204,64 @@ const renderMatrix = (args: PopoverProps) => (
     )}
   </div>
 );
+
+// Stories render inside the ThemeProvider boundary, so `within(canvasElement)` cannot see the component:
+// with an open shadow root it lives under `host.shadowRoot`, and with `none` directly under the host.
+// A closed root cannot be queried at all, so the play functions skip their checks in that mode.
+const findRoot = async (canvasElement: HTMLElement): Promise<HTMLElement | null> => {
+  const host = canvasElement.firstElementChild as HTMLElement | null;
+  if (!host) return null;
+  await waitFor(() => expect(host.shadowRoot ?? host.firstElementChild).not.toBeNull(), { timeout: 1000 }).catch(
+    () => undefined,
+  );
+  if (!host.shadowRoot && !host.firstElementChild) return null;
+  return (host.shadowRoot ?? host) as unknown as HTMLElement;
+};
+
+/**
+ * Controlled use: the parent owns `open` and updates it from `onOpenChange`. The buttons outside the popover
+ * stand for other code that shows or hides it, and the popover follows. Esc, the close button and a click
+ * outside still close it through `onOpenChange`.
+ */
+export const Controlled: Story = {
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: (args) => {
+    const [open, setOpen] = useState(false);
+    return (
+      <div style={{ display: 'grid', justifyItems: 'start', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--gap-sm)' }}>
+          <Button variant={ButtonVariant.Contained} onClick={() => setOpen(true)}>Open from outside</Button>
+          <Button variant={ButtonVariant.Contained} onClick={() => setOpen(false)}>Close from outside</Button>
+          <output>Parent state: {open ? 'open' : 'closed'}</output>
+        </div>
+        <Popover {...args} trigger={<Button>Show popover</Button>} open={open} onOpenChange={setOpen} />
+      </div>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const root = await findRoot(canvasElement);
+    if (!root) return;
+    const view = within(root);
+    await expect(await view.findByRole('button', { name: 'Open from outside' })).toBeInTheDocument();
+    await expect(view.queryByRole('dialog')).toBeNull();
+
+    // The parent changes the value: the popover follows.
+    await userEvent.click(view.getByRole('button', { name: 'Open from outside' }));
+    await expect(await view.findByRole('dialog')).toBeInTheDocument();
+    await expect(view.getByText('Parent state: open')).toBeInTheDocument();
+    await userEvent.click(view.getByRole('button', { name: 'Close from outside' }));
+    await waitFor(() => expect(view.queryByRole('dialog')).toBeNull(), { timeout: 4000 });
+    await expect(view.getByText('Parent state: closed')).toBeInTheDocument();
+
+    // The user changes the value: the parent state follows.
+    await userEvent.click(view.getByRole('button', { name: 'Show popover' }));
+    await expect(await view.findByRole('dialog')).toBeInTheDocument();
+    await expect(view.getByText('Parent state: open')).toBeInTheDocument();
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(view.queryByRole('dialog')).toBeNull(), { timeout: 4000 });
+    await expect(view.getByText('Parent state: closed')).toBeInTheDocument();
+  },
+};
 
 /**
  * Every side and alignment combination in the light theme, for visual regression review. Not

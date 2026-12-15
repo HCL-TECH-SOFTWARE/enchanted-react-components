@@ -15,6 +15,7 @@
 
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import EditIcon from '@hcl-software/enchanted-icons-react/carbon/es/edit';
 import { Menu as BaseMenu } from '@base-ui/react/menu';
 import { Button, ButtonVariant } from '../Button';
@@ -131,11 +132,60 @@ export const WithCheckboxItems: Story = {
   },
 };
 
-/** Controlled use: the parent owns `open` and updates it from `onOpenChange`. */
+// Stories render inside the ThemeProvider boundary, so `within(canvasElement)` cannot see the component:
+// with an open shadow root it lives under `host.shadowRoot`, and with `none` directly under the host.
+// A closed root cannot be queried at all, so the play functions skip their checks in that mode.
+const findRoot = async (canvasElement: HTMLElement): Promise<HTMLElement | null> => {
+  const host = canvasElement.firstElementChild as HTMLElement | null;
+  if (!host) return null;
+  await waitFor(() => expect(host.shadowRoot ?? host.firstElementChild).not.toBeNull(), { timeout: 1000 }).catch(
+    () => undefined,
+  );
+  if (!host.shadowRoot && !host.firstElementChild) return null;
+  return (host.shadowRoot ?? host) as unknown as HTMLElement;
+};
+
+/**
+ * Controlled use: the parent owns `open` and updates it from `onOpenChange`. The buttons outside the menu
+ * stand for other code that opens or closes it, and the menu follows.
+ */
 export const Controlled: Story = {
+  parameters: { chromatic: { disableSnapshot: true } },
   render: (args) => {
     const [open, setOpen] = useState(false);
-    return <Menu {...args} defaultOpen={undefined} open={open} onOpenChange={setOpen} />;
+    return (
+      <div style={{ display: 'grid', justifyItems: 'start', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--gap-sm)' }}>
+          <Button variant={ButtonVariant.Contained} onClick={() => setOpen(true)}>Open from outside</Button>
+          <Button variant={ButtonVariant.Contained} onClick={() => setOpen(false)}>Close from outside</Button>
+          <output>Parent state: {open ? 'open' : 'closed'}</output>
+        </div>
+        <Menu {...args} defaultOpen={undefined} open={open} onOpenChange={setOpen} />
+      </div>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const root = await findRoot(canvasElement);
+    if (!root) return;
+    const view = within(root);
+    await expect(await view.findByRole('button', { name: 'Open from outside' })).toBeInTheDocument();
+    await expect(view.queryByRole('menu')).toBeNull();
+
+    // The parent changes the value: the menu follows.
+    await userEvent.click(view.getByRole('button', { name: 'Open from outside' }));
+    await expect(await view.findByRole('menu')).toBeInTheDocument();
+    await expect(view.getByText('Parent state: open')).toBeInTheDocument();
+    await userEvent.click(view.getByRole('button', { name: 'Close from outside' }));
+    await waitFor(() => expect(view.queryByRole('menu')).toBeNull());
+    await expect(view.getByText('Parent state: closed')).toBeInTheDocument();
+
+    // The user changes the value: the parent state follows.
+    await userEvent.click(view.getByRole('button', { name: 'Open menu' }));
+    await expect(await view.findByRole('menu')).toBeInTheDocument();
+    await expect(view.getByText('Parent state: open')).toBeInTheDocument();
+    await userEvent.click(view.getByRole('menuitem', { name: 'Item 1' }));
+    await waitFor(() => expect(view.queryByRole('menu')).toBeNull());
+    await expect(view.getByText('Parent state: closed')).toBeInTheDocument();
   },
 };
 

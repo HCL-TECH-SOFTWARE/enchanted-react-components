@@ -21,6 +21,7 @@ import SearchIcon from '@hcl-software/enchanted-icons-react/carbon/es/search';
 import { ShadowRootType, ThemeMode } from '../../theme';
 import { Combobox, ComboboxSize } from './Combobox';
 import type { ComboboxOption, ComboboxProps } from './Combobox';
+import { Button, ButtonVariant } from '../Button';
 
 /**
  * Values of an `as const` object. Storybook's docgen plugin adds `displayName` (a string) and
@@ -256,21 +257,48 @@ export const Open: Story = {
   ),
 };
 
-/** Controlled use: the parent owns `value` and updates it from `onValueChange`. */
+/**
+ * Controlled use: the parent owns `value` and updates it from `onValueChange`. The buttons outside the field
+ * stand for other code that sets or clears the choice, and the field follows.
+ */
 export const Controlled: Story = {
+  parameters: { chromatic: { disableSnapshot: true } },
   render: (args) => {
     const [value, setValue] = useState<string | null>('apple');
     return (
-      <Combobox
-        label={args.label}
-        placeholder={args.placeholder}
-        style={args.style}
-        options={fruits}
-        value={value}
-        onValueChange={setValue}
-        helperText={value ? `Chosen: ${value}` : 'Nothing chosen'}
-      />
+      <div style={{ display: 'grid', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--gap-sm)' }}>
+          <Button variant={ButtonVariant.Contained} onClick={() => setValue('cherry')}>Choose Cherry from outside</Button>
+          <Button variant={ButtonVariant.Contained} onClick={() => setValue(null)}>Clear from outside</Button>
+          <output>Parent state: {value ?? 'none'}</output>
+        </div>
+        <Combobox
+          label={args.label}
+          placeholder={args.placeholder}
+          style={args.style}
+          options={fruits}
+          value={value}
+          onValueChange={setValue}
+          helperText={value ? `Chosen: ${value}` : 'Nothing chosen'}
+        />
+      </div>
     );
+  },
+  play: async ({ canvasElement }) => {
+    const root = await findRoot(canvasElement);
+    if (!root) return;
+    const view = within(root);
+    const input = await view.findByRole('combobox', { name: 'Label' });
+    await expect(input).toHaveValue('Apple');
+
+    // The parent changes the value: the field and its helper text follow.
+    await userEvent.click(view.getByRole('button', { name: 'Choose Cherry from outside' }));
+    await waitFor(() => expect(input).toHaveValue('Cherry'));
+    await expect(view.getByText('Chosen: cherry')).toBeInTheDocument();
+    await userEvent.click(view.getByRole('button', { name: 'Clear from outside' }));
+    await waitFor(() => expect(input).toHaveValue(''));
+    await expect(view.getByText('Nothing chosen')).toBeInTheDocument();
+    await expect(view.getByText('Parent state: none')).toBeInTheDocument();
   },
 };
 

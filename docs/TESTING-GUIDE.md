@@ -295,6 +295,8 @@ await user.keyboard('{ArrowDown}');
 ### 6.6 Controlled vs uncontrolled
 Test both when the primitive supports both. For a controlled component, assert the callback fires and that the UI does not change until the parent updates the prop. Assert on the first callback argument; Base UI passes extra event-detail arguments whose shape depends on the installed version.
 
+The component's `Controlled` story covers the same behavior in the browser, as [STORYBOOK-GUIDE.md](STORYBOOK-GUIDE.md#use-case-stories) requires: buttons outside the component change the value, and its `play` function asserts that the component follows and that the change callback does not run. The story has Chromatic snapshots disabled, so Chromatic does not run that `play` function either. Check it in the Storybook UI, with the Shadow root toolbar on `open` and `none`.
+
 ### 6.7 Ref, className, and prop forwarding
 Verify the wrapper passes `ref`, `className`, `data-*`, and other supported primitive props through, per the props-interface rule in [COMPONENT-GUIDE.md](COMPONENT-GUIDE.md#typescript-and-react). Preserve existing ref behavior when modifying a component.
 

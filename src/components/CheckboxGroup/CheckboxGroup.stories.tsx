@@ -14,12 +14,13 @@
  * ======================================================================== */
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { useState } from 'react';
 import { ThemeMode } from '../../theme';
 import { Checkbox } from '../Checkbox';
 import { CheckboxGroup, CheckboxGroupOrientation } from './CheckboxGroup';
 import type { CheckboxGroupProps } from './CheckboxGroup';
+import { Button, ButtonVariant } from '../Button';
 
 /**
  * Extract enum values from const objects while filtering out Storybook's injected metadata
@@ -182,23 +183,70 @@ export const WithoutLabel: Story = {
   render: renderGroup,
 };
 
-/** Controlled use: the parent owns `value` and updates it from `onValueChange`. */
+// Stories render inside the ThemeProvider boundary, so `within(canvasElement)` cannot see the component:
+// with an open shadow root it lives under `host.shadowRoot`, and with `none` directly under the host.
+// A closed root cannot be queried at all, so the play functions skip their checks in that mode.
+const findRoot = async (canvasElement: HTMLElement): Promise<HTMLElement | null> => {
+  const host = canvasElement.firstElementChild as HTMLElement | null;
+  if (!host) return null;
+  await waitFor(() => expect(host.shadowRoot ?? host.firstElementChild).not.toBeNull(), { timeout: 1000 }).catch(
+    () => undefined,
+  );
+  if (!host.shadowRoot && !host.firstElementChild) return null;
+  return (host.shadowRoot ?? host) as unknown as HTMLElement;
+};
+
+/**
+ * Controlled use: the parent owns `value` and updates it from `onValueChange`. The buttons outside the group
+ * stand for other code that sets the selection, and the group follows without calling `onValueChange`.
+ */
 export const Controlled: Story = {
+  parameters: { chromatic: { disableSnapshot: true } },
   args: { onValueChange: fn() },
   render: (args) => {
     const [value, setValue] = useState<string[]>(['2']);
     return (
-      <CheckboxGroup
-        {...args}
-        value={value}
-        onValueChange={(next, details) => {
-          setValue(next);
-          args.onValueChange?.(next, details);
-        }}
-      >
-        <Options />
-      </CheckboxGroup>
+      <div style={{ display: 'grid', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--gap-sm)' }}>
+          <Button variant={ButtonVariant.Contained} onClick={() => setValue(['1', '2', '3', '4'])}>Select all from outside</Button>
+          <Button variant={ButtonVariant.Contained} onClick={() => setValue([])}>Clear from outside</Button>
+          <output>Parent state: {value.length ? value.join(', ') : 'none'}</output>
+        </div>
+        <CheckboxGroup
+          {...args}
+          value={value}
+          onValueChange={(next, details) => {
+            setValue(next);
+            args.onValueChange?.(next, details);
+          }}
+        >
+          <Options />
+        </CheckboxGroup>
+      </div>
     );
+  },
+  play: async ({ canvasElement, args }) => {
+    const root = await findRoot(canvasElement);
+    if (!root) return;
+    const view = within(root);
+    const boxes = await view.findAllByRole('checkbox');
+    await expect(boxes.map((box) => box.getAttribute('aria-checked'))).toEqual(['false', 'true', 'false', 'false']);
+
+    // The parent changes the value: the group follows, and `onValueChange` is not called.
+    await userEvent.click(view.getByRole('button', { name: 'Select all from outside' }));
+    for (const box of boxes) await expect(box).toBeChecked();
+    await expect(view.getByText('Parent state: 1, 2, 3, 4')).toBeInTheDocument();
+    await userEvent.click(view.getByRole('button', { name: 'Clear from outside' }));
+    for (const box of boxes) await expect(box).not.toBeChecked();
+    await expect(args.onValueChange).not.toHaveBeenCalled();
+
+    // The user changes the value: the callback runs and the parent state follows.
+    const [first] = boxes;
+    if (!first) return;
+    await userEvent.click(first);
+    await expect(args.onValueChange).toHaveBeenCalledWith(['1'], expect.anything());
+    await expect(first).toBeChecked();
+    await expect(view.getByText('Parent state: 1')).toBeInTheDocument();
   },
 };
 

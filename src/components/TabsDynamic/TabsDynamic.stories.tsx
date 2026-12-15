@@ -23,6 +23,7 @@ import { ThemeMode } from '../../theme';
 import { TabDynamic, TabDynamicSurface } from '../TabDynamic';
 import { TabsPanel } from '../Tabs';
 import { TabsDynamic } from './TabsDynamic';
+import { Button, ButtonVariant } from '../Button';
 
 const values = <T extends Record<string, string>>(options: T): T[keyof T][] =>
   Object.entries(options)
@@ -115,51 +116,74 @@ export const WithoutAddButton: Story = { args: { showAddButton: false } };
 /**
  * The strip keeps no list of tabs. Keep them in state: add one in `onAddClick` and remove one in
  * each tab's `onClose`, which runs for the close button and for Delete or Backspace on the focused tab.
+ * The buttons outside the strip stand for other code that selects or adds a tab, and the strip follows.
  */
 export const Controlled: Story = {
+  parameters: { chromatic: { disableSnapshot: true } },
   render: (args) => {
     const [open, setOpen] = useState(titles.slice(0, 3));
     const [value, setValue] = useState(titles[0]);
     const [count, setCount] = useState(1);
+    const addTab = () => {
+      const title = `Untitled ${count}`;
+      setCount(count + 1);
+      setOpen([...open, title]);
+      setValue(title);
+    };
     return (
-      <TabsDynamic
-        {...args}
-        value={value}
-        onValueChange={(next) => setValue(String(next))}
-        onAddClick={() => {
-          const title = `Untitled ${count}`;
-          setCount(count + 1);
-          setOpen([...open, title]);
-          setValue(title);
-        }}
-        panels={open.map((title) => (
-          <TabsPanel key={title} value={title}>
-            {title} content
-          </TabsPanel>
-        ))}
-      >
-        {open.map((title) => (
-          <TabDynamic
-            key={title}
-            value={title}
-            onClose={() => {
-              const next = open.filter((item) => item !== title);
-              setOpen(next);
-              if (value === title) setValue(next[0] ?? '');
-            }}
-          >
-            {title}
-          </TabDynamic>
-        ))}
-      </TabsDynamic>
+      <div style={{ display: 'grid', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--gap-sm)' }}>
+          <Button variant={ButtonVariant.Contained} onClick={() => setValue('Q3 report')}>Show Q3 report from outside</Button>
+          <Button variant={ButtonVariant.Contained} onClick={() => addTab()}>Add tab from outside</Button>
+          <output>
+            Parent state: {value} ({open.length} tabs)
+          </output>
+        </div>
+        <TabsDynamic
+          {...args}
+          value={value}
+          onValueChange={(next) => setValue(String(next))}
+          onAddClick={addTab}
+          panels={open.map((title) => (
+            <TabsPanel key={title} value={title}>
+              {title} content
+            </TabsPanel>
+          ))}
+        >
+          {open.map((title) => (
+            <TabDynamic
+              key={title}
+              value={title}
+              onClose={() => {
+                const next = open.filter((item) => item !== title);
+                setOpen(next);
+                if (value === title) setValue(next[0] ?? '');
+              }}
+            >
+              {title}
+            </TabDynamic>
+          ))}
+        </TabsDynamic>
+      </div>
     );
   },
   play: async ({ canvasElement }) => {
     const root = await findRoot(canvasElement);
     if (!root) return;
     const canvas = within(root);
-    await userEvent.click(await canvas.findByRole('button', { name: 'New tab' }));
+    await expect(await canvas.findByRole('tab', { name: /Dashboard/ })).toHaveAttribute('aria-selected', 'true');
+
+    // The parent changes the value and the list: the strip follows.
+    await userEvent.click(canvas.getByRole('button', { name: 'Show Q3 report from outside' }));
+    await expect(await canvas.findByRole('tab', { name: /Q3 report/ })).toHaveAttribute('aria-selected', 'true');
+    await userEvent.click(canvas.getByRole('button', { name: 'Add tab from outside' }));
     await expect(await canvas.findByRole('tab', { name: /Untitled 1/ })).toHaveAttribute('aria-selected', 'true');
+    await expect(canvas.getByText('Parent state: Untitled 1 (4 tabs)')).toBeInTheDocument();
+
+    // The user changes the list: the parent state follows.
+    await userEvent.click(await canvas.findByRole('button', { name: 'New tab' }));
+    await expect(await canvas.findByRole('tab', { name: /Untitled 2/ })).toHaveAttribute('aria-selected', 'true');
+    await expect(canvas.getByText('Parent state: Untitled 2 (5 tabs)')).toBeInTheDocument();
   },
 };
 

@@ -16,9 +16,11 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Select, SelectSize } from './Select';
 import type { SelectOption, SelectProps } from './Select';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { Button, ButtonVariant } from '../Button';
 
 /**
  * Values of an `as const` object. Storybook's docgen plugin adds `displayName` (a string) and
@@ -99,9 +101,23 @@ export const Required: Story = { args: { required: true } };
 /** Supporting text under the field, for context the label alone cannot give. Figma `helperText`. */
 export const WithHelperText: Story = { args: { helperText: 'This is a helper text.' } };
 
+// Stories render inside the ThemeProvider boundary, so `within(canvasElement)` cannot see the component:
+// with an open shadow root it lives under `host.shadowRoot`, and with `none` directly under the host.
+// A closed root cannot be queried at all, so the play functions skip their checks in that mode.
+const findRoot = async (canvasElement: HTMLElement): Promise<HTMLElement | null> => {
+  const host = canvasElement.firstElementChild as HTMLElement | null;
+  if (!host) return null;
+  await waitFor(() => expect(host.shadowRoot ?? host.firstElementChild).not.toBeNull(), { timeout: 1000 }).catch(
+    () => undefined,
+  );
+  if (!host.shadowRoot && !host.firstElementChild) return null;
+  return (host.shadowRoot ?? host) as unknown as HTMLElement;
+};
+
 /**
  * Controlled use: the parent owns `value` and updates it from `onValueChange`, for example to validate
- * on change or enable an action once a value is chosen. It documents the API for developers and has no
+ * on change or enable an action once a value is chosen. The buttons outside the select stand for other code
+ * that sets or clears the choice, and the select follows. It documents the API for developers and has no
  * Figma state, so Chromatic does not snapshot it.
  */
 export const Controlled: Story = {
@@ -109,13 +125,41 @@ export const Controlled: Story = {
   render: (args) => {
     const [value, setValue] = useState<string | null>('item-1');
     return (
-      <Select
-        {...args}
-        value={value}
-        onValueChange={setValue}
-        helperText={`Chosen: ${options.find((option) => option.value === value)?.label ?? 'none'}`}
-      />
+      <div style={{ display: 'grid', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--gap-sm)' }}>
+          <Button variant={ButtonVariant.Contained} onClick={() => setValue('item-3')}>Choose Item 3 from outside</Button>
+          <Button variant={ButtonVariant.Contained} onClick={() => setValue(null)}>Clear from outside</Button>
+          <output>Parent state: {value ?? 'none'}</output>
+        </div>
+        <Select
+          {...args}
+          value={value}
+          onValueChange={setValue}
+          helperText={`Chosen: ${options.find((option) => option.value === value)?.label ?? 'none'}`}
+        />
+      </div>
     );
+  },
+  play: async ({ canvasElement }) => {
+    const root = await findRoot(canvasElement);
+    if (!root) return;
+    const view = within(root);
+    const trigger = await view.findByRole('combobox', { name: 'Label' });
+    await expect(trigger).toHaveTextContent('Item 1');
+
+    // The parent changes the value: the select and its helper text follow.
+    await userEvent.click(view.getByRole('button', { name: 'Choose Item 3 from outside' }));
+    await waitFor(() => expect(trigger).toHaveTextContent('Item 3'));
+    await expect(view.getByText('Chosen: Item 3')).toBeInTheDocument();
+    await userEvent.click(view.getByRole('button', { name: 'Clear from outside' }));
+    await waitFor(() => expect(trigger).not.toHaveTextContent('Item 3'));
+    await expect(view.getByText('Parent state: none')).toBeInTheDocument();
+
+    // The user changes the value: the parent state follows.
+    await userEvent.click(trigger);
+    await userEvent.click(await view.findByRole('option', { name: 'Item 2' }));
+    await waitFor(() => expect(trigger).toHaveTextContent('Item 2'));
+    await expect(view.getByText('Parent state: item-2')).toBeInTheDocument();
   },
 };
 

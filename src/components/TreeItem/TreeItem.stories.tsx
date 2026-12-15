@@ -16,6 +16,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Button, ButtonVariant } from '../Button';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import DocumentIcon from '@hcl-software/enchanted-icons-react/carbon/es/document';
 import { ThemeMode } from '../../theme';
@@ -501,6 +502,69 @@ const AllVariantsMatrix = () => (
     ))}
   </>
 );
+
+/**
+ * Controlled use: the parent owns `expanded` and `selected`, and updates them from `onExpandedChange` and
+ * `onItemSelect`. The buttons outside the tree stand for other code, such as "expand all" or a selection
+ * made elsewhere, and the item follows.
+ */
+export const Controlled: Story = {
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: (args) => {
+    const [expanded, setExpanded] = useState(false);
+    const [selected, setSelected] = useState(false);
+    return (
+      <div style={{ display: 'grid', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--gap-sm)' }}>
+          <Button variant={ButtonVariant.Contained} onClick={() => setExpanded(true)}>Expand from outside</Button>
+          <Button variant={ButtonVariant.Contained} onClick={() => setExpanded(false)}>Collapse from outside</Button>
+          <Button variant={ButtonVariant.Contained} onClick={() => setSelected(true)}>Select from outside</Button>
+          <Button variant={ButtonVariant.Contained} onClick={() => setSelected(false)}>Clear selection from outside</Button>
+          <output>Parent state: {expanded ? 'expanded' : 'collapsed'}, {selected ? 'selected' : 'not selected'}</output>
+        </div>
+        <Tree>
+          <TreeItem
+            {...args}
+            label="Folder"
+            expanded={expanded}
+            onExpandedChange={setExpanded}
+            selected={selected ? TreeItemSelected.Selected : TreeItemSelected.None}
+            onItemSelect={() => setSelected(true)}
+          >
+            <TreeItem label="Child" level={ListIndentLevel.Two} showExpandButton={false} icon={<DocumentIcon />} />
+          </TreeItem>
+        </Tree>
+      </div>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const root = await findRoot(canvasElement);
+    if (!root) return;
+    const view = within(root);
+    const folder = await view.findByRole('treeitem', { name: /^Folder/ });
+    await expect(folder).toHaveAttribute('aria-expanded', 'false');
+    await expect(folder).toHaveAttribute('aria-selected', 'false');
+
+    // The parent changes the value: the item follows.
+    await userEvent.click(view.getByRole('button', { name: 'Expand from outside' }));
+    await expect(folder).toHaveAttribute('aria-expanded', 'true');
+    await expect(await view.findByRole('treeitem', { name: 'Child' })).toBeInTheDocument();
+    await userEvent.click(view.getByRole('button', { name: 'Select from outside' }));
+    await expect(folder).toHaveAttribute('aria-selected', 'true');
+    await expect(view.getByText('Parent state: expanded, selected')).toBeInTheDocument();
+    await userEvent.click(view.getByRole('button', { name: 'Clear selection from outside' }));
+    await expect(folder).toHaveAttribute('aria-selected', 'false');
+    await userEvent.click(view.getByRole('button', { name: 'Collapse from outside' }));
+    await expect(folder).toHaveAttribute('aria-expanded', 'false');
+
+    // The user changes the value: the parent state follows.
+    await userEvent.click(view.getByRole('button', { name: 'Expand' }));
+    await expect(folder).toHaveAttribute('aria-expanded', 'true');
+    await userEvent.click(view.getByText('Folder'));
+    await expect(folder).toHaveAttribute('aria-selected', 'true');
+    await expect(view.getByText('Parent state: expanded, selected')).toBeInTheDocument();
+  },
+};
 
 /** Every variant in the light theme, for visual regression review. Not documentation: learn from the stories above. */
 export const AllVariantsLight: Story = {

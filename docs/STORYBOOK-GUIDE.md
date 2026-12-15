@@ -106,6 +106,9 @@ Keep this order. Storybook's manifest shows the first three stories in full, so 
 - Name the intent, not the prop: `WithStartIcon`, not `StartIconTrue`.
 - Include the story only if it shows something the axis stories do not, such as slots, content, or behavior.
 - Add a `play` function for behavior (selection, typing, opening, keyboard use), and assert with accessible queries.
+- A `Controlled` story must have control from outside the component: Enchanted `Button`s next to it that set the value the parent passes, and a read-out of the parent state. Its `play` function clicks them and asserts that the component follows (and that the change callback is not called), then changes the value through the component and asserts that the callback runs and the parent state follows. A story that only wires `useState` to the component cannot show that the prop is controlled. Set `parameters: { chromatic: { disableSnapshot: true } }` on it: it tests behavior, not appearance, so its buttons stay out of the visual baseline. This also means Chromatic does not run its `play` function, so check it in the Storybook UI.
+- Add a `Controlled` story only to a component that has a controllable prop of its own (`value`, `checked`, `open`, `pressed`, `expanded`, `selected`) with a change callback. A component whose state belongs to its parent component (a `Radio` inside a `RadioGroup`) or is internal (a `Panel` width), and a display-only component, gets none.
+- A modal (`Dialog`, `AlertDialog`) makes the page behind it inert, so a button outside it cannot be clicked while it is open. Its `Controlled` story opens it from outside and closes it from outside after a delay, then closes it with Esc.
 - Do not create standalone `Inverse` or `InverseOnDark` stories, or duplicate the full `AllVariants` matrix in inverse colors.
 
 ### The matrix story
@@ -154,6 +157,7 @@ Per-component stories do not teach how to build a screen. Add:
 - [ ] Story names follow the vocabulary in this guide and describe intent.
 - [ ] Prop descriptions live in JSDoc, and `argTypes` only add `control` and `options` from the exported const objects.
 - [ ] Behavior stories have a `play` function with accessible queries.
+- [ ] A component with a controllable prop has a `Controlled` story with buttons outside the component, a read-out of the parent state, and Chromatic snapshots disabled.
 - [ ] The title follows `Components/<Group>/<Component>`, with the Figma page as the group.
 - [ ] The `.figma.ts` template and the stories use the same prop names and values.
 - [ ] Story-owned typography uses `var(--font-family)` once on the story wrapper; no literal font-family values are used.

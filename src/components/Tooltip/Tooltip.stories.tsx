@@ -16,7 +16,9 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
+import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import AddIcon from '@hcl-software/enchanted-icons-react/carbon/es/add';
 import { ThemeMode } from '../../theme';
 import { Button, ButtonColor, ButtonVariant } from '../Button';
@@ -92,6 +94,61 @@ const renderAllVariants: NonNullable<Story['render']> = (args) => (
     </Tooltip>
   </div>
 );
+
+// Stories render inside the ThemeProvider boundary, so `within(canvasElement)` cannot see the component:
+// with an open shadow root it lives under `host.shadowRoot`, and with `none` directly under the host.
+// A closed root cannot be queried at all, so the play functions skip their checks in that mode.
+const findRoot = async (canvasElement: HTMLElement): Promise<HTMLElement | null> => {
+  const host = canvasElement.firstElementChild as HTMLElement | null;
+  if (!host) return null;
+  await waitFor(() => expect(host.shadowRoot ?? host.firstElementChild).not.toBeNull(), { timeout: 1000 }).catch(
+    () => undefined,
+  );
+  if (!host.shadowRoot && !host.firstElementChild) return null;
+  return (host.shadowRoot ?? host) as unknown as HTMLElement;
+};
+
+/**
+ * Controlled use: the parent owns `open` and updates it from `onOpenChange`. The buttons outside the tooltip
+ * stand for other code that shows or hides it, such as an onboarding step, and the tooltip follows. Hovering or
+ * focusing the trigger still opens it through `onOpenChange`.
+ */
+export const Controlled: Story = {
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: (args) => {
+    const [open, setOpen] = useState(false);
+    return (
+      <div style={{ display: 'grid', justifyItems: 'start', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--gap-sm)' }}>
+          <Button variant={ButtonVariant.Contained} onClick={() => setOpen(true)}>Show from outside</Button>
+          <Button variant={ButtonVariant.Contained} onClick={() => setOpen(false)}>Hide from outside</Button>
+          <output>Parent state: {open ? 'open' : 'closed'}</output>
+        </div>
+        <Tooltip {...args} defaultOpen={undefined} open={open} onOpenChange={setOpen} />
+      </div>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const root = await findRoot(canvasElement);
+    if (!root) return;
+    const view = within(root);
+    await expect(await view.findByRole('button', { name: 'Show from outside' })).toBeInTheDocument();
+    await expect(view.queryByRole('tooltip')).toBeNull();
+
+    // The parent changes the value: the tooltip follows.
+    await userEvent.click(view.getByRole('button', { name: 'Show from outside' }));
+    await expect(await view.findByRole('tooltip')).toBeInTheDocument();
+    await expect(view.getByText('Parent state: open')).toBeInTheDocument();
+    await userEvent.click(view.getByRole('button', { name: 'Hide from outside' }));
+    await waitFor(() => expect(view.queryByRole('tooltip')).toBeNull(), { timeout: 4000 });
+    await expect(view.getByText('Parent state: closed')).toBeInTheDocument();
+
+    // The user changes the value: the parent state follows.
+    await userEvent.hover(view.getByRole('button', { name: 'Add item' }));
+    await expect(await view.findByRole('tooltip', {}, { timeout: 4000 })).toBeInTheDocument();
+    await expect(view.getByText('Parent state: open')).toBeInTheDocument();
+  },
+};
 
 /** Review every Tooltip variant (size, long text) against the light theme during visual regression checks. */
 export const AllVariantsLight: Story = {

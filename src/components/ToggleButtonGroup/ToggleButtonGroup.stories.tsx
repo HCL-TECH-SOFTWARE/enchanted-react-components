@@ -13,8 +13,10 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-import { Fragment } from 'react';
+import { Fragment, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Button, ButtonVariant } from '../Button';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import AlignLeftIcon from '@hcl-software/enchanted-icons-react/carbon/es/text--align--left';
 import AlignCenterIcon from '@hcl-software/enchanted-icons-react/carbon/es/text--align--center';
 import AlignRightIcon from '@hcl-software/enchanted-icons-react/carbon/es/text--align--right';
@@ -149,6 +151,78 @@ const GroupTable = ({ inverse }: { inverse: boolean }) => (
     ))}
   </div>
 );
+
+// Stories render inside the ThemeProvider boundary, so `within(canvasElement)` cannot see the component:
+// with an open shadow root it lives under `host.shadowRoot`, and with `none` directly under the host.
+// A closed root cannot be queried at all, so the play functions skip their checks in that mode.
+const findRoot = async (canvasElement: HTMLElement): Promise<HTMLElement | null> => {
+  const host = canvasElement.firstElementChild as HTMLElement | null;
+  if (!host) return null;
+  await waitFor(() => expect(host.shadowRoot ?? host.firstElementChild).not.toBeNull(), { timeout: 1000 }).catch(
+    () => undefined,
+  );
+  if (!host.shadowRoot && !host.firstElementChild) return null;
+  return (host.shadowRoot ?? host) as unknown as HTMLElement;
+};
+
+/**
+ * Controlled use: the parent owns `value`, an array of the pressed buttons' values, and updates it from
+ * `onValueChange`. The buttons outside the group stand for other code that sets the value, and the group follows
+ * without calling `onValueChange`.
+ */
+export const Controlled: Story = {
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { onValueChange: fn() },
+  render: (args) => {
+    const [value, setValue] = useState<string[]>(['left']);
+    return (
+      <div style={{ display: 'grid', justifyItems: 'start', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--gap-sm)' }}>
+          <Button variant={ButtonVariant.Contained} onClick={() => setValue(['center'])}>Align center from outside</Button>
+          <Button variant={ButtonVariant.Contained} onClick={() => setValue([])}>Clear from outside</Button>
+          <output>Parent state: {value.length ? value.join(', ') : 'none'}</output>
+        </div>
+        <ToggleButtonGroup
+          {...args}
+          defaultValue={undefined}
+          value={value}
+          onValueChange={(next, details) => {
+            setValue(next);
+            args.onValueChange?.(next, details);
+          }}
+        >
+          <ToggleButton value="left" icon={<AlignLeftIcon />} aria-label="Align left" />
+          <ToggleButton value="center" icon={<AlignCenterIcon />} aria-label="Align center" />
+          <ToggleButton value="right" icon={<AlignRightIcon />} aria-label="Align right" />
+        </ToggleButtonGroup>
+      </div>
+    );
+  },
+  play: async ({ canvasElement, args }) => {
+    const root = await findRoot(canvasElement);
+    if (!root) return;
+    const view = within(root);
+    const left = await view.findByRole('button', { name: 'Align left' });
+    const center = view.getByRole('button', { name: 'Align center' });
+    const right = view.getByRole('button', { name: 'Align right' });
+    await expect(left).toHaveAttribute('aria-pressed', 'true');
+
+    // The parent changes the value: the group follows, and `onValueChange` is not called.
+    await userEvent.click(view.getByRole('button', { name: 'Align center from outside' }));
+    await expect(center).toHaveAttribute('aria-pressed', 'true');
+    await expect(left).toHaveAttribute('aria-pressed', 'false');
+    await expect(view.getByText('Parent state: center')).toBeInTheDocument();
+    await userEvent.click(view.getByRole('button', { name: 'Clear from outside' }));
+    await expect(center).toHaveAttribute('aria-pressed', 'false');
+    await expect(args.onValueChange).not.toHaveBeenCalled();
+
+    // The user changes the value: the callback runs and the parent state follows.
+    await userEvent.click(right);
+    await expect(args.onValueChange).toHaveBeenCalledWith(['right'], expect.anything());
+    await expect(right).toHaveAttribute('aria-pressed', 'true');
+    await expect(view.getByText('Parent state: right')).toBeInTheDocument();
+  },
+};
 
 /**
  * Every size with and without `disablePadding`, with two neighbors pressed to show the shared border, in the light

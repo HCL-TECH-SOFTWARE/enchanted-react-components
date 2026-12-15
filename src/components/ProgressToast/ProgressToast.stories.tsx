@@ -20,6 +20,7 @@ import { ThemeMode } from '../../theme/ThemeProvider';
 import { ProgressListItem, ProgressListItemStatus } from '../ProgressListItem';
 import { Link } from '../Link';
 import { ProgressToast, ProgressToastStatus } from './ProgressToast';
+import { Button, ButtonVariant } from '../Button';
 
 const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>
   Object.entries(options)
@@ -158,14 +159,27 @@ export const ScrollingList: Story = {
 const ControlledToast = () => {
   const [expanded, setExpanded] = useState(true);
   return (
-    <ProgressToast durationLeft="27 min 45 sec" expanded={expanded} onExpandedChange={setExpanded}>
-      <MixedItems />
-    </ProgressToast>
+    <div style={{ display: 'grid', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>
+      {/* Buttons outside the toast: they change the state the toast is given. */}
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--gap-sm)' }}>
+        <Button variant={ButtonVariant.Contained} onClick={() => setExpanded(false)}>Collapse from outside</Button>
+        <Button variant={ButtonVariant.Contained} onClick={() => setExpanded(true)}>Expand from outside</Button>
+        <output>Parent state: {expanded ? 'expanded' : 'collapsed'}</output>
+      </div>
+      <ProgressToast durationLeft="27 min 45 sec" expanded={expanded} onExpandedChange={setExpanded}>
+        <MixedItems />
+      </ProgressToast>
+    </div>
   );
 };
 
-/** `expanded` is controlled: keep it in state and update it from `onExpandedChange`. Click the button to collapse and expand. */
+/**
+ * `expanded` is controlled: keep it in state and update it from `onExpandedChange`. The buttons outside the
+ * toast stand for other code that collapses or expands it, and the toast follows. The expand button in the
+ * toast still works and updates the same state.
+ */
 export const Controlled: Story = {
+  parameters: { chromatic: { disableSnapshot: true } },
   render: () => <ControlledToast />,
   play: async ({ canvasElement }) => {
     // Stories render inside the ThemeProvider boundary, so `within(canvasElement)` cannot see the toast:
@@ -178,16 +192,31 @@ export const Controlled: Story = {
     );
     if (!host.shadowRoot && !host.firstElementChild) return;
     const canvas = within((host.shadowRoot ?? host) as unknown as HTMLElement);
-    await userEvent.click(await canvas.findByRole('button', { name: 'Hide upload details' }));
-    await expect(await canvas.findByRole('button', { name: 'View upload details' })).toHaveAttribute(
-      'aria-expanded',
-      'false',
-    );
-    await userEvent.click(canvas.getByRole('button', { name: 'View upload details' }));
     await expect(await canvas.findByRole('button', { name: 'Hide upload details' })).toHaveAttribute(
       'aria-expanded',
       'true',
     );
+
+    // The parent changes the value: the toast follows.
+    await userEvent.click(canvas.getByRole('button', { name: 'Collapse from outside' }));
+    await expect(await canvas.findByRole('button', { name: 'View upload details' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
+    await expect(canvas.getByText('Parent state: collapsed')).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole('button', { name: 'Expand from outside' }));
+    await expect(await canvas.findByRole('button', { name: 'Hide upload details' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
+
+    // The user changes the value: the parent state follows.
+    await userEvent.click(canvas.getByRole('button', { name: 'Hide upload details' }));
+    await expect(await canvas.findByRole('button', { name: 'View upload details' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
+    await expect(canvas.getByText('Parent state: collapsed')).toBeInTheDocument();
   },
 };
 

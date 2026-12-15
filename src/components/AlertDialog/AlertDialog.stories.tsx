@@ -16,7 +16,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button, ButtonColor } from '../Button';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { Button, ButtonColor, ButtonVariant } from '../Button';
 import { usePortalContainer } from '../../theme';
 import { AlertDialog, AlertDialogSize } from './AlertDialog';
 import type { AlertDialogProps } from './AlertDialog';
@@ -186,4 +187,60 @@ export const SmallScrollMiddleOpen: Story = {
 export const SmallScrollBottomOpen: Story = {
   ...visual,
   args: { autoOpen: true, size: AlertDialogSize.Small, children: <Paragraphs scrollTo="bottom" /> } as AlertDialogProps,
+};
+
+// Stories render inside the ThemeProvider boundary, so `within(canvasElement)` cannot see the component:
+// with an open shadow root it lives under `host.shadowRoot`, and with `none` directly under the host.
+// A closed root cannot be queried at all, so the play functions skip their checks in that mode.
+const findRoot = async (canvasElement: HTMLElement): Promise<HTMLElement | null> => {
+  const host = canvasElement.firstElementChild as HTMLElement | null;
+  if (!host) return null;
+  await waitFor(() => expect(host.shadowRoot ?? host.firstElementChild).not.toBeNull(), { timeout: 1000 }).catch(
+    () => undefined,
+  );
+  if (!host.shadowRoot && !host.firstElementChild) return null;
+  return (host.shadowRoot ?? host) as unknown as HTMLElement;
+};
+
+/**
+ * Controlled use: the parent owns `open` and updates it from `onOpenChange`. A modal blocks the page behind it, so
+ * the buttons outside the alert dialog can open it, or open it and close it again after a second, which stands for
+ * code that closes it when a task finishes. Esc and the footer buttons still close it through `onOpenChange`.
+ */
+export const Controlled: Story = {
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: (args) => {
+    const [open, setOpen] = useState(false);
+    return (
+      <div style={{ display: 'grid', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--gap-sm)' }}>
+          <Button variant={ButtonVariant.Contained} onClick={() => setOpen(true)}>Open from outside</Button>
+          <Button variant={ButtonVariant.Contained} onClick={() => { setOpen(true); window.setTimeout(() => setOpen(false), 1000); }}>Open for 1 s from outside</Button>
+          <output>Parent state: {open ? 'open' : 'closed'}</output>
+        </div>
+        <AlertDialog {...args} open={open} onOpenChange={setOpen} />
+      </div>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const root = await findRoot(canvasElement);
+    if (!root) return;
+    const view = within(root);
+    await expect(await view.findByRole('button', { name: 'Open from outside' })).toBeInTheDocument();
+    await expect(view.queryByRole('alertdialog')).toBeNull();
+
+    // The parent changes the value: the alert dialog opens, then closes by itself.
+    await userEvent.click(view.getByRole('button', { name: 'Open for 1 s from outside' }));
+    await expect(await view.findByRole('alertdialog')).toBeInTheDocument();
+    await expect(view.getByText('Parent state: open')).toBeInTheDocument();
+    await waitFor(() => expect(view.queryByRole('alertdialog')).toBeNull(), { timeout: 4000 });
+    await expect(view.getByText('Parent state: closed')).toBeInTheDocument();
+
+    // The user changes the value: the parent state follows.
+    await userEvent.click(view.getByRole('button', { name: 'Open from outside' }));
+    await expect(await view.findByRole('alertdialog')).toBeInTheDocument();
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(view.queryByRole('alertdialog')).toBeNull(), { timeout: 4000 });
+    await expect(view.getByText('Parent state: closed')).toBeInTheDocument();
+  },
 };

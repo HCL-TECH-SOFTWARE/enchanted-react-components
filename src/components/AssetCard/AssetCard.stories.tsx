@@ -21,6 +21,7 @@ import { Avatar, AvatarSize, AvatarVariant } from '../Avatar';
 import { MenuItem } from '../Menu';
 import { ThemeMode } from '../../theme';
 import { AssetCard, AssetCardTitlePosition, AssetCardVariant } from './AssetCard';
+import { Button, ButtonVariant } from '../Button';
 
 const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>
   Object.entries(options)
@@ -200,29 +201,54 @@ export const AsLink: Story = {
   args: { onOpen: undefined, href: '#asset' },
 };
 
-/** Use controlled selection when the parent must coordinate it with other state, such as a bulk-action bar. */
+/**
+ * Use controlled selection when the parent must coordinate it with other state, such as a bulk-action bar. The
+ * buttons outside the card stand for that other code: they select or clear the card, and it follows without
+ * calling `onSelectedChange`.
+ */
 export const Controlled: Story = {
+  parameters: { chromatic: { disableSnapshot: true } },
   args: { onSelectedChange: fn() },
   render: (args) => {
     const [selected, setSelected] = useState(false);
     return (
-      <AssetCard
-        {...args}
-        selected={selected}
-        onSelectedChange={(value) => {
-          setSelected(value);
-          args.onSelectedChange?.(value);
-        }}
-      />
+      <div style={{ display: 'grid', justifyItems: 'start', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--gap-sm)' }}>
+          <Button variant={ButtonVariant.Contained} onClick={() => setSelected(true)}>Select from outside</Button>
+          <Button variant={ButtonVariant.Contained} onClick={() => setSelected(false)}>Clear from outside</Button>
+          <output>Parent state: {selected ? 'selected' : 'not selected'}</output>
+        </div>
+        <AssetCard
+          {...args}
+          selected={selected}
+          onSelectedChange={(value) => {
+            setSelected(value);
+            args.onSelectedChange?.(value);
+          }}
+        />
+      </div>
     );
   },
   play: async ({ canvasElement, args }) => {
     const root = await findRoot(canvasElement);
     if (!root) return;
-    const checkbox = await within(root).findByRole('checkbox', { name: 'Select Product photo.jpg' });
+    const view = within(root);
+    const checkbox = await view.findByRole('checkbox', { name: 'Select Product photo.jpg' });
+    await expect(checkbox).not.toBeChecked();
+
+    // The parent changes the value: the card follows, and `onSelectedChange` is not called.
+    await userEvent.click(view.getByRole('button', { name: 'Select from outside' }));
+    await expect(checkbox).toBeChecked();
+    await expect(view.getByText('Parent state: selected')).toBeInTheDocument();
+    await userEvent.click(view.getByRole('button', { name: 'Clear from outside' }));
+    await expect(checkbox).not.toBeChecked();
+    await expect(args.onSelectedChange).not.toHaveBeenCalled();
+
+    // The user changes the value: the callback runs and the parent state follows.
     await userEvent.click(checkbox);
     await expect(args.onSelectedChange).toHaveBeenCalledWith(true);
     await expect(checkbox).toBeChecked();
+    await expect(view.getByText('Parent state: selected')).toBeInTheDocument();
   },
 };
 
