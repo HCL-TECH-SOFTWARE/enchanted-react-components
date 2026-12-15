@@ -13,7 +13,7 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-import type { ComponentProps, ReactElement, ReactNode } from 'react';
+import type { ComponentProps, CSSProperties, ReactElement, ReactNode } from 'react';
 import { Menu as BaseMenu } from '@base-ui/react/menu';
 import { cn } from '../../utils/cn';
 import { usePortalContainer } from '../../theme/PortalContainerContext';
@@ -75,6 +75,8 @@ export interface MenuProps extends Omit<ComponentProps<typeof BaseMenu.Root>, 'c
   footerAction?: ReactNode;
   /** Class name for the menu popup. */
   className?: string;
+  /** Inline style for the menu popup; use it to override tokens for one instance. */
+  style?: CSSProperties;
 }
 
 /**
@@ -101,6 +103,7 @@ export const Menu = ({
   showFooterAction = false,
   footerAction,
   className,
+  style,
   ...rootProps
 }: MenuProps) => {
   // Null before the provider has mounted, or without one. Base UI treats an explicit `null` as
@@ -116,6 +119,7 @@ export const Menu = ({
             // React's DOM types have no `part` attribute, so it is passed through a spread.
             {...{ part: 'root' }}
             className={cn('menuPopup', className)}
+            style={style}
             data-size={size}
           >
             <div className="menuList">{children}</div>

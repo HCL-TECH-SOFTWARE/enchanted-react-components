@@ -18,6 +18,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Alert, AlertType, AlertVariant } from './Alert';
 import { ThemeMode } from '../../theme/ThemeProvider';
 
+// Width of each demo column; not a design value.
+const DEMO_COLUMN_WIDTH = '280px';
+
 const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>
   Object.entries(options)
     .filter(([key]) => key !== 'displayName' && key !== '__docgenInfo')
@@ -98,7 +101,7 @@ const AllVariantsGrid = (args: Parameters<typeof Alert>[0]) => {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: `max-content repeat(${variants.length}, 280px)`,
+              gridTemplateColumns: `max-content repeat(${variants.length}, ${DEMO_COLUMN_WIDTH})`,
               alignItems: 'start',
               gap: 'calc(var(--padding-sm) * 2) calc(var(--padding-sm) * 3)',
             }}

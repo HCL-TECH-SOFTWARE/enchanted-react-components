@@ -13,7 +13,7 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-import type { ComponentProps, ReactNode } from 'react';
+import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import { Field } from '@base-ui/react/field';
 import { Fieldset } from '@base-ui/react/fieldset';
 import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group';
@@ -46,11 +46,13 @@ export type RadioGroupInvalidType = (typeof RadioGroupInvalid)[keyof typeof Radi
  * Props of the {@link RadioGroup}. Extends the Base UI `RadioGroup` props, which are passed through
  * to the group element (the element with `role="radiogroup"`), except `children`, `className` and `render`.
  */
-export interface RadioGroupProps extends Omit<ComponentProps<typeof BaseRadioGroup>, 'children' | 'className' | 'render'> {
+export interface RadioGroupProps extends Omit<ComponentProps<typeof BaseRadioGroup>, 'children' | 'className' | 'render' | 'style'> {
   /** The radios of the group. Use {@link Radio}. Figma `radioGroup` slot. */
   children?: ReactNode;
   /** Class name added to the group element. */
   className?: string;
+  /** Inline style for the root element; use it to override tokens for one instance. */
+  style?: CSSProperties;
   /** Label above the radios, and the accessible name of the group. Figma `FormLabel` `label`. */
   label?: string;
   /**
@@ -105,6 +107,7 @@ export interface RadioGroupProps extends Omit<ComponentProps<typeof BaseRadioGro
 export const RadioGroup = ({
   children,
   className,
+  style,
   label,
   showLabel = true,
   helperText,
@@ -118,6 +121,7 @@ export const RadioGroup = ({
 }: RadioGroupProps) => (
   <Field.Root
     className="radioGroupRoot"
+    style={style}
     // React's DOM types have no `part` attribute, so it is passed through a spread.
     {...{ part: 'root' }}
     invalid={invalid}
