@@ -116,11 +116,11 @@ export const Expanded: Story = {
 export const Levels: Story = {
   render: () => (
     <Sidebar>
-      {getEnumValues(SidebarListItemLevel).map((level) => (
-        <SidebarListItem key={level} label={`Level ${level}`} href="#" level={level}>
-          <SidebarListItem label="Child item" href="#" level={SidebarListItemLevel.Three} showExpandButton={false} />
+      <SidebarListItem label="Level 1" href="#" level={SidebarListItemLevel.One} defaultExpanded>
+        <SidebarListItem label="Level 2" href="#" level={SidebarListItemLevel.Two} defaultExpanded>
+          <SidebarListItem label="Level 3" href="#" level={SidebarListItemLevel.Three} showExpandButton={false} />
         </SidebarListItem>
-      ))}
+      </SidebarListItem>
     </Sidebar>
   ),
 };
