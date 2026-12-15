@@ -14,7 +14,7 @@
  * ======================================================================== */
 
 import { useId } from 'react';
-import type { ComponentProps, ReactNode } from 'react';
+import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import { Radio as BaseRadio } from '@base-ui/react/radio';
 import RadioButtonIcon from '@hcl-software/enchanted-icons-react/carbon/es/radio-button';
 import RadioButtonCheckedIcon from '@hcl-software/enchanted-icons-react/carbon/es/radio-button--checked';
@@ -46,9 +46,11 @@ export type RadioDisablePaddingType = (typeof RadioDisablePadding)[keyof typeof 
  * Props of the {@link Radio}. Extends the Base UI `Radio.Root` props, which are passed through to
  * the radio control (the element with `role="radio"`), except `children`, `className` and `render`.
  */
-export interface RadioProps extends Omit<ComponentProps<typeof BaseRadio.Root>, 'children' | 'className' | 'render'> {
+export interface RadioProps extends Omit<ComponentProps<typeof BaseRadio.Root>, 'children' | 'className' | 'render' | 'style'> {
   /** Class name added to the radio control. */
   className?: string;
+  /** Inline style for the root element; use it to override tokens for one instance. */
+  style?: CSSProperties;
   /** Text shown next to the radio, and its accessible name. Figma `label`. */
   label?: string;
   /**
@@ -95,6 +97,7 @@ export interface RadioProps extends Omit<ComponentProps<typeof BaseRadio.Root>, 
  */
 export const Radio = ({
   className,
+  style,
   label,
   showLabel = true,
   helperText,
@@ -128,6 +131,7 @@ export const Radio = ({
   return (
     <label
       className="radioRoot"
+      style={style}
       // React's DOM types have no `part` attribute, so it is passed through a spread.
       {...{ part: 'root' }}
       data-invalid={invalid ? '' : undefined}

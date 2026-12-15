@@ -15,6 +15,7 @@ Consumers can restyle components without forking them, but only through the rout
 
 - To see the token route on any story, switch the **Custom Overrides** toolbar in Storybook to `Custom`. It sets `--color-brand-default` and `--color-brand-hover` on the provider host (see [STORYBOOK-GUIDE.md](STORYBOOK-GUIDE.md#theming-and-setup)).
 - Tokens must be set on the provider host or on an element inside it. A token set on an ancestor of the provider has no effect, because the host declares its own.
+- The `style` prop applies to the component's `part="root"` element: the outer wrapper, or the popup for Menu, Tooltip and AlertDialog (Dialog and Popover take it through `popupProps`). It does not reach inner elements such as a checkbox control; use tokens or `::part(root)` for those.
 - Inline `style` is the safest instance-level route. Do not set `background` or the component's own custom properties inline: an inline value also beats the hover and disabled paint.
 - `::part(root)` applies to every matching part inside that provider, not to a single instance. Each exposed part is public API, so rename or remove one only as a breaking change.
 
