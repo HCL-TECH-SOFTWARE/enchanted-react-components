@@ -4,6 +4,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: chromatic-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   chromatic:
     runs-on: ubuntu-latest
@@ -29,6 +33,7 @@ jobs:
         with:
           projectToken: ${{ secrets.CHROMATIC_ENCHANTED_PROJECT_TOKEN }}
           onlyChanged: true
+          traceChanged: expanded
           externals: 'tokens/**'
           exitOnceUploaded: false
           skip: 'dependabot/**'
