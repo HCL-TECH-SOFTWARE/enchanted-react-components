@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";var t,n;function r(){return(r=e((()=>{t=`data-starting-style`,n=`data-ending-style`})))()}var i,a,o;function s(){return(s=e((()=>{r(),i={[t]:``},a={[n]:``},o={transitionStatus(e){return e===`starting`?i:e===`ending`?a:null}}})))()}export{t as a,r as i,o as n,n as r,s as t};
