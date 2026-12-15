@@ -19,6 +19,7 @@ import dialogStyles from '../components/Dialog/Dialog.shadow.scss?inline';
 import buttonStyles from '../components/Button/Button.shadow.scss?inline';
 import checkboxStyles from '../components/Checkbox/Checkbox.shadow.scss?inline';
 import listIndentStyles from '../components/ListIndent/ListIndent.shadow.scss?inline';
+import sidebarListItemStyles from '../components/SidebarListItem/SidebarListItem.shadow.scss?inline';
 import listItemStyles from '../components/ListItem/ListItem.shadow.scss?inline';
 import menuStyles from '../components/Menu/Menu.shadow.scss?inline';
 import autocompleteStyles from '../components/Autocomplete/Autocomplete.shadow.scss?inline';
@@ -94,6 +95,7 @@ const componentStyles: string[] = [
   listSubheaderStyles,
   formLabelStyles,
   listIndentStyles,
+  sidebarListItemStyles,
   listItemStyles,
   menuStyles,
   selectStyles,
