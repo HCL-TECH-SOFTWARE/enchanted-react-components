@@ -129,6 +129,15 @@ describe('AlertDialog', () => {
     expect(screen.getByRole('alertdialog')).toHaveClass('dialogRoot', 'custom');
   });
 
+  it('applies style to the popup', () => {
+    render(
+      <AlertDialog open style={{ width: '123px' }} title="Title">
+        Body
+      </AlertDialog>,
+    );
+    expect(screen.getByRole('alertdialog')).toHaveStyle({ width: '123px' });
+  });
+
   it.each([
     ['the Cancel button', 'Cancel'],
     ['the Submit button', 'Submit'],

@@ -20,6 +20,9 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { ThemeMode } from '../../theme';
 import { DragHandle, DragHandlePanelSide } from './DragHandle';
 
+// Height of the demo frame; not a design value.
+const DEMO_HEIGHT = 160;
+
 /**
  * Values of an `as const` object, without the keys Storybook's docgen adds to it.
  * Used so a new option shows up in the controls and the stories by itself.
@@ -84,7 +87,7 @@ export const States: Story = {
 const ResizablePanel = (args: ComponentProps<typeof DragHandle>) => {
   const [width, setWidth] = useState(args.defaultValue ?? args.min);
   return (
-    <div style={{ display: 'flex', alignItems: 'stretch', blockSize: 160, fontFamily: 'var(--font-family)' }}>
+    <div style={{ display: 'flex', alignItems: 'stretch', blockSize: DEMO_HEIGHT, fontFamily: 'var(--font-family)' }}>
       <aside
         id="drag-handle-panel"
         style={{
