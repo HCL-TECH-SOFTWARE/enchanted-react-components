@@ -1,0 +1,97 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from Figma node 31099:17849 (SplitButton), read per variant. The colors, padding,
+// typography and states of each segment are the library Button's (Button.shadow.scss); this file
+// only joins the two segments. These rules come after the Button rules in `boundaryStyles`, so at
+// equal specificity they win without `!important`.
+
+@layer enchanted.components {
+  .splitButtonRoot {
+    // Divider color of the contained variant, per color, inverse and disabled (Figma `divider` layer).
+    --split-button-divider: var(--color-brand-hover);
+
+    position: relative;
+    display: inline-flex;
+    align-items: flex-start;
+    vertical-align: middle;
+    // Keeps the z-index of a focused segment local to the component.
+    isolation: isolate;
+  }
+
+  .splitButtonRoot[data-color='neutral'] {
+    --split-button-divider: var(--color-actions-background-hover);
+  }
+
+  .splitButtonRoot[data-color='error'] {
+    --split-button-divider: var(--color-error-hover);
+  }
+
+  .splitButtonRoot[data-inverse] {
+    --split-button-divider: var(--color-brand-hover-inverse);
+  }
+
+  .splitButtonRoot[data-inverse][data-color='neutral'] {
+    --split-button-divider: var(--color-actions-background-hover-inverse);
+  }
+
+  .splitButtonRoot[data-inverse][data-color='error'] {
+    --split-button-divider: var(--color-error-hover-inverse);
+  }
+
+  .splitButtonRoot[data-disabled] {
+    --split-button-divider: var(--color-border-disabled);
+  }
+
+  .splitButtonRoot[data-inverse][data-disabled] {
+    --split-button-divider: var(--color-border-disabled-inverse);
+  }
+
+  // The main action hugs its content and is square at the seam.
+  .splitButtonButton {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  // Outlined: one border at the seam, owned by the trigger.
+  .splitButtonButton[data-variant='outlined'] {
+    border-inline-end-width: 0;
+  }
+
+  // The trigger fills the height of the component, so it grows with a label that wraps.
+  .splitButtonTrigger {
+    align-self: stretch;
+    height: auto;
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+
+  // Contained: a 1px divider over the trigger's start edge.
+  .splitButtonTrigger[data-variant='contained']::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: var(--stroke-default);
+    background: var(--split-button-divider);
+    pointer-events: none;
+  }
+
+  // The focused segment sits above its neighbour so its whole focus ring shows at the seam.
+  .splitButtonButton:focus-visible,
+  .splitButtonTrigger:focus-visible {
+    z-index: 1;
+  }
+}
