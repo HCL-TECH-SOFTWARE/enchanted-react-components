@@ -1,0 +1,51 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from Figma node 30498:26302 (Table/Toolbar). Figma token names are in the comments.
+// The frame is a fixed 420px wide; the toolbar fits its content and its container instead.
+
+@layer enchanted.components {
+  .tableToolbarRoot {
+    display: flex;
+    // Figma: 4px gap between the items (gap/xxs).
+    gap: var(--gap-xxs);
+    align-items: center;
+    box-sizing: border-box;
+    // Figma: padding/xxs (4px), background/primary, corner-radius/lg, Shadows/shadows.6.
+    padding: var(--padding-xxs);
+    border-radius: var(--corner-radius-lg);
+    background: var(--color-background-primary);
+    box-shadow: var(--shadow-6);
+    // Figma: text/primary, body/md for the selection count text.
+    color: var(--color-text-primary);
+    font-family: var(--type-font-family);
+    font-size: var(--type-body-md-font-size);
+    font-weight: var(--type-body-md-font-weight);
+    line-height: var(--type-body-md-line-height);
+    letter-spacing: var(--type-letter-spacing-default);
+  }
+
+  // Figma: the selection count has 4px before and 12px after it (padding/xxs, padding/md).
+  .tableToolbarSelection {
+    padding: var(--padding-none) var(--padding-md) var(--padding-none) var(--padding-xxs);
+  }
+
+  // Figma: a 24px high, 1px wide separator (size/icon/lg) in border/secondary.
+  .tableToolbarSeparator {
+    width: var(--stroke-default);
+    height: var(--size-icon-lg);
+    background: var(--color-border-secondary);
+  }
+}
