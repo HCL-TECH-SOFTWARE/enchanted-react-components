@@ -42,7 +42,12 @@ const meta = {
   title: 'Components/Navigation/SidebarListItem',
   component: SidebarListItem,
   tags: ['autodocs'],
-  args: { label: 'Item', href: '#' },
+  // A child item, so the chevron has something to expand in every story that spreads `args`.
+  args: {
+    label: 'Item',
+    href: '#',
+    children: <SidebarListItem label="Child item" href="#" level={SidebarListItemLevel.Two} showExpandButton={false} />,
+  },
   argTypes: {
     current: { control: 'select', options: getEnumValues(SidebarListItemCurrent) },
     level: { control: 'select', options: getEnumValues(SidebarListItemLevel) },
@@ -91,12 +96,12 @@ export const Current: Story = {
   ),
 };
 
-/** `expanded` turns the chevron down and shows the child items. */
+/** `expanded` turns the chevron down and shows the child items. This story sets only the initial state (`defaultExpanded`), so the chevrons still work. */
 export const Expanded: Story = {
   render: (args) => (
     <Sidebar>
       {[false, true].map((expanded) => (
-        <SidebarListItem key={String(expanded)} {...args} label={expanded ? 'Expanded' : 'Collapsed'} expanded={expanded}>
+        <SidebarListItem key={String(expanded)} {...args} label={expanded ? 'Expanded' : 'Collapsed'} defaultExpanded={expanded}>
           <SidebarListItem label="Child item" href="#" level={SidebarListItemLevel.Two} showExpandButton={false} />
         </SidebarListItem>
       ))}
@@ -112,7 +117,9 @@ export const Levels: Story = {
   render: () => (
     <Sidebar>
       {getEnumValues(SidebarListItemLevel).map((level) => (
-        <SidebarListItem key={level} label={`Level ${level}`} href="#" level={level} />
+        <SidebarListItem key={level} label={`Level ${level}`} href="#" level={level}>
+          <SidebarListItem label="Child item" href="#" level={SidebarListItemLevel.Three} showExpandButton={false} />
+        </SidebarListItem>
       ))}
     </Sidebar>
   ),
