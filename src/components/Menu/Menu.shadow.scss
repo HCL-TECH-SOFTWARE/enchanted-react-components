@@ -18,6 +18,10 @@
 // popup. The rows are styled in ListItem; a popup `data-size` sets the row text size for all of them.
 
 @layer enchanted.components {
+  .menuPositioner {
+    z-index: var(--z-index-popup);
+  }
+
   .menuPopup {
     --list-item-font-size: var(--type-body-md-font-size);
     --list-item-line-height: var(--type-body-md-line-height);

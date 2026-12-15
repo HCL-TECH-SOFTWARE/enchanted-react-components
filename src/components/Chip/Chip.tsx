@@ -43,6 +43,12 @@ export type ChipVariantType = (typeof ChipVariant)[keyof typeof ChipVariant];
 export interface ChipProps extends Omit<ComponentProps<'div'>, 'children' | 'className'> {
   /** Extra class name for the root element. */
   className?: string;
+  /**
+   * Name of the shadow part on the root element. Components that contain a Chip, such as Combobox,
+   * set their own name, so `::part(root)` on the field does not also restyle its chips.
+   * @default 'root'
+   */
+  part?: string;
   /** Text of the chip. Figma `label`. */
   label?: string;
   /**
@@ -172,6 +178,7 @@ export const Chip = ({
   likeLabel = 'Like',
   likeCountLabel,
   className,
+  part = 'root',
   ...props
 }: ChipProps) => {
   const [pressedState, setPressedState] = useState(defaultPressed ?? false);
@@ -202,7 +209,7 @@ export const Chip = ({
     <div
       {...props}
       // React's DOM types have no `part` attribute, so it is passed through a spread.
-      {...{ part: 'root' }}
+      {...{ part }}
       className={cn('chipRoot', className)}
       data-variant={variant}
       data-inverse={inverse || undefined}

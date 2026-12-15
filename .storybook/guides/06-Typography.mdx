@@ -1,7 +1,7 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 import { TypographyTokens } from './TokenTables';
 
-<Meta title="Guides/Theming/Typography" summary="Typography and font family: the Inter family token, how the font is bundled and loaded, and the body, caption, and label type styles." />
+<Meta title="Guides/Theming/Typography" summary="Typography and font family: the Inter family token, how the font is bundled and loaded, and the body, caption, label, and heading type styles." />
 
 # Typography
 
@@ -12,7 +12,7 @@ Enchanted uses **Inter**. The family and the type styles are tokens, so they are
 | Item | Value |
 | --- | --- |
 | Family | `Inter` |
-| Tokens | `font.family` is `--font-family`; `type.fontFamily` is `--type-font-family` |
+| Tokens | `font.family` and `fontFamily` both generate `--font-family`; `type.fontFamily` is `--type-font-family`. All are `Inter`. |
 | Source | `@fontsource/inter` 5.3.0, an approved exception to the dependency policy |
 | Bundled | Weights 400, 500, 600, and 700, subsets `latin` and `latin-ext`, as woff2 |
 | License | OFL-1.1. The license text ships with the font files in `dist/fonts`. |
@@ -48,11 +48,16 @@ All values are read live from the token files. A style is a set of tokens: `--ty
 | Style | Use |
 | --- | --- |
 | `body-md` | Running text |
+| `body-sm` | Smaller running text. Also has `fontWeightStrong` for emphasis. |
 | `caption` | Secondary and helper text |
 | `label-md` | Form labels and button text at the default size |
 | `label-sm` | Labels and button text at the compact size |
+| `heading-md`, `heading-sm` | Headings |
+| `avatar-initials16` | Initials in the 16px avatar. Initials for the other avatar sizes are the `avatar.initials.<size>.*` tokens, which this table does not list. |
 
 The use column reflects the Figma style names, not a rule enforced in code.
+
+`body-sm` also defines `--type-body-sm-font-weight-strong`. The same values exist in a second family, for example `--body-md-font-size` and `--heading-md-line-height`; see **Token families** on the **Tokens** page. Prefer the `--type-*` names.
 
 ## Letter spacing
 
@@ -60,8 +65,8 @@ The use column reflects the Figma style names, not a rule enforced in code.
 
 ## Rules
 
-- A component sets the three properties of a style from its tokens. It never mixes values from different styles.
-- Weights 500 and 700 are bundled, but no type style uses them yet. Do not use them without a token.
+- A component sets the three properties of a style from its tokens (plus `font-weight-strong` where the style defines it). It never mixes values from different styles.
+- Weights 500 and 700 are bundled, but no type style uses them yet. The styles use 400 and 600. Do not use them without a token.
 - Sizes are in `px`, as in the token files. Browser zoom works; a user font-size setting does not scale `px` values. Keep this in mind for WCAG 1.4.4 and 1.4.12 checks.
 - Line height is fixed per style and is part of the style. Do not set it separately.
 - Text direction comes from `ThemeProvider direction` and the native `dir` attribute.
