@@ -55,10 +55,10 @@
   // Pressed buttons keep all four borders and sit above their neighbors, so two pressed buttons do
   // not show a double line. The focused button sits above them so its ring is not covered.
   .toggleButtonGroupRoot > .toggleButtonRoot[data-pressed] {
-    z-index: 1;
+    z-index: var(--z-index-raised);
   }
 
   .toggleButtonGroupRoot > .toggleButtonRoot:focus-visible {
-    z-index: 2;
+    z-index: var(--z-index-raised);
   }
 }

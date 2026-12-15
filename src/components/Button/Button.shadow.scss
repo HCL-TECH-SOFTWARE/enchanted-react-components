@@ -181,7 +181,10 @@ $disabled-inverse: (
     @include colors(map.get($states, hover));
   }
 
-  #{$selector}:active {
+  // `data-active` keeps the active look while a component holds the button down, such as the
+  // SplitButton trigger while its menu is open. Nothing in Button sets it.
+  #{$selector}:active,
+  #{$selector}[data-active] {
     @include colors(map.get($states, active));
   }
 }

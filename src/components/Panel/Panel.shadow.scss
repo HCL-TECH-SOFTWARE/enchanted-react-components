@@ -204,7 +204,7 @@
   // centred on the divider without overriding any DragHandle style.
   .panelResizeArea {
     position: absolute;
-    z-index: 1;
+    z-index: var(--z-index-raised);
     inset-block-start: 50%;
     display: flex;
     justify-content: center;
