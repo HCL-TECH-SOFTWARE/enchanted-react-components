@@ -4,6 +4,9 @@
 
 ### Added
 - `FilterButton` component, an outlined, neutral `Button` with an active-filter count, used as the trigger of a filter panel (`Menu` or `Popover`), with `size` (`medium`, `small`), `inverse`, `pressed` (also set while its panel is open), `disabled`, a label, `count`, `startIcon` and a caret `endIcon` (`showEndIcon`). Styled from the FilterButton component set in Figma with existing tokens, with Storybook stories, unit tests and a Figma Code Connect template (not published).
+- Layering scale: `zIndex` number tokens (`--z-index-base` to `--z-index-tooltip`, 0 to 1400) in the light and dark themes, documented in the Customization Guide. `Dialog` (backdrop and popup), `Popover`, `Menu`, `Select`, `Toast`, `Tooltip` and `Fab` now set their layer, and the raw `z-index` values in `Tabs`, `ToggleButtonGroup`, `Panel`, `Dialog` and `AssetCard` use `--z-index-raised`. The `ToggleButtonGroup` focused button no longer has its own higher value; it relies on the same layer as pressed buttons.
+- `SectionHeader` component, a compact header for a work area, panel or document view rendered as a `header` (no Base UI primitive), with `size` (`small`, `medium`), `surface` (`canvas`, `primary`), `title`, `titleLevel`, back, help and close buttons, `icon`, `tabs` and `actions` slots and a bottom divider, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping. Adds the token `heading.sm`.
+- Combobox component from Figma: single and multiple (chips) choice, filtering, clear, invalid, disabled, read-only, inverse and small variants, with a popup that stays inside the `ThemeProvider` boundary.
 - `TreeItem` component, one row of a hierarchical tree rendered as an `li` with `role="treeitem"` (no Base UI primitive), built from `ListIndent`, `Button` and `Checkbox`. It has `selected` (`none`, `selected`, `subSelection`), controlled or uncontrolled `expanded`, `disabled` (which also disables every descendant), `level` and `showLevelLines`, an optional icon, checkbox, details, quick action and overflow menu button, and a `role="group"` children slot. It sets `aria-checked` (`true`, `false`, `mixed`) when it shows a controlled checkbox, and a selected, expanded item with `subSelection` children renders with them as one block with rounded outer corners, while `subSelection` rows are square. `ArrowRight` and `ArrowLeft` expand, collapse and move between parent and child, and `Enter` and `Space` call `onItemSelect`. Includes light/dark tokens, Storybook stories, unit tests and a Figma Code Connect template (not published).
 - `ListIndent` component, the indent of a nested sidebar or tree row, with `level` (1 to 5, 28px per level) and `showLevelLines` guide lines, light/dark tokens, unit tests, Storybook stories and Figma Code Connect mapping.
 - `ListIndent` component, the indent of a nested sidebar or tree row, with `level` (1 to 5, 28px per level) and `showLevelLines` guide lines, light/dark tokens, unit tests, Storybook stories and Figma Code Connect mapping.
@@ -49,10 +52,12 @@
 - `Meter` component built on Base UI `Meter`, showing a value within a known range, with `status` (`default`, `critical`, `noValue`, `warning`, `success`), `label`/`showLabel`, `valueLabel`/`showValue`, `helperText`/`showHelperText` and `showTrack`, an error or warning icon for `critical` and `warning`, light/dark tokens, Storybook stories, unit tests and Figma Code Connect mapping.
 
 ### Fixed
+- Read-only `Combobox` fields no longer show a blinking text caret or hover states: a click no longer focuses the text box, and chips take no pointer input. Editable variants still support typing and filtering.
 - A disabled `Tab` no longer shows hover or active styles, including when it is the selected tab.
 - A disabled, pressed `ToggleButton` with `inverse` no longer changes its label and icon color on hover or press.
 
 ### Changed
+- Chip accepts a `part` prop (default `root`) so a component that contains chips can give them their own shadow part.
 - `Checkbox` now uses vertical padding only, so the box stays flush with the label's left edge (with or without `disablePadding`), and its label is dimmed when the checkbox is disabled by a `CheckboxGroup`.
 
 ### Breaking changes
