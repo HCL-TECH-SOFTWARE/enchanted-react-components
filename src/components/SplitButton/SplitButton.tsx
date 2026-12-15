@@ -16,6 +16,7 @@
 import { useState } from 'react';
 import type { ComponentProps, ReactNode } from 'react';
 import CaretDownIcon from '@hcl-software/enchanted-icons-react/carbon/es/caret--down';
+import CaretUpIcon from '@hcl-software/enchanted-icons-react/carbon/es/caret--up';
 import { Button } from '../Button';
 import type { ButtonProps } from '../Button';
 import { Menu } from '../Menu';
@@ -69,7 +70,8 @@ export type SplitButtonButtonProps = Omit<
 /**
  * Props of the {@link SplitButton}. Extends the `div` props of the root, which has `role="group"`;
  * give it an `aria-label` when the label of the main action does not name the group. Hover, focus
- * and active looks are applied to each segment automatically and have no prop.
+ * and active looks are applied to each segment automatically and have no prop; the trigger keeps
+ * its active look while the menu is open.
  */
 export interface SplitButtonProps extends Omit<ComponentProps<'div'>, 'children' | 'color' | 'onClick'> {
   /**
@@ -117,8 +119,9 @@ export interface SplitButtonProps extends Omit<ComponentProps<'div'>, 'children'
    */
   triggerLabel?: string;
   /**
-   * Icon of the menu trigger. Figma: `startIcon` of the nested `trigger`.
-   * @default <CaretDownIcon />
+   * Icon of the menu trigger. Figma: `startIcon` of the nested `trigger`. A custom icon is shown
+   * whether the menu is open or closed.
+   * @default <CaretDownIcon /> while closed, <CaretUpIcon /> while open
    */
   triggerIcon?: ReactNode;
   /** The related actions: `MenuItem`s and separators. Do not repeat the main action. */
@@ -169,7 +172,7 @@ export const SplitButton = ({
   ...rootProps
 }: SplitButtonProps) => {
   const { open: controlledOpen, defaultOpen = false, onOpenChange, ...restMenuProps } = menuProps ?? {};
-  // Tracked here, as well as by the Menu, because Figma shows the trigger pressed while the menu is open.
+  // Tracked here, as well as by the Menu, because the trigger looks active and swaps its caret while open.
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
   const open = controlledOpen ?? uncontrolledOpen;
 
@@ -219,9 +222,10 @@ export const SplitButton = ({
             className="splitButtonTrigger"
             aria-label={triggerLabel}
             disabled={disabled}
-            // Pressed only while open, so a closed trigger has no `aria-pressed`.
-            pressed={open || undefined}
-            startIcon={triggerIcon ?? <CaretDownIcon />}
+            // The active look, not `pressed`: the trigger opens a menu and is not a toggle, so it
+            // reports its state with `aria-expanded` only.
+            data-active={open || undefined}
+            startIcon={triggerIcon ?? (open ? <CaretUpIcon /> : <CaretDownIcon />)}
           />
         }
       >

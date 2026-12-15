@@ -18,7 +18,7 @@
 // component=SplitButton
 // Not mapped: the nested `button` and `trigger` instances' icons and states. Their icons are code
 // props (`startIcon`, `endIcon`, `triggerIcon`), their hover, focus and active states are CSS, and
-// the trigger's `pressed` is set by the component while the menu is open. The menu rows have no
+// the trigger keeps its active look and shows a caret up while the menu is open. The menu rows have no
 // Figma property; they are passed as `menuItems`. Local template only: never published (AGENTS.md).
 import figma from 'figma';
 
