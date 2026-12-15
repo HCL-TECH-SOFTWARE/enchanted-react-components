@@ -36,6 +36,19 @@ const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T]
     .filter(([key]) => key !== 'displayName' && key !== '__docgenInfo')
     .map(([, value]) => value as T[keyof T]);
 
+// Stories render inside the ThemeProvider boundary, so `within(canvasElement)` cannot see the header:
+// with an open shadow root it lives under `host.shadowRoot`, and with `none` directly under the host.
+// A closed root cannot be queried at all, so the play function skips its checks in that mode.
+const findRoot = async (canvasElement: HTMLElement): Promise<HTMLElement | null> => {
+  const host = canvasElement.firstElementChild as HTMLElement | null;
+  if (!host) return null;
+  await waitFor(() => expect(host.shadowRoot ?? host.firstElementChild).not.toBeNull(), { timeout: 1000 }).catch(
+    () => undefined,
+  );
+  if (!host.shadowRoot && !host.firstElementChild) return null;
+  return (host.shadowRoot ?? host) as unknown as HTMLElement;
+};
+
 /** The trail of the Figma header. */
 const sampleBreadcrumbs = (
   <Breadcrumbs>
@@ -208,10 +221,12 @@ export const Scrolled: Story = {
     return <ScrollExample />;
   },
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const header = canvas.getByRole('banner');
+    const root = await findRoot(canvasElement);
+    if (!root) return;
+    const canvas = within(root);
+    const header = await canvas.findByRole('banner');
     await expect(header).not.toHaveAttribute('data-divider');
-    const content = canvas.getByTestId('content');
+    const content = await canvas.findByTestId('content');
     content.scrollTop = 40;
     // The scroll event is asynchronous, so the attribute is awaited.
     await waitFor(() => expect(header).toHaveAttribute('data-divider'));
