@@ -3513,7 +3513,7 @@
     "tooltip": {
       "$type": "number",
       "$description": "Tooltip, always the top layer. Paint order only; order inside one layer follows DOM order.",
-      "$value": 1500
+      "$value": 1400
     }
   }
 }
