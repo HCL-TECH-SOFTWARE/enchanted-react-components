@@ -1,0 +1,195 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from Figma node 30731:90084 (Header), read for the four size and surface variants, and
+// resolve through the tokens in tokens/. The 640px title limit is the Figma `max-width` of the title and
+// has no token. The 120px of the example divider and the 1280px example width are not used: the header
+// fills its container.
+
+@layer enchanted.components {
+  .headerRoot {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-none);
+    align-items: stretch;
+    justify-content: center;
+    inline-size: 100%;
+    padding: var(--padding-none) var(--padding-xl);
+    background: var(--color-background-primary); // Figma surface=primary
+    font-family: var(--font-family);
+    letter-spacing: var(--letter-spacing-default);
+
+    &[data-size='small'] {
+      padding-inline: var(--padding-md);
+    }
+
+    &[data-surface='canvas'] {
+      background: var(--color-background-canvas);
+    }
+
+    // Figma `divider`: a 1px line in border/secondary across the bottom edge, over the content box. It
+    // shows with `showDivider` and, in code, while the content below is scrolled under the header.
+    &[data-divider]::after {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 0;
+      block-size: var(--stroke-default);
+      background: var(--color-border-secondary);
+      pointer-events: none;
+    }
+  }
+
+  // Figma `headerBlock`: breadcrumbs, title row and subheader.
+  .headerBlock {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-sm);
+    align-items: stretch;
+    padding: var(--padding-lg) var(--padding-none);
+
+    .headerRoot[data-size='small'] > & {
+      padding-block: var(--padding-xs);
+    }
+  }
+
+  .headerBreadcrumbs {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--padding-none);
+  }
+
+  // Figma `Header`: start section and end actions.
+  .headerRow {
+    display: flex;
+    gap: var(--gap-xl);
+    align-items: center;
+    min-block-size: var(--size-control-md);
+    padding: var(--padding-none);
+  }
+
+  // Figma `startSection`: back button and label group.
+  .headerStart {
+    display: flex;
+    flex: 1 0 0;
+    gap: var(--gap-md);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  // Figma `Label`: icon, avatar, text, edit button and tag.
+  .headerLabel {
+    display: flex;
+    gap: var(--gap-md);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .headerIcon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--size-icon-md);
+    block-size: var(--size-icon-md);
+  }
+
+  // Figma `text`: the title, and the description under it.
+  .headerText {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-none);
+    // Stretch, not flex-start: the title must take the width of the column, not of its text, or it
+    // never overflows and `text-overflow: ellipsis` has nothing to cut.
+    align-items: stretch;
+    min-inline-size: 0;
+    padding: var(--padding-none);
+    overflow: clip;
+    overflow-wrap: break-word;
+  }
+
+  .headerTitle {
+    max-inline-size: 640px; // Figma title max width, no design token
+    margin: 0;
+    overflow: hidden;
+    font-family: var(--font-family);
+    font-size: var(--heading-md-font-size); // Figma heading/md
+    font-weight: var(--heading-md-font-weight);
+    line-height: var(--heading-md-line-height);
+    letter-spacing: var(--letter-spacing-default);
+    color: var(--color-text-primary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    .headerRoot[data-size='small'] & {
+      font-size: var(--heading-sm-font-size); // Figma heading/sm
+      font-weight: var(--heading-sm-font-weight);
+      line-height: var(--heading-sm-line-height);
+    }
+  }
+
+  .headerDescription,
+  .headerSubheader {
+    margin: 0;
+    font-family: var(--font-family);
+    font-size: var(--body-md-font-size); // Figma body/md
+    font-weight: var(--body-md-font-weight);
+    line-height: var(--body-md-line-height);
+    letter-spacing: var(--letter-spacing-default);
+    color: var(--color-text-secondary);
+
+    .headerRoot[data-size='small'] & {
+      font-size: var(--body-sm-font-size); // Figma body/sm
+      font-weight: var(--body-sm-font-weight);
+      line-height: var(--body-sm-line-height);
+    }
+  }
+
+  .headerSubheader {
+    overflow: clip;
+    overflow-wrap: break-word;
+  }
+
+  // Figma `endActions` and its `actions` slot.
+  .headerActions {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--gap-md);
+    align-items: center;
+  }
+
+  // Figma `Tabs`: the `tabs` slot over a 1px divider, which always shows with `showTabs`.
+  .headerTabs {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-none);
+    align-items: flex-start;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 0;
+      block-size: var(--stroke-default);
+      background: var(--color-border-secondary);
+      pointer-events: none;
+    }
+  }
+}
