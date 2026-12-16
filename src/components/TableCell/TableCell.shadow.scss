@@ -1,0 +1,134 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from Figma node 30475:26589 (Table/Cell), read per type and size. Figma token names
+// are in the comments. Row heights have no token yet, so the Figma values are component variables
+// (36px, 48px). The cell fills the row height set by `TableRow`.
+
+@layer enchanted.components {
+  .tableCellRoot {
+    --table-cell-height: 48px;
+
+    box-sizing: border-box;
+    height: var(--table-cell-height);
+    // Figma: padding 12px at the sides (padding/md).
+    padding: var(--padding-none) var(--padding-md);
+    // Figma: text/primary, body/md (14px regular, 22px line height).
+    color: var(--color-text-primary);
+    font-family: var(--type-font-family);
+    font-size: var(--type-body-md-font-size);
+    font-weight: var(--type-body-md-font-weight);
+    line-height: var(--type-body-md-line-height);
+    letter-spacing: var(--type-letter-spacing-default);
+    vertical-align: middle;
+    text-align: start;
+  }
+
+  .tableCellRoot[data-size='small'] {
+    --table-cell-height: 36px;
+  }
+
+  .tableCellContent {
+    display: flex;
+    gap: var(--gap-none);
+    align-items: center;
+    box-sizing: border-box;
+    height: 100%;
+    min-width: 0;
+  }
+
+  .tableCellText {
+    display: flex;
+    flex: 1 0 0;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  // text and identifier stay on one line and end with an ellipsis.
+  .tableCellPrimary {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // Figma: body/sm (12px) in text/secondary under the text of an identifier cell.
+  .tableCellCaption {
+    overflow: hidden;
+    color: var(--color-text-secondary);
+    font-size: var(--type-body-sm-font-size);
+    // Figma uses body/sm regular, which has no weight token; caption has the same 400.
+    font-weight: var(--type-caption-font-weight);
+    line-height: var(--type-body-sm-line-height);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // textMultiline wraps to two lines; Figma: 4px vertical padding (padding/xxs), medium only.
+  .tableCellRoot[data-type='textMultiline'] {
+    padding-block: var(--padding-xxs);
+  }
+
+  .tableCellRoot[data-type='textMultiline'] .tableCellPrimary {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    white-space: normal;
+  }
+
+  // Identifier: avatar and text with an 8px gap (gap/sm).
+  .tableCellRoot[data-type='identifier'] .tableCellContent {
+    gap: var(--gap-sm);
+  }
+
+  // number and actions are right-aligned (end in RTL). Numbers use tabular numerals and never truncate.
+  .tableCellRoot[data-type='number'],
+  .tableCellRoot[data-type='actions'] {
+    text-align: end;
+  }
+
+  .tableCellRoot[data-type='number'] .tableCellContent,
+  .tableCellRoot[data-type='actions'] .tableCellContent {
+    justify-content: flex-end;
+  }
+
+  .tableCellRoot[data-type='number'] .tableCellPrimary {
+    overflow: visible;
+    font-variant-numeric: tabular-nums;
+    text-overflow: clip;
+  }
+
+  // Actions: 4px gap (gap/xxs).
+  .tableCellRoot[data-type='actions'] .tableCellContent {
+    gap: var(--gap-xxs);
+  }
+
+  // The controls of the tag, switch, textField, select and combobox types fill the cell.
+  .tableCellRoot[data-type='textField'] .tableCellText,
+  .tableCellRoot[data-type='select'] .tableCellText,
+  .tableCellRoot[data-type='combobox'] .tableCellText {
+    min-width: 0;
+  }
+
+  .tableCellRoot[data-type='textField'] .tableCellPrimary,
+  .tableCellRoot[data-type='select'] .tableCellPrimary,
+  .tableCellRoot[data-type='combobox'] .tableCellPrimary,
+  .tableCellRoot[data-type='tag'] .tableCellPrimary,
+  .tableCellRoot[data-type='switch'] .tableCellPrimary {
+    display: flex;
+    overflow: visible;
+    text-overflow: clip;
+  }
+}
