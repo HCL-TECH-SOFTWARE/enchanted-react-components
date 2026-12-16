@@ -83,6 +83,18 @@ The example shows the target structure. Props such as `variant` exist once the c
 - Use `argTypes` only for what inference cannot provide: `control` types and `options`. Derive options from the exported const objects, as in the example. Never copy value lists into stories.
 - Set shared `args` (such as `children`) in the metadata so each story only states what it changes.
 
+### Events (Controls and Actions)
+
+Always check a component's events when you write or change its stories. Every event the component can raise must be visible in the **Controls** table and must log to the **Actions** panel when the user triggers it.
+
+1. **List the events.** Read the props interface for every `on*` callback (`onClick`, `onCheckedChange`, `onOpenChange`, and so on), including those inherited from the Base UI primitive or the DOM element.
+2. **Controls.** Declared callbacks reach Controls through the props interface, so give each one a TSDoc comment saying when it fires and what it receives. Inherited handlers (`onClick`, `onFocus`, `onBlur`) are not listed by docgen; do not copy them into `argTypes` to force them in.
+3. **Actions.** `.storybook/preview.tsx` has an `argsEnhancer` that gives every declared `on*` callback a `fn()` spy, so no per-story `args` are needed.
+   - If the component forwards native handlers to an interactive root, add its name to `NATIVE_HANDLER_COMPONENTS` in `.storybook/preview.tsx`.
+   - If a handler's presence changes what the component renders (`onAction`, `onClose`, `onPressedChange`, `onOpen`), it is in `PRESENCE_SENSITIVE_CALLBACKS` and is not logged by default. Set `fn()` in that story's `args`, and add any new case of this kind to the set.
+   - A handler a story already sets, such as `fn()` in `Controlled`, is kept, so use `args.onX?.(...)` when the story wraps a handler.
+4. **Verify.** Open the story, trigger each event, and confirm a row appears under Actions. Chromatic does not check this.
+
 ## Required Stories
 
 Keep this order. Storybook's manifest shows the first three stories in full, so the most useful ones come first.
@@ -153,6 +165,7 @@ Per-component stories do not teach how to build a screen. Add:
 - [ ] No story renders a combination of axes except the optional `AllVariants` matrix.
 - [ ] Story names follow the vocabulary in this guide and describe intent.
 - [ ] Prop descriptions live in JSDoc, and `argTypes` only add `control` and `options` from the exported const objects.
+- [ ] Every event the component raises appears in Controls (TSDoc on the callback) and logs to Actions; new native-handler or presence-sensitive cases are added in `.storybook/preview.tsx`.
 - [ ] Behavior stories have a `play` function with accessible queries.
 - [ ] The title follows `Components/<Group>/<Component>`, with the Figma page as the group.
 - [ ] The `.figma.ts` template and the stories use the same prop names and values.
