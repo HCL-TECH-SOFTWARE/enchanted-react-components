@@ -3412,6 +3412,60 @@
       }
     }
   },
+  "avatarGroup": {
+    "overlap": {
+      "px24": {
+        "$type": "dimension",
+        "$description": "How far each avatar of a 24px AvatarGroup overlaps the next, from Figma AvatarGroup (31190:13581).",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "px32": {
+        "$type": "dimension",
+        "$description": "How far each avatar of a 32px AvatarGroup overlaps the next, from Figma AvatarGroup (31190:13581).",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "px40": {
+        "$type": "dimension",
+        "$description": "How far each avatar of a 40px AvatarGroup overlaps the next, from Figma AvatarGroup (31190:13581).",
+        "$value": {
+          "value": 6,
+          "unit": "px"
+        }
+      }
+    },
+    "overflowOverlap": {
+      "px24": {
+        "$type": "dimension",
+        "$description": "How far the avatars of a 24px AvatarGroup overlap the overflow count, from Figma AvatarGroup (31190:13581).",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "px32": {
+        "$type": "dimension",
+        "$description": "How far the avatars of a 32px AvatarGroup overlap the overflow count, from Figma AvatarGroup (31190:13581).",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "px40": {
+        "$type": "dimension",
+        "$description": "How far the avatars of a 40px AvatarGroup overlap the overflow count, from Figma AvatarGroup (31190:13581).",
+        "$value": {
+          "value": 6,
+          "unit": "px"
+        }
+      }
+    }
+  },
   "progress": {
     "size": {
       "small": {
