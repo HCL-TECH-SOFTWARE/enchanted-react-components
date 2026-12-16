@@ -41,6 +41,8 @@ const MULTILINE_DEMO_WIDTH = 200;
 const frameWidth = (width: number) => `calc(${width}px + 2 * var(--padding-md) + 2 * var(--stroke-default))`;
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Data display/TableCell',
   component: TableCell,
   tags: ['autodocs'],
@@ -242,6 +244,7 @@ export const WithActions: Story = {
 
 /** A visual-regression matrix for the light theme. Not documentation: see the axis stories above. */
 export const AllVariantsLight: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
   parameters: { ownTable: true },
@@ -251,6 +254,7 @@ export const AllVariantsLight: Story = {
 
 /** A visual-regression matrix for the dark theme. Not documentation: see the axis stories above. */
 export const AllVariantsDark: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
   parameters: { ownTable: true },

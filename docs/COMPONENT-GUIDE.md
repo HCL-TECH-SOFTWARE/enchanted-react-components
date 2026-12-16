@@ -425,6 +425,7 @@ Apply this checklist to newly added or modified code; do not refactor unrelated 
 - [ ] No raw HTML element is rendered where an Enchanted component already provides it, unless a comment says why ([Reuse Enchanted Components](#reuse-enchanted-components)).
 - [ ] Every Figma component property is implemented as a typed prop, or its omission is recorded with a reason. Interaction states such as hover and focus are CSS, not props.
 - [ ] The `<Component>.figma.ts` template uses the exact Figma property names and maps every implemented prop.
+- [ ] `npm run figma:validate` passes. It is required before a pull request is opened, whether or not this change touched a `.figma.ts` file.
 - [ ] Styles live in `<Component>.shadow.scss` with component-prefixed class names, are registered in `src/theme/boundaryStyles.ts`, with every rule inside `@layer enchanted.components { ... }`, and use no `!important`. The root element has `part="root"` ([Style Isolation](#theme-provider-boundary), [CUSTOMIZATION-GUIDE.md](CUSTOMIZATION-GUIDE.md)).
 - [ ] Styling-only values are applied through SCSS classes and do not leak onto DOM elements.
 - [ ] Stories follow [STORYBOOK-GUIDE.md](STORYBOOK-GUIDE.md): `Default` first, one story per variant axis, JSDoc on every story.
@@ -437,4 +438,5 @@ Apply this checklist to newly added or modified code; do not refactor unrelated 
   - `npm run lint`
   - `npm run build`
   - `npm test` for the configured Vitest suite
+  - `npm run figma:validate` (**required before opening a pull request**)
 - Report checks that could not be run and any remaining failures; do not claim a check passed unless it was run.

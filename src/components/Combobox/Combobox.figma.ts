@@ -1,3 +1,7 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=29413-15140
+// source=src/components/Combobox/Combobox.tsx
+// component=Combobox
+
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -13,9 +17,6 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=29413-15140
-// source=src/components/Combobox/Combobox.tsx
-// component=Combobox
 // Omitted on purpose: `state` (default, hover, focus) and `filled` are CSS states, not props.
 // Not mapped: the FormLabel instance's `showHelpIcon`, `showActionButton`, `showErrorIcon` and
 // `helperText` (set them through `labelProps`); `value` (a TEXT property that carries sample

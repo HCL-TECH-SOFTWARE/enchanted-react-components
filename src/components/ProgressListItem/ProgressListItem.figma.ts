@@ -1,3 +1,7 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=3325-36787
+// source=src/components/ProgressListItem/ProgressListItem.tsx
+// component=ProgressListItem
+
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -13,9 +17,6 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=3325-36787
-// source=src/components/ProgressListItem/ProgressListItem.tsx
-// component=ProgressListItem
 // Not mapped, with the reason:
 // - `state` (default, hover, focus, active): interaction states are CSS (:hover, :focus-visible, :active).
 // - `size` (TEXT, the file size): mapped to `fileSize`, because `size` reads as a control size in the library.
