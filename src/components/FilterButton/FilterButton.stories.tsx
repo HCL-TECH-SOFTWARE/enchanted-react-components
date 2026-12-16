@@ -32,6 +32,8 @@ const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T]
     .map(([, value]) => value as T[keyof T]);
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Inputs/FilterButton',
   component: FilterButton,
   tags: ['autodocs'],
@@ -200,6 +202,7 @@ const matrix = (args: FilterButtonProps) => {
 export const AllVariantsLight: Story = {
   name: 'AllVariants-Light',
   tags: ['visual'],
+  parameters: { chromatic: { disableSnapshot: false } },
   globals: { theme: ThemeMode.Light },
   render: matrix,
 };
@@ -211,6 +214,7 @@ export const AllVariantsLight: Story = {
 export const AllVariantsDark: Story = {
   name: 'AllVariants-Dark',
   tags: ['visual'],
+  parameters: { chromatic: { disableSnapshot: false } },
   globals: { theme: ThemeMode.Dark },
   render: matrix,
 };
