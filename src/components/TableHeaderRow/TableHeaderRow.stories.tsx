@@ -19,7 +19,7 @@ import { ThemeMode } from '../../theme/ThemeProvider';
 import { expect, userEvent, within } from 'storybook/test';
 import { Checkbox } from '../Checkbox';
 import { TableHeaderCell, TableHeaderCellAlign, TableHeaderCellSort } from '../TableHeaderCell';
-import { TableSize } from '../Table';
+import { Table, TableSize } from '../Table';
 import { TableHeaderRow } from './TableHeaderRow';
 
 const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>
@@ -55,16 +55,8 @@ const meta = {
   argTypes: {
     size: { control: 'select', options: getEnumValues(TableSize) },
   },
-  // A header row only makes sense inside a table head.
-  decorators: [
-    (Story) => (
-      <table style={{ tableLayout: 'fixed', width: '100%' }}>
-        <thead>
-          <Story />
-        </thead>
-      </table>
-    ),
-  ],
+  // A header row only makes sense inside a table. Stories that render their own table set `ownTable`.
+  decorators: [(Story, { parameters }) => (parameters.ownTable ? <Story /> : <Table header={<Story />} />)],
 } satisfies Meta<typeof TableHeaderRow>;
 
 export default meta;
@@ -72,25 +64,23 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const renderAllVariants: NonNullable<Story['render']> = (args) => (
-  <table style={{ tableLayout: 'fixed', width: '100%' }}>
-    <thead>
-      {getEnumValues(TableSize).flatMap((size) => [
-        <TableHeaderRow key={`${size}-default`} {...args} size={size} />,
-        <TableHeaderRow
-          key={`${size}-checkbox`}
-          {...args}
-          size={size}
-          checkbox={<Checkbox aria-label="Select all rows" disablePadding />}
-        />,
-        <TableHeaderRow
-          key={`${size}-some`}
-          {...args}
-          size={size}
-          checkbox={<Checkbox aria-label="Select all rows" disablePadding indeterminate />}
-        />,
-      ])}
-    </thead>
-  </table>
+  <Table
+    header={getEnumValues(TableSize).flatMap((size) => [
+      <TableHeaderRow key={`${size}-default`} {...args} size={size} />,
+      <TableHeaderRow
+        key={`${size}-checkbox`}
+        {...args}
+        size={size}
+        checkbox={<Checkbox aria-label="Select all rows" disablePadding />}
+      />,
+      <TableHeaderRow
+        key={`${size}-some`}
+        {...args}
+        size={size}
+        checkbox={<Checkbox aria-label="Select all rows" disablePadding indeterminate />}
+      />,
+    ])}
+  />
 );
 
 /** The default TableHeaderRow: header cells and a divider under the row. Start here. */
@@ -98,15 +88,13 @@ export const Default: Story = {};
 
 /** The row heights: small is 36px, medium and large are 48px. Use the same size as the table. */
 export const Sizes: Story = {
-  decorators: [],
+  parameters: { ownTable: true },
   render: (args) => (
-    <table style={{ tableLayout: 'fixed', width: '100%' }}>
-      <thead>
-        {getEnumValues(TableSize).map((size) => (
-          <TableHeaderRow key={size} {...args} size={size} />
-        ))}
-      </thead>
-    </table>
+    <Table
+      header={getEnumValues(TableSize).map((size) => (
+        <TableHeaderRow key={size} {...args} size={size} />
+      ))}
+    />
   ),
 };
 
@@ -117,7 +105,9 @@ export const WithCheckbox: Story = {
 
 /** The select-all checkbox is indeterminate while only some rows are selected. */
 export const SomeSelected: Story = {
-  args: { checkbox: <Checkbox aria-label="Select all rows" disablePadding indeterminate /> },
+  args: {
+    checkbox: <Checkbox aria-label="Select all rows" disablePadding indeterminate />,
+  },
 };
 
 /** A controlled select-all checkbox. Click it to select or clear all rows. */
@@ -125,7 +115,9 @@ export const Controlled: Story = {
   play: async ({ canvasElement }) => {
     const root = queryRoot(canvasElement);
     if (!root) return;
-    const checkbox = await within(root).findByRole('checkbox', { name: 'Select all rows' });
+    const checkbox = await within(root).findByRole('checkbox', {
+      name: 'Select all rows',
+    });
     await expect(checkbox).not.toBeChecked();
     await userEvent.click(checkbox);
     await expect(checkbox).toBeChecked();
@@ -149,6 +141,7 @@ export const Controlled: Story = {
 export const AllVariantsLight: Story = {
   name: 'AllVariants-Light',
   tags: ['visual'],
+  parameters: { ownTable: true },
   globals: { theme: ThemeMode.Light },
   render: renderAllVariants,
 };
@@ -157,6 +150,7 @@ export const AllVariantsLight: Story = {
 export const AllVariantsDark: Story = {
   name: 'AllVariants-Dark',
   tags: ['visual'],
+  parameters: { ownTable: true },
   globals: { theme: ThemeMode.Dark },
   render: renderAllVariants,
 };

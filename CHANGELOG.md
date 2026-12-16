@@ -60,6 +60,7 @@
 - A disabled, pressed `ToggleButton` with `inverse` no longer changes its label and icon color on hover or press.
 
 ### Changed
+- The `TableCell`, `TableHeaderCell`, `TableRow` and `TableHeaderRow` stories now render their rows inside the library `Table`, `TableRow` and `TableHeaderRow` instead of raw `<table>`, `<thead>`, `<tbody>` and `<tr>` elements, so they show the components as they are used. Stories that render their own table set an `ownTable` parameter to skip the single-component frame (the story-level `decorators: []` never removed the metadata decorator, so those stories used to nest a table in a table). The fixed-width demos add the `Table` padding and border back so the cell keeps its demo width. The Component Guide has a new "Reuse Enchanted Components" section and the Storybook Guide a "Use library components in stories" section, each with a review-checklist line.
 - `style` on `Checkbox`, `Radio`, `CheckboxGroup` and `RadioGroup` is now an explicit prop applied to the root element (`part="root"`), as on `Switch` and `Select`, instead of the inner control or group. Use `::part(root)` or tokens to style the inner element. Unit tests cover each.
 - Chip accepts a `part` prop (default `root`) so a component that contains chips can give them their own shadow part.
 - `Checkbox` now uses vertical padding only, so the box stays flush with the label's left edge (with or without `disablePadding`), and its label is dimmed when the checkbox is disabled by a `CheckboxGroup`.
