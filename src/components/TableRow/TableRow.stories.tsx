@@ -19,6 +19,7 @@ import { Checkbox } from '../Checkbox';
 import { TableCell, TableCellType } from '../TableCell';
 import { TableSize } from '../Table';
 import { TableRow } from './TableRow';
+import { withEventLogging } from '../../storybook/events';
 
 const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>
   Object.entries(options)
@@ -43,6 +44,7 @@ const meta = {
   },
   // A row only makes sense inside a table.
   decorators: [
+    withEventLogging,
     (Story) => (
       <table style={{ tableLayout: 'fixed', width: '100%' }}>
         <tbody>

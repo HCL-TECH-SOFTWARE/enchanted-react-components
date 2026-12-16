@@ -21,6 +21,7 @@ import { Breadcrumb } from '../Breadcrumb';
 import { Breadcrumbs } from './Breadcrumbs';
 import type { BreadcrumbsProps } from './Breadcrumbs';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { withEventLogging } from '../../storybook/events';
 
 const meta = {
   title: 'Components/Navigation/Breadcrumbs',
@@ -43,6 +44,7 @@ const meta = {
     overflowLabel: { control: false },
   },
   decorators: [
+    withEventLogging,
     (Story) => (
       <div style={{ fontFamily: 'var(--font-family)' }}>
         <Story />

@@ -19,6 +19,7 @@ import DocumentIcon from '@hcl-software/enchanted-icons-react/carbon/es/document
 import { Avatar, AvatarColor, AvatarEmphasis, AvatarSize, AvatarVariant } from './Avatar';
 import { PresenceBadgeBackground, PresenceBadgeStatus } from '../PresenceBadge';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { withEventLogging } from '../../storybook/events';
 
 /**
  * Extract values from const objects while filtering out Storybook's injected metadata
@@ -33,6 +34,7 @@ const meta = {
   title: 'Components/Data display/Avatar',
   component: Avatar,
   tags: ['autodocs'],
+  decorators: [withEventLogging],
   argTypes: {
     badgeStatus: { control: 'select', options: getEnumValues(PresenceBadgeStatus) },
     badgeBackground: { control: 'select', options: getEnumValues(PresenceBadgeBackground) },

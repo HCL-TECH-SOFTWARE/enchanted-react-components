@@ -19,6 +19,7 @@ import AddIcon from '@hcl-software/enchanted-icons-react/carbon/es/add';
 import ArrowRightIcon from '@hcl-software/enchanted-icons-react/carbon/es/arrow--right';
 import { Button, ButtonColor, ButtonSize, ButtonVariant } from './Button';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { withEventLogging } from '../../storybook/events';
 
 /**
  * Extract enum values from const objects while filtering out Storybook's injected metadata
@@ -34,6 +35,7 @@ const meta = {
   component: Button,
   tags: ['autodocs'],
   args: { children: 'Button' },
+  decorators: [withEventLogging],
   argTypes: {
     variant: { control: 'select', options: getEnumValues(ButtonVariant) },
     color: { control: 'select', options: getEnumValues(ButtonColor) },

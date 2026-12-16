@@ -22,12 +22,14 @@ import { ThemeMode } from '../../theme';
 import { Badge, BadgeBackground } from '../Badge';
 import { Tabs } from '../Tabs';
 import { Tab } from './Tab';
+import { withEventLogging } from '../../storybook/events';
 
 const meta = {
   title: 'Components/Navigation/Tab',
   component: Tab,
   tags: ['autodocs'],
   args: { value: 'tab', children: 'Tab' },
+  decorators: [withEventLogging],
   argTypes: { startIcon: { control: false }, badge: { control: false } },
   // A tab only works inside Tabs, which also draws the indicator under the selected one.
   render: (args) => (

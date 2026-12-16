@@ -20,6 +20,7 @@ import UserAvatarIcon from '@hcl-software/enchanted-icons-react/carbon/es/user--
 import { ThemeMode } from '../../theme';
 import { Avatar, AvatarSize } from '../Avatar';
 import { Chip, ChipVariant } from './Chip';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>
   Object.entries(options)
@@ -30,7 +31,8 @@ const meta = {
   title: 'Components/Data display/Chip',
   component: Chip,
   tags: ['autodocs'],
-  args: { label: 'Chip' },
+  args: { ...eventArgs(Chip, 'onClose', 'onLikeCountClick', 'onLikedChange'), label: 'Chip' },
+  decorators: [withEventLogging],
   argTypes: {
     variant: { control: 'select', options: getEnumValues(ChipVariant) },
     avatar: { control: false },

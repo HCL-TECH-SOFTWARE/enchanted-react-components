@@ -16,12 +16,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ThemeMode } from '../../theme';
 import { Switch } from './Switch';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 const meta = {
   title: 'Components/Inputs/Switch',
   component: Switch,
   tags: ['autodocs'],
-  args: { label: 'Label' },
+  args: { ...eventArgs(Switch, 'onCheckedChange'), label: 'Label' },
+  decorators: [withEventLogging],
 } satisfies Meta<typeof Switch>;
 
 export default meta;

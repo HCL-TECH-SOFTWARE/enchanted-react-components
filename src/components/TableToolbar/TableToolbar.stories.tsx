@@ -22,6 +22,7 @@ import OverflowMenuIcon from '@hcl-software/enchanted-icons-react/carbon/es/over
 import { ButtonColor } from '../Button';
 import { TableToolbar } from './TableToolbar';
 import type { TableToolbarAction } from './TableToolbar';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 const iconActions: TableToolbarAction[] = [
   { label: 'Download', icon: <DownloadIcon /> },
@@ -41,11 +42,13 @@ const meta = {
   component: TableToolbar,
   tags: ['autodocs'],
   args: {
+    ...eventArgs(TableToolbar, 'onClearSelection'),
     'aria-label': 'Table actions',
     selectionLabel: '2 selected',
     clearSelectionLabel: 'Clear selection',
     actions: iconActions,
   },
+  decorators: [withEventLogging],
 } satisfies Meta<typeof TableToolbar>;
 
 export default meta;

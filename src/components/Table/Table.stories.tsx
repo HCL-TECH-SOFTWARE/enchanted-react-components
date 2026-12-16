@@ -29,6 +29,7 @@ import { TableRow } from "../TableRow";
 import { Table, TableSize } from "./Table";
 import type { TableSizeType } from "./Table";
 import { PEOPLE } from "./Table.pattern.data";
+import { withEventLogging } from '../../storybook/events';
 
 const getEnumValues = <T extends Record<string, string>>(
   options: T
@@ -84,6 +85,7 @@ const meta = {
     header: header(TableSize.Medium),
     children: rows(TableSize.Medium),
   },
+  decorators: [withEventLogging],
   argTypes: {
     size: { control: "select", options: getEnumValues(TableSize) },
   },

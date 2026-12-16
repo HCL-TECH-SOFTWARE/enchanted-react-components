@@ -17,6 +17,7 @@ import { Fragment } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Link, LinkColor, LinkUnderline } from './Link';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { withEventLogging } from '../../storybook/events';
 
 /**
  * Values of an `as const` object. Storybook's docgen plugin adds `displayName` (a string) and
@@ -42,6 +43,7 @@ const meta = {
     render: { control: false },
   },
   decorators: [
+    withEventLogging,
     (Story) => (
       <div style={{ fontFamily: 'var(--font-family)' }}>
         <Story />

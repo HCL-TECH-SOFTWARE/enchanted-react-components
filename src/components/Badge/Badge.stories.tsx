@@ -16,6 +16,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ThemeMode } from '../../theme';
 import { Badge, BadgeBackground, BadgeColor, BadgeVariant } from './Badge';
+import { withEventLogging } from '../../storybook/events';
 
 const getEnumValues = <T extends Record<string, string>>(enumObj: T) =>
   Object.entries(enumObj)
@@ -27,6 +28,7 @@ const meta = {
   component: Badge,
   tags: ['autodocs'],
   args: { children: '1' },
+  decorators: [withEventLogging],
   argTypes: {
     variant: { control: 'select', options: getEnumValues(BadgeVariant) },
     color: { control: 'select', options: getEnumValues(BadgeColor) },

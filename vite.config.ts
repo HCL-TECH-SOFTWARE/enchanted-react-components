@@ -39,6 +39,7 @@ export default defineConfig({
         'src/**/*.test.{ts,tsx}',
         'src/**/__tests__/**',
         'src/**/*.stories.tsx',
+        'src/storybook/**',
         'src/**/*.pattern.data.ts',
         'src/**/*.figma.ts',
         'src/**/index.ts',

@@ -19,6 +19,7 @@ import StarIcon from '@hcl-software/enchanted-icons-react/carbon/es/star';
 import StarFilledIcon from '@hcl-software/enchanted-icons-react/carbon/es/star--filled';
 import { ToggleButton, ToggleButtonSize, ToggleButtonVariant } from './ToggleButton';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 /**
  * Extract enum values from const objects while filtering out Storybook's injected metadata
@@ -33,7 +34,13 @@ const meta = {
   title: 'Components/Inputs/ToggleButton',
   component: ToggleButton,
   tags: ['autodocs'],
-  args: { icon: <StarIcon />, pressedIcon: <StarFilledIcon />, 'aria-label': 'Favorite' },
+  args: {
+    ...eventArgs(ToggleButton, 'onPressedChange'),
+    icon: <StarIcon />,
+    pressedIcon: <StarFilledIcon />,
+    'aria-label': 'Favorite',
+  },
+  decorators: [withEventLogging],
   argTypes: {
     variant: { control: 'select', options: getEnumValues(ToggleButtonVariant) },
     size: { control: 'select', options: getEnumValues(ToggleButtonSize) },

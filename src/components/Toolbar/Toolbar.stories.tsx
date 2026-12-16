@@ -24,6 +24,7 @@ import { ToggleButtonGroup } from '../ToggleButtonGroup';
 import type { ButtonSizeType } from '../Button';
 import { Toolbar, ToolbarButton, ToolbarSeparator, ToolbarSize } from './Toolbar';
 import type { ToolbarSizeType } from './Toolbar';
+import { withEventLogging } from '../../storybook/events';
 
 /**
  * Values of an `as const` object, without the keys Storybook's docgen adds to it.
@@ -89,6 +90,7 @@ const meta = {
   render: (args) => <Toolbar {...args}>{sampleItems(args.size ?? ToolbarSize.Medium)}</Toolbar>,
   // Story-owned typography comes from the token, once, on the wrapper.
   decorators: [
+    withEventLogging,
     (Story) => (
       <div style={{ fontFamily: 'var(--font-family)', padding: 'var(--padding-lg)' }}>
         <Story />

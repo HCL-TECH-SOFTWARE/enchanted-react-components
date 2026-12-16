@@ -20,6 +20,7 @@ import { ThemeMode } from '../../theme';
 import { Checkbox } from '../Checkbox';
 import { CheckboxGroup, CheckboxGroupOrientation } from './CheckboxGroup';
 import type { CheckboxGroupProps } from './CheckboxGroup';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 /**
  * Extract enum values from const objects while filtering out Storybook's injected metadata
@@ -34,7 +35,8 @@ const meta = {
   title: 'Components/Inputs/CheckboxGroup',
   component: CheckboxGroup,
   tags: ['autodocs'],
-  args: { label: 'Label' },
+  args: { ...eventArgs(CheckboxGroup, 'onValueChange'), label: 'Label' },
+  decorators: [withEventLogging],
   argTypes: {
     orientation: { control: 'select', options: getEnumValues(CheckboxGroupOrientation) },
   }

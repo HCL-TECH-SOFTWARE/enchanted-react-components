@@ -20,6 +20,7 @@ import { Button, ButtonSize, ButtonVariant, ButtonColor } from '../Button';
 import { ThemeMode, usePortalContainer } from '../../theme';
 import { Popover, PopoverAlign, PopoverSide } from './Popover';
 import type { PopoverProps } from './Popover';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 /**
  * Values of an `as const` object. Storybook's docgen plugin adds `displayName` (a string) and
@@ -79,6 +80,7 @@ const meta: Meta<typeof Popover> = {
   component: Popover,
   tags: ['autodocs'],
   args: {
+    ...eventArgs(Popover, 'onOpenChange', 'onOpenChangeComplete'),
     title: 'Title',
     description: 'Description text',
   },
@@ -94,6 +96,7 @@ const meta: Meta<typeof Popover> = {
   render: (args) => <Demo {...args} />,
   // Leaves room around the trigger so the popover has space on every side.
   decorators: [
+    withEventLogging,
     (Story) => (
       <div style={{ display: 'flex', justifyContent: 'center', padding: 'calc(var(--padding-xl) * 5) calc(var(--padding-xl) * 7)' }}>
         <Story />

@@ -16,12 +16,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ThemeMode } from '../../theme';
 import { Meter, MeterStatus } from './Meter';
+import { withEventLogging } from '../../storybook/events';
 
 const meta = {
   title: 'Components/Feedback/Meter',
   component: Meter,
   tags: ['autodocs'],
   args: { label: 'Label', value: 40, valueLabel: 'Text' },
+  decorators: [withEventLogging],
 } satisfies Meta<typeof Meter>;
 
 export default meta;

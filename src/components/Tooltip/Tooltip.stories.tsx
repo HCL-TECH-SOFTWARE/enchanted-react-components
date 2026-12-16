@@ -21,6 +21,7 @@ import AddIcon from '@hcl-software/enchanted-icons-react/carbon/es/add';
 import { ThemeMode } from '../../theme';
 import { Button, ButtonColor, ButtonVariant } from '../Button';
 import { Tooltip, TooltipSize } from './Tooltip';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 // Not `Object.values(TooltipSize)`: Storybook's docgen attaches an enumerable `__docgenInfo` object to
 // exported const objects, which would show up as an extra "size" and crash the render.
@@ -31,6 +32,7 @@ const meta = {
   component: Tooltip,
   tags: ['autodocs'],
   args: {
+    ...eventArgs(Tooltip, 'onOpenChange', 'onOpenChangeComplete'),
     title: 'Add item',
     // Open on load so every story shows the tooltip itself.
     defaultOpen: true,
@@ -44,6 +46,7 @@ const meta = {
   },
   // Leaves room around the trigger so the tooltip has space around it.
   decorators: [
+    withEventLogging,
     (Story) => (
       <div style={{ display: 'flex', justifyContent: 'center', padding: 'calc(var(--padding-xl) * 3)' }}>
         <Story />

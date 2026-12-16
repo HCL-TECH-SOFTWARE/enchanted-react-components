@@ -20,6 +20,7 @@ import { ThemeMode } from '../../theme/ThemeProvider';
 import { ProgressListItem, ProgressListItemStatus } from '../ProgressListItem';
 import { Link } from '../Link';
 import { ProgressToast, ProgressToastStatus } from './ProgressToast';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>
   Object.entries(options)
@@ -70,7 +71,11 @@ const meta = {
   title: 'Components/Feedback/ProgressToast',
   component: ProgressToast,
   tags: ['autodocs'],
-  args: { durationLeft: '27 min 45 sec', children: <MixedItems /> },
+  args: {
+    ...eventArgs(ProgressToast, 'onCancelAll', 'onExpandedChange', 'onPause'),
+    durationLeft: '27 min 45 sec',
+    children: <MixedItems />,
+  },
   render: (args) => <InteractiveToast {...args} />,
   argTypes: {
     status: { control: 'select', options: getEnumValues(ProgressToastStatus) },
@@ -79,6 +84,7 @@ const meta = {
     onExpandedChange: { action: 'expandedChange' },
   },
   decorators: [
+    withEventLogging,
     (Story) => (
       <div style={{ fontFamily: 'var(--font-family)' }}>
         <Story />

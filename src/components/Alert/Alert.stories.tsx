@@ -17,6 +17,7 @@ import { Fragment } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Alert, AlertType, AlertVariant } from './Alert';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 // Width of each demo column; not a design value.
 const DEMO_COLUMN_WIDTH = '280px';
@@ -30,7 +31,8 @@ const meta = {
   title: 'Components/Feedback/Alert',
   component: Alert,
   tags: ['autodocs'],
-  args: { children: 'Alert message.' },
+  args: { ...eventArgs(Alert, 'onClose'), children: 'Alert message.' },
+  decorators: [withEventLogging],
   argTypes: {
     type: { control: 'select', options: getEnumValues(AlertType) },
     variant: { control: 'select', options: getEnumValues(AlertVariant) },

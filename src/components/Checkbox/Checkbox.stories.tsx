@@ -18,12 +18,14 @@ import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { useState } from 'react';
 import { ThemeMode } from '../../theme';
 import { Checkbox } from './Checkbox';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 const meta = {
   title: 'Components/Inputs/Checkbox',
   component: Checkbox,
   tags: ['autodocs'],
-  args: { label: 'Label' },
+  args: { ...eventArgs(Checkbox, 'onCheckedChange'), label: 'Label' },
+  decorators: [withEventLogging],
 } satisfies Meta<typeof Checkbox>;
 
 export default meta;

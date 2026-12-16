@@ -21,6 +21,7 @@ import SearchIcon from '@hcl-software/enchanted-icons-react/carbon/es/search';
 import { ShadowRootType, ThemeMode } from '../../theme';
 import { Combobox, ComboboxSize } from './Combobox';
 import type { ComboboxOption, ComboboxProps } from './Combobox';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 /**
  * Values of an `as const` object. Storybook's docgen plugin adds `displayName` (a string) and
@@ -62,11 +63,13 @@ const meta = {
   component: Combobox,
   tags: ['autodocs'],
   args: {
+    ...eventArgs(Combobox, 'onInputValueChange', 'onOpenChange', 'onValueChange'),
     label: 'Label',
     placeholder: 'Placeholder',
     options: fruits,
     style: { width: fieldWidth },
   },
+  decorators: [withEventLogging],
   argTypes: {
     size: { control: 'select', options: values(ComboboxSize) },
     // Slots and data are not useful as controls.

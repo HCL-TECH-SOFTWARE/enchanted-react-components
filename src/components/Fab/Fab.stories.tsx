@@ -16,6 +16,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ThemeMode } from '../../theme';
 import { Fab, FabVariant } from './Fab';
+import { withEventLogging } from '../../storybook/events';
 
 /**
  * Values of an `as const` object, without the keys Storybook's docgen adds to it.
@@ -32,6 +33,7 @@ const meta = {
   tags: ['autodocs'],
   // `label` is set for every story so the `extended` control shows the label on any page; it only renders while `extended` is on.
   args: { 'aria-label': 'Action', label: 'Label' },
+  decorators: [withEventLogging],
   argTypes: {
     variant: { control: 'select', options: getEnumValues(FabVariant) },
     icon: { control: false },

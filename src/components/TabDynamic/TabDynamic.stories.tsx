@@ -22,6 +22,7 @@ import { ThemeMode } from '../../theme';
 import { TabsDynamic } from '../TabsDynamic';
 import { TabDynamic, TabDynamicWidth } from './TabDynamic';
 import { TabDynamicSurface } from './TabDynamicSurfaceContext';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 const values = <T extends Record<string, string>>(options: T): T[keyof T][] =>
   Object.entries(options)
@@ -32,7 +33,8 @@ const meta = {
   title: 'Components/Navigation/TabDynamic',
   component: TabDynamic,
   tags: ['autodocs'],
-  args: { value: 'tab', children: 'Tab' },
+  args: { ...eventArgs(TabDynamic, 'onClose'), value: 'tab', children: 'Tab' },
+  decorators: [withEventLogging],
   argTypes: {
     width: { control: 'select', options: values(TabDynamicWidth) },
     surface: { control: 'select', options: values(TabDynamicSurface) },

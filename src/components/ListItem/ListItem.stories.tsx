@@ -20,6 +20,7 @@ import RocketIcon from '@hcl-software/enchanted-icons-react/carbon/es/rocket';
 import type { ListItemProps } from './ListItem';
 import { ListItem, ListItemSize } from './ListItem';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { withEventLogging } from '../../storybook/events';
 
 /**
  * Values of an `as const` object. Storybook's docgen plugin adds `displayName` (a string) and
@@ -53,7 +54,7 @@ const meta = {
     ref: { control: false },
   },
   // The matrix stories (tag `visual`) lay out their own grid, so only the others get the narrow column.
-  decorators: [(Story, { tags }) => (tags.includes('visual') ? Story() : <Column>{Story()}</Column>)],
+  decorators: [withEventLogging, (Story, { tags }) => (tags.includes('visual') ? Story() : <Column>{Story()}</Column>)],
 } satisfies Meta<typeof ListItem>;
 
 export default meta;

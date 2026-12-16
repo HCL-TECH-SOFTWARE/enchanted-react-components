@@ -24,6 +24,7 @@ import { ThemeMode } from '../../theme/ThemeProvider';
 import { Button, ButtonColor, ButtonSize, ButtonVariant } from '../Button';
 import { TextField, TextFieldSize } from './TextField';
 import type { TextFieldProps } from './TextField';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 /**
  * Values of an `as const` object. Storybook's docgen plugin adds `displayName` (a string) and
@@ -114,7 +115,13 @@ const meta = {
   title: 'Components/Inputs/TextField',
   component: TextField,
   tags: ['autodocs'],
-  args: { label: 'Label', placeholder: 'Placeholder', style: { width: fieldWidth } },
+  args: {
+    ...eventArgs(TextField, 'onValueChange'),
+    label: 'Label',
+    placeholder: 'Placeholder',
+    style: { width: fieldWidth },
+  },
+  decorators: [withEventLogging],
   argTypes: {
     size: { control: 'select', options: values(TextFieldSize) },
     // A ref is an object or function, so a control would pass a plain value as the ref and break the story.

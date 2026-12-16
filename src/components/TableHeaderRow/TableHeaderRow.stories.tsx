@@ -21,6 +21,7 @@ import { Checkbox } from '../Checkbox';
 import { TableHeaderCell, TableHeaderCellAlign, TableHeaderCellSort } from '../TableHeaderCell';
 import { TableSize } from '../Table';
 import { TableHeaderRow } from './TableHeaderRow';
+import { withEventLogging } from '../../storybook/events';
 
 const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>
   Object.entries(options)
@@ -57,6 +58,7 @@ const meta = {
   },
   // A header row only makes sense inside a table head.
   decorators: [
+    withEventLogging,
     (Story) => (
       <table style={{ tableLayout: 'fixed', width: '100%' }}>
         <thead>

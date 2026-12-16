@@ -22,6 +22,7 @@ import { Button } from '../Button';
 import { usePortalContainer } from '../../theme';
 import { Dialog, DialogSize } from './Dialog';
 import type { DialogProps } from './Dialog';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 /**
  * Values of an `as const` object. Storybook's docgen plugin adds `displayName` (a string) and
@@ -99,7 +100,12 @@ const meta = {
   title: 'Components/Feedback/Dialog',
   component: Dialog,
   tags: ['autodocs'],
-  args: { title: 'Title', children: 'This is a copy text.' },
+  args: {
+    ...eventArgs(Dialog, 'onHelpClick', 'onOpenChange', 'onOpenChangeComplete'),
+    title: 'Title',
+    children: 'This is a copy text.',
+  },
+  decorators: [withEventLogging],
   argTypes: {
     size: { control: 'select', options: values(DialogSize) },
     // Slots are ReactNode props, which have no useful control. `open` is owned by the demo button.

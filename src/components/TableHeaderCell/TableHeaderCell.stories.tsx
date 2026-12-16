@@ -16,6 +16,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ThemeMode } from '../../theme/ThemeProvider';
 import { TableHeaderCell, TableHeaderCellAlign, TableHeaderCellSort } from './TableHeaderCell';
+import { withEventLogging } from '../../storybook/events';
 
 const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>
   Object.entries(options)
@@ -36,6 +37,7 @@ const meta = {
   },
   // A header cell only makes sense inside a header row.
   decorators: [
+    withEventLogging,
     (Story) => (
       <table style={{ tableLayout: 'fixed', width: DEMO_WIDTH }}>
         <thead>

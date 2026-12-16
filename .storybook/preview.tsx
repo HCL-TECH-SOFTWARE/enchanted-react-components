@@ -15,7 +15,6 @@
 
 import type { Preview } from '@storybook/react-vite';
 import { CSSProperties, useEffect } from 'react';
-import { fn } from 'storybook/test';
 import { Direction, ShadowRootType, CustomOverrides, ThemeMode, ThemeProvider } from '../src/theme/ThemeProvider';
 import '../src/styles/index.scss';
 
@@ -37,49 +36,7 @@ const CanvasTheme = ({ mode }: { mode: ThemeMode }) => {
   return null;
 };
 
-// Callback props whose mere presence changes what a component renders (an action button, a close
-// button, toggle semantics, an open affordance). Logging them by default would change those stories
-// and their Chromatic baselines, so they stay opt-in: pass `fn()` in the story's `args`.
-const PRESENCE_SENSITIVE_CALLBACKS = new Set(['onAction', 'onClose', 'onPressedChange', 'onOpen']);
-
-// Components that forward native handlers (inherited from Base UI or the DOM element) to an
-// interactive root. Docgen does not list inherited props, so they never reach `argTypes` and are
-// named here instead. Presence of these three handlers does not change what any of them render.
-const NATIVE_HANDLERS = ['onClick', 'onFocus', 'onBlur'] as const;
-const NATIVE_HANDLER_COMPONENTS = new Set([
-  'AssetCard',
-  'Button',
-  'Checkbox',
-  'Chip',
-  'Fab',
-  'Link',
-  'ListItem',
-  'Radio',
-  'Switch',
-  'Tab',
-  'Tag',
-  'ToggleButton',
-  'TreeItem',
-]);
-
 const preview: Preview = {
-  // Logs every callback to the Actions panel. Handlers a story already sets (for example `fn()` in a
-  // `Controlled` story) are left alone: an enhancer's result would otherwise override them.
-  argsEnhancers: [
-    ({ argTypes, initialArgs, title }) => {
-      const component = title.split('/').pop() ?? '';
-      const names = new Set([
-        ...Object.keys(argTypes).filter((name) => /^on[A-Z]/.test(name)),
-        ...(NATIVE_HANDLER_COMPONENTS.has(component) ? NATIVE_HANDLERS : []),
-      ]);
-      const logged: Record<string, ReturnType<typeof fn>> = {};
-      for (const name of names) {
-        if (PRESENCE_SENSITIVE_CALLBACKS.has(name) || name in initialArgs) continue;
-        logged[name] = fn().mockName(name);
-      }
-      return logged;
-    },
-  ],
   globalTypes: {
     theme: {
       description: 'Theme mode',

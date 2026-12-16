@@ -22,6 +22,7 @@ import { TabDynamic } from '../TabDynamic';
 import { TabsDynamic } from '../TabsDynamic';
 import { SectionHeader, SectionHeaderSize, SectionHeaderSurface } from './SectionHeader';
 import type { SectionHeaderSizeType, SectionHeaderSurfaceType } from './SectionHeader';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 /**
  * Values of an `as const` object, without the keys Storybook's docgen adds to it.
@@ -57,7 +58,12 @@ const meta = {
   title: 'Components/Navigation/SectionHeader',
   component: SectionHeader,
   tags: ['autodocs'],
-  args: { title: 'Title', icon: <RocketIcon />, actions: sampleActions },
+  args: {
+    ...eventArgs(SectionHeader, 'onBackClick', 'onClose', 'onHelpClick'),
+    title: 'Title',
+    icon: <RocketIcon />,
+    actions: sampleActions,
+  },
   argTypes: {
     size: { control: 'select', options: getEnumValues(SectionHeaderSize) },
     surface: { control: 'select', options: getEnumValues(SectionHeaderSurface) },
@@ -68,6 +74,7 @@ const meta = {
   },
   // Story-owned typography comes from the token, once, on the wrapper.
   decorators: [
+    withEventLogging,
     (Story) => (
       <div style={{ fontFamily: 'var(--font-family)' }}>
         <Story />
