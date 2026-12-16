@@ -76,6 +76,8 @@ This table is the source of truth for the proposed first-release component set, 
 | Header | NONE | [Header Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30731-90084&m=dev) |
 | SectionHeader | NONE | [SectionHeader Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30692-6888&m=dev) |
 | AssetCard | NONE | [AssetCard Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30259-20092&m=dev) |
+| ListIndent | NONE | [ListIndent Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30613-6439&m=dev) |
+| SidebarListItem | [Base UI Collapsible](https://base-ui.com/react/components/collapsible) | [SidebarListItem Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30605-7691&m=dev) |
 | DragHandle | NONE | [DragHandle Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=22344-21744&m=dev) |
 | Tooltip | [Base UI Tooltip](https://base-ui.com/react/components/tooltip) | [Tooltip Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1482-50173&m=dev) |
 | Link | None (native `a`; Base UI has no Link primitive) | [Link Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=10812-145652&m=dev) |
