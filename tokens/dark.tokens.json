@@ -2278,6 +2278,13 @@
         "value": 4,
         "unit": "px"
       }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
     }
   },
   "size": {

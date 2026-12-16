@@ -29,6 +29,7 @@ export * from './components/Switch';
 export * from './components/Avatar';
 export * from './components/AvatarGroup';
 export * from './components/AssetCard';
+export * from './components/Card';
 export * from './components/Badge';
 export * from './components/ToggleButton';
 export * from './components/ToggleButtonGroup';
