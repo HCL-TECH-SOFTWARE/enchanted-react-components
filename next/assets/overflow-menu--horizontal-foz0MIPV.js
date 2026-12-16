@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{n as t,t as n}from"./utils-BRQy_1Fk.js";var r,i;function a(){return(a=e((()=>{t(),r=[{elem:`circle`,attrs:{cx:`8`,cy:`16`,r:`2`}},{elem:`circle`,attrs:{cx:`16`,cy:`16`,r:`2`}},{elem:`circle`,attrs:{cx:`24`,cy:`16`,r:`2`}}],i=n(`overflow-menu--horizontal`,`0 0 32 32`,r)})))()}export{i as n,a as t};

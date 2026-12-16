@@ -2388,6 +2388,292 @@
       ],
       "import": "import { Avatar } from '@hcl-software/enchanted-react-components';\nimport DocumentIcon from '@hcl-software/enchanted-icons-react/carbon/es/document';\nimport { Fragment } from 'react';\nimport { AvatarVariant, AvatarColor, AvatarSize } from './Avatar';"
     },
+    "components-data-display-avatargroup": {
+      "id": "components-data-display-avatargroup",
+      "name": "AvatarGroup",
+      "path": "./src/components/AvatarGroup/AvatarGroup.stories.tsx",
+      "jsDocTags": {},
+      "description": "Shows a stack of overlapping avatars, such as the people who work on a document, with an\noptional overflow count for the rest. Use a single {@link Avatar} for one person.\n\nIt renders a `div` (Base UI has no avatar group primitive) and builds on the library\n{@link Avatar} and {@link Button}: the overflow count is a neutral contained `Button` and the only\ninteractive part. Pass `overflowPeople` to open a menu of the remaining people from it. Restyle it with design tokens, the `style` prop, or `::part(root)` on the\n`ThemeProvider` host.",
+      "reactDocgenTypescript": {
+        "tags": {
+          "example": "```tsx\n<AvatarGroup size={AvatarGroupSize.Size32} overflowLabel=\"+3\" overflowAriaLabel=\"Show 3 more people\">\n  <Avatar>AB</Avatar>\n  <Avatar color={AvatarColor.Blue}>CD</Avatar>\n</AvatarGroup>\n```\n```tsx\n<AvatarGroup\n  overflowLabel=\"+2\"\n  overflowAriaLabel=\"Show 2 more people\"\n  overflowPeople={[{ name: 'Dennis Ritchie' }, { name: 'Barbara Liskov' }]}\n>\n  {avatars}\n</AvatarGroup>\n```\n```tsx\n<AvatarGroup\n  overflowLabel=\"+2\"\n  overflowAriaLabel=\"Show 2 more people\"\n  renderOverflow={(button) => <Menu trigger={button}>{remaining}</Menu>}\n>\n  {avatars}\n</AvatarGroup>\n```"
+        },
+        "filePath": "/home/runner/work/enchanted-react-components/enchanted-react-components/src/components/AvatarGroup/AvatarGroup.tsx",
+        "description": "Shows a stack of overlapping avatars, such as the people who work on a document, with an\noptional overflow count for the rest. Use a single {@link Avatar} for one person.\n\nIt renders a `div` (Base UI has no avatar group primitive) and builds on the library\n{@link Avatar} and {@link Button}: the overflow count is a neutral contained `Button` and the only\ninteractive part. Pass `overflowPeople` to open a menu of the remaining people from it. Restyle it with design tokens, the `style` prop, or `::part(root)` on the\n`ThemeProvider` host.",
+        "displayName": "AvatarGroup",
+        "methods": [],
+        "props": {
+          "size": {
+            "defaultValue": {
+              "value": "32px"
+            },
+            "description": "Size of every avatar in the group and of the overflow count. It overrides the `size` of each\n{@link Avatar} child.",
+            "name": "size",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/AvatarGroup/AvatarGroup.tsx",
+              "name": "AvatarGroupProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/AvatarGroup/AvatarGroup.tsx",
+                "name": "AvatarGroupProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "AvatarGroupSizeType",
+              "value": [
+                {
+                  "value": "\"24px\""
+                },
+                {
+                  "value": "\"32px\""
+                },
+                {
+                  "value": "\"40px\""
+                }
+              ]
+            }
+          },
+          "surface": {
+            "defaultValue": {
+              "value": "canvas"
+            },
+            "description": "Surface the group sits on. Set it to the background behind the group so the ring around each\navatar matches it; use `none` for no ring.",
+            "name": "surface",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/AvatarGroup/AvatarGroup.tsx",
+              "name": "AvatarGroupProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/AvatarGroup/AvatarGroup.tsx",
+                "name": "AvatarGroupProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "AvatarGroupSurfaceType",
+              "value": [
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"canvas\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"tertiary\""
+                },
+                {
+                  "value": "\"primaryInverse\""
+                },
+                {
+                  "value": "\"canvasInverse\""
+                },
+                {
+                  "value": "\"primary\""
+                }
+              ]
+            }
+          },
+          "children": {
+            "defaultValue": null,
+            "description": "The avatars, in order: the first one is drawn on top. Pass {@link Avatar} elements; each one\ntakes the group `size` and has no border unless it sets `border` itself, as in Figma. Maps to\nthe Figma `avatars` slot.",
+            "name": "children",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/AvatarGroup/AvatarGroup.tsx",
+              "name": "AvatarGroupProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/AvatarGroup/AvatarGroup.tsx",
+                "name": "AvatarGroupProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            }
+          },
+          "showOverflow": {
+            "defaultValue": {
+              "value": "true"
+            },
+            "description": "Shows the overflow count after the avatars, a button for the people the group does not show.",
+            "name": "showOverflow",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/AvatarGroup/AvatarGroup.tsx",
+              "name": "AvatarGroupProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/AvatarGroup/AvatarGroup.tsx",
+                "name": "AvatarGroupProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "overflowLabel": {
+            "defaultValue": {
+              "value": "+99"
+            },
+            "description": "Text of the overflow count, such as `+5`. Keep it short.",
+            "name": "overflowLabel",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/AvatarGroup/AvatarGroup.tsx",
+              "name": "AvatarGroupProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/AvatarGroup/AvatarGroup.tsx",
+                "name": "AvatarGroupProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "string"
+            }
+          },
+          "overflowAriaLabel": {
+            "defaultValue": null,
+            "description": "Accessible name of the overflow button, such as `Show 5 more people`. Set it whenever the\noverflow count is shown: without it, a screen reader reads only the count. It is a code-only\nprop with no Figma property.",
+            "name": "overflowAriaLabel",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/AvatarGroup/AvatarGroup.tsx",
+              "name": "AvatarGroupProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/AvatarGroup/AvatarGroup.tsx",
+                "name": "AvatarGroupProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "string"
+            }
+          },
+          "overflowPeople": {
+            "defaultValue": null,
+            "description": "The people the group does not show. When it has items, the overflow button opens a\n{@link Menu} with one row per person, showing their avatar and name. It is a code-only prop\nwith no Figma property, and `renderOverflow` takes precedence over it.",
+            "name": "overflowPeople",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/AvatarGroup/AvatarGroup.tsx",
+              "name": "AvatarGroupProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/AvatarGroup/AvatarGroup.tsx",
+                "name": "AvatarGroupProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "AvatarGroupPerson[]"
+            }
+          },
+          "onOverflowClick": {
+            "defaultValue": null,
+            "description": "Called when the overflow button is clicked. It is a code-only prop with no Figma property. To\nopen a {@link Menu} or {@link Popover }, use `overflowPeople` or `renderOverflow` instead.",
+            "name": "onOverflowClick",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/AvatarGroup/AvatarGroup.tsx",
+              "name": "AvatarGroupProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/AvatarGroup/AvatarGroup.tsx",
+                "name": "AvatarGroupProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "((event: BaseUIEvent<MouseEvent<HTMLButtonElement, MouseEvent>>) => void)"
+            }
+          },
+          "renderOverflow": {
+            "defaultValue": null,
+            "description": "Wraps the overflow button, for example to make it the `trigger` of a {@link Menu} or\n{@link Popover } that lists the remaining people. It receives the button element and returns\nwhat to render in its place. It is a code-only prop with no Figma property.",
+            "name": "renderOverflow",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/AvatarGroup/AvatarGroup.tsx",
+              "name": "AvatarGroupProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/AvatarGroup/AvatarGroup.tsx",
+                "name": "AvatarGroupProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "((overflowButton: ReactElement<ButtonProps, string | JSXElementConstructor<any>>) => ReactNode)"
+            }
+          }
+        },
+        "exportName": "AvatarGroup"
+      },
+      "stories": [
+        {
+          "id": "components-data-display-avatargroup--default",
+          "name": "Default",
+          "snippet": "const Default = () => <AvatarGroup\n    overflowLabel=\"+2\"\n    overflowAriaLabel=\"Show 2 more people\"\n    overflowPeople={REMAINING.map((person) => ({ name: person.name, avatar: remainingAvatar(person) }))}>{PEOPLE.map((person) => (\n      <Avatar key={person.initials} color={person.color}>\n        {person.initials}\n      </Avatar>\n    ))}</AvatarGroup>;",
+          "description": "Six 32px avatars and an overflow count, on the canvas background. Start here. The overflow count\nopens a menu of the remaining people.",
+          "warning": "Incomplete snippet: `PEOPLE`, `REMAINING`, `remainingAvatar` could not be resolved statically."
+        },
+        {
+          "id": "components-data-display-avatargroup--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = (args) => (\n  <div style={column}>\n    {getEnumValues(AvatarGroupSize).map((size) => (\n      <AvatarGroup key={size} {...args} size={size} />\n    ))}\n  </div>\n);",
+          "description": "`24px`, `32px` and `40px`. Every avatar and the overflow count take the group size.",
+          "warning": "Incomplete snippet: `PEOPLE`, `REMAINING`, `remainingAvatar` could not be resolved statically."
+        },
+        {
+          "id": "components-data-display-avatargroup--surfaces",
+          "name": "Surfaces",
+          "snippet": "const Surfaces = (args) => (\n  <div style={column}>\n    {getEnumValues(AvatarGroupSurface).map((surface) => (\n      <div key={surface} style={{ background: SURFACE_BACKGROUND[surface], padding: 'var(--padding-sm)' }}>\n        <AvatarGroup {...args} surface={surface} />\n      </div>\n    ))}\n  </div>\n);",
+          "description": "Set `surface` to the background behind the group, so the ring around each avatar matches it and\nthe avatars look cut out of each other. Use `none` for no ring. The inverse surfaces also switch\nthe overflow count to inverse colors.",
+          "warning": "Incomplete snippet: `PEOPLE`, `REMAINING`, `remainingAvatar` could not be resolved statically."
+        },
+        {
+          "id": "components-data-display-avatargroup--without-overflow",
+          "name": "Without Overflow",
+          "snippet": "const WithoutOverflow = () => <AvatarGroup\n    overflowLabel=\"+2\"\n    overflowAriaLabel=\"Show 2 more people\"\n    overflowPeople={REMAINING.map((person) => ({ name: person.name, avatar: remainingAvatar(person) }))}\n    showOverflow={false}>{avatars.slice(0, 3)}</AvatarGroup>;",
+          "description": "Turn `showOverflow` off when the group shows everyone.",
+          "warning": "Incomplete snippet: `avatars`, `REMAINING`, `remainingAvatar` could not be resolved statically."
+        },
+        {
+          "id": "components-data-display-avatargroup--with-overflow-menu",
+          "name": "With Overflow Menu",
+          "snippet": "const WithOverflowMenu = () => <AvatarGroup\n    overflowLabel=\"+2\"\n    overflowAriaLabel=\"Show 2 more people\"\n    overflowPeople={REMAINING.map((person) => ({ name: person.name, avatar: remainingAvatar(person) }))}\n    renderOverflow={(button) => (\n      <Menu trigger={button}>\n        {REMAINING.map((person) => (\n          <MenuItem key={person.name} showAvatar avatar={remainingAvatar(person)}>\n            {person.name}\n          </MenuItem>\n        ))}\n      </Menu>\n    )}>{PEOPLE.map((person) => (\n      <Avatar key={person.initials} color={person.color}>\n        {person.initials}\n      </Avatar>\n    ))}</AvatarGroup>;",
+          "description": "Use `renderOverflow` to make the overflow count the trigger of a `Menu` (or `Popover`) that\nlists the people the group does not show, each row with the avatar and name of the person.",
+          "warning": "Incomplete snippet: `PEOPLE`, `REMAINING`, `remainingAvatar` could not be resolved statically."
+        },
+        {
+          "id": "components-data-display-avatargroup--all-variants-light",
+          "name": "AllVariants-Light",
+          "snippet": "const AllVariantsLight = (args) => matrix(args);",
+          "description": "Every size on every surface in the light theme, for visual regression review. Not\ndocumentation: learn from the axis stories above.",
+          "warning": "Incomplete snippet: `PEOPLE`, `REMAINING`, `remainingAvatar` could not be resolved statically."
+        },
+        {
+          "id": "components-data-display-avatargroup--all-variants-dark",
+          "name": "AllVariants-Dark",
+          "snippet": "const AllVariantsDark = (args) => matrix(args);",
+          "description": "Every size on every surface in the dark theme, for visual regression review. Not\ndocumentation: learn from the axis stories above.",
+          "warning": "Incomplete snippet: `PEOPLE`, `REMAINING`, `remainingAvatar` could not be resolved statically."
+        }
+      ],
+      "import": "import { Avatar, AvatarGroup, Menu, MenuItem } from '@hcl-software/enchanted-react-components';\nimport { Avatar } from '../Avatar';\nimport { Menu, MenuItem } from '../Menu';"
+    },
     "components-data-display-badge": {
       "id": "components-data-display-badge",
       "name": "Badge",
@@ -6936,6 +7222,310 @@
       ],
       "import": "import { Fab } from '@hcl-software/enchanted-react-components';"
     },
+    "components-inputs-filterbutton": {
+      "id": "components-inputs-filterbutton",
+      "name": "FilterButton",
+      "path": "./src/components/FilterButton/FilterButton.stories.tsx",
+      "jsDocTags": {},
+      "description": "Opens a panel of filter options and shows how many filters are active. Use one per filter\ncategory in a toolbar above a table or list, such as Status or Owner. For a single on/off filter\nuse `ToggleButton`; for choosing one value use `Select`.\n\nIt is an outlined, neutral {@link Button} with a count, which receives all other props. Pass it\nas the `trigger` of a `Menu` (a list of checkbox items) or a `Popover` (a form-like panel); the\nopen panel gives it the pressed look. Restyle it with design tokens, the `style` prop, or\n`::part(root)` on the `ThemeProvider` host.",
+      "reactDocgenTypescript": {
+        "tags": {
+          "example": "```tsx\n<Menu\n  trigger={<FilterButton count=\"2\" aria-label=\"Status, 2 filters applied\">Status</FilterButton>}\n>\n  <MenuItem>Open</MenuItem>\n</Menu>\n```"
+        },
+        "filePath": "/home/runner/work/enchanted-react-components/enchanted-react-components/src/components/FilterButton/FilterButton.tsx",
+        "description": "Opens a panel of filter options and shows how many filters are active. Use one per filter\ncategory in a toolbar above a table or list, such as Status or Owner. For a single on/off filter\nuse `ToggleButton`; for choosing one value use `Select`.\n\nIt is an outlined, neutral {@link Button} with a count, which receives all other props. Pass it\nas the `trigger` of a `Menu` (a list of checkbox items) or a `Popover` (a form-like panel); the\nopen panel gives it the pressed look. Restyle it with design tokens, the `style` prop, or\n`::part(root)` on the `ThemeProvider` host.",
+        "displayName": "FilterButton",
+        "methods": [],
+        "props": {
+          "size": {
+            "defaultValue": {
+              "value": "medium"
+            },
+            "description": "Height of the button: `medium` (36px) or `small` (24px).",
+            "name": "size",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/FilterButton/FilterButton.tsx",
+              "name": "FilterButtonProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/FilterButton/FilterButton.tsx",
+                "name": "FilterButtonProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "FilterButtonSizeType",
+              "value": [
+                {
+                  "value": "\"small\""
+                },
+                {
+                  "value": "\"medium\""
+                }
+              ]
+            }
+          },
+          "pressed": {
+            "defaultValue": {
+              "value": "false"
+            },
+            "description": "Shows the Selected look (light-blue tint, blue outline and text) for an applied filter. While\nthe panel of a `Menu` or `Popover` trigger is open, the button shows the active state of the\nlook it has: the Selected active look (darker blue) when this is set, and the neutral active\nlook (grey) when it is not. Like on `Button`, it sets `aria-pressed`.",
+            "name": "pressed",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/FilterButton/FilterButton.tsx",
+              "name": "FilterButtonProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/FilterButton/FilterButton.tsx",
+                "name": "FilterButtonProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "children": {
+            "defaultValue": null,
+            "description": "Label of the button, usually the filter category, such as Status or Owner. Figma `label`.",
+            "name": "children",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/FilterButton/FilterButton.tsx",
+              "name": "FilterButtonProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/FilterButton/FilterButton.tsx",
+                "name": "FilterButtonProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            }
+          },
+          "count": {
+            "defaultValue": null,
+            "description": "Number of active filters, shown after the label. Omit it to show no count; show it only when at\nleast one filter is active. Figma `count`, shown with `showCount`. The count is part of the\naccessible name only as bare text, so pass an `aria-label` such as \"Status, 2 filters applied\".",
+            "name": "count",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/FilterButton/FilterButton.tsx",
+              "name": "FilterButtonProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/FilterButton/FilterButton.tsx",
+                "name": "FilterButtonProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "string"
+            }
+          },
+          "endIcon": {
+            "defaultValue": {
+              "value": "<CaretDownIcon />"
+            },
+            "description": "Icon shown after the count, which tells users the button opens a panel. Figma `endIcon`. The\ndefault caret points up while the panel is open and down when it closes; a custom icon does not\nchange.",
+            "name": "endIcon",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/FilterButton/FilterButton.tsx",
+              "name": "FilterButtonProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/FilterButton/FilterButton.tsx",
+                "name": "FilterButtonProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            }
+          },
+          "showEndIcon": {
+            "defaultValue": {
+              "value": "true"
+            },
+            "description": "Shows `endIcon`. Figma `showEndIcon`.",
+            "name": "showEndIcon",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/FilterButton/FilterButton.tsx",
+              "name": "FilterButtonProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/FilterButton/FilterButton.tsx",
+                "name": "FilterButtonProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "className": {
+            "defaultValue": null,
+            "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+            "name": "className",
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/node_modules/@base-ui/react/internals/types.d.mts",
+                "name": "TypeLiteral"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "string | ((state: ButtonState) => string)"
+            }
+          },
+          "style": {
+            "defaultValue": null,
+            "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+            "name": "style",
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/node_modules/@base-ui/react/internals/types.d.mts",
+                "name": "TypeLiteral"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "CSSProperties | ((state: ButtonState) => CSSProperties)"
+            }
+          },
+          "render": {
+            "defaultValue": null,
+            "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+            "name": "render",
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/node_modules/@base-ui/react/internals/types.d.mts",
+                "name": "TypeLiteral"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ButtonState>"
+            }
+          },
+          "inverse": {
+            "defaultValue": {
+              "value": "false"
+            },
+            "description": "Uses light colors so the button stays readable on a dark or colored background.",
+            "name": "inverse",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Button/Button.tsx",
+              "name": "ButtonProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Button/Button.tsx",
+                "name": "ButtonProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "startIcon": {
+            "defaultValue": null,
+            "description": "Icon shown before the label. Omit it to show none. When `iconButton` is `true`, this is ignored\nand `icon` is used instead.",
+            "name": "startIcon",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Button/Button.tsx",
+              "name": "ButtonProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Button/Button.tsx",
+                "name": "ButtonProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            }
+          }
+        },
+        "exportName": "FilterButton"
+      },
+      "stories": [
+        {
+          "id": "components-inputs-filterbutton--default",
+          "name": "Default",
+          "snippet": "const Default = () => <FilterButton>Status</FilterButton>;",
+          "description": "A filter category with no active filter. Start here: every other story changes one thing about it."
+        },
+        {
+          "id": "components-inputs-filterbutton--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = (args) => (\n  <div style={row}>\n    {getEnumValues(FilterButtonSize).map((size) => (\n      <FilterButton key={size} {...args} size={size}>\n        {size}\n      </FilterButton>\n    ))}\n  </div>\n);",
+          "description": "`medium` is the default; `small` suits dense toolbars above a table."
+        },
+        {
+          "id": "components-inputs-filterbutton--with-count",
+          "name": "With Count",
+          "snippet": "const WithCount = () => <FilterButton count=\"2\" aria-label=\"Status, 2 filters applied\">Status</FilterButton>;",
+          "description": "Use `count` to show how many filters of the category are active, and only when at least one is.\nName the count in `aria-label`, because the bare number does not say what it counts."
+        },
+        {
+          "id": "components-inputs-filterbutton--with-start-icon",
+          "name": "With Start Icon",
+          "snippet": "const WithStartIcon = () => <FilterButton startIcon={<FilterIcon />}>Status</FilterButton>;",
+          "description": "Use `startIcon` when an icon helps users recognize the category at a glance."
+        },
+        {
+          "id": "components-inputs-filterbutton--without-end-icon",
+          "name": "Without End Icon",
+          "snippet": "const WithoutEndIcon = () => <FilterButton showEndIcon={false}>Status</FilterButton>;",
+          "description": "Set `showEndIcon` to `false` to hide the caret, for example in a very tight toolbar."
+        },
+        {
+          "id": "components-inputs-filterbutton--pressed",
+          "name": "Pressed",
+          "snippet": "const Pressed = () => <FilterButton pressed count=\"2\">Status</FilterButton>;",
+          "description": "`pressed` shows the Selected look (blue outline and count badge) of an applied filter. Inside a\n`Menu` or `Popover` the open panel holds the active state of the look: darker blue here, grey\nwithout `pressed`, with an up caret, as in the `InFilterMenu` story."
+        },
+        {
+          "id": "components-inputs-filterbutton--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <FilterButton disabled count=\"2\">Status</FilterButton>;",
+          "description": "Use `disabled` when the category cannot be filtered right now. The button cannot be focused or clicked."
+        },
+        {
+          "id": "components-inputs-filterbutton--long-label",
+          "name": "Long Label",
+          "snippet": "const LongLabel = () => <FilterButton count=\"12\">Last modified by a member of the team</FilterButton>;",
+          "description": "A long label stays on one line; the button grows to fit it."
+        },
+        {
+          "id": "components-inputs-filterbutton--in-filter-menu",
+          "name": "In Filter Menu",
+          "snippet": "const InFilterMenu = function Render(args: FilterButtonProps) {\n  const options = ['Open', 'In progress', 'Closed'];\n  const [checked, setChecked] = useState<string[]>(['Open']);\n  const count = checked.length;\n  return (\n    <Menu\n      trigger={\n        <FilterButton\n          {...args}\n          count={count > 0 ? String(count) : undefined}\n          pressed={count > 0}\n          aria-label={count > 0 ? `Status, ${count} ${count === 1 ? 'filter' : 'filters'} applied` : 'Status'}\n        >\n          Status\n        </FilterButton>\n      }\n    >\n      {options.map((option) => (\n        <MenuItem\n          key={option}\n          showCheckbox\n          checked={checked.includes(option)}\n          closeOnClick={false}\n          onCheckedChange={(next) =>\n            setChecked((state) => (next ? [...state, option] : state.filter((value) => value !== option)))\n          }\n        >\n          {option}\n        </MenuItem>\n      ))}\n    </Menu>\n  );\n};",
+          "description": "The common use: the trigger of a `Menu` of checkbox items. The count follows the checked items and\nis hidden while none is checked, the button is selected while a filter is applied, and while the menu is open it shows the active state of its look (selected blue with a filter applied, grey without) with an up caret."
+        },
+        {
+          "id": "components-inputs-filterbutton--all-variants-light",
+          "name": "AllVariants-Light",
+          "snippet": "const AllVariantsLight = (args: FilterButtonProps) => {\n  const sizes = getEnumValues(FilterButtonSize);\n  const rows: Array<{ name: string; props: Partial<FilterButtonProps> }> = [\n    { name: 'default', props: {} },\n    { name: 'pressed', props: { pressed: true } },\n    { name: 'disabled', props: { disabled: true } },\n    { name: 'startIcon', props: { startIcon: <FilterIcon /> } },\n    { name: 'no count', props: { count: undefined } },\n  ];\n  return (\n    <div\n      style={{\n        display: 'grid',\n        gridTemplateColumns: `max-content repeat(${sizes.length}, max-content)`,\n        alignItems: 'center',\n        justifyItems: 'start',\n        gap: `calc(var(--padding-sm) * 2) calc(var(--padding-sm) * 3)`,\n        fontFamily: 'var(--font-family)',\n      }}\n    >\n      <span />\n      {sizes.map((size) => (\n        <span key={size}>{size}</span>\n      ))}\n      {rows.map(({ name, props }) => (\n        <Fragment key={name}>\n          <span>{name}</span>\n          {sizes.map((size) => (\n            <FilterButton key={size} {...args} count=\"2\" {...props} size={size}>\n              Filter\n            </FilterButton>\n          ))}\n        </Fragment>\n      ))}\n    </div>\n  );\n};",
+          "description": "Every size with each state prop, in the light theme, for visual regression review. Not documentation:\nlearn from the stories above. Hover, focus and active are CSS states and are not shown."
+        },
+        {
+          "id": "components-inputs-filterbutton--all-variants-dark",
+          "name": "AllVariants-Dark",
+          "snippet": "const AllVariantsDark = (args: FilterButtonProps) => {\n  const sizes = getEnumValues(FilterButtonSize);\n  const rows: Array<{ name: string; props: Partial<FilterButtonProps> }> = [\n    { name: 'default', props: {} },\n    { name: 'pressed', props: { pressed: true } },\n    { name: 'disabled', props: { disabled: true } },\n    { name: 'startIcon', props: { startIcon: <FilterIcon /> } },\n    { name: 'no count', props: { count: undefined } },\n  ];\n  return (\n    <div\n      style={{\n        display: 'grid',\n        gridTemplateColumns: `max-content repeat(${sizes.length}, max-content)`,\n        alignItems: 'center',\n        justifyItems: 'start',\n        gap: `calc(var(--padding-sm) * 2) calc(var(--padding-sm) * 3)`,\n        fontFamily: 'var(--font-family)',\n      }}\n    >\n      <span />\n      {sizes.map((size) => (\n        <span key={size}>{size}</span>\n      ))}\n      {rows.map(({ name, props }) => (\n        <Fragment key={name}>\n          <span>{name}</span>\n          {sizes.map((size) => (\n            <FilterButton key={size} {...args} count=\"2\" {...props} size={size}>\n              Filter\n            </FilterButton>\n          ))}\n        </Fragment>\n      ))}\n    </div>\n  );\n};",
+          "description": "Every size with each state prop, in the dark theme, for visual regression review. Not documentation:\nlearn from the stories above. Hover, focus and active are CSS states and are not shown."
+        }
+      ],
+      "import": "import { FilterButton, Menu, MenuItem } from '@hcl-software/enchanted-react-components';\nimport FilterIcon from '@hcl-software/enchanted-icons-react/carbon/es/filter';\nimport { Fragment } from 'react';"
+    },
     "components-inputs-formlabel": {
       "id": "components-inputs-formlabel",
       "name": "FormLabel",
@@ -7354,6 +7944,717 @@
         }
       ],
       "import": "import { Button, FormLabel, TextField } from '@hcl-software/enchanted-react-components';\nimport { Field } from '@base-ui/react/field';"
+    },
+    "components-navigation-header": {
+      "id": "components-navigation-header",
+      "name": "Header",
+      "path": "./src/components/Header/Header.stories.tsx",
+      "jsDocTags": {},
+      "description": "Header of a page or section: optional breadcrumbs above a title row (back button, icon or\navatar, title, description, edit button, tag and actions), an optional full-width subheader,\noptional tabs and a divider. Use it at the top of a page; for a compact header of a panel or\nwork area, use SectionHeader.\n\nIt has no Base UI primitive and renders a `header` element, with the title as a heading\n(level 1 unless `labelLevel` says otherwise). It adds no state: every control reports through\na callback. Styles live in the `ThemeProvider` boundary; override with tokens or `::part(root)`.",
+      "reactDocgenTypescript": {
+        "tags": {
+          "example": "```tsx\n<Header\n  label=\"Customers\"\n  icon={<UserIcon />}\n  breadcrumbs={<Breadcrumbs>...</Breadcrumbs>}\n  actions={<Button variant=\"contained\">Add customer</Button>}\n  onBackClick={goBack}\n/>\n```"
+        },
+        "filePath": "/home/runner/work/enchanted-react-components/enchanted-react-components/src/components/Header/Header.tsx",
+        "description": "Header of a page or section: optional breadcrumbs above a title row (back button, icon or\navatar, title, description, edit button, tag and actions), an optional full-width subheader,\noptional tabs and a divider. Use it at the top of a page; for a compact header of a panel or\nwork area, use SectionHeader.\n\nIt has no Base UI primitive and renders a `header` element, with the title as a heading\n(level 1 unless `labelLevel` says otherwise). It adds no state: every control reports through\na callback. Styles live in the `ThemeProvider` boundary; override with tokens or `::part(root)`.",
+        "displayName": "Header",
+        "methods": [],
+        "props": {
+          "size": {
+            "defaultValue": {
+              "value": "medium"
+            },
+            "description": "Title size and spacing. Figma `size`.",
+            "name": "size",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+              "name": "HeaderProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+                "name": "HeaderProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "HeaderSizeType",
+              "value": [
+                {
+                  "value": "\"small\""
+                },
+                {
+                  "value": "\"medium\""
+                }
+              ]
+            }
+          },
+          "surface": {
+            "defaultValue": {
+              "value": "primary"
+            },
+            "description": "Background of the header. Figma `surface`. Set the same `surface` on a `TabsDynamic` in the\n`tabs` slot, because the header does not pass it down.",
+            "name": "surface",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+              "name": "HeaderProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+                "name": "HeaderProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "HeaderSurfaceType",
+              "value": [
+                {
+                  "value": "\"canvas\""
+                },
+                {
+                  "value": "\"primary\""
+                }
+              ]
+            }
+          },
+          "label": {
+            "defaultValue": null,
+            "description": "Title text, rendered as a heading. Figma `label`.",
+            "name": "label",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+              "name": "HeaderProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+                "name": "HeaderProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "string"
+            }
+          },
+          "labelLevel": {
+            "defaultValue": {
+              "value": "1"
+            },
+            "description": "Heading level of the title. Not a Figma property; the title is the page heading, so the\ndefault is `1`. Pick the level that fits the page outline.",
+            "name": "labelLevel",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+              "name": "HeaderProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+                "name": "HeaderProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "HeaderTitleLevel",
+              "value": [
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "5"
+                },
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "4"
+                },
+                {
+                  "value": "6"
+                }
+              ]
+            }
+          },
+          "showBreadcrumbs": {
+            "defaultValue": {
+              "value": "true"
+            },
+            "description": "Shows `breadcrumbs` above the title row. Figma `showBreadcrumbs`. The Figma default is on, but\nthe trail is page content, so nothing shows until you pass `breadcrumbs`.",
+            "name": "showBreadcrumbs",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+              "name": "HeaderProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+                "name": "HeaderProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "breadcrumbs": {
+            "defaultValue": null,
+            "description": "The trail above the title row, usually a `Breadcrumbs`. Figma has no property for it: the\ntrail is a nested instance.",
+            "name": "breadcrumbs",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+              "name": "HeaderProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+                "name": "HeaderProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            }
+          },
+          "showBackButton": {
+            "defaultValue": {
+              "value": "true"
+            },
+            "description": "Shows a back button before the title. Not a Figma property: the Figma button has no visibility\ntoggle and is always shown. Pass `onBackClick` to react to it.",
+            "name": "showBackButton",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+              "name": "HeaderProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+                "name": "HeaderProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "showIcon": {
+            "defaultValue": {
+              "value": "true"
+            },
+            "description": "Shows `icon` before the title. Figma `showIcon`. The icon and the avatar never show together:\nwhile `showAvatar` is on, the avatar replaces the icon.",
+            "name": "showIcon",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+              "name": "HeaderProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+                "name": "HeaderProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "icon": {
+            "defaultValue": null,
+            "description": "Icon shown before the title while `showIcon` is on. Figma `icon`.",
+            "name": "icon",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+              "name": "HeaderProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+                "name": "HeaderProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            }
+          },
+          "showAvatar": {
+            "defaultValue": {
+              "value": "false"
+            },
+            "description": "Shows `avatar` in place of the icon. Figma `showAvatar`.",
+            "name": "showAvatar",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+              "name": "HeaderProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+                "name": "HeaderProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "avatar": {
+            "defaultValue": null,
+            "description": "Replaces the default 32px circular {@link Avatar} of Figma, which shows a person icon. Pass an\n`Avatar` with `size={AvatarSize.Size32}`. Figma has no property for it.",
+            "name": "avatar",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+              "name": "HeaderProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+                "name": "HeaderProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            }
+          },
+          "showDescription": {
+            "defaultValue": {
+              "value": "false"
+            },
+            "description": "Shows `description` under the title. Use it or `showSubheader`, not both. Figma `showDescription`.",
+            "name": "showDescription",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+              "name": "HeaderProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+                "name": "HeaderProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "description": {
+            "defaultValue": null,
+            "description": "Short line under the title, such as \"16 participants\". Figma `description`.",
+            "name": "description",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+              "name": "HeaderProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+                "name": "HeaderProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "string"
+            }
+          },
+          "showEditButton": {
+            "defaultValue": {
+              "value": "false"
+            },
+            "description": "Shows an edit button after the title. Pass `onEditClick` to react to it. Figma `showEditButton`.",
+            "name": "showEditButton",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+              "name": "HeaderProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+                "name": "HeaderProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "showTag": {
+            "defaultValue": {
+              "value": "false"
+            },
+            "description": "Shows `tag` after the title. Figma `showTag`.",
+            "name": "showTag",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+              "name": "HeaderProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+                "name": "HeaderProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "tag": {
+            "defaultValue": null,
+            "description": "A {@link Tag } shown after the title while `showTag` is on. Figma has no property for it.",
+            "name": "tag",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+              "name": "HeaderProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+                "name": "HeaderProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            }
+          },
+          "showActions": {
+            "defaultValue": {
+              "value": "true"
+            },
+            "description": "Shows `actions` at the end of the title row. Figma `showActions`.",
+            "name": "showActions",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+              "name": "HeaderProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+                "name": "HeaderProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "actions": {
+            "defaultValue": null,
+            "description": "Buttons at the end of the title row, such as an outlined and a contained Button. Figma `actions`.",
+            "name": "actions",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+              "name": "HeaderProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+                "name": "HeaderProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            }
+          },
+          "showSubheader": {
+            "defaultValue": {
+              "value": "false"
+            },
+            "description": "Shows `subheader` as a full-width row under the title row. Use it or `showDescription`, not\nboth. Figma `showSubheader`.",
+            "name": "showSubheader",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+              "name": "HeaderProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+                "name": "HeaderProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "subheader": {
+            "defaultValue": null,
+            "description": "Intro text under the whole title row. Figma `subheader`.",
+            "name": "subheader",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+              "name": "HeaderProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+                "name": "HeaderProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "string"
+            }
+          },
+          "showTabs": {
+            "defaultValue": {
+              "value": "false"
+            },
+            "description": "Shows `tabs` and a divider under them. Figma `showTabs`. Pass a `Tabs` with `showDivider`\noff, because the header draws the line.",
+            "name": "showTabs",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+              "name": "HeaderProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+                "name": "HeaderProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "tabs": {
+            "defaultValue": null,
+            "description": "Tab strip below the title row, usually a {@link Tabs }. Figma `tabs`.",
+            "name": "tabs",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+              "name": "HeaderProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+                "name": "HeaderProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            }
+          },
+          "showDivider": {
+            "defaultValue": {
+              "value": "false"
+            },
+            "description": "Shows a line at the bottom edge. Figma `showDivider`. While it is off, the line still appears\nwhen `scrolled` is on; while it is on, `scrolled` adds nothing. With `showTabs`, the line under\nthe tabs is the only line, so neither prop adds a second one.",
+            "name": "showDivider",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+              "name": "HeaderProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+                "name": "HeaderProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "scrolled": {
+            "defaultValue": {
+              "value": "false"
+            },
+            "description": "Shows the bottom line because the content below has scrolled under the header. Has no effect\nwhile `showDivider` is on or the tabs show their own line. Not a Figma\nproperty; Figma describes this state, so it is set in code. Drive it from the scroll position\nof the content, as the Dialog does for its dividers.",
+            "name": "scrolled",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+              "name": "HeaderProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+                "name": "HeaderProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "onBackClick": {
+            "defaultValue": null,
+            "description": "Called when the back button is clicked.",
+            "name": "onBackClick",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+              "name": "HeaderProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+                "name": "HeaderProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "(() => void)"
+            }
+          },
+          "onEditClick": {
+            "defaultValue": null,
+            "description": "Called when the edit button is clicked.",
+            "name": "onEditClick",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+              "name": "HeaderProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+                "name": "HeaderProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "(() => void)"
+            }
+          },
+          "backLabel": {
+            "defaultValue": {
+              "value": "Back"
+            },
+            "description": "Accessible name and tooltip of the back button. Not a Figma property; it exists so the label\ncan be translated.",
+            "name": "backLabel",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+              "name": "HeaderProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+                "name": "HeaderProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "string"
+            }
+          },
+          "editLabel": {
+            "defaultValue": {
+              "value": "Edit"
+            },
+            "description": "Accessible name and tooltip of the edit button. Not a Figma property; it exists so the label\ncan be translated.",
+            "name": "editLabel",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+              "name": "HeaderProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Header/Header.tsx",
+                "name": "HeaderProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "string"
+            }
+          }
+        },
+        "exportName": "Header"
+      },
+      "stories": [
+        {
+          "id": "components-navigation-header--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Header\n    label=\"Title/Name\"\n    icon={<RocketIcon />}\n    breadcrumbs={(<Breadcrumbs>\n      <Breadcrumb href=\"#\">Home</Breadcrumb>\n      <Breadcrumb href=\"#\">Category</Breadcrumb>\n      <Breadcrumb>Subcategory</Breadcrumb>\n    </Breadcrumbs>)}\n    actions={(<>\n      <Button variant={ButtonVariant.Outlined}>Label</Button>\n      <Button variant={ButtonVariant.Contained}>Label</Button>\n    </>)} />;",
+          "description": "The medium header on the primary surface, as the Figma default: breadcrumbs, back button, icon, title and two actions. Start here."
+        },
+        {
+          "id": "components-navigation-header--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = (args) => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>\n    {getEnumValues(HeaderSize).map((size) => (\n      <Header key={size} {...args} size={size} />\n    ))}\n  </div>\n);",
+          "description": "`medium` has a 20px title and `small` a 16px title with tighter spacing; pick `small` for dense layouts."
+        },
+        {
+          "id": "components-navigation-header--surfaces",
+          "name": "Surfaces",
+          "snippet": "const Surfaces = (args) => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>\n    {getEnumValues(HeaderSurface).map((surface) => (\n      <Header key={surface} {...args} surface={surface} />\n    ))}\n  </div>\n);",
+          "description": "Use `canvas` when the header sits directly on the page canvas and `primary` on a raised surface."
+        },
+        {
+          "id": "components-navigation-header--with-description",
+          "name": "With Description",
+          "snippet": "const WithDescription = () => <Header\n    label=\"Title/Name\"\n    icon={<RocketIcon />}\n    breadcrumbs={(<Breadcrumbs>\n      <Breadcrumb href=\"#\">Home</Breadcrumb>\n      <Breadcrumb href=\"#\">Category</Breadcrumb>\n      <Breadcrumb>Subcategory</Breadcrumb>\n    </Breadcrumbs>)}\n    actions={(<>\n      <Button variant={ButtonVariant.Outlined}>Label</Button>\n      <Button variant={ButtonVariant.Contained}>Label</Button>\n    </>)}\n    showDescription\n    description=\"16 participants\" />;",
+          "description": "A short line under the title, beside the icon, such as a count. Use it instead of a subheader."
+        },
+        {
+          "id": "components-navigation-header--with-avatar",
+          "name": "With Avatar",
+          "snippet": "const WithAvatar = () => <Header\n    label=\"Title/Name\"\n    icon={<RocketIcon />}\n    breadcrumbs={(<Breadcrumbs>\n      <Breadcrumb href=\"#\">Home</Breadcrumb>\n      <Breadcrumb href=\"#\">Category</Breadcrumb>\n      <Breadcrumb>Subcategory</Breadcrumb>\n    </Breadcrumbs>)}\n    actions={(<>\n      <Button variant={ButtonVariant.Outlined}>Label</Button>\n      <Button variant={ButtonVariant.Contained}>Label</Button>\n    </>)}\n    showAvatar />;",
+          "description": "An avatar in place of the icon, for a page about a person or a team. It is a 32px circular Avatar."
+        },
+        {
+          "id": "components-navigation-header--with-edit-button-and-tag",
+          "name": "With Edit Button And Tag",
+          "snippet": "const WithEditButtonAndTag = () => <Header\n    label=\"Title/Name\"\n    icon={<RocketIcon />}\n    breadcrumbs={(<Breadcrumbs>\n      <Breadcrumb href=\"#\">Home</Breadcrumb>\n      <Breadcrumb href=\"#\">Category</Breadcrumb>\n      <Breadcrumb>Subcategory</Breadcrumb>\n    </Breadcrumbs>)}\n    actions={(<>\n      <Button variant={ButtonVariant.Outlined}>Label</Button>\n      <Button variant={ButtonVariant.Contained}>Label</Button>\n    </>)}\n    showEditButton\n    showTag\n    tag={(<Tag type={TagType.Info} icon={<WarningIcon />}>Tag\n            </Tag>)} />;",
+          "description": "The edit button renames the page and the tag shows its status. Both sit after the title."
+        },
+        {
+          "id": "components-navigation-header--with-subheader",
+          "name": "With Subheader",
+          "snippet": "const WithSubheader = () => <Header\n    label=\"Title/Name\"\n    icon={<RocketIcon />}\n    breadcrumbs={(<Breadcrumbs>\n      <Breadcrumb href=\"#\">Home</Breadcrumb>\n      <Breadcrumb href=\"#\">Category</Breadcrumb>\n      <Breadcrumb>Subcategory</Breadcrumb>\n    </Breadcrumbs>)}\n    actions={(<>\n      <Button variant={ButtonVariant.Outlined}>Label</Button>\n      <Button variant={ButtonVariant.Contained}>Label</Button>\n    </>)}\n    showSubheader\n    subheader=\"Subheader lorem ipsum dolor sit et amet\" />;",
+          "description": "Intro text of the page under the whole title row. It stays inside the header surface and divider."
+        },
+        {
+          "id": "components-navigation-header--with-tabs",
+          "name": "With Tabs",
+          "snippet": "const WithTabs = () => <Header\n    label=\"Title/Name\"\n    icon={<RocketIcon />}\n    breadcrumbs={(<Breadcrumbs>\n      <Breadcrumb href=\"#\">Home</Breadcrumb>\n      <Breadcrumb href=\"#\">Category</Breadcrumb>\n      <Breadcrumb>Subcategory</Breadcrumb>\n    </Breadcrumbs>)}\n    actions={(<>\n      <Button variant={ButtonVariant.Outlined}>Label</Button>\n      <Button variant={ButtonVariant.Contained}>Label</Button>\n    </>)}\n    showTabs\n    tabs={(<Tabs defaultValue=\"one\" showDivider={false}>\n      <Tab value=\"one\">Tab</Tab>\n      <Tab value=\"two\">Tab</Tab>\n      <Tab value=\"three\">Tab</Tab>\n      <Tab value=\"four\">Tab</Tab>\n    </Tabs>)} />;",
+          "description": "Tabs below the title row, with one divider under them. Scrolling does not stack a second line."
+        },
+        {
+          "id": "components-navigation-header--with-divider",
+          "name": "With Divider",
+          "snippet": "const WithDivider = () => <Header\n    label=\"Title/Name\"\n    icon={<RocketIcon />}\n    breadcrumbs={(<Breadcrumbs>\n      <Breadcrumb href=\"#\">Home</Breadcrumb>\n      <Breadcrumb href=\"#\">Category</Breadcrumb>\n      <Breadcrumb>Subcategory</Breadcrumb>\n    </Breadcrumbs>)}\n    actions={(<>\n      <Button variant={ButtonVariant.Outlined}>Label</Button>\n      <Button variant={ButtonVariant.Contained}>Label</Button>\n    </>)}\n    showDivider />;",
+          "description": "`showDivider` draws a line along the bottom edge. Scrolling adds no second line."
+        },
+        {
+          "id": "components-navigation-header--title-only",
+          "name": "Title Only",
+          "snippet": "const TitleOnly = () => <Header\n    label=\"Title/Name\"\n    icon={<RocketIcon />}\n    breadcrumbs={undefined}\n    actions={(<>\n      <Button variant={ButtonVariant.Outlined}>Label</Button>\n      <Button variant={ButtonVariant.Contained}>Label</Button>\n    </>)}\n    showBackButton={false}\n    showIcon={false}\n    showActions={false} />;",
+          "description": "Without the Figma breadcrumbs, back button, icon and actions: only a title."
+        },
+        {
+          "id": "components-navigation-header--long-title",
+          "name": "Long Title",
+          "snippet": "const LongTitle = () => <Header\n    label=\"A very long page title that does not fit on one line next to the actions of the header\"\n    icon={<RocketIcon />}\n    breadcrumbs={(<Breadcrumbs>\n      <Breadcrumb href=\"#\">Home</Breadcrumb>\n      <Breadcrumb href=\"#\">Category</Breadcrumb>\n      <Breadcrumb>Subcategory</Breadcrumb>\n    </Breadcrumbs>)}\n    actions={(<>\n      <Button variant={ButtonVariant.Outlined}>Label</Button>\n      <Button variant={ButtonVariant.Contained}>Label</Button>\n    </>)} />;",
+          "description": "A long title is cut with an ellipsis and keeps the actions on the row."
+        },
+        {
+          "id": "components-navigation-header--scrolled",
+          "name": "Scrolled",
+          "snippet": "const Scrolled = (args) => {\n  const ScrollExample = () => {\n    const [scrolled, setScrolled] = useState(false);\n    return (\n      <div style={{ display: 'flex', flexDirection: 'column', blockSize: 240 }}>\n        <Header {...args} scrolled={scrolled} />\n        <div\n          data-testid=\"content\"\n          tabIndex={0}\n          style={{ flex: 1, overflowY: 'auto' }}\n          onScroll={(event) => setScrolled(event.currentTarget.scrollTop > 0)}\n        >\n          <div style={{ blockSize: 800, padding: 16 }}>Scroll this content</div>\n        </div>\n      </div>\n    );\n  };\n  return <ScrollExample />;\n};",
+          "description": "With `showDivider` off, the line appears once the content below scrolls under the header. The\nstory sets `scrolled` from the scroll position, as the Dialog does for its dividers."
+        },
+        {
+          "id": "components-navigation-header--all-variants-light",
+          "name": "All Variants Light",
+          "snippet": "const AllVariantsLight = () => <AllVariantsMatrix />;",
+          "description": "Visual regression snapshot of every size and surface in the light theme."
+        },
+        {
+          "id": "components-navigation-header--all-variants-dark",
+          "name": "All Variants Dark",
+          "snippet": "const AllVariantsDark = () => <AllVariantsMatrix />;",
+          "description": "Visual regression snapshot of every size and surface in the dark theme."
+        }
+      ],
+      "import": "import { Breadcrumb, Breadcrumbs, Button, Header, Tab, Tabs, Tag } from '@hcl-software/enchanted-react-components';\nimport RocketIcon from '@hcl-software/enchanted-icons-react/carbon/es/rocket';\nimport WarningIcon from '@hcl-software/enchanted-icons-react/carbon/es/warning';\nimport { Breadcrumbs } from '../Breadcrumbs';\nimport { Breadcrumb } from '../Breadcrumb';\nimport { Button, ButtonVariant } from '../Button';\nimport { Tag, TagType } from '../Tag';\nimport { Tabs } from '../Tabs';\nimport { Tab } from '../Tab';"
     },
     "components-navigation-link": {
       "id": "components-navigation-link",
@@ -8691,16 +9992,16 @@
                   "value": "\"default\""
                 },
                 {
-                  "value": "\"critical\""
-                },
-                {
-                  "value": "\"noValue\""
-                },
-                {
                   "value": "\"warning\""
                 },
                 {
                   "value": "\"success\""
+                },
+                {
+                  "value": "\"critical\""
+                },
+                {
+                  "value": "\"noValue\""
                 }
               ]
             }
@@ -14736,13 +16037,13 @@
                   "value": "\"actions\""
                 },
                 {
+                  "value": "\"tag\""
+                },
+                {
                   "value": "\"textMultiline\""
                 },
                 {
                   "value": "\"identifier\""
-                },
-                {
-                  "value": "\"tag\""
                 },
                 {
                   "value": "\"textField\""
@@ -14913,7 +16214,7 @@
         {
           "id": "components-data-display-tablecell--sizes",
           "name": "Sizes",
-          "snippet": "const Sizes = (args) => (\n  <table style={tableStyle}>\n    <tbody>\n      {getEnumValues(TableCellSize).map((size) => (\n        <tr key={size}>\n          <TableCell {...args} size={size}>\n            {size}\n          </TableCell>\n        </tr>\n      ))}\n    </tbody>\n  </table>\n);",
+          "snippet": "const Sizes = (args) => (\n  <Table>\n    {getEnumValues(TableCellSize).map((size) => (\n      <TableRow key={size}>\n        <TableCell {...args} size={size}>\n          {size}\n        </TableCell>\n      </TableRow>\n    ))}\n  </Table>\n);",
           "description": "The two cell sizes: medium is 48px high, small is 36px for dense tables."
         },
         {
@@ -14949,17 +16250,17 @@
         {
           "id": "components-data-display-tablecell--all-variants-light",
           "name": "AllVariants-Light",
-          "snippet": "const AllVariantsLight = (args) => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--padding-xl)' }}>\n    {getEnumValues(TableCellSize).map((size) => (\n      <div key={size}>{typesTable(args, size)}</div>\n    ))}\n  </div>\n);",
+          "snippet": "const AllVariantsLight = (args) => (\n  <div\n    style={{\n      display: 'flex',\n      flexDirection: 'column',\n      gap: 'var(--padding-xl)',\n    }}\n  >\n    {getEnumValues(TableCellSize).map((size) => (\n      <div key={size}>{typesTable(args, size)}</div>\n    ))}\n  </div>\n);",
           "description": "A visual-regression matrix for the light theme. Not documentation: see the axis stories above."
         },
         {
           "id": "components-data-display-tablecell--all-variants-dark",
           "name": "AllVariants-Dark",
-          "snippet": "const AllVariantsDark = (args) => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--padding-xl)' }}>\n    {getEnumValues(TableCellSize).map((size) => (\n      <div key={size}>{typesTable(args, size)}</div>\n    ))}\n  </div>\n);",
+          "snippet": "const AllVariantsDark = (args) => (\n  <div\n    style={{\n      display: 'flex',\n      flexDirection: 'column',\n      gap: 'var(--padding-xl)',\n    }}\n  >\n    {getEnumValues(TableCellSize).map((size) => (\n      <div key={size}>{typesTable(args, size)}</div>\n    ))}\n  </div>\n);",
           "description": "A visual-regression matrix for the dark theme. Not documentation: see the axis stories above."
         }
       ],
-      "import": "import { Avatar, Button, Switch, TableCell, Tag, TextField } from '@hcl-software/enchanted-react-components';\nimport EditIcon from '@hcl-software/enchanted-icons-react/carbon/es/edit';\nimport OverflowMenuIcon from '@hcl-software/enchanted-icons-react/carbon/es/overflow-menu--vertical';\nimport { TableCellType } from './TableCell';\nimport { Avatar, AvatarSize } from '../Avatar';\nimport { Button, ButtonVariant, ButtonColor, ButtonSize } from '../Button';"
+      "import": "import { Avatar, Button, Switch, Table, TableCell, TableRow, Tag, TextField } from '@hcl-software/enchanted-react-components';\nimport EditIcon from '@hcl-software/enchanted-icons-react/carbon/es/edit';\nimport OverflowMenuIcon from '@hcl-software/enchanted-icons-react/carbon/es/overflow-menu--vertical';\nimport { TableCellType } from './TableCell';\nimport { Avatar, AvatarSize } from '../Avatar';\nimport { Button, ButtonVariant, ButtonColor, ButtonSize } from '../Button';"
     },
     "components-data-display-tableheadercell": {
       "id": "components-data-display-tableheadercell",
@@ -15092,13 +16393,13 @@
         {
           "id": "components-data-display-tableheadercell--alignments",
           "name": "Alignments",
-          "snippet": "const Alignments = (args) => (\n  <table style={tableStyle}>\n    <thead>\n      {getEnumValues(TableHeaderCellAlign).map((align) => (\n        <tr key={align}>\n          <TableHeaderCell {...args} align={align}>\n            {align}\n          </TableHeaderCell>\n        </tr>\n      ))}\n    </thead>\n  </table>\n);",
+          "snippet": "const Alignments = (args) => (\n  <Table\n    style={tableStyle}\n    header={getEnumValues(TableHeaderCellAlign).map((align) => (\n      <TableHeaderRow key={align}>\n        <TableHeaderCell {...args} align={align}>\n          {align}\n        </TableHeaderCell>\n      </TableHeaderRow>\n    ))}\n  />\n);",
           "description": "Left for text and identifiers, right for numbers. Hover a header to see where the sort icon sits."
         },
         {
           "id": "components-data-display-tableheadercell--sorts",
           "name": "Sorts",
-          "snippet": "const Sorts = (args) => (\n  <table style={tableStyle}>\n    <thead>\n      {getEnumValues(TableHeaderCellSort).map((sort) => (\n        <tr key={sort}>\n          <TableHeaderCell {...args} sort={sort}>\n            {sort}\n          </TableHeaderCell>\n        </tr>\n      ))}\n    </thead>\n  </table>\n);",
+          "snippet": "const Sorts = (args) => (\n  <Table\n    style={tableStyle}\n    header={getEnumValues(TableHeaderCellSort).map((sort) => (\n      <TableHeaderRow key={sort}>\n        <TableHeaderCell {...args} sort={sort}>\n          {sort}\n        </TableHeaderCell>\n      </TableHeaderRow>\n    ))}\n  />\n);",
           "description": "The sort direction. A sorted column sets `aria-sort` and shows its arrow at all times."
         },
         {
@@ -15116,17 +16417,17 @@
         {
           "id": "components-data-display-tableheadercell--all-variants-light",
           "name": "AllVariants-Light",
-          "snippet": "const AllVariantsLight = (args) => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--padding-xl)' }}>\n    {getEnumValues(TableHeaderCellAlign).map((align) => (\n      <table key={align} style={tableStyle}>\n        <thead>\n          {getEnumValues(TableHeaderCellSort).map((sort) => (\n            <tr key={sort}>\n              <TableHeaderCell {...args} align={align} sort={sort}>\n                {align} / {sort}\n              </TableHeaderCell>\n            </tr>\n          ))}\n        </thead>\n      </table>\n    ))}\n  </div>\n);",
+          "snippet": "const AllVariantsLight = (args) => (\n  <div\n    style={{\n      display: 'flex',\n      flexDirection: 'column',\n      gap: 'var(--padding-xl)',\n    }}\n  >\n    {getEnumValues(TableHeaderCellAlign).map((align) => (\n      <Table\n        key={align}\n        style={tableStyle}\n        header={getEnumValues(TableHeaderCellSort).map((sort) => (\n          <TableHeaderRow key={sort}>\n            <TableHeaderCell {...args} align={align} sort={sort}>\n              {align} / {sort}\n            </TableHeaderCell>\n          </TableHeaderRow>\n        ))}\n      />\n    ))}\n  </div>\n);",
           "description": "A visual-regression matrix for the light theme. Not documentation: see the axis stories above."
         },
         {
           "id": "components-data-display-tableheadercell--all-variants-dark",
           "name": "AllVariants-Dark",
-          "snippet": "const AllVariantsDark = (args) => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--padding-xl)' }}>\n    {getEnumValues(TableHeaderCellAlign).map((align) => (\n      <table key={align} style={tableStyle}>\n        <thead>\n          {getEnumValues(TableHeaderCellSort).map((sort) => (\n            <tr key={sort}>\n              <TableHeaderCell {...args} align={align} sort={sort}>\n                {align} / {sort}\n              </TableHeaderCell>\n            </tr>\n          ))}\n        </thead>\n      </table>\n    ))}\n  </div>\n);",
+          "snippet": "const AllVariantsDark = (args) => (\n  <div\n    style={{\n      display: 'flex',\n      flexDirection: 'column',\n      gap: 'var(--padding-xl)',\n    }}\n  >\n    {getEnumValues(TableHeaderCellAlign).map((align) => (\n      <Table\n        key={align}\n        style={tableStyle}\n        header={getEnumValues(TableHeaderCellSort).map((sort) => (\n          <TableHeaderRow key={sort}>\n            <TableHeaderCell {...args} align={align} sort={sort}>\n              {align} / {sort}\n            </TableHeaderCell>\n          </TableHeaderRow>\n        ))}\n      />\n    ))}\n  </div>\n);",
           "description": "A visual-regression matrix for the dark theme. Not documentation: see the axis stories above."
         }
       ],
-      "import": "import { TableHeaderCell } from '@hcl-software/enchanted-react-components';\nimport { TableHeaderCellAlign, TableHeaderCellSort } from './TableHeaderCell';"
+      "import": "import { Table, TableHeaderCell, TableHeaderRow } from '@hcl-software/enchanted-react-components';\nimport { TableHeaderCellAlign, TableHeaderCellSort } from './TableHeaderCell';"
     },
     "components-data-display-tableheaderrow": {
       "id": "components-data-display-tableheaderrow",
@@ -15225,7 +16526,7 @@
         {
           "id": "components-data-display-tableheaderrow--sizes",
           "name": "Sizes",
-          "snippet": "const Sizes = (args) => (\n  <table style={{ tableLayout: 'fixed', width: '100%' }}>\n    <thead>\n      {getEnumValues(TableSize).map((size) => (\n        <TableHeaderRow key={size} {...args} size={size} />\n      ))}\n    </thead>\n  </table>\n);",
+          "snippet": "const Sizes = (args) => (\n  <Table\n    header={getEnumValues(TableSize).map((size) => (\n      <TableHeaderRow key={size} {...args} size={size} />\n    ))}\n  />\n);",
           "description": "The row heights: small is 36px, medium and large are 48px. Use the same size as the table."
         },
         {
@@ -15249,17 +16550,17 @@
         {
           "id": "components-data-display-tableheaderrow--all-variants-light",
           "name": "AllVariants-Light",
-          "snippet": "const AllVariantsLight = (args) => (\n  <table style={{ tableLayout: 'fixed', width: '100%' }}>\n    <thead>\n      {getEnumValues(TableSize).flatMap((size) => [\n        <TableHeaderRow key={`${size}-default`} {...args} size={size} />,\n        <TableHeaderRow\n          key={`${size}-checkbox`}\n          {...args}\n          size={size}\n          checkbox={<Checkbox aria-label=\"Select all rows\" disablePadding />}\n        />,\n        <TableHeaderRow\n          key={`${size}-some`}\n          {...args}\n          size={size}\n          checkbox={<Checkbox aria-label=\"Select all rows\" disablePadding indeterminate />}\n        />,\n      ])}\n    </thead>\n  </table>\n);",
+          "snippet": "const AllVariantsLight = (args) => (\n  <Table\n    header={getEnumValues(TableSize).flatMap((size) => [\n      <TableHeaderRow key={`${size}-default`} {...args} size={size} />,\n      <TableHeaderRow\n        key={`${size}-checkbox`}\n        {...args}\n        size={size}\n        checkbox={<Checkbox aria-label=\"Select all rows\" disablePadding />}\n      />,\n      <TableHeaderRow\n        key={`${size}-some`}\n        {...args}\n        size={size}\n        checkbox={<Checkbox aria-label=\"Select all rows\" disablePadding indeterminate />}\n      />,\n    ])}\n  />\n);",
           "description": "A visual-regression matrix for the light theme. Not documentation: see the axis stories above."
         },
         {
           "id": "components-data-display-tableheaderrow--all-variants-dark",
           "name": "AllVariants-Dark",
-          "snippet": "const AllVariantsDark = (args) => (\n  <table style={{ tableLayout: 'fixed', width: '100%' }}>\n    <thead>\n      {getEnumValues(TableSize).flatMap((size) => [\n        <TableHeaderRow key={`${size}-default`} {...args} size={size} />,\n        <TableHeaderRow\n          key={`${size}-checkbox`}\n          {...args}\n          size={size}\n          checkbox={<Checkbox aria-label=\"Select all rows\" disablePadding />}\n        />,\n        <TableHeaderRow\n          key={`${size}-some`}\n          {...args}\n          size={size}\n          checkbox={<Checkbox aria-label=\"Select all rows\" disablePadding indeterminate />}\n        />,\n      ])}\n    </thead>\n  </table>\n);",
+          "snippet": "const AllVariantsDark = (args) => (\n  <Table\n    header={getEnumValues(TableSize).flatMap((size) => [\n      <TableHeaderRow key={`${size}-default`} {...args} size={size} />,\n      <TableHeaderRow\n        key={`${size}-checkbox`}\n        {...args}\n        size={size}\n        checkbox={<Checkbox aria-label=\"Select all rows\" disablePadding />}\n      />,\n      <TableHeaderRow\n        key={`${size}-some`}\n        {...args}\n        size={size}\n        checkbox={<Checkbox aria-label=\"Select all rows\" disablePadding indeterminate />}\n      />,\n    ])}\n  />\n);",
           "description": "A visual-regression matrix for the dark theme. Not documentation: see the axis stories above."
         }
       ],
-      "import": "import { Checkbox, TableHeaderCell, TableHeaderRow } from '@hcl-software/enchanted-react-components';\nimport { TableHeaderCell, TableHeaderCellSort, TableHeaderCellAlign } from '../TableHeaderCell';\nimport { Checkbox } from '../Checkbox';"
+      "import": "import { Checkbox, Table, TableHeaderCell, TableHeaderRow } from '@hcl-software/enchanted-react-components';\nimport { TableHeaderCell, TableHeaderCellSort, TableHeaderCellAlign } from '../TableHeaderCell';\nimport { Checkbox } from '../Checkbox';"
     },
     "components-data-display-tablepagination": {
       "id": "components-data-display-tablepagination",
@@ -15847,7 +17148,7 @@
         {
           "id": "components-data-display-tablerow--sizes",
           "name": "Sizes",
-          "snippet": "const Sizes = (args) => (\n  <table style={{ tableLayout: 'fixed', width: '100%' }}>\n    <tbody>\n      {getEnumValues(TableSize).map((size) => (\n        <TableRow key={size} {...args} size={size}>\n          <TableCell>{size}</TableCell>\n          <TableCell>Administrator</TableCell>\n          <TableCell type={TableCellType.Number}>1,250</TableCell>\n        </TableRow>\n      ))}\n    </tbody>\n  </table>\n);",
+          "snippet": "const Sizes = (args) => (\n  <Table>\n    {getEnumValues(TableSize).map((size) => (\n      <TableRow key={size} {...args} size={size}>\n        <TableCell>{size}</TableCell>\n        <TableCell>Administrator</TableCell>\n        <TableCell type={TableCellType.Number}>1,250</TableCell>\n      </TableRow>\n    ))}\n  </Table>\n);",
           "description": "The row heights: small is 36px, medium 48px and large 56px. Set the same size on the table, the rows and the cells."
         },
         {
@@ -15871,17 +17172,17 @@
         {
           "id": "components-data-display-tablerow--all-variants-light",
           "name": "AllVariants-Light",
-          "snippet": "const AllVariantsLight = (args) => (\n  <table style={{ tableLayout: 'fixed', width: '100%' }}>\n    <tbody>\n      {getEnumValues(TableSize).flatMap((size) => [\n        <TableRow key={`${size}-default`} {...args} size={size} />,\n        <TableRow\n          key={`${size}-selected`}\n          {...args}\n          size={size}\n          selected\n          showCheckboxAtRest\n          checkbox={<Checkbox aria-label=\"Select Dave Jones\" disablePadding checked />}\n        />,\n        <TableRow\n          key={`${size}-checkbox`}\n          {...args}\n          size={size}\n          showCheckboxAtRest\n          checkbox={<Checkbox aria-label=\"Select Dave Jones\" disablePadding />}\n        />,\n      ])}\n    </tbody>\n  </table>\n);",
+          "snippet": "const AllVariantsLight = (args) => (\n  <Table>\n    {getEnumValues(TableSize).flatMap((size) => [\n      <TableRow key={`${size}-default`} {...args} size={size} />,\n      <TableRow\n        key={`${size}-selected`}\n        {...args}\n        size={size}\n        selected\n        showCheckboxAtRest\n        checkbox={<Checkbox aria-label=\"Select Dave Jones\" disablePadding checked />}\n      />,\n      <TableRow\n        key={`${size}-checkbox`}\n        {...args}\n        size={size}\n        showCheckboxAtRest\n        checkbox={<Checkbox aria-label=\"Select Dave Jones\" disablePadding />}\n      />,\n    ])}\n  </Table>\n);",
           "description": "A visual-regression matrix for the light theme. Not documentation: see the axis stories above."
         },
         {
           "id": "components-data-display-tablerow--all-variants-dark",
           "name": "AllVariants-Dark",
-          "snippet": "const AllVariantsDark = (args) => (\n  <table style={{ tableLayout: 'fixed', width: '100%' }}>\n    <tbody>\n      {getEnumValues(TableSize).flatMap((size) => [\n        <TableRow key={`${size}-default`} {...args} size={size} />,\n        <TableRow\n          key={`${size}-selected`}\n          {...args}\n          size={size}\n          selected\n          showCheckboxAtRest\n          checkbox={<Checkbox aria-label=\"Select Dave Jones\" disablePadding checked />}\n        />,\n        <TableRow\n          key={`${size}-checkbox`}\n          {...args}\n          size={size}\n          showCheckboxAtRest\n          checkbox={<Checkbox aria-label=\"Select Dave Jones\" disablePadding />}\n        />,\n      ])}\n    </tbody>\n  </table>\n);",
+          "snippet": "const AllVariantsDark = (args) => (\n  <Table>\n    {getEnumValues(TableSize).flatMap((size) => [\n      <TableRow key={`${size}-default`} {...args} size={size} />,\n      <TableRow\n        key={`${size}-selected`}\n        {...args}\n        size={size}\n        selected\n        showCheckboxAtRest\n        checkbox={<Checkbox aria-label=\"Select Dave Jones\" disablePadding checked />}\n      />,\n      <TableRow\n        key={`${size}-checkbox`}\n        {...args}\n        size={size}\n        showCheckboxAtRest\n        checkbox={<Checkbox aria-label=\"Select Dave Jones\" disablePadding />}\n      />,\n    ])}\n  </Table>\n);",
           "description": "A visual-regression matrix for the dark theme. Not documentation: see the axis stories above."
         }
       ],
-      "import": "import { Checkbox, TableCell, TableRow } from '@hcl-software/enchanted-react-components';\nimport { TableCell, TableCellType } from '../TableCell';\nimport { Checkbox } from '../Checkbox';"
+      "import": "import { Checkbox, Table, TableCell, TableRow } from '@hcl-software/enchanted-react-components';\nimport { TableCell, TableCellType } from '../TableCell';\nimport { Checkbox } from '../Checkbox';"
     },
     "components-data-display-tabletoolbar": {
       "id": "components-data-display-tabletoolbar",
@@ -19097,6 +20398,6 @@
   },
   "meta": {
     "docgen": "react-docgen-typescript",
-    "durationMs": 3147
+    "durationMs": 2863
   }
 }

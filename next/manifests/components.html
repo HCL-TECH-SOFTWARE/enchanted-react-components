@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">2/58 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">2/58 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">14/556 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">103/556 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">6 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">2/61 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">2/61 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">14/588 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">110/588 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">6 docs ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-docgen-typescript</code>. Generation took <strong>3.1s</strong>.
+              Using <code>react-docgen-typescript</code>. Generation took <strong>2.9s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -2644,6 +2644,254 @@ in the dark theme, for visual regression review. Not documentation: learn from t
   </div>
 </article>
 <article
+  id="components-data-display-avatargroup"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="AvatarGroup">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> AvatarGroup</h2>
+      <div class="badges">
+        <label for="c-5-components-data-display-avatargroup-props" class="badge ok as-toggle">9 prop types</label>
+        
+        <label for="c-5-components-data-display-avatargroup-stories" class="badge ok as-toggle">7 stories · 7 incomplete</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/AvatarGroup/AvatarGroup.stories.tsx">components-data-display-avatargroup · ./src/components/AvatarGroup/AvatarGroup.stories.tsx</div>
+    
+    <div class="hint">Shows a stack of overlapping avatars, such as the people who work on a document, with an
+optional overflow count for the rest. Use a single {@link Avatar} for one person.
+
+It renders a `div` (Base UI has no avatar group primitive) and builds on the library
+{@link Avatar} and {@link Button}: the overflow count is a neutral contained `Button` and the only
+interactive part. Pass `overflowPeople` to open a menu of the remaining people from it. Restyle it with design tokens, the `style` prop, or `::part(root)` on the
+`ThemeProvider` host.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-5-components-data-display-avatargroup-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-5-components-data-display-avatargroup-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
+              <span class="badge ok">9 prop types</span>
+            </div>
+            <pre><code>Component: src/components/AvatarGroup/AvatarGroup.tsx::AvatarGroup</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * The avatars, in order: the first one is drawn on top. Pass {@link Avatar} elements; each one
+ * takes the group `size` and has no border unless it sets `border` itself, as in Figma. Maps to
+ * the Figma `avatars` slot.
+ */
+children?: ReactNode
+
+/**
+ * Called when the overflow button is clicked. It is a code-only prop with no Figma property. To
+ * open a {@link Menu} or {@link Popover }, use `overflowPeople` or `renderOverflow` instead.
+ */
+onOverflowClick?: ((event: BaseUIEvent&lt;MouseEvent&lt;HTMLButtonElement, MouseEvent&gt;&gt;) =&gt; void)
+
+/**
+ * Accessible name of the overflow button, such as `Show 5 more people`. Set it whenever the
+ * overflow count is shown: without it, a screen reader reads only the count. It is a code-only
+ * prop with no Figma property.
+ */
+overflowAriaLabel?: string
+
+/**
+ * Text of the overflow count, such as `+5`. Keep it short.
+ */
+overflowLabel?: string = +99
+
+/**
+ * The people the group does not show. When it has items, the overflow button opens a
+ * {@link Menu} with one row per person, showing their avatar and name. It is a code-only prop
+ * with no Figma property, and `renderOverflow` takes precedence over it.
+ */
+overflowPeople?: AvatarGroupPerson[]
+
+/**
+ * Wraps the overflow button, for example to make it the `trigger` of a {@link Menu} or
+ * {@link Popover } that lists the remaining people. It receives the button element and returns
+ * what to render in its place. It is a code-only prop with no Figma property.
+ */
+renderOverflow?: ((overflowButton: ReactElement&lt;ButtonProps, string | JSXElementConstructor&lt;any&gt;&gt;) =&gt; ReactNode)
+
+/**
+ * Shows the overflow count after the avatars, a button for the people the group does not show.
+ */
+showOverflow?: boolean = true
+
+/**
+ * Size of every avatar in the group and of the overflow count. It overrides the `size` of each
+ * {@link Avatar} child.
+ */
+size?: AvatarGroupSizeType = 32px
+
+/**
+ * Surface the group sits on. Set it to the background behind the group so the ring around each
+ * avatar matches it; use `none` for no ring.
+ */
+surface?: AvatarGroupSurfaceType = canvas</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Avatar, AvatarGroup, Menu, MenuItem } from '@hcl-software/enchanted-react-components';
+import { Avatar } from '../Avatar';
+import { Menu, MenuItem } from '../Menu';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">Six 32px avatars and an overflow count, on the canvas background. Start here. The overflow count
+opens a menu of the remaining people.</div>
+              <pre><code>const Default = () =&gt; &lt;AvatarGroup
+    overflowLabel=&quot;+2&quot;
+    overflowAriaLabel=&quot;Show 2 more people&quot;
+    overflowPeople={REMAINING.map((person) =&gt; ({ name: person.name, avatar: remainingAvatar(person) }))}&gt;{PEOPLE.map((person) =&gt; (
+      &lt;Avatar key={person.initials} color={person.color}&gt;
+        {person.initials}
+      &lt;/Avatar&gt;
+    ))}&lt;/AvatarGroup&gt;;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `PEOPLE`, `REMAINING`, `remainingAvatar` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sizes</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">`24px`, `32px` and `40px`. Every avatar and the overflow count take the group size.</div>
+              <pre><code>const Sizes = (args) =&gt; (
+  &lt;div style={column}&gt;
+    {getEnumValues(AvatarGroupSize).map((size) =&gt; (
+      &lt;AvatarGroup key={size} {...args} size={size} /&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `PEOPLE`, `REMAINING`, `remainingAvatar` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Surfaces</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">Set `surface` to the background behind the group, so the ring around each avatar matches it and
+the avatars look cut out of each other. Use `none` for no ring. The inverse surfaces also switch
+the overflow count to inverse colors.</div>
+              <pre><code>const Surfaces = (args) =&gt; (
+  &lt;div style={column}&gt;
+    {getEnumValues(AvatarGroupSurface).map((surface) =&gt; (
+      &lt;div key={surface} style={{ background: SURFACE_BACKGROUND[surface], padding: &#39;var(--padding-sm)&#39; }}&gt;
+        &lt;AvatarGroup {...args} surface={surface} /&gt;
+      &lt;/div&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `PEOPLE`, `REMAINING`, `remainingAvatar` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Without Overflow</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">Turn `showOverflow` off when the group shows everyone.</div>
+              <pre><code>const WithoutOverflow = () =&gt; &lt;AvatarGroup
+    overflowLabel=&quot;+2&quot;
+    overflowAriaLabel=&quot;Show 2 more people&quot;
+    overflowPeople={REMAINING.map((person) =&gt; ({ name: person.name, avatar: remainingAvatar(person) }))}
+    showOverflow={false}&gt;{avatars.slice(0, 3)}&lt;/AvatarGroup&gt;;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `avatars`, `REMAINING`, `remainingAvatar` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Overflow Menu</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">Use `renderOverflow` to make the overflow count the trigger of a `Menu` (or `Popover`) that
+lists the people the group does not show, each row with the avatar and name of the person.</div>
+              <pre><code>const WithOverflowMenu = () =&gt; &lt;AvatarGroup
+    overflowLabel=&quot;+2&quot;
+    overflowAriaLabel=&quot;Show 2 more people&quot;
+    overflowPeople={REMAINING.map((person) =&gt; ({ name: person.name, avatar: remainingAvatar(person) }))}
+    renderOverflow={(button) =&gt; (
+      &lt;Menu trigger={button}&gt;
+        {REMAINING.map((person) =&gt; (
+          &lt;MenuItem key={person.name} showAvatar avatar={remainingAvatar(person)}&gt;
+            {person.name}
+          &lt;/MenuItem&gt;
+        ))}
+      &lt;/Menu&gt;
+    )}&gt;{PEOPLE.map((person) =&gt; (
+      &lt;Avatar key={person.initials} color={person.color}&gt;
+        {person.initials}
+      &lt;/Avatar&gt;
+    ))}&lt;/AvatarGroup&gt;;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `PEOPLE`, `REMAINING`, `remainingAvatar` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">AllVariants-Light</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">Every size on every surface in the light theme, for visual regression review. Not
+documentation: learn from the axis stories above.</div>
+              <pre><code>const AllVariantsLight = (args) =&gt; matrix(args);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `PEOPLE`, `REMAINING`, `remainingAvatar` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">AllVariants-Dark</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">Every size on every surface in the dark theme, for visual regression review. Not
+documentation: learn from the axis stories above.</div>
+              <pre><code>const AllVariantsDark = (args) =&gt; matrix(args);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `PEOPLE`, `REMAINING`, `remainingAvatar` could not be resolved statically.</div>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="components-data-display-badge"
   class="card 
   no-error
@@ -2658,9 +2906,9 @@ in the dark theme, for visual regression review. Not documentation: learn from t
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Badge</h2>
       <div class="badges">
-        <label for="c-5-components-data-display-badge-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-6-components-data-display-badge-props" class="badge ok as-toggle">4 prop types</label>
         
-        <label for="c-5-components-data-display-badge-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-6-components-data-display-badge-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -2678,10 +2926,10 @@ the anchor element, for example `aria-label=&quot;Notifications, 3 unread&quot;`
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-5-components-data-display-badge-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-6-components-data-display-badge-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-5-components-data-display-badge-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-6-components-data-display-badge-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2907,9 +3155,9 @@ backgrounds as columns.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Breadcrumb</h2>
       <div class="badges">
-        <label for="c-6-components-navigation-breadcrumb-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-7-components-navigation-breadcrumb-props" class="badge ok as-toggle">11 prop types</label>
         
-        <label for="c-6-components-navigation-breadcrumb-stories" class="badge ok as-toggle">9 stories</label>
+        <label for="c-7-components-navigation-breadcrumb-stories" class="badge ok as-toggle">9 stories</label>
         
         
       </div>
@@ -2928,10 +3176,10 @@ with design tokens, the `style` prop, or `::part(root)` on the `ThemeProvider` h
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-6-components-navigation-breadcrumb-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-7-components-navigation-breadcrumb-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-6-components-navigation-breadcrumb-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-7-components-navigation-breadcrumb-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3134,9 +3382,9 @@ from the stories above. Hover, focus and active are checked by hand.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Breadcrumbs</h2>
       <div class="badges">
-        <label for="c-7-components-navigation-breadcrumbs-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-8-components-navigation-breadcrumbs-props" class="badge ok as-toggle">6 prop types</label>
         
-        <label for="c-7-components-navigation-breadcrumbs-stories" class="badge ok as-toggle">8 stories · 3 incomplete</label>
+        <label for="c-8-components-navigation-breadcrumbs-stories" class="badge ok as-toggle">8 stories · 3 incomplete</label>
         
         
       </div>
@@ -3158,10 +3406,10 @@ with design tokens, the `style` prop, or `::part(root)` on the `ThemeProvider` h
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-7-components-navigation-breadcrumbs-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-8-components-navigation-breadcrumbs-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-7-components-navigation-breadcrumbs-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-8-components-navigation-breadcrumbs-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3354,9 +3602,9 @@ from the stories above. The open overflow menu, hover and focus are checked by h
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Button</h2>
       <div class="badges">
-        <label for="c-8-components-inputs-button-props" class="badge ok as-toggle">13 prop types</label>
+        <label for="c-9-components-inputs-button-props" class="badge ok as-toggle">13 prop types</label>
         
-        <label for="c-8-components-inputs-button-stories" class="badge ok as-toggle">13 stories</label>
+        <label for="c-9-components-inputs-button-stories" class="badge ok as-toggle">13 stories</label>
         
         
       </div>
@@ -3374,10 +3622,10 @@ tokens, the `style` prop, or `::part(root)` on the `ThemeProvider` host.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-8-components-inputs-button-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-9-components-inputs-button-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-8-components-inputs-button-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-9-components-inputs-button-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3807,9 +4055,9 @@ Icon buttons support only `medium` and `small` sizes (36×36px and 24×24px).</d
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Card</h2>
       <div class="badges">
-        <label for="c-9-components-surfaces-card-props" class="badge ok as-toggle">16 prop types</label>
+        <label for="c-10-components-surfaces-card-props" class="badge ok as-toggle">16 prop types</label>
         
-        <label for="c-9-components-surfaces-card-stories" class="badge err as-toggle">5/14 story errors</label>
+        <label for="c-10-components-surfaces-card-stories" class="badge err as-toggle">5/14 story errors</label>
         
         
       </div>
@@ -3832,10 +4080,10 @@ the `className` or `style` props, or `::part(root)` on the `ThemeProvider` host.
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-9-components-surfaces-card-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-10-components-surfaces-card-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-9-components-surfaces-card-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-10-components-surfaces-card-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4375,9 +4623,9 @@ import { fn } from 'storybook/test';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Checkbox</h2>
       <div class="badges">
-        <label for="c-10-components-inputs-checkbox-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-11-components-inputs-checkbox-props" class="badge ok as-toggle">11 prop types</label>
         
-        <label for="c-10-components-inputs-checkbox-stories" class="badge ok as-toggle">15 stories</label>
+        <label for="c-11-components-inputs-checkbox-stories" class="badge ok as-toggle">15 stories</label>
         
         
       </div>
@@ -4396,10 +4644,10 @@ asterisk after the label. Hover, focus, and active appearances (the Figma `state
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-10-components-inputs-checkbox-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-11-components-inputs-checkbox-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-10-components-inputs-checkbox-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-11-components-inputs-checkbox-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4778,9 +5026,9 @@ only some children are selected; click it to select all, and again to clear all.
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> CheckboxGroup</h2>
       <div class="badges">
-        <label for="c-11-components-inputs-checkboxgroup-props" class="badge ok as-toggle">14 prop types</label>
+        <label for="c-12-components-inputs-checkboxgroup-props" class="badge ok as-toggle">14 prop types</label>
         
-        <label for="c-11-components-inputs-checkboxgroup-stories" class="badge ok as-toggle">16 stories</label>
+        <label for="c-12-components-inputs-checkboxgroup-stories" class="badge ok as-toggle">16 stories</label>
         
         
       </div>
@@ -4799,10 +5047,10 @@ Styles live in the `ThemeProvider` boundary; override with tokens or `::part(roo
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-11-components-inputs-checkboxgroup-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-12-components-inputs-checkboxgroup-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-11-components-inputs-checkboxgroup-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-12-components-inputs-checkboxgroup-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5233,9 +5481,9 @@ while only some of its descendants are selected; click it to select or clear all
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Chip</h2>
       <div class="badges">
-        <label for="c-12-components-data-display-chip-props" class="badge ok as-toggle">23 prop types</label>
+        <label for="c-13-components-data-display-chip-props" class="badge ok as-toggle">23 prop types</label>
         
-        <label for="c-12-components-data-display-chip-stories" class="badge ok as-toggle">10 stories</label>
+        <label for="c-13-components-data-display-chip-stories" class="badge ok as-toggle">10 stories</label>
         
         
       </div>
@@ -5256,10 +5504,10 @@ boundary; override with tokens or `::part(root)`.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-12-components-data-display-chip-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-13-components-data-display-chip-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-12-components-data-display-chip-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-13-components-data-display-chip-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5640,9 +5888,9 @@ people who liked it. Figma `showToggleButton`.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Combobox</h2>
       <div class="badges">
-        <label for="c-13-components-inputs-combobox-props" class="badge ok as-toggle">35 prop types</label>
+        <label for="c-14-components-inputs-combobox-props" class="badge ok as-toggle">35 prop types</label>
         
-        <label for="c-13-components-inputs-combobox-stories" class="badge ok as-toggle">19 stories · 19 incomplete</label>
+        <label for="c-14-components-inputs-combobox-stories" class="badge ok as-toggle">19 stories · 19 incomplete</label>
         
         
       </div>
@@ -5663,10 +5911,10 @@ focus appearances (the Figma `state` property) and `filled` are CSS states, not 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-13-components-inputs-combobox-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-14-components-inputs-combobox-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-13-components-inputs-combobox-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-14-components-inputs-combobox-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -6304,9 +6552,9 @@ useful with `multiple`, where chosen rows stay in the list. Figma ListItem `show
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Demo</h2>
       <div class="badges">
-        <label for="c-14-components-feedback-toast-err" class="badge err as-toggle">API error</label>
-        <label for="c-14-components-feedback-toast-info" class="badge info as-toggle">1 info</label>
-        <label for="c-14-components-feedback-toast-stories" class="badge err as-toggle">5/7 story errors</label>
+        <label for="c-15-components-feedback-toast-err" class="badge err as-toggle">API error</label>
+        <label for="c-15-components-feedback-toast-info" class="badge info as-toggle">1 info</label>
+        <label for="c-15-components-feedback-toast-stories" class="badge err as-toggle">5/7 story errors</label>
         
         
       </div>
@@ -6318,9 +6566,9 @@ useful with `multiple`, where chosen rows stay in the list. Figma ListItem `show
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-14-components-feedback-toast-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-14-components-feedback-toast-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-14-components-feedback-toast-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-15-components-feedback-toast-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-15-components-feedback-toast-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-15-components-feedback-toast-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -6683,9 +6931,9 @@ export const AllVariantsDark: Story = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Dialog</h2>
       <div class="badges">
-        <label for="c-15-components-feedback-dialog-props" class="badge ok as-toggle">16 prop types</label>
+        <label for="c-16-components-feedback-dialog-props" class="badge ok as-toggle">16 prop types</label>
         
-        <label for="c-15-components-feedback-dialog-stories" class="badge ok as-toggle">14 stories · 5 incomplete</label>
+        <label for="c-16-components-feedback-dialog-stories" class="badge ok as-toggle">14 stories · 5 incomplete</label>
         
         
       </div>
@@ -6705,10 +6953,10 @@ It builds on the Base UI `Dialog`; open state props are passed through. It rende
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-15-components-feedback-dialog-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-16-components-feedback-dialog-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-15-components-feedback-dialog-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-16-components-feedback-dialog-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -6993,9 +7241,9 @@ run (an unstable build). `ScrollBottomOpen` already covers the scrolled look.</d
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DragHandle</h2>
       <div class="badges">
-        <label for="c-16-components-inputs-draghandle-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-17-components-inputs-draghandle-props" class="badge ok as-toggle">8 prop types</label>
         
-        <label for="c-16-components-inputs-draghandle-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-17-components-inputs-draghandle-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -7026,10 +7274,10 @@ design tokens, the `style` prop, or `::part(root)` on the `ThemeProvider` host.<
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-16-components-inputs-draghandle-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-17-components-inputs-draghandle-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-16-components-inputs-draghandle-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-17-components-inputs-draghandle-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -7209,9 +7457,9 @@ active looks here only so they can be reviewed side by side; in use they come fr
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Fab</h2>
       <div class="badges">
-        <label for="c-17-components-inputs-fab-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-18-components-inputs-fab-props" class="badge ok as-toggle">7 prop types</label>
         
-        <label for="c-17-components-inputs-fab-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-18-components-inputs-fab-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -7230,10 +7478,10 @@ or `::part(root)` on the `ThemeProvider` host.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-17-components-inputs-fab-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-18-components-inputs-fab-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-17-components-inputs-fab-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-18-components-inputs-fab-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -7375,6 +7623,378 @@ variant?: FabVariantType = contained</code></pre>
   </div>
 </article>
 <article
+  id="components-inputs-filterbutton"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="FilterButton">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> FilterButton</h2>
+      <div class="badges">
+        <label for="c-19-components-inputs-filterbutton-props" class="badge ok as-toggle">11 prop types</label>
+        
+        <label for="c-19-components-inputs-filterbutton-stories" class="badge ok as-toggle">11 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/FilterButton/FilterButton.stories.tsx">components-inputs-filterbutton · ./src/components/FilterButton/FilterButton.stories.tsx</div>
+    
+    <div class="hint">Opens a panel of filter options and shows how many filters are active. Use one per filter
+category in a toolbar above a table or list, such as Status or Owner. For a single on/off filter
+use `ToggleButton`; for choosing one value use `Select`.
+
+It is an outlined, neutral {@link Button} with a count, which receives all other props. Pass it
+as the `trigger` of a `Menu` (a list of checkbox items) or a `Popover` (a form-like panel); the
+open panel gives it the pressed look. Restyle it with design tokens, the `style` prop, or
+`::part(root)` on the `ThemeProvider` host.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-19-components-inputs-filterbutton-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-19-components-inputs-filterbutton-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
+              <span class="badge ok">11 prop types</span>
+            </div>
+            <pre><code>Component: src/components/FilterButton/FilterButton.tsx::FilterButton</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Label of the button, usually the filter category, such as Status or Owner. Figma `label`.
+ */
+children?: ReactNode
+
+/**
+ * CSS class applied to the element, or a function that
+ * returns a class based on the component&#39;s state.
+ */
+className?: string | ((state: ButtonState) =&gt; string)
+
+/**
+ * Number of active filters, shown after the label. Omit it to show no count; show it only when at
+ * least one filter is active. Figma `count`, shown with `showCount`. The count is part of the
+ * accessible name only as bare text, so pass an `aria-label` such as &quot;Status, 2 filters applied&quot;.
+ */
+count?: string
+
+/**
+ * Icon shown after the count, which tells users the button opens a panel. Figma `endIcon`. The
+ * default caret points up while the panel is open and down when it closes; a custom icon does not
+ * change.
+ */
+endIcon?: ReactNode = &lt;CaretDownIcon /&gt;
+
+/**
+ * Uses light colors so the button stays readable on a dark or colored background.
+ */
+inverse?: boolean = false
+
+/**
+ * Shows the Selected look (light-blue tint, blue outline and text) for an applied filter. While
+ * the panel of a `Menu` or `Popover` trigger is open, the button shows the active state of the
+ * look it has: the Selected active look (darker blue) when this is set, and the neutral active
+ * look (grey) when it is not. Like on `Button`, it sets `aria-pressed`.
+ */
+pressed?: boolean = false
+
+/**
+ * Allows you to replace the component&#39;s HTML element
+ * with a different tag, or compose it with another component.
+ * 
+ * Accepts a `ReactElement` or a function that returns the element to render.
+ */
+render?: ReactElement&lt;unknown, string | JSXElementConstructor&lt;any&gt;&gt; | ComponentRenderFn&lt;HTMLProps, ButtonState&gt;
+
+/**
+ * Shows `endIcon`. Figma `showEndIcon`.
+ */
+showEndIcon?: boolean = true
+
+/**
+ * Height of the button: `medium` (36px) or `small` (24px).
+ */
+size?: FilterButtonSizeType = medium
+
+/**
+ * Icon shown before the label. Omit it to show none. When `iconButton` is `true`, this is ignored
+ * and `icon` is used instead.
+ */
+startIcon?: ReactNode
+
+/**
+ * Style applied to the element, or a function that
+ * returns a style object based on the component&#39;s state.
+ */
+style?: CSSProperties | ((state: ButtonState) =&gt; CSSProperties)</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { FilterButton, Menu, MenuItem } from '@hcl-software/enchanted-react-components';
+import FilterIcon from '@hcl-software/enchanted-icons-react/carbon/es/filter';
+import { Fragment } from 'react';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">A filter category with no active filter. Start here: every other story changes one thing about it.</div>
+              <pre><code>const Default = () =&gt; &lt;FilterButton&gt;Status&lt;/FilterButton&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sizes</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">`medium` is the default; `small` suits dense toolbars above a table.</div>
+              <pre><code>const Sizes = (args) =&gt; (
+  &lt;div style={row}&gt;
+    {getEnumValues(FilterButtonSize).map((size) =&gt; (
+      &lt;FilterButton key={size} {...args} size={size}&gt;
+        {size}
+      &lt;/FilterButton&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Count</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Use `count` to show how many filters of the category are active, and only when at least one is.
+Name the count in `aria-label`, because the bare number does not say what it counts.</div>
+              <pre><code>const WithCount = () =&gt; &lt;FilterButton count=&quot;2&quot; aria-label=&quot;Status, 2 filters applied&quot;&gt;Status&lt;/FilterButton&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Start Icon</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Use `startIcon` when an icon helps users recognize the category at a glance.</div>
+              <pre><code>const WithStartIcon = () =&gt; &lt;FilterButton startIcon={&lt;FilterIcon /&gt;}&gt;Status&lt;/FilterButton&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Without End Icon</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Set `showEndIcon` to `false` to hide the caret, for example in a very tight toolbar.</div>
+              <pre><code>const WithoutEndIcon = () =&gt; &lt;FilterButton showEndIcon={false}&gt;Status&lt;/FilterButton&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Pressed</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">`pressed` shows the Selected look (blue outline and count badge) of an applied filter. Inside a
+`Menu` or `Popover` the open panel holds the active state of the look: darker blue here, grey
+without `pressed`, with an up caret, as in the `InFilterMenu` story.</div>
+              <pre><code>const Pressed = () =&gt; &lt;FilterButton pressed count=&quot;2&quot;&gt;Status&lt;/FilterButton&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Use `disabled` when the category cannot be filtered right now. The button cannot be focused or clicked.</div>
+              <pre><code>const Disabled = () =&gt; &lt;FilterButton disabled count=&quot;2&quot;&gt;Status&lt;/FilterButton&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Long Label</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">A long label stays on one line; the button grows to fit it.</div>
+              <pre><code>const LongLabel = () =&gt; &lt;FilterButton count=&quot;12&quot;&gt;Last modified by a member of the team&lt;/FilterButton&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In Filter Menu</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The common use: the trigger of a `Menu` of checkbox items. The count follows the checked items and
+is hidden while none is checked, the button is selected while a filter is applied, and while the menu is open it shows the active state of its look (selected blue with a filter applied, grey without) with an up caret.</div>
+              <pre><code>const InFilterMenu = function Render(args: FilterButtonProps) {
+  const options = [&#39;Open&#39;, &#39;In progress&#39;, &#39;Closed&#39;];
+  const [checked, setChecked] = useState&lt;string[]&gt;([&#39;Open&#39;]);
+  const count = checked.length;
+  return (
+    &lt;Menu
+      trigger={
+        &lt;FilterButton
+          {...args}
+          count={count &gt; 0 ? String(count) : undefined}
+          pressed={count &gt; 0}
+          aria-label={count &gt; 0 ? `Status, ${count} ${count === 1 ? &#39;filter&#39; : &#39;filters&#39;} applied` : &#39;Status&#39;}
+        &gt;
+          Status
+        &lt;/FilterButton&gt;
+      }
+    &gt;
+      {options.map((option) =&gt; (
+        &lt;MenuItem
+          key={option}
+          showCheckbox
+          checked={checked.includes(option)}
+          closeOnClick={false}
+          onCheckedChange={(next) =&gt;
+            setChecked((state) =&gt; (next ? [...state, option] : state.filter((value) =&gt; value !== option)))
+          }
+        &gt;
+          {option}
+        &lt;/MenuItem&gt;
+      ))}
+    &lt;/Menu&gt;
+  );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">AllVariants-Light</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Every size with each state prop, in the light theme, for visual regression review. Not documentation:
+learn from the stories above. Hover, focus and active are CSS states and are not shown.</div>
+              <pre><code>const AllVariantsLight = (args: FilterButtonProps) =&gt; {
+  const sizes = getEnumValues(FilterButtonSize);
+  const rows: Array&lt;{ name: string; props: Partial&lt;FilterButtonProps&gt; }&gt; = [
+    { name: &#39;default&#39;, props: {} },
+    { name: &#39;pressed&#39;, props: { pressed: true } },
+    { name: &#39;disabled&#39;, props: { disabled: true } },
+    { name: &#39;startIcon&#39;, props: { startIcon: &lt;FilterIcon /&gt; } },
+    { name: &#39;no count&#39;, props: { count: undefined } },
+  ];
+  return (
+    &lt;div
+      style={{
+        display: &#39;grid&#39;,
+        gridTemplateColumns: `max-content repeat(${sizes.length}, max-content)`,
+        alignItems: &#39;center&#39;,
+        justifyItems: &#39;start&#39;,
+        gap: `calc(var(--padding-sm) * 2) calc(var(--padding-sm) * 3)`,
+        fontFamily: &#39;var(--font-family)&#39;,
+      }}
+    &gt;
+      &lt;span /&gt;
+      {sizes.map((size) =&gt; (
+        &lt;span key={size}&gt;{size}&lt;/span&gt;
+      ))}
+      {rows.map(({ name, props }) =&gt; (
+        &lt;Fragment key={name}&gt;
+          &lt;span&gt;{name}&lt;/span&gt;
+          {sizes.map((size) =&gt; (
+            &lt;FilterButton key={size} {...args} count=&quot;2&quot; {...props} size={size}&gt;
+              Filter
+            &lt;/FilterButton&gt;
+          ))}
+        &lt;/Fragment&gt;
+      ))}
+    &lt;/div&gt;
+  );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">AllVariants-Dark</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Every size with each state prop, in the dark theme, for visual regression review. Not documentation:
+learn from the stories above. Hover, focus and active are CSS states and are not shown.</div>
+              <pre><code>const AllVariantsDark = (args: FilterButtonProps) =&gt; {
+  const sizes = getEnumValues(FilterButtonSize);
+  const rows: Array&lt;{ name: string; props: Partial&lt;FilterButtonProps&gt; }&gt; = [
+    { name: &#39;default&#39;, props: {} },
+    { name: &#39;pressed&#39;, props: { pressed: true } },
+    { name: &#39;disabled&#39;, props: { disabled: true } },
+    { name: &#39;startIcon&#39;, props: { startIcon: &lt;FilterIcon /&gt; } },
+    { name: &#39;no count&#39;, props: { count: undefined } },
+  ];
+  return (
+    &lt;div
+      style={{
+        display: &#39;grid&#39;,
+        gridTemplateColumns: `max-content repeat(${sizes.length}, max-content)`,
+        alignItems: &#39;center&#39;,
+        justifyItems: &#39;start&#39;,
+        gap: `calc(var(--padding-sm) * 2) calc(var(--padding-sm) * 3)`,
+        fontFamily: &#39;var(--font-family)&#39;,
+      }}
+    &gt;
+      &lt;span /&gt;
+      {sizes.map((size) =&gt; (
+        &lt;span key={size}&gt;{size}&lt;/span&gt;
+      ))}
+      {rows.map(({ name, props }) =&gt; (
+        &lt;Fragment key={name}&gt;
+          &lt;span&gt;{name}&lt;/span&gt;
+          {sizes.map((size) =&gt; (
+            &lt;FilterButton key={size} {...args} count=&quot;2&quot; {...props} size={size}&gt;
+              Filter
+            &lt;/FilterButton&gt;
+          ))}
+        &lt;/Fragment&gt;
+      ))}
+    &lt;/div&gt;
+  );
+};</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="components-inputs-formlabel"
   class="card 
   no-error
@@ -7389,9 +8009,9 @@ variant?: FabVariantType = contained</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormLabel</h2>
       <div class="badges">
-        <label for="c-18-components-inputs-formlabel-props" class="badge ok as-toggle">16 prop types</label>
+        <label for="c-20-components-inputs-formlabel-props" class="badge ok as-toggle">16 prop types</label>
         
-        <label for="c-18-components-inputs-formlabel-stories" class="badge ok as-toggle">13 stories · 1 incomplete</label>
+        <label for="c-20-components-inputs-formlabel-stories" class="badge ok as-toggle">13 stories · 1 incomplete</label>
         
         
       </div>
@@ -7411,10 +8031,10 @@ live in the `ThemeProvider` boundary; override with tokens or `::part(root)`.</d
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-18-components-inputs-formlabel-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-20-components-inputs-formlabel-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-18-components-inputs-formlabel-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-20-components-inputs-formlabel-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -7763,6 +8383,530 @@ The story args that FormLabel shares with TextField go to the field; the rest go
   </div>
 </article>
 <article
+  id="components-navigation-header"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Header">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Header</h2>
+      <div class="badges">
+        <label for="c-21-components-navigation-header-props" class="badge ok as-toggle">28 prop types</label>
+        
+        <label for="c-21-components-navigation-header-stories" class="badge ok as-toggle">14 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Header/Header.stories.tsx">components-navigation-header · ./src/components/Header/Header.stories.tsx</div>
+    
+    <div class="hint">Header of a page or section: optional breadcrumbs above a title row (back button, icon or
+avatar, title, description, edit button, tag and actions), an optional full-width subheader,
+optional tabs and a divider. Use it at the top of a page; for a compact header of a panel or
+work area, use SectionHeader.
+
+It has no Base UI primitive and renders a `header` element, with the title as a heading
+(level 1 unless `labelLevel` says otherwise). It adds no state: every control reports through
+a callback. Styles live in the `ThemeProvider` boundary; override with tokens or `::part(root)`.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-21-components-navigation-header-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-21-components-navigation-header-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
+              <span class="badge ok">28 prop types</span>
+            </div>
+            <pre><code>Component: src/components/Header/Header.tsx::Header</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Buttons at the end of the title row, such as an outlined and a contained Button. Figma `actions`.
+ */
+actions?: ReactNode
+
+/**
+ * Replaces the default 32px circular {@link Avatar} of Figma, which shows a person icon. Pass an
+ * `Avatar` with `size={AvatarSize.Size32}`. Figma has no property for it.
+ */
+avatar?: ReactNode
+
+/**
+ * Accessible name and tooltip of the back button. Not a Figma property; it exists so the label
+ * can be translated.
+ */
+backLabel?: string = Back
+
+/**
+ * The trail above the title row, usually a `Breadcrumbs`. Figma has no property for it: the
+ * trail is a nested instance.
+ */
+breadcrumbs?: ReactNode
+
+/**
+ * Short line under the title, such as &quot;16 participants&quot;. Figma `description`.
+ */
+description?: string
+
+/**
+ * Accessible name and tooltip of the edit button. Not a Figma property; it exists so the label
+ * can be translated.
+ */
+editLabel?: string = Edit
+
+/**
+ * Icon shown before the title while `showIcon` is on. Figma `icon`.
+ */
+icon?: ReactNode
+
+/**
+ * Title text, rendered as a heading. Figma `label`.
+ */
+label?: string
+
+/**
+ * Heading level of the title. Not a Figma property; the title is the page heading, so the
+ * default is `1`. Pick the level that fits the page outline.
+ */
+labelLevel?: HeaderTitleLevel = 1
+
+/**
+ * Called when the back button is clicked.
+ */
+onBackClick?: (() =&gt; void)
+
+/**
+ * Called when the edit button is clicked.
+ */
+onEditClick?: (() =&gt; void)
+
+/**
+ * Shows the bottom line because the content below has scrolled under the header. Has no effect
+ * while `showDivider` is on or the tabs show their own line. Not a Figma
+ * property; Figma describes this state, so it is set in code. Drive it from the scroll position
+ * of the content, as the Dialog does for its dividers.
+ */
+scrolled?: boolean = false
+
+/**
+ * Shows `actions` at the end of the title row. Figma `showActions`.
+ */
+showActions?: boolean = true
+
+/**
+ * Shows `avatar` in place of the icon. Figma `showAvatar`.
+ */
+showAvatar?: boolean = false
+
+/**
+ * Shows a back button before the title. Not a Figma property: the Figma button has no visibility
+ * toggle and is always shown. Pass `onBackClick` to react to it.
+ */
+showBackButton?: boolean = true
+
+/**
+ * Shows `breadcrumbs` above the title row. Figma `showBreadcrumbs`. The Figma default is on, but
+ * the trail is page content, so nothing shows until you pass `breadcrumbs`.
+ */
+showBreadcrumbs?: boolean = true
+
+/**
+ * Shows `description` under the title. Use it or `showSubheader`, not both. Figma `showDescription`.
+ */
+showDescription?: boolean = false
+
+/**
+ * Shows a line at the bottom edge. Figma `showDivider`. While it is off, the line still appears
+ * when `scrolled` is on; while it is on, `scrolled` adds nothing. With `showTabs`, the line under
+ * the tabs is the only line, so neither prop adds a second one.
+ */
+showDivider?: boolean = false
+
+/**
+ * Shows an edit button after the title. Pass `onEditClick` to react to it. Figma `showEditButton`.
+ */
+showEditButton?: boolean = false
+
+/**
+ * Shows `icon` before the title. Figma `showIcon`. The icon and the avatar never show together:
+ * while `showAvatar` is on, the avatar replaces the icon.
+ */
+showIcon?: boolean = true
+
+/**
+ * Shows `subheader` as a full-width row under the title row. Use it or `showDescription`, not
+ * both. Figma `showSubheader`.
+ */
+showSubheader?: boolean = false
+
+/**
+ * Shows `tabs` and a divider under them. Figma `showTabs`. Pass a `Tabs` with `showDivider`
+ * off, because the header draws the line.
+ */
+showTabs?: boolean = false
+
+/**
+ * Shows `tag` after the title. Figma `showTag`.
+ */
+showTag?: boolean = false
+
+/**
+ * Title size and spacing. Figma `size`.
+ */
+size?: HeaderSizeType = medium
+
+/**
+ * Intro text under the whole title row. Figma `subheader`.
+ */
+subheader?: string
+
+/**
+ * Background of the header. Figma `surface`. Set the same `surface` on a `TabsDynamic` in the
+ * `tabs` slot, because the header does not pass it down.
+ */
+surface?: HeaderSurfaceType = primary
+
+/**
+ * Tab strip below the title row, usually a {@link Tabs }. Figma `tabs`.
+ */
+tabs?: ReactNode
+
+/**
+ * A {@link Tag } shown after the title while `showTag` is on. Figma has no property for it.
+ */
+tag?: ReactNode</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Breadcrumb, Breadcrumbs, Button, Header, Tab, Tabs, Tag } from '@hcl-software/enchanted-react-components';
+import RocketIcon from '@hcl-software/enchanted-icons-react/carbon/es/rocket';
+import WarningIcon from '@hcl-software/enchanted-icons-react/carbon/es/warning';
+import { Breadcrumbs } from '../Breadcrumbs';
+import { Breadcrumb } from '../Breadcrumb';
+import { Button, ButtonVariant } from '../Button';
+import { Tag, TagType } from '../Tag';
+import { Tabs } from '../Tabs';
+import { Tab } from '../Tab';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The medium header on the primary surface, as the Figma default: breadcrumbs, back button, icon, title and two actions. Start here.</div>
+              <pre><code>const Default = () =&gt; &lt;Header
+    label=&quot;Title/Name&quot;
+    icon={&lt;RocketIcon /&gt;}
+    breadcrumbs={(&lt;Breadcrumbs&gt;
+      &lt;Breadcrumb href=&quot;#&quot;&gt;Home&lt;/Breadcrumb&gt;
+      &lt;Breadcrumb href=&quot;#&quot;&gt;Category&lt;/Breadcrumb&gt;
+      &lt;Breadcrumb&gt;Subcategory&lt;/Breadcrumb&gt;
+    &lt;/Breadcrumbs&gt;)}
+    actions={(&lt;&gt;
+      &lt;Button variant={ButtonVariant.Outlined}&gt;Label&lt;/Button&gt;
+      &lt;Button variant={ButtonVariant.Contained}&gt;Label&lt;/Button&gt;
+    &lt;/&gt;)} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sizes</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">`medium` has a 20px title and `small` a 16px title with tighter spacing; pick `small` for dense layouts.</div>
+              <pre><code>const Sizes = (args) =&gt; (
+  &lt;div style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39;, gap: 24 }}&gt;
+    {getEnumValues(HeaderSize).map((size) =&gt; (
+      &lt;Header key={size} {...args} size={size} /&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Surfaces</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Use `canvas` when the header sits directly on the page canvas and `primary` on a raised surface.</div>
+              <pre><code>const Surfaces = (args) =&gt; (
+  &lt;div style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39;, gap: 24 }}&gt;
+    {getEnumValues(HeaderSurface).map((surface) =&gt; (
+      &lt;Header key={surface} {...args} surface={surface} /&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Description</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">A short line under the title, beside the icon, such as a count. Use it instead of a subheader.</div>
+              <pre><code>const WithDescription = () =&gt; &lt;Header
+    label=&quot;Title/Name&quot;
+    icon={&lt;RocketIcon /&gt;}
+    breadcrumbs={(&lt;Breadcrumbs&gt;
+      &lt;Breadcrumb href=&quot;#&quot;&gt;Home&lt;/Breadcrumb&gt;
+      &lt;Breadcrumb href=&quot;#&quot;&gt;Category&lt;/Breadcrumb&gt;
+      &lt;Breadcrumb&gt;Subcategory&lt;/Breadcrumb&gt;
+    &lt;/Breadcrumbs&gt;)}
+    actions={(&lt;&gt;
+      &lt;Button variant={ButtonVariant.Outlined}&gt;Label&lt;/Button&gt;
+      &lt;Button variant={ButtonVariant.Contained}&gt;Label&lt;/Button&gt;
+    &lt;/&gt;)}
+    showDescription
+    description=&quot;16 participants&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Avatar</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">An avatar in place of the icon, for a page about a person or a team. It is a 32px circular Avatar.</div>
+              <pre><code>const WithAvatar = () =&gt; &lt;Header
+    label=&quot;Title/Name&quot;
+    icon={&lt;RocketIcon /&gt;}
+    breadcrumbs={(&lt;Breadcrumbs&gt;
+      &lt;Breadcrumb href=&quot;#&quot;&gt;Home&lt;/Breadcrumb&gt;
+      &lt;Breadcrumb href=&quot;#&quot;&gt;Category&lt;/Breadcrumb&gt;
+      &lt;Breadcrumb&gt;Subcategory&lt;/Breadcrumb&gt;
+    &lt;/Breadcrumbs&gt;)}
+    actions={(&lt;&gt;
+      &lt;Button variant={ButtonVariant.Outlined}&gt;Label&lt;/Button&gt;
+      &lt;Button variant={ButtonVariant.Contained}&gt;Label&lt;/Button&gt;
+    &lt;/&gt;)}
+    showAvatar /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Edit Button And Tag</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The edit button renames the page and the tag shows its status. Both sit after the title.</div>
+              <pre><code>const WithEditButtonAndTag = () =&gt; &lt;Header
+    label=&quot;Title/Name&quot;
+    icon={&lt;RocketIcon /&gt;}
+    breadcrumbs={(&lt;Breadcrumbs&gt;
+      &lt;Breadcrumb href=&quot;#&quot;&gt;Home&lt;/Breadcrumb&gt;
+      &lt;Breadcrumb href=&quot;#&quot;&gt;Category&lt;/Breadcrumb&gt;
+      &lt;Breadcrumb&gt;Subcategory&lt;/Breadcrumb&gt;
+    &lt;/Breadcrumbs&gt;)}
+    actions={(&lt;&gt;
+      &lt;Button variant={ButtonVariant.Outlined}&gt;Label&lt;/Button&gt;
+      &lt;Button variant={ButtonVariant.Contained}&gt;Label&lt;/Button&gt;
+    &lt;/&gt;)}
+    showEditButton
+    showTag
+    tag={(&lt;Tag type={TagType.Info} icon={&lt;WarningIcon /&gt;}&gt;Tag
+            &lt;/Tag&gt;)} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Subheader</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Intro text of the page under the whole title row. It stays inside the header surface and divider.</div>
+              <pre><code>const WithSubheader = () =&gt; &lt;Header
+    label=&quot;Title/Name&quot;
+    icon={&lt;RocketIcon /&gt;}
+    breadcrumbs={(&lt;Breadcrumbs&gt;
+      &lt;Breadcrumb href=&quot;#&quot;&gt;Home&lt;/Breadcrumb&gt;
+      &lt;Breadcrumb href=&quot;#&quot;&gt;Category&lt;/Breadcrumb&gt;
+      &lt;Breadcrumb&gt;Subcategory&lt;/Breadcrumb&gt;
+    &lt;/Breadcrumbs&gt;)}
+    actions={(&lt;&gt;
+      &lt;Button variant={ButtonVariant.Outlined}&gt;Label&lt;/Button&gt;
+      &lt;Button variant={ButtonVariant.Contained}&gt;Label&lt;/Button&gt;
+    &lt;/&gt;)}
+    showSubheader
+    subheader=&quot;Subheader lorem ipsum dolor sit et amet&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Tabs</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Tabs below the title row, with one divider under them. Scrolling does not stack a second line.</div>
+              <pre><code>const WithTabs = () =&gt; &lt;Header
+    label=&quot;Title/Name&quot;
+    icon={&lt;RocketIcon /&gt;}
+    breadcrumbs={(&lt;Breadcrumbs&gt;
+      &lt;Breadcrumb href=&quot;#&quot;&gt;Home&lt;/Breadcrumb&gt;
+      &lt;Breadcrumb href=&quot;#&quot;&gt;Category&lt;/Breadcrumb&gt;
+      &lt;Breadcrumb&gt;Subcategory&lt;/Breadcrumb&gt;
+    &lt;/Breadcrumbs&gt;)}
+    actions={(&lt;&gt;
+      &lt;Button variant={ButtonVariant.Outlined}&gt;Label&lt;/Button&gt;
+      &lt;Button variant={ButtonVariant.Contained}&gt;Label&lt;/Button&gt;
+    &lt;/&gt;)}
+    showTabs
+    tabs={(&lt;Tabs defaultValue=&quot;one&quot; showDivider={false}&gt;
+      &lt;Tab value=&quot;one&quot;&gt;Tab&lt;/Tab&gt;
+      &lt;Tab value=&quot;two&quot;&gt;Tab&lt;/Tab&gt;
+      &lt;Tab value=&quot;three&quot;&gt;Tab&lt;/Tab&gt;
+      &lt;Tab value=&quot;four&quot;&gt;Tab&lt;/Tab&gt;
+    &lt;/Tabs&gt;)} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Divider</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">`showDivider` draws a line along the bottom edge. Scrolling adds no second line.</div>
+              <pre><code>const WithDivider = () =&gt; &lt;Header
+    label=&quot;Title/Name&quot;
+    icon={&lt;RocketIcon /&gt;}
+    breadcrumbs={(&lt;Breadcrumbs&gt;
+      &lt;Breadcrumb href=&quot;#&quot;&gt;Home&lt;/Breadcrumb&gt;
+      &lt;Breadcrumb href=&quot;#&quot;&gt;Category&lt;/Breadcrumb&gt;
+      &lt;Breadcrumb&gt;Subcategory&lt;/Breadcrumb&gt;
+    &lt;/Breadcrumbs&gt;)}
+    actions={(&lt;&gt;
+      &lt;Button variant={ButtonVariant.Outlined}&gt;Label&lt;/Button&gt;
+      &lt;Button variant={ButtonVariant.Contained}&gt;Label&lt;/Button&gt;
+    &lt;/&gt;)}
+    showDivider /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Title Only</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Without the Figma breadcrumbs, back button, icon and actions: only a title.</div>
+              <pre><code>const TitleOnly = () =&gt; &lt;Header
+    label=&quot;Title/Name&quot;
+    icon={&lt;RocketIcon /&gt;}
+    breadcrumbs={undefined}
+    actions={(&lt;&gt;
+      &lt;Button variant={ButtonVariant.Outlined}&gt;Label&lt;/Button&gt;
+      &lt;Button variant={ButtonVariant.Contained}&gt;Label&lt;/Button&gt;
+    &lt;/&gt;)}
+    showBackButton={false}
+    showIcon={false}
+    showActions={false} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Long Title</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">A long title is cut with an ellipsis and keeps the actions on the row.</div>
+              <pre><code>const LongTitle = () =&gt; &lt;Header
+    label=&quot;A very long page title that does not fit on one line next to the actions of the header&quot;
+    icon={&lt;RocketIcon /&gt;}
+    breadcrumbs={(&lt;Breadcrumbs&gt;
+      &lt;Breadcrumb href=&quot;#&quot;&gt;Home&lt;/Breadcrumb&gt;
+      &lt;Breadcrumb href=&quot;#&quot;&gt;Category&lt;/Breadcrumb&gt;
+      &lt;Breadcrumb&gt;Subcategory&lt;/Breadcrumb&gt;
+    &lt;/Breadcrumbs&gt;)}
+    actions={(&lt;&gt;
+      &lt;Button variant={ButtonVariant.Outlined}&gt;Label&lt;/Button&gt;
+      &lt;Button variant={ButtonVariant.Contained}&gt;Label&lt;/Button&gt;
+    &lt;/&gt;)} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Scrolled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">With `showDivider` off, the line appears once the content below scrolls under the header. The
+story sets `scrolled` from the scroll position, as the Dialog does for its dividers.</div>
+              <pre><code>const Scrolled = (args) =&gt; {
+  const ScrollExample = () =&gt; {
+    const [scrolled, setScrolled] = useState(false);
+    return (
+      &lt;div style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39;, blockSize: 240 }}&gt;
+        &lt;Header {...args} scrolled={scrolled} /&gt;
+        &lt;div
+          data-testid=&quot;content&quot;
+          tabIndex={0}
+          style={{ flex: 1, overflowY: &#39;auto&#39; }}
+          onScroll={(event) =&gt; setScrolled(event.currentTarget.scrollTop &gt; 0)}
+        &gt;
+          &lt;div style={{ blockSize: 800, padding: 16 }}&gt;Scroll this content&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    );
+  };
+  return &lt;ScrollExample /&gt;;
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">All Variants Light</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Visual regression snapshot of every size and surface in the light theme.</div>
+              <pre><code>const AllVariantsLight = () =&gt; &lt;AllVariantsMatrix /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">All Variants Dark</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Visual regression snapshot of every size and surface in the dark theme.</div>
+              <pre><code>const AllVariantsDark = () =&gt; &lt;AllVariantsMatrix /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="components-navigation-link"
   class="card 
   no-error
@@ -7777,9 +8921,9 @@ The story args that FormLabel shares with TextField go to the field; the rest go
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Link</h2>
       <div class="badges">
-        <label for="c-19-components-navigation-link-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-22-components-navigation-link-props" class="badge ok as-toggle">8 prop types</label>
         
-        <label for="c-19-components-navigation-link-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-22-components-navigation-link-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -7799,10 +8943,10 @@ tokens, the `style` prop, or `::part(root)` on the `ThemeProvider` host.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-19-components-navigation-link-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-22-components-navigation-link-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-19-components-navigation-link-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-22-components-navigation-link-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -8007,9 +9151,9 @@ Hover, focus, active and visited are checked by hand.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ListIndent</h2>
       <div class="badges">
-        <label for="c-20-components-navigation-listindent-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-23-components-navigation-listindent-props" class="badge ok as-toggle">3 prop types</label>
         
-        <label for="c-20-components-navigation-listindent-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-23-components-navigation-listindent-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -8030,10 +9174,10 @@ boundary; override with tokens or `::part(root)`.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-20-components-navigation-listindent-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-23-components-navigation-listindent-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-20-components-navigation-listindent-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-23-components-navigation-listindent-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -8168,9 +9312,9 @@ row height, so stacked rows form continuous guides.</div>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> ListItem</h2>
       <div class="badges">
-        <label for="c-21-components-data-display-listitem-props" class="badge ok as-toggle">22 prop types</label>
+        <label for="c-24-components-data-display-listitem-props" class="badge ok as-toggle">22 prop types</label>
         
-        <label for="c-21-components-data-display-listitem-stories" class="badge err as-toggle">1/13 story errors</label>
+        <label for="c-24-components-data-display-listitem-stories" class="badge err as-toggle">1/13 story errors</label>
         
         
       </div>
@@ -8189,10 +9333,10 @@ Restyle it with tokens, the `className` prop, or `::part(root)` on the `ThemePro
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-21-components-data-display-listitem-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-24-components-data-display-listitem-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-21-components-data-display-listitem-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-24-components-data-display-listitem-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -8539,9 +9683,9 @@ documentation: learn from the stories above. Focus is checked by hand.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ListSubheader</h2>
       <div class="badges">
-        <label for="c-22-components-data-display-listsubheader-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-25-components-data-display-listsubheader-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-22-components-data-display-listsubheader-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-25-components-data-display-listsubheader-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -8561,10 +9705,10 @@ or `Combobox.GroupLabel`). Styles live in the `ThemeProvider` boundary; override
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-22-components-data-display-listsubheader-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-25-components-data-display-listsubheader-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-22-components-data-display-listsubheader-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-25-components-data-display-listsubheader-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -8674,9 +9818,9 @@ list it labels so the label lines up with the rows.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Menu</h2>
       <div class="badges">
-        <label for="c-23-components-navigation-menu-props" class="badge ok as-toggle">9 prop types</label>
+        <label for="c-26-components-navigation-menu-props" class="badge ok as-toggle">9 prop types</label>
         
-        <label for="c-23-components-navigation-menu-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-26-components-navigation-menu-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -8695,10 +9839,10 @@ tokens and styles. Restyle it with tokens, the `className` prop, or `::part(root
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-23-components-navigation-menu-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-26-components-navigation-menu-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-23-components-navigation-menu-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-26-components-navigation-menu-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -8964,9 +10108,9 @@ reports toggles through `onCheckedChange`. The menu stays open while items are t
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Meter</h2>
       <div class="badges">
-        <label for="c-24-components-feedback-meter-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-27-components-feedback-meter-props" class="badge ok as-toggle">11 prop types</label>
         
-        <label for="c-24-components-feedback-meter-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-27-components-feedback-meter-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -8985,10 +10129,10 @@ override with tokens or `::part(root)`.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-24-components-feedback-meter-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-27-components-feedback-meter-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-24-components-feedback-meter-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-27-components-feedback-meter-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -9199,9 +10343,9 @@ import { MeterStatus } from './Meter';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Overview</h2>
       <div class="badges">
-        <label for="c-25-guides-overview-err" class="badge err as-toggle">API error</label>
-        <label for="c-25-guides-overview-info" class="badge info as-toggle">1 info</label>
-        <label for="c-25-guides-overview-stories" class="badge err as-toggle">1/1 story errors</label>
+        <label for="c-28-guides-overview-err" class="badge err as-toggle">API error</label>
+        <label for="c-28-guides-overview-info" class="badge info as-toggle">1 info</label>
+        <label for="c-28-guides-overview-stories" class="badge err as-toggle">1/1 story errors</label>
         
         
       </div>
@@ -9213,9 +10357,9 @@ import { MeterStatus } from './Meter';</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-25-guides-overview-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-25-guides-overview-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-25-guides-overview-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-28-guides-overview-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-28-guides-overview-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-28-guides-overview-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -9434,9 +10578,9 @@ export const Default: Story = {};
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Panel</h2>
       <div class="badges">
-        <label for="c-26-components-data-display-panel-props" class="badge ok as-toggle">27 prop types</label>
+        <label for="c-29-components-data-display-panel-props" class="badge ok as-toggle">27 prop types</label>
         
-        <label for="c-26-components-data-display-panel-stories" class="badge ok as-toggle">21 stories</label>
+        <label for="c-29-components-data-display-panel-stories" class="badge ok as-toggle">21 stories</label>
         
         
       </div>
@@ -9455,10 +10599,10 @@ tokens, the `className` or `style` props, or `::part(root)` on the `ThemeProvide
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-26-components-data-display-panel-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-29-components-data-display-panel-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-26-components-data-display-panel-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-29-components-data-display-panel-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -9977,9 +11121,9 @@ the axis stories above.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> PeopleTable</h2>
       <div class="badges">
-        <label for="c-27-patterns-table-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-30-patterns-table-props" class="badge ok as-toggle">6 prop types</label>
         
-        <label for="c-27-patterns-table-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-30-patterns-table-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -9994,10 +11138,10 @@ optional pagination below it. Give the table an accessible name with `aria-label
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-27-patterns-table-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-30-patterns-table-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-27-patterns-table-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-30-patterns-table-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -10121,9 +11265,9 @@ page input. The rows are sample data.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Popover</h2>
       <div class="badges">
-        <label for="c-28-components-feedback-popover-props" class="badge ok as-toggle">13 prop types</label>
+        <label for="c-31-components-feedback-popover-props" class="badge ok as-toggle">13 prop types</label>
         
-        <label for="c-28-components-feedback-popover-stories" class="badge ok as-toggle">9 stories</label>
+        <label for="c-31-components-feedback-popover-stories" class="badge ok as-toggle">9 stories</label>
         
         
       </div>
@@ -10144,10 +11288,10 @@ It builds on the Base UI `Popover`; open state props are passed through. It rend
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-28-components-feedback-popover-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-31-components-feedback-popover-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-28-components-feedback-popover-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-31-components-feedback-popover-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -10420,9 +11564,9 @@ documentation: learn from the axis stories above.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> PresenceBadge</h2>
       <div class="badges">
-        <label for="c-29-components-data-display-presencebadge-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-32-components-data-display-presencebadge-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-29-components-data-display-presencebadge-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-32-components-data-display-presencebadge-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -10441,10 +11585,10 @@ avatar, for example `aria-label=&quot;Jane Doe, Do not disturb&quot;`, or in vis
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-29-components-data-display-presencebadge-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-32-components-data-display-presencebadge-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-29-components-data-display-presencebadge-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-32-components-data-display-presencebadge-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -10632,9 +11776,9 @@ documentation: learn from the axis stories above. Statuses are rows, backgrounds
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Progress</h2>
       <div class="badges">
-        <label for="c-30-components-feedback-progress-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-33-components-feedback-progress-props" class="badge ok as-toggle">7 prop types</label>
         
-        <label for="c-30-components-feedback-progress-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-33-components-feedback-progress-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -10653,10 +11797,10 @@ It builds on the Base UI `Progress`, so the root is a `progressbar` with `aria-v
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-30-components-feedback-progress-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-33-components-feedback-progress-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-30-components-feedback-progress-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-33-components-feedback-progress-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -10838,9 +11982,9 @@ value?: number | null = null</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ProgressListItem</h2>
       <div class="badges">
-        <label for="c-31-components-feedback-progresslistitem-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-34-components-feedback-progresslistitem-props" class="badge ok as-toggle">11 prop types</label>
         
-        <label for="c-31-components-feedback-progresslistitem-stories" class="badge ok as-toggle">10 stories</label>
+        <label for="c-34-components-feedback-progresslistitem-stories" class="badge ok as-toggle">10 stories</label>
         
         
       </div>
@@ -10860,10 +12004,10 @@ host.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-31-components-feedback-progresslistitem-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-34-components-feedback-progresslistitem-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-31-components-feedback-progresslistitem-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-34-components-feedback-progresslistitem-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -11098,9 +12242,9 @@ review. Not documentation: learn from the stories above. Statuses are rows and c
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ProgressToast</h2>
       <div class="badges">
-        <label for="c-32-components-feedback-progresstoast-props" class="badge ok as-toggle">18 prop types</label>
+        <label for="c-35-components-feedback-progresstoast-props" class="badge ok as-toggle">18 prop types</label>
         
-        <label for="c-32-components-feedback-progresstoast-stories" class="badge ok as-toggle">12 stories · 12 incomplete</label>
+        <label for="c-35-components-feedback-progresstoast-stories" class="badge ok as-toggle">12 stories · 12 incomplete</label>
         
         
       </div>
@@ -11123,10 +12267,10 @@ design tokens, the `style` prop, or `::part(root)` on the `ThemeProvider` host.<
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-32-components-feedback-progresstoast-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-35-components-feedback-progresstoast-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-32-components-feedback-progresstoast-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-35-components-feedback-progresstoast-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -11421,9 +12565,9 @@ documentation: learn from the stories above. Statuses are rows and the two expan
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Radio</h2>
       <div class="badges">
-        <label for="c-33-components-inputs-radio-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-36-components-inputs-radio-props" class="badge ok as-toggle">8 prop types</label>
         
-        <label for="c-33-components-inputs-radio-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-36-components-inputs-radio-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -11442,10 +12586,10 @@ Styles come from design tokens and can be overridden through `::part(root)`.</di
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-33-components-inputs-radio-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-36-components-inputs-radio-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-33-components-inputs-radio-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-36-components-inputs-radio-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -11668,9 +12812,9 @@ import { RadioGroup } from '@base-ui/react/radio-group';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> RadioGroup</h2>
       <div class="badges">
-        <label for="c-34-components-inputs-radiogroup-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-37-components-inputs-radiogroup-props" class="badge ok as-toggle">11 prop types</label>
         
-        <label for="c-34-components-inputs-radiogroup-stories" class="badge ok as-toggle">9 stories</label>
+        <label for="c-37-components-inputs-radiogroup-stories" class="badge ok as-toggle">9 stories</label>
         
         
       </div>
@@ -11689,10 +12833,10 @@ to require a choice. Styles come from design tokens and can be overridden throug
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-34-components-inputs-radiogroup-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-37-components-inputs-radiogroup-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-34-components-inputs-radiogroup-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-37-components-inputs-radiogroup-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -11984,9 +13128,9 @@ import { Radio } from '../Radio';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> SectionHeader</h2>
       <div class="badges">
-        <label for="c-35-components-navigation-sectionheader-props" class="badge ok as-toggle">20 prop types</label>
+        <label for="c-38-components-navigation-sectionheader-props" class="badge ok as-toggle">20 prop types</label>
         
-        <label for="c-35-components-navigation-sectionheader-stories" class="badge ok as-toggle">7 stories · 1 incomplete</label>
+        <label for="c-38-components-navigation-sectionheader-stories" class="badge ok as-toggle">7 stories · 1 incomplete</label>
         
         
       </div>
@@ -12005,10 +13149,10 @@ live in the `ThemeProvider` boundary; override with tokens or `::part(root)`.</d
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-35-components-navigation-sectionheader-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-38-components-navigation-sectionheader-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-35-components-navigation-sectionheader-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-38-components-navigation-sectionheader-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -12268,9 +13412,9 @@ import { SectionHeaderSurface } from './SectionHeader';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Select</h2>
       <div class="badges">
-        <label for="c-36-components-inputs-select-props" class="badge ok as-toggle">20 prop types</label>
+        <label for="c-39-components-inputs-select-props" class="badge ok as-toggle">20 prop types</label>
         
-        <label for="c-36-components-inputs-select-stories" class="badge ok as-toggle">12 stories · 12 incomplete</label>
+        <label for="c-39-components-inputs-select-stories" class="badge ok as-toggle">12 stories · 12 incomplete</label>
         
         
       </div>
@@ -12290,10 +13434,10 @@ override with tokens or `::part(root)`. Hover and focus appearances (the Figma `
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-36-components-inputs-select-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-39-components-inputs-select-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-36-components-inputs-select-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-39-components-inputs-select-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -12724,9 +13868,9 @@ documentation: learn from the stories above. The open popup, hover and focus are
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> SidebarListItem</h2>
       <div class="badges">
-        <label for="c-37-components-navigation-sidebarlistitem-props" class="badge ok as-toggle">20 prop types</label>
+        <label for="c-40-components-navigation-sidebarlistitem-props" class="badge ok as-toggle">20 prop types</label>
         
-        <label for="c-37-components-navigation-sidebarlistitem-stories" class="badge ok as-toggle">12 stories</label>
+        <label for="c-40-components-navigation-sidebarlistitem-stories" class="badge ok as-toggle">12 stories</label>
         
         
       </div>
@@ -12750,10 +13894,10 @@ Styles live in the `ThemeProvider` boundary; override with tokens or `::part(roo
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-37-components-navigation-sidebarlistitem-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-40-components-navigation-sidebarlistitem-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-37-components-navigation-sidebarlistitem-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-40-components-navigation-sidebarlistitem-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -13145,9 +14289,9 @@ expands and collapses a group.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> SplitButton</h2>
       <div class="badges">
-        <label for="c-38-components-inputs-splitbutton-props" class="badge ok as-toggle">14 prop types</label>
+        <label for="c-41-components-inputs-splitbutton-props" class="badge ok as-toggle">14 prop types</label>
         
-        <label for="c-38-components-inputs-splitbutton-stories" class="badge ok as-toggle">11 stories</label>
+        <label for="c-41-components-inputs-splitbutton-stories" class="badge ok as-toggle">11 stories</label>
         
         
       </div>
@@ -13168,10 +14312,10 @@ There is no Base UI split button: it composes the library `Button` for the main 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-38-components-inputs-splitbutton-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-41-components-inputs-splitbutton-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-38-components-inputs-splitbutton-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-41-components-inputs-splitbutton-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -13469,9 +14613,9 @@ above. One table per variant, with colors as rows and sizes (rest and disabled) 
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Switch</h2>
       <div class="badges">
-        <label for="c-39-components-inputs-switch-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-42-components-inputs-switch-props" class="badge ok as-toggle">6 prop types</label>
         
-        <label for="c-39-components-inputs-switch-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-42-components-inputs-switch-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -13490,10 +14634,10 @@ and can be overridden through tokens, `style`, or `::part(root)`.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-39-components-inputs-switch-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-42-components-inputs-switch-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-39-components-inputs-switch-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-42-components-inputs-switch-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -13650,9 +14794,9 @@ switch has no accessible name, so pass `aria-label` or `aria-labelledby`.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Tab</h2>
       <div class="badges">
-        <label for="c-40-components-navigation-tab-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-43-components-navigation-tab-props" class="badge ok as-toggle">7 prop types</label>
         
-        <label for="c-40-components-navigation-tab-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-43-components-navigation-tab-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -13672,10 +14816,10 @@ It builds on the Base UI `Tabs.Tab`, which receives all other props, and must be
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-40-components-navigation-tab-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-43-components-navigation-tab-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-40-components-navigation-tab-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-43-components-navigation-tab-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -13924,9 +15068,9 @@ hover and focus. The tab still needs its `aria-label`.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TabDynamic</h2>
       <div class="badges">
-        <label for="c-41-components-navigation-tabdynamic-props" class="badge ok as-toggle">10 prop types</label>
+        <label for="c-44-components-navigation-tabdynamic-props" class="badge ok as-toggle">10 prop types</label>
         
-        <label for="c-41-components-navigation-tabdynamic-stories" class="badge ok as-toggle">10 stories</label>
+        <label for="c-44-components-navigation-tabdynamic-stories" class="badge ok as-toggle">10 stories</label>
         
         
       </div>
@@ -13947,10 +15091,10 @@ the `style` prop, or `::part(root)` on the `ThemeProvider` host.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-41-components-navigation-tabdynamic-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-44-components-navigation-tabdynamic-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-41-components-navigation-tabdynamic-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-44-components-navigation-tabdynamic-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -14287,9 +15431,9 @@ is a fixed 160px, so every tab in a strip lines up.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Table</h2>
       <div class="badges">
-        <label for="c-42-components-data-display-table-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-45-components-data-display-table-props" class="badge ok as-toggle">6 prop types</label>
         
-        <label for="c-42-components-data-display-table-stories" class="badge ok as-toggle">7 stories · 7 incomplete</label>
+        <label for="c-45-components-data-display-table-stories" class="badge ok as-toggle">7 stories · 7 incomplete</label>
         
         
       </div>
@@ -14304,10 +15448,10 @@ optional pagination below it. Give the table an accessible name with `aria-label
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-42-components-data-display-table-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-45-components-data-display-table-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-42-components-data-display-table-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-45-components-data-display-table-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -14638,9 +15782,9 @@ Turn pagination off when all rows fit on one page.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TableCell</h2>
       <div class="badges">
-        <label for="c-43-components-data-display-tablecell-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-46-components-data-display-tablecell-props" class="badge ok as-toggle">8 prop types</label>
         
-        <label for="c-43-components-data-display-tablecell-stories" class="badge ok as-toggle">10 stories</label>
+        <label for="c-46-components-data-display-tablecell-stories" class="badge ok as-toggle">10 stories</label>
         
         
       </div>
@@ -14654,10 +15798,10 @@ Turn pagination off when all rows fit on one page.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-43-components-data-display-tablecell-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-46-components-data-display-tablecell-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-43-components-data-display-tablecell-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-46-components-data-display-tablecell-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -14722,7 +15866,7 @@ type?: TableCellTypeType = text</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Avatar, Button, Switch, TableCell, Tag, TextField } from '@hcl-software/enchanted-react-components';
+                <pre><code>import { Avatar, Button, Switch, Table, TableCell, TableRow, Tag, TextField } from '@hcl-software/enchanted-react-components';
 import EditIcon from '@hcl-software/enchanted-icons-react/carbon/es/edit';
 import OverflowMenuIcon from '@hcl-software/enchanted-icons-react/carbon/es/overflow-menu--vertical';
 import { TableCellType } from './TableCell';
@@ -14759,17 +15903,15 @@ import { Button, ButtonVariant, ButtonColor, ButtonSize } from '../Button';</cod
               
               <div class="hint">The two cell sizes: medium is 48px high, small is 36px for dense tables.</div>
               <pre><code>const Sizes = (args) =&gt; (
-  &lt;table style={tableStyle}&gt;
-    &lt;tbody&gt;
-      {getEnumValues(TableCellSize).map((size) =&gt; (
-        &lt;tr key={size}&gt;
-          &lt;TableCell {...args} size={size}&gt;
-            {size}
-          &lt;/TableCell&gt;
-        &lt;/tr&gt;
-      ))}
-    &lt;/tbody&gt;
-  &lt;/table&gt;
+  &lt;Table&gt;
+    {getEnumValues(TableCellSize).map((size) =&gt; (
+      &lt;TableRow key={size}&gt;
+        &lt;TableCell {...args} size={size}&gt;
+          {size}
+        &lt;/TableCell&gt;
+      &lt;/TableRow&gt;
+    ))}
+  &lt;/Table&gt;
 );</code></pre>
               
             </div>
@@ -14851,7 +15993,13 @@ import { Button, ButtonVariant, ButtonColor, ButtonSize } from '../Button';</cod
               
               <div class="hint">A visual-regression matrix for the light theme. Not documentation: see the axis stories above.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; (
-  &lt;div style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39;, gap: &#39;var(--padding-xl)&#39; }}&gt;
+  &lt;div
+    style={{
+      display: &#39;flex&#39;,
+      flexDirection: &#39;column&#39;,
+      gap: &#39;var(--padding-xl)&#39;,
+    }}
+  &gt;
     {getEnumValues(TableCellSize).map((size) =&gt; (
       &lt;div key={size}&gt;{typesTable(args, size)}&lt;/div&gt;
     ))}
@@ -14867,7 +16015,13 @@ import { Button, ButtonVariant, ButtonColor, ButtonSize } from '../Button';</cod
               
               <div class="hint">A visual-regression matrix for the dark theme. Not documentation: see the axis stories above.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; (
-  &lt;div style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39;, gap: &#39;var(--padding-xl)&#39; }}&gt;
+  &lt;div
+    style={{
+      display: &#39;flex&#39;,
+      flexDirection: &#39;column&#39;,
+      gap: &#39;var(--padding-xl)&#39;,
+    }}
+  &gt;
     {getEnumValues(TableCellSize).map((size) =&gt; (
       &lt;div key={size}&gt;{typesTable(args, size)}&lt;/div&gt;
     ))}
@@ -14895,9 +16049,9 @@ import { Button, ButtonVariant, ButtonColor, ButtonSize } from '../Button';</cod
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TableHeaderCell</h2>
       <div class="badges">
-        <label for="c-44-components-data-display-tableheadercell-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-47-components-data-display-tableheadercell-props" class="badge ok as-toggle">4 prop types</label>
         
-        <label for="c-44-components-data-display-tableheadercell-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-47-components-data-display-tableheadercell-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -14913,10 +16067,10 @@ focus looks are CSS, not props.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-44-components-data-display-tableheadercell-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-47-components-data-display-tableheadercell-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-44-components-data-display-tableheadercell-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-47-components-data-display-tableheadercell-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -14960,7 +16114,7 @@ sort?: TableHeaderCellSortType = none</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { TableHeaderCell } from '@hcl-software/enchanted-react-components';
+                <pre><code>import { Table, TableHeaderCell, TableHeaderRow } from '@hcl-software/enchanted-react-components';
 import { TableHeaderCellAlign, TableHeaderCellSort } from './TableHeaderCell';</code></pre>
               </div>
           
@@ -14983,17 +16137,16 @@ import { TableHeaderCellAlign, TableHeaderCellSort } from './TableHeaderCell';</
               
               <div class="hint">Left for text and identifiers, right for numbers. Hover a header to see where the sort icon sits.</div>
               <pre><code>const Alignments = (args) =&gt; (
-  &lt;table style={tableStyle}&gt;
-    &lt;thead&gt;
-      {getEnumValues(TableHeaderCellAlign).map((align) =&gt; (
-        &lt;tr key={align}&gt;
-          &lt;TableHeaderCell {...args} align={align}&gt;
-            {align}
-          &lt;/TableHeaderCell&gt;
-        &lt;/tr&gt;
-      ))}
-    &lt;/thead&gt;
-  &lt;/table&gt;
+  &lt;Table
+    style={tableStyle}
+    header={getEnumValues(TableHeaderCellAlign).map((align) =&gt; (
+      &lt;TableHeaderRow key={align}&gt;
+        &lt;TableHeaderCell {...args} align={align}&gt;
+          {align}
+        &lt;/TableHeaderCell&gt;
+      &lt;/TableHeaderRow&gt;
+    ))}
+  /&gt;
 );</code></pre>
               
             </div>
@@ -15005,17 +16158,16 @@ import { TableHeaderCellAlign, TableHeaderCellSort } from './TableHeaderCell';</
               
               <div class="hint">The sort direction. A sorted column sets `aria-sort` and shows its arrow at all times.</div>
               <pre><code>const Sorts = (args) =&gt; (
-  &lt;table style={tableStyle}&gt;
-    &lt;thead&gt;
-      {getEnumValues(TableHeaderCellSort).map((sort) =&gt; (
-        &lt;tr key={sort}&gt;
-          &lt;TableHeaderCell {...args} sort={sort}&gt;
-            {sort}
-          &lt;/TableHeaderCell&gt;
-        &lt;/tr&gt;
-      ))}
-    &lt;/thead&gt;
-  &lt;/table&gt;
+  &lt;Table
+    style={tableStyle}
+    header={getEnumValues(TableHeaderCellSort).map((sort) =&gt; (
+      &lt;TableHeaderRow key={sort}&gt;
+        &lt;TableHeaderCell {...args} sort={sort}&gt;
+          {sort}
+        &lt;/TableHeaderCell&gt;
+      &lt;/TableHeaderRow&gt;
+    ))}
+  /&gt;
 );</code></pre>
               
             </div>
@@ -15050,19 +16202,25 @@ import { TableHeaderCellAlign, TableHeaderCellSort } from './TableHeaderCell';</
               
               <div class="hint">A visual-regression matrix for the light theme. Not documentation: see the axis stories above.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; (
-  &lt;div style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39;, gap: &#39;var(--padding-xl)&#39; }}&gt;
+  &lt;div
+    style={{
+      display: &#39;flex&#39;,
+      flexDirection: &#39;column&#39;,
+      gap: &#39;var(--padding-xl)&#39;,
+    }}
+  &gt;
     {getEnumValues(TableHeaderCellAlign).map((align) =&gt; (
-      &lt;table key={align} style={tableStyle}&gt;
-        &lt;thead&gt;
-          {getEnumValues(TableHeaderCellSort).map((sort) =&gt; (
-            &lt;tr key={sort}&gt;
-              &lt;TableHeaderCell {...args} align={align} sort={sort}&gt;
-                {align} / {sort}
-              &lt;/TableHeaderCell&gt;
-            &lt;/tr&gt;
-          ))}
-        &lt;/thead&gt;
-      &lt;/table&gt;
+      &lt;Table
+        key={align}
+        style={tableStyle}
+        header={getEnumValues(TableHeaderCellSort).map((sort) =&gt; (
+          &lt;TableHeaderRow key={sort}&gt;
+            &lt;TableHeaderCell {...args} align={align} sort={sort}&gt;
+              {align} / {sort}
+            &lt;/TableHeaderCell&gt;
+          &lt;/TableHeaderRow&gt;
+        ))}
+      /&gt;
     ))}
   &lt;/div&gt;
 );</code></pre>
@@ -15076,19 +16234,25 @@ import { TableHeaderCellAlign, TableHeaderCellSort } from './TableHeaderCell';</
               
               <div class="hint">A visual-regression matrix for the dark theme. Not documentation: see the axis stories above.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; (
-  &lt;div style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39;, gap: &#39;var(--padding-xl)&#39; }}&gt;
+  &lt;div
+    style={{
+      display: &#39;flex&#39;,
+      flexDirection: &#39;column&#39;,
+      gap: &#39;var(--padding-xl)&#39;,
+    }}
+  &gt;
     {getEnumValues(TableHeaderCellAlign).map((align) =&gt; (
-      &lt;table key={align} style={tableStyle}&gt;
-        &lt;thead&gt;
-          {getEnumValues(TableHeaderCellSort).map((sort) =&gt; (
-            &lt;tr key={sort}&gt;
-              &lt;TableHeaderCell {...args} align={align} sort={sort}&gt;
-                {align} / {sort}
-              &lt;/TableHeaderCell&gt;
-            &lt;/tr&gt;
-          ))}
-        &lt;/thead&gt;
-      &lt;/table&gt;
+      &lt;Table
+        key={align}
+        style={tableStyle}
+        header={getEnumValues(TableHeaderCellSort).map((sort) =&gt; (
+          &lt;TableHeaderRow key={sort}&gt;
+            &lt;TableHeaderCell {...args} align={align} sort={sort}&gt;
+              {align} / {sort}
+            &lt;/TableHeaderCell&gt;
+          &lt;/TableHeaderRow&gt;
+        ))}
+      /&gt;
     ))}
   &lt;/div&gt;
 );</code></pre>
@@ -15114,9 +16278,9 @@ import { TableHeaderCellAlign, TableHeaderCellSort } from './TableHeaderCell';</
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TableHeaderRow</h2>
       <div class="badges">
-        <label for="c-45-components-data-display-tableheaderrow-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-48-components-data-display-tableheaderrow-props" class="badge ok as-toggle">3 prop types</label>
         
-        <label for="c-45-components-data-display-tableheaderrow-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-48-components-data-display-tableheaderrow-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -15130,10 +16294,10 @@ import { TableHeaderCellAlign, TableHeaderCellSort } from './TableHeaderCell';</
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-45-components-data-display-tableheaderrow-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-48-components-data-display-tableheaderrow-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-45-components-data-display-tableheaderrow-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-48-components-data-display-tableheaderrow-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -15172,7 +16336,7 @@ size?: TableSizeType = medium</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Checkbox, TableHeaderCell, TableHeaderRow } from '@hcl-software/enchanted-react-components';
+                <pre><code>import { Checkbox, Table, TableHeaderCell, TableHeaderRow } from '@hcl-software/enchanted-react-components';
 import { TableHeaderCell, TableHeaderCellSort, TableHeaderCellAlign } from '../TableHeaderCell';
 import { Checkbox } from '../Checkbox';</code></pre>
               </div>
@@ -15204,13 +16368,11 @@ import { Checkbox } from '../Checkbox';</code></pre>
               
               <div class="hint">The row heights: small is 36px, medium and large are 48px. Use the same size as the table.</div>
               <pre><code>const Sizes = (args) =&gt; (
-  &lt;table style={{ tableLayout: &#39;fixed&#39;, width: &#39;100%&#39; }}&gt;
-    &lt;thead&gt;
-      {getEnumValues(TableSize).map((size) =&gt; (
-        &lt;TableHeaderRow key={size} {...args} size={size} /&gt;
-      ))}
-    &lt;/thead&gt;
-  &lt;/table&gt;
+  &lt;Table
+    header={getEnumValues(TableSize).map((size) =&gt; (
+      &lt;TableHeaderRow key={size} {...args} size={size} /&gt;
+    ))}
+  /&gt;
 );</code></pre>
               
             </div>
@@ -15284,25 +16446,23 @@ import { Checkbox } from '../Checkbox';</code></pre>
               
               <div class="hint">A visual-regression matrix for the light theme. Not documentation: see the axis stories above.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; (
-  &lt;table style={{ tableLayout: &#39;fixed&#39;, width: &#39;100%&#39; }}&gt;
-    &lt;thead&gt;
-      {getEnumValues(TableSize).flatMap((size) =&gt; [
-        &lt;TableHeaderRow key={`${size}-default`} {...args} size={size} /&gt;,
-        &lt;TableHeaderRow
-          key={`${size}-checkbox`}
-          {...args}
-          size={size}
-          checkbox={&lt;Checkbox aria-label=&quot;Select all rows&quot; disablePadding /&gt;}
-        /&gt;,
-        &lt;TableHeaderRow
-          key={`${size}-some`}
-          {...args}
-          size={size}
-          checkbox={&lt;Checkbox aria-label=&quot;Select all rows&quot; disablePadding indeterminate /&gt;}
-        /&gt;,
-      ])}
-    &lt;/thead&gt;
-  &lt;/table&gt;
+  &lt;Table
+    header={getEnumValues(TableSize).flatMap((size) =&gt; [
+      &lt;TableHeaderRow key={`${size}-default`} {...args} size={size} /&gt;,
+      &lt;TableHeaderRow
+        key={`${size}-checkbox`}
+        {...args}
+        size={size}
+        checkbox={&lt;Checkbox aria-label=&quot;Select all rows&quot; disablePadding /&gt;}
+      /&gt;,
+      &lt;TableHeaderRow
+        key={`${size}-some`}
+        {...args}
+        size={size}
+        checkbox={&lt;Checkbox aria-label=&quot;Select all rows&quot; disablePadding indeterminate /&gt;}
+      /&gt;,
+    ])}
+  /&gt;
 );</code></pre>
               
             </div>
@@ -15314,25 +16474,23 @@ import { Checkbox } from '../Checkbox';</code></pre>
               
               <div class="hint">A visual-regression matrix for the dark theme. Not documentation: see the axis stories above.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; (
-  &lt;table style={{ tableLayout: &#39;fixed&#39;, width: &#39;100%&#39; }}&gt;
-    &lt;thead&gt;
-      {getEnumValues(TableSize).flatMap((size) =&gt; [
-        &lt;TableHeaderRow key={`${size}-default`} {...args} size={size} /&gt;,
-        &lt;TableHeaderRow
-          key={`${size}-checkbox`}
-          {...args}
-          size={size}
-          checkbox={&lt;Checkbox aria-label=&quot;Select all rows&quot; disablePadding /&gt;}
-        /&gt;,
-        &lt;TableHeaderRow
-          key={`${size}-some`}
-          {...args}
-          size={size}
-          checkbox={&lt;Checkbox aria-label=&quot;Select all rows&quot; disablePadding indeterminate /&gt;}
-        /&gt;,
-      ])}
-    &lt;/thead&gt;
-  &lt;/table&gt;
+  &lt;Table
+    header={getEnumValues(TableSize).flatMap((size) =&gt; [
+      &lt;TableHeaderRow key={`${size}-default`} {...args} size={size} /&gt;,
+      &lt;TableHeaderRow
+        key={`${size}-checkbox`}
+        {...args}
+        size={size}
+        checkbox={&lt;Checkbox aria-label=&quot;Select all rows&quot; disablePadding /&gt;}
+      /&gt;,
+      &lt;TableHeaderRow
+        key={`${size}-some`}
+        {...args}
+        size={size}
+        checkbox={&lt;Checkbox aria-label=&quot;Select all rows&quot; disablePadding indeterminate /&gt;}
+      /&gt;,
+    ])}
+  /&gt;
 );</code></pre>
               
             </div>
@@ -15356,9 +16514,9 @@ import { Checkbox } from '../Checkbox';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TablePagination</h2>
       <div class="badges">
-        <label for="c-46-components-data-display-tablepagination-props" class="badge ok as-toggle">19 prop types</label>
+        <label for="c-49-components-data-display-tablepagination-props" class="badge ok as-toggle">19 prop types</label>
         
-        <label for="c-46-components-data-display-tablepagination-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-49-components-data-display-tablepagination-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -15374,10 +16532,10 @@ the page, or `defaultPage` to let the bar keep it.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-46-components-data-display-tablepagination-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-49-components-data-display-tablepagination-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-46-components-data-display-tablepagination-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-49-components-data-display-tablepagination-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -15702,9 +16860,9 @@ totalPages?: number</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TableRow</h2>
       <div class="badges">
-        <label for="c-47-components-data-display-tablerow-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-50-components-data-display-tablerow-props" class="badge ok as-toggle">5 prop types</label>
         
-        <label for="c-47-components-data-display-tablerow-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-50-components-data-display-tablerow-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -15720,10 +16878,10 @@ move it to the same control in the row above or below.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-47-components-data-display-tablerow-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-50-components-data-display-tablerow-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-47-components-data-display-tablerow-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-50-components-data-display-tablerow-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -15772,7 +16930,7 @@ size?: TableSizeType = medium</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Checkbox, TableCell, TableRow } from '@hcl-software/enchanted-react-components';
+                <pre><code>import { Checkbox, Table, TableCell, TableRow } from '@hcl-software/enchanted-react-components';
 import { TableCell, TableCellType } from '../TableCell';
 import { Checkbox } from '../Checkbox';</code></pre>
               </div>
@@ -15800,17 +16958,15 @@ import { Checkbox } from '../Checkbox';</code></pre>
               
               <div class="hint">The row heights: small is 36px, medium 48px and large 56px. Set the same size on the table, the rows and the cells.</div>
               <pre><code>const Sizes = (args) =&gt; (
-  &lt;table style={{ tableLayout: &#39;fixed&#39;, width: &#39;100%&#39; }}&gt;
-    &lt;tbody&gt;
-      {getEnumValues(TableSize).map((size) =&gt; (
-        &lt;TableRow key={size} {...args} size={size}&gt;
-          &lt;TableCell&gt;{size}&lt;/TableCell&gt;
-          &lt;TableCell&gt;Administrator&lt;/TableCell&gt;
-          &lt;TableCell type={TableCellType.Number}&gt;1,250&lt;/TableCell&gt;
-        &lt;/TableRow&gt;
-      ))}
-    &lt;/tbody&gt;
-  &lt;/table&gt;
+  &lt;Table&gt;
+    {getEnumValues(TableSize).map((size) =&gt; (
+      &lt;TableRow key={size} {...args} size={size}&gt;
+        &lt;TableCell&gt;{size}&lt;/TableCell&gt;
+        &lt;TableCell&gt;Administrator&lt;/TableCell&gt;
+        &lt;TableCell type={TableCellType.Number}&gt;1,250&lt;/TableCell&gt;
+      &lt;/TableRow&gt;
+    ))}
+  &lt;/Table&gt;
 );</code></pre>
               
             </div>
@@ -15868,28 +17024,26 @@ import { Checkbox } from '../Checkbox';</code></pre>
               
               <div class="hint">A visual-regression matrix for the light theme. Not documentation: see the axis stories above.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; (
-  &lt;table style={{ tableLayout: &#39;fixed&#39;, width: &#39;100%&#39; }}&gt;
-    &lt;tbody&gt;
-      {getEnumValues(TableSize).flatMap((size) =&gt; [
-        &lt;TableRow key={`${size}-default`} {...args} size={size} /&gt;,
-        &lt;TableRow
-          key={`${size}-selected`}
-          {...args}
-          size={size}
-          selected
-          showCheckboxAtRest
-          checkbox={&lt;Checkbox aria-label=&quot;Select Dave Jones&quot; disablePadding checked /&gt;}
-        /&gt;,
-        &lt;TableRow
-          key={`${size}-checkbox`}
-          {...args}
-          size={size}
-          showCheckboxAtRest
-          checkbox={&lt;Checkbox aria-label=&quot;Select Dave Jones&quot; disablePadding /&gt;}
-        /&gt;,
-      ])}
-    &lt;/tbody&gt;
-  &lt;/table&gt;
+  &lt;Table&gt;
+    {getEnumValues(TableSize).flatMap((size) =&gt; [
+      &lt;TableRow key={`${size}-default`} {...args} size={size} /&gt;,
+      &lt;TableRow
+        key={`${size}-selected`}
+        {...args}
+        size={size}
+        selected
+        showCheckboxAtRest
+        checkbox={&lt;Checkbox aria-label=&quot;Select Dave Jones&quot; disablePadding checked /&gt;}
+      /&gt;,
+      &lt;TableRow
+        key={`${size}-checkbox`}
+        {...args}
+        size={size}
+        showCheckboxAtRest
+        checkbox={&lt;Checkbox aria-label=&quot;Select Dave Jones&quot; disablePadding /&gt;}
+      /&gt;,
+    ])}
+  &lt;/Table&gt;
 );</code></pre>
               
             </div>
@@ -15901,28 +17055,26 @@ import { Checkbox } from '../Checkbox';</code></pre>
               
               <div class="hint">A visual-regression matrix for the dark theme. Not documentation: see the axis stories above.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; (
-  &lt;table style={{ tableLayout: &#39;fixed&#39;, width: &#39;100%&#39; }}&gt;
-    &lt;tbody&gt;
-      {getEnumValues(TableSize).flatMap((size) =&gt; [
-        &lt;TableRow key={`${size}-default`} {...args} size={size} /&gt;,
-        &lt;TableRow
-          key={`${size}-selected`}
-          {...args}
-          size={size}
-          selected
-          showCheckboxAtRest
-          checkbox={&lt;Checkbox aria-label=&quot;Select Dave Jones&quot; disablePadding checked /&gt;}
-        /&gt;,
-        &lt;TableRow
-          key={`${size}-checkbox`}
-          {...args}
-          size={size}
-          showCheckboxAtRest
-          checkbox={&lt;Checkbox aria-label=&quot;Select Dave Jones&quot; disablePadding /&gt;}
-        /&gt;,
-      ])}
-    &lt;/tbody&gt;
-  &lt;/table&gt;
+  &lt;Table&gt;
+    {getEnumValues(TableSize).flatMap((size) =&gt; [
+      &lt;TableRow key={`${size}-default`} {...args} size={size} /&gt;,
+      &lt;TableRow
+        key={`${size}-selected`}
+        {...args}
+        size={size}
+        selected
+        showCheckboxAtRest
+        checkbox={&lt;Checkbox aria-label=&quot;Select Dave Jones&quot; disablePadding checked /&gt;}
+      /&gt;,
+      &lt;TableRow
+        key={`${size}-checkbox`}
+        {...args}
+        size={size}
+        showCheckboxAtRest
+        checkbox={&lt;Checkbox aria-label=&quot;Select Dave Jones&quot; disablePadding /&gt;}
+      /&gt;,
+    ])}
+  &lt;/Table&gt;
 );</code></pre>
               
             </div>
@@ -15946,9 +17098,9 @@ import { Checkbox } from '../Checkbox';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TableToolbar</h2>
       <div class="badges">
-        <label for="c-48-components-data-display-tabletoolbar-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-51-components-data-display-tabletoolbar-props" class="badge ok as-toggle">7 prop types</label>
         
-        <label for="c-48-components-data-display-tabletoolbar-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-51-components-data-display-tabletoolbar-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -15964,10 +17116,10 @@ selection text and the actions as props, or custom items as `children`.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-48-components-data-display-tabletoolbar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-51-components-data-display-tabletoolbar-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-48-components-data-display-tabletoolbar-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-51-components-data-display-tabletoolbar-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -16148,9 +17300,9 @@ the actions. It is one tab stop, and the arrow keys move between the buttons. St
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Tabs</h2>
       <div class="badges">
-        <label for="c-49-components-navigation-tabs-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-52-components-navigation-tabs-props" class="badge ok as-toggle">5 prop types</label>
         
-        <label for="c-49-components-navigation-tabs-stories" class="badge ok as-toggle">9 stories</label>
+        <label for="c-52-components-navigation-tabs-stories" class="badge ok as-toggle">9 stories</label>
         
         
       </div>
@@ -16170,10 +17322,10 @@ Restyle it with design tokens, the `style` prop, or `::part(root)` on the `Theme
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-49-components-navigation-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-52-components-navigation-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-49-components-navigation-tabs-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-52-components-navigation-tabs-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -16451,9 +17603,9 @@ example in a side panel. Set it once on `Tabs`.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TabsDynamic</h2>
       <div class="badges">
-        <label for="c-50-components-navigation-tabsdynamic-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-53-components-navigation-tabsdynamic-props" class="badge ok as-toggle">11 prop types</label>
         
-        <label for="c-50-components-navigation-tabsdynamic-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-53-components-navigation-tabsdynamic-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -16474,10 +17626,10 @@ Restyle it with design tokens, the `style` prop, or `::part(root)` on the `Theme
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-50-components-navigation-tabsdynamic-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-53-components-navigation-tabsdynamic-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-50-components-navigation-tabsdynamic-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-53-components-navigation-tabsdynamic-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -16797,9 +17949,9 @@ each tab&#39;s `onClose`, which runs for the close button and for Delete or Back
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Tag</h2>
       <div class="badges">
-        <label for="c-51-components-data-display-tag-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-54-components-data-display-tag-props" class="badge ok as-toggle">5 prop types</label>
         
-        <label for="c-51-components-data-display-tag-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-54-components-data-display-tag-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -16819,10 +17971,10 @@ host.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-51-components-data-display-tag-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-54-components-data-display-tag-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-51-components-data-display-tag-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-54-components-data-display-tag-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -17054,9 +18206,9 @@ from the axis stories above. Types are rows and emphasis levels are columns.</di
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TextField</h2>
       <div class="badges">
-        <label for="c-52-components-inputs-textfield-props" class="badge ok as-toggle">31 prop types</label>
+        <label for="c-55-components-inputs-textfield-props" class="badge ok as-toggle">31 prop types</label>
         
-        <label for="c-52-components-inputs-textfield-stories" class="badge ok as-toggle">18 stories · 18 incomplete</label>
+        <label for="c-55-components-inputs-textfield-stories" class="badge ok as-toggle">18 stories · 18 incomplete</label>
         
         
       </div>
@@ -17076,10 +18228,10 @@ Figma `state` property) and `filled` are CSS states, not props.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-52-components-inputs-textfield-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-55-components-inputs-textfield-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-52-components-inputs-textfield-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-55-components-inputs-textfield-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -17577,9 +18729,9 @@ writing a message, such as a file. Figma `contentBottom`.</div>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> ToggleButton</h2>
       <div class="badges">
-        <label for="c-53-components-inputs-togglebutton-props" class="badge ok as-toggle">10 prop types</label>
+        <label for="c-56-components-inputs-togglebutton-props" class="badge ok as-toggle">10 prop types</label>
         
-        <label for="c-53-components-inputs-togglebutton-stories" class="badge err as-toggle">1/10 story errors</label>
+        <label for="c-56-components-inputs-togglebutton-stories" class="badge err as-toggle">1/10 story errors</label>
         
         
       </div>
@@ -17598,10 +18750,10 @@ It builds on the Base UI `Toggle`, which receives all other props and sets `aria
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-53-components-inputs-togglebutton-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-56-components-inputs-togglebutton-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-53-components-inputs-togglebutton-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-56-components-inputs-togglebutton-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -17885,9 +19037,9 @@ documentation: learn from the axis stories above. The inverse colors are in the 
     <div class="title">
       <h2><span class="status-dot dot-err"></span> ToggleButtonGroup</h2>
       <div class="badges">
-        <label for="c-54-components-inputs-togglebuttongroup-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-57-components-inputs-togglebuttongroup-props" class="badge ok as-toggle">7 prop types</label>
         
-        <label for="c-54-components-inputs-togglebuttongroup-stories" class="badge err as-toggle">1/9 story errors</label>
+        <label for="c-57-components-inputs-togglebuttongroup-stories" class="badge err as-toggle">1/9 story errors</label>
         
         
       </div>
@@ -17907,10 +19059,10 @@ it with design tokens, the `style` prop, or `::part(root)` on the `ThemeProvider
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-54-components-inputs-togglebuttongroup-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-57-components-inputs-togglebuttongroup-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-54-components-inputs-togglebuttongroup-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-57-components-inputs-togglebuttongroup-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -18148,9 +19300,9 @@ theme, for visual regression review. The inverse colors are below on a dark surf
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Toolbar</h2>
       <div class="badges">
-        <label for="c-55-components-navigation-toolbar-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-58-components-navigation-toolbar-props" class="badge ok as-toggle">4 prop types</label>
         
-        <label for="c-55-components-navigation-toolbar-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-58-components-navigation-toolbar-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -18169,10 +19321,10 @@ It builds on the Base UI `Toolbar.Root`, which receives all other props. Fill it
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-55-components-navigation-toolbar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-58-components-navigation-toolbar-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-55-components-navigation-toolbar-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-58-components-navigation-toolbar-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -18337,9 +19489,9 @@ many controls, so keyboard users do not tab through every one.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Tooltip</h2>
       <div class="badges">
-        <label for="c-56-components-data-display-tooltip-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-59-components-data-display-tooltip-props" class="badge ok as-toggle">6 prop types</label>
         
-        <label for="c-56-components-data-display-tooltip-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-59-components-data-display-tooltip-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -18359,10 +19511,10 @@ tokens and styles. Restyle it with tokens, the `className` prop, or `::part(root
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-56-components-data-display-tooltip-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-59-components-data-display-tooltip-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-56-components-data-display-tooltip-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-59-components-data-display-tooltip-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -18529,9 +19681,9 @@ import { Button, ButtonVariant, ButtonColor } from '../Button';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TreeItem</h2>
       <div class="badges">
-        <label for="c-57-components-navigation-treeitem-props" class="badge ok as-toggle">29 prop types</label>
+        <label for="c-60-components-navigation-treeitem-props" class="badge ok as-toggle">29 prop types</label>
         
-        <label for="c-57-components-navigation-treeitem-stories" class="badge ok as-toggle">13 stories</label>
+        <label for="c-60-components-navigation-treeitem-stories" class="badge ok as-toggle">13 stories</label>
         
         
       </div>
@@ -18558,10 +19710,10 @@ with tokens or `::part(root)`.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-57-components-navigation-treeitem-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-60-components-navigation-treeitem-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-57-components-navigation-treeitem-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-60-components-navigation-treeitem-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
