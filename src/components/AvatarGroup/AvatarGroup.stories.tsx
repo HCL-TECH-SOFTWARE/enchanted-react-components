@@ -52,12 +52,19 @@ const meta = {
   title: 'Components/Data display/AvatarGroup',
   component: AvatarGroup,
   tags: ['autodocs'],
-  args: { children: avatars, overflowLabel: '+2', overflowAriaLabel: 'Show 2 more people' },
+  args: {
+    children: avatars,
+    overflowLabel: '+2',
+    overflowAriaLabel: 'Show 2 more people',
+    // The overflow count is clickable, so by default it opens the list of the remaining people.
+    overflowPeople: REMAINING.map((name) => ({ name })),
+  },
   argTypes: {
     size: { control: 'select', options: getEnumValues(AvatarGroupSize) },
     surface: { control: 'select', options: getEnumValues(AvatarGroupSurface) },
     children: { control: false },
     renderOverflow: { control: false },
+    overflowPeople: { control: 'object' },
   },
 } satisfies Meta<typeof AvatarGroup>;
 
@@ -65,7 +72,10 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Six 24px avatars and an overflow count, on the primary background. Start here. */
+/**
+ * Six 32px avatars and an overflow count, on the canvas background. Start here. The overflow count
+ * opens a menu of the remaining people.
+ */
 export const Default: Story = {};
 
 const column = {
@@ -151,6 +161,22 @@ export const WithOverflowMenu: Story = {
     await userEvent.click(await canvas.findByRole('button', { name: 'Show 2 more people' }));
     const items = await canvas.findAllByRole('menuitem');
     await expect(items.map((item) => item.textContent)).toEqual(REMAINING);
+  },
+};
+
+/**
+ * Pass `overflowPeople` and the overflow count opens a `Menu` with one row per person, showing
+ * their avatar and name. Without an `avatar`, the row shows the initials of the name.
+ */
+export const WithOverflowPeople: Story = {
+  play: async ({ canvasElement }) => {
+    const root = await findRoot(canvasElement);
+    if (!root) return;
+    const canvas = within(root);
+    await userEvent.click(await canvas.findByRole('button', { name: 'Show 2 more people' }));
+    const items = await canvas.findAllByRole('menuitem');
+    await expect(items).toHaveLength(REMAINING.length);
+    await expect(items[0]).toHaveTextContent('Dennis Ritchie');
   },
 };
 

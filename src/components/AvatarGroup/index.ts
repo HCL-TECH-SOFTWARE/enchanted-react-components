@@ -14,4 +14,4 @@
  * ======================================================================== */
 
 export { AvatarGroup, AvatarGroupSize, AvatarGroupSurface } from './AvatarGroup';
-export type { AvatarGroupProps, AvatarGroupSizeType, AvatarGroupSurfaceType } from './AvatarGroup';
+export type { AvatarGroupPerson, AvatarGroupProps, AvatarGroupSizeType, AvatarGroupSurfaceType } from './AvatarGroup';

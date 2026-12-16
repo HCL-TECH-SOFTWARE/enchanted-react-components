@@ -16,10 +16,11 @@
 import { Children, cloneElement, isValidElement } from 'react';
 import type { ComponentProps, ReactElement, ReactNode } from 'react';
 import { cn } from '../../utils/cn';
-import { Avatar } from '../Avatar';
+import { Avatar, AvatarSize } from '../Avatar';
 import type { AvatarProps } from '../Avatar';
 import { Button, ButtonColor, ButtonVariant } from '../Button';
 import type { ButtonProps } from '../Button';
+import { Menu, MenuItem } from '../Menu';
 
 /**
  * Size of the avatars in an {@link AvatarGroup}. Maps to the Figma `size` property. The values match
@@ -62,6 +63,27 @@ export const AvatarGroupSurface = {
 /** Union of the {@link AvatarGroupSurface} values. */
 export type AvatarGroupSurfaceType = (typeof AvatarGroupSurface)[keyof typeof AvatarGroupSurface];
 
+/** A person listed in the overflow menu of an {@link AvatarGroup}. */
+export interface AvatarGroupPerson {
+  /** Name shown in the menu row. Also the source of the initials when `avatar` is not set. */
+  name: string;
+  /**
+   * Avatar of the row, usually an {@link Avatar}. When omitted, an {@link Avatar} with the initials
+   * of `name` shows.
+   */
+  avatar?: ReactNode;
+  /** Called when the row is chosen, for example to open the profile of the person. */
+  onSelect?: () => void;
+}
+
+/** First letters of the first and last word of a name, in upper case. */
+const getInitials = (name: string): string => {
+  const words = name.trim().split(/\s+/).filter(Boolean);
+  const first = words[0]?.charAt(0) ?? '';
+  const last = words.length > 1 ? words[words.length - 1]?.charAt(0) ?? '' : '';
+  return (first + last).toUpperCase();
+};
+
 /**
  * Props of the {@link AvatarGroup}. Extends the props of a `div` (Base UI has no avatar group
  * primitive), which are passed through to the root element.
@@ -70,13 +92,13 @@ export interface AvatarGroupProps extends Omit<ComponentProps<'div'>, 'children'
   /**
    * Size of every avatar in the group and of the overflow count. It overrides the `size` of each
    * {@link Avatar} child.
-   * @default AvatarGroupSize.Size24
+   * @default AvatarGroupSize.Size32
    */
   size?: AvatarGroupSizeType;
   /**
    * Surface the group sits on. Set it to the background behind the group so the ring around each
    * avatar matches it; use `none` for no ring.
-   * @default AvatarGroupSurface.Primary
+   * @default AvatarGroupSurface.Canvas
    */
   surface?: AvatarGroupSurfaceType;
   /**
@@ -102,8 +124,14 @@ export interface AvatarGroupProps extends Omit<ComponentProps<'div'>, 'children'
    */
   overflowAriaLabel?: string;
   /**
+   * The people the group does not show. When it has items, the overflow button opens a
+   * {@link Menu} with one row per person, showing their avatar and name. It is a code-only prop
+   * with no Figma property, and `renderOverflow` takes precedence over it.
+   */
+  overflowPeople?: AvatarGroupPerson[];
+  /**
    * Called when the overflow button is clicked. It is a code-only prop with no Figma property. To
-   * open a {@link Menu} or {@link Popover}, use `renderOverflow` instead.
+   * open a {@link Menu} or {@link Popover}, use `overflowPeople` or `renderOverflow` instead.
    */
   onOverflowClick?: ButtonProps['onClick'];
   /**
@@ -126,7 +154,7 @@ const INVERSE_SURFACES: readonly AvatarGroupSurfaceType[] = [
  *
  * It renders a `div` (Base UI has no avatar group primitive) and builds on the library
  * {@link Avatar} and {@link Button}: the overflow count is a neutral contained `Button` and the only
- * interactive part. Restyle it with design tokens, the `style` prop, or `::part(root)` on the
+ * interactive part. Pass `overflowPeople` to open a menu of the remaining people from it. Restyle it with design tokens, the `style` prop, or `::part(root)` on the
  * `ThemeProvider` host.
  *
  * @example
@@ -142,6 +170,17 @@ const INVERSE_SURFACES: readonly AvatarGroupSurfaceType[] = [
  * <AvatarGroup
  *   overflowLabel="+2"
  *   overflowAriaLabel="Show 2 more people"
+ *   overflowPeople={[{ name: 'Dennis Ritchie' }, { name: 'Barbara Liskov' }]}
+ * >
+ *   {avatars}
+ * </AvatarGroup>
+ * ```
+ *
+ * @example
+ * ```tsx
+ * <AvatarGroup
+ *   overflowLabel="+2"
+ *   overflowAriaLabel="Show 2 more people"
  *   renderOverflow={(button) => <Menu trigger={button}>{remaining}</Menu>}
  * >
  *   {avatars}
@@ -149,12 +188,13 @@ const INVERSE_SURFACES: readonly AvatarGroupSurfaceType[] = [
  * ```
  */
 export const AvatarGroup = ({
-  size = AvatarGroupSize.Size24,
-  surface = AvatarGroupSurface.Primary,
+  size = AvatarGroupSize.Size32,
+  surface = AvatarGroupSurface.Canvas,
   children,
   showOverflow = true,
   overflowLabel = '+99',
   overflowAriaLabel,
+  overflowPeople,
   onOverflowClick,
   renderOverflow,
   className,
@@ -196,13 +236,40 @@ export const AvatarGroup = ({
             >
               {isValidElement<AvatarProps>(child) && child.type === Avatar
                 ? // The Figma group sets `border=False` on its avatars; an explicit `border` still wins.
-                  cloneElement(child, { size, border: child.props.border ?? false })
+                  cloneElement(child, {
+                    size,
+                    border: child.props.border ?? false,
+                  })
                 : child}
             </span>
           ))}
         </div>
       )}
-      {showOverflow && (renderOverflow ? renderOverflow(overflowButton) : overflowButton)}
+      {showOverflow &&
+        (renderOverflow ? (
+          renderOverflow(overflowButton)
+        ) : overflowPeople && overflowPeople.length > 0 ? (
+          <Menu trigger={overflowButton}>
+            {overflowPeople.map((person) => (
+              <MenuItem
+                key={person.name}
+                showAvatar
+                avatar={
+                  person.avatar ?? (
+                    <Avatar size={AvatarSize.Size24} border={false}>
+                      {getInitials(person.name)}
+                    </Avatar>
+                  )
+                }
+                onClick={person.onSelect}
+              >
+                {person.name}
+              </MenuItem>
+            ))}
+          </Menu>
+        ) : (
+          overflowButton
+        ))}
     </div>
   );
 };

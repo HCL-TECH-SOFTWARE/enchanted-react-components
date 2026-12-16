@@ -16,7 +16,7 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-// The `avatars` slot maps to `children`; its Avatar instances render through the Avatar template. `overflowAriaLabel`, `onOverflowClick` and `renderOverflow` are code-only and have no
+// The `avatars` slot maps to `children`; its Avatar instances render through the Avatar template. `overflowAriaLabel`, `overflowPeople`, `onOverflowClick` and `renderOverflow` are code-only and have no
 // Figma property. Validated locally only; publishing to Figma is not allowed in this phase.
 import figma from 'figma';
 

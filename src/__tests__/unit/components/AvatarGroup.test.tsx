@@ -40,8 +40,8 @@ describe('AvatarGroup', () => {
   it('renders its avatars and the overflow count with the Figma defaults', () => {
     render(<AvatarGroup data-testid="group">{threeAvatars}</AvatarGroup>);
     const group = screen.getByTestId('group');
-    expect(group).toHaveAttribute('data-size', AvatarGroupSize.Size24);
-    expect(group).toHaveAttribute('data-surface', AvatarGroupSurface.Primary);
+    expect(group).toHaveAttribute('data-size', AvatarGroupSize.Size32);
+    expect(group).toHaveAttribute('data-surface', AvatarGroupSurface.Canvas);
     expect(screen.getByText('AB')).toBeInTheDocument();
     expect(screen.getByText('EF')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '+99' })).toBeInTheDocument();
@@ -175,6 +175,41 @@ describe('AvatarGroup', () => {
     expect(await screen.findByRole('menuitem', { name: /Dennis Ritchie/ })).toBeVisible();
     // The open popup is portaled outside any landmark, so the page-level `region` rule does not apply.
     expect(await axe(document.body, { rules: { region: { enabled: false } } })).toHaveNoViolations();
+  });
+
+  it('opens a Menu of the remaining people, with avatar and name, from overflowPeople', async () => {
+    const user = userEvent.setup();
+    const onSelect = vi.fn();
+    render(
+      <AvatarGroup
+        overflowLabel="+2"
+        overflowAriaLabel="Show 2 more people"
+        overflowPeople={[{ name: 'Dennis Ritchie', onSelect }, { name: 'Barbara Liskov' }]}
+      >
+        {threeAvatars}
+      </AvatarGroup>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Show 2 more people' }));
+    const items = await screen.findAllByRole('menuitem');
+    expect(items).toHaveLength(2);
+    // Each row shows the initials avatar built from the name, then the name.
+    expect(items[0]).toHaveTextContent('DR');
+    expect(items[0]).toHaveTextContent('Dennis Ritchie');
+    expect(items[1]).toHaveTextContent('BL');
+    await user.click(items[0] as HTMLElement);
+    expect(onSelect).toHaveBeenCalledTimes(1);
+  });
+
+  it('lets renderOverflow win over overflowPeople', () => {
+    render(
+      <AvatarGroup
+        overflowPeople={[{ name: 'Dennis Ritchie' }]}
+        renderOverflow={(button) => <div data-testid="custom">{button}</div>}
+      >
+        {threeAvatars}
+      </AvatarGroup>,
+    );
+    expect(screen.getByTestId('custom')).toBeInTheDocument();
   });
 
   it('forwards ref, className and other div props', () => {
