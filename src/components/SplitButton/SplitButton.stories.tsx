@@ -46,6 +46,8 @@ const findRoot = async (canvasElement: HTMLElement): Promise<HTMLElement | null>
 };
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Inputs/SplitButton',
   component: SplitButton,
   tags: ['autodocs'],
@@ -213,6 +215,7 @@ const matrix = (args: Story['args']) => {
  * above. One table per variant, with colors as rows and sizes (rest and disabled) as columns.
  */
 export const AllVariantsLight: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
@@ -224,6 +227,7 @@ export const AllVariantsLight: Story = {
  * above. One table per variant, with colors as rows and sizes (rest and disabled) as columns.
  */
 export const AllVariantsDark: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },

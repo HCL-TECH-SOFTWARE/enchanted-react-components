@@ -26,6 +26,8 @@ import { Tab } from '../Tab';
 import { Tabs, TabsPanel } from './Tabs';
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Navigation/Tabs',
   component: Tabs,
   tags: ['autodocs'],
@@ -180,6 +182,7 @@ const renderAllVariants: NonNullable<Story['render']> = (args) => (
 
 /** Review every Tabs variant (orientation, divider, icon, badge, disabled) against the light theme during visual regression checks. */
 export const AllVariantsLight: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
@@ -188,6 +191,7 @@ export const AllVariantsLight: Story = {
 
 /** Review every Tabs variant (orientation, divider, icon, badge, disabled) against the dark theme during visual regression checks. */
 export const AllVariantsDark: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
