@@ -85,7 +85,7 @@ The example shows the target structure. Props such as `variant` exist once the c
 
 ### Use library components in stories
 
-Stories show components as consumers use them, so build every demo from Enchanted components, not raw HTML. Do not write `<button>`, `<a>`, `<input>`, `<table>`, `<thead>`, `<tbody>` or `<tr>` in a story when an Enchanted counterpart exists (see [COMPONENT-GUIDE.md](COMPONENT-GUIDE.md#reuse-enchanted-components)). Plain `span`, `p`, `ul`, `ol` and `nav` wrappers and labels are fine.
+Stories show components as consumers use them, so build every demo from Enchanted components, not raw HTML. Do not write a raw HTML element in a story when an Enchanted component already renders it or covers its purpose (see [COMPONENT-GUIDE.md](COMPONENT-GUIDE.md#reuse-enchanted-components)). Plain layout wrappers and text elements with no Enchanted counterpart are fine.
 
 - **A component that needs a parent** is shown inside the real one: table cells and rows go in `Table`, `TableRow` and `TableHeaderRow` (a header cell goes in a `TableHeaderRow` passed to the `Table` `header`), not in a bare `<table>`. Put the frame in a metadata `decorators` entry, with a comment saying why.
 - **Stories that render their own parent** skip that frame. A story-level `decorators: []` does **not** remove a metadata decorator, so the frame would nest. Set `parameters: { ownTable: true }` on those stories (or the equivalent flag for the component) and have the metadata decorator return `<Story />` when it is set.
@@ -163,7 +163,7 @@ Per-component stories do not teach how to build a screen. Add:
 - [ ] No story renders a combination of axes except the optional `AllVariants` matrix.
 - [ ] Story names follow the vocabulary in this guide and describe intent.
 - [ ] Prop descriptions live in JSDoc, and `argTypes` only add `control` and `options` from the exported const objects.
-- [ ] Demos use Enchanted components, not raw `<button>`, `<a>`, `<input>` or `<table>` tags; stories that render their own parent skip the metadata frame (`ownTable`).
+- [ ] Demos use Enchanted components, not raw HTML elements that have an Enchanted counterpart; stories that render their own parent skip the metadata frame (`ownTable`).
 - [ ] Behavior stories have a `play` function with accessible queries.
 - [ ] The title follows `Components/<Group>/<Component>`, with the Figma page as the group.
 - [ ] The `.figma.ts` template and the stories use the same prop names and values.

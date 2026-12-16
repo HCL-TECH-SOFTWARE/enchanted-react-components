@@ -191,9 +191,9 @@ export const Button = ({ variant = ButtonVariant.Contained, ...props }: ButtonPr
 
 When a component needs a control or element that Enchanted already provides, render the Enchanted component instead of a raw HTML tag. Raw tags bring their own browser styles and behavior, so the result drifts from the design system and the same control ends up styled in two places.
 
-- Check the component list before writing `<button>`, `<a>`, `<input>`, `<label>`, `<select>`, `<textarea>`, `<table>`, `<thead>`, `<tbody>`, `<tr>`, `<td>` or `<th>`. Use `Button`, `Link`, `TextField`, `FormLabel`, `Select`, `Checkbox`, `Radio`, `Switch`, `Table`, `TableRow`, `TableHeaderRow`, `TableCell` and `TableHeaderCell` instead. Build on the matching Base UI primitive only when no Enchanted component exists.
+- Before writing any HTML element, check the component list in `src/components` and [ENCHANTED.md](../ENCHANTED.md) for an Enchanted component that already renders it or covers its purpose (an interactive control, a form field or its label, a link, a table part, and so on). If one exists, use it instead of the raw tag. Build on the matching Base UI primitive only when no Enchanted component exists.
 - Keep the raw tag when the component *is* the implementation of that element (`Table` renders the `<table>`; `TableRow` the `<tr>`), or when the Enchanted component would force you to invent styling that Figma does not define. Say why in a short comment at the tag, for example `AssetCard`'s title action, which is `all: unset` with an overlay that covers the card, so `Link` and `Button` do not fit.
-- Structural and text tags with no Enchanted counterpart (`ul`, `ol`, `li`, `nav`, `header`, `span`, `p`, headings) stay as they are. `ListItem` renders a `div`, so it does not replace `li`.
+- Structural and text tags with no Enchanted counterpart stay as they are. An Enchanted component replaces a tag only when it renders that element or covers its purpose, so check the component list rather than assuming a tag is exempt: a component added later can change the answer.
 - The same applies to stories: see [STORYBOOK-GUIDE.md](STORYBOOK-GUIDE.md#use-library-components-in-stories).
 
 ## Styling and Design Tokens
@@ -422,7 +422,7 @@ Apply this checklist to newly added or modified code; do not refactor unrelated 
 - [ ] Every export has TSDoc as [Code Documentation](#code-documentation) requires: component description with `@example`, a comment on every prop with `@default`, a comment on every `as const` member, and `@param`/`@returns` on functions. Inline comments explain why, not what.
 - [ ] Every component declares and exports its own `<Component>Props` interface, uses it in the component signature, and re-exports it from its barrel.
 - [ ] New components avoid `React.FC` and manual `React.forwardRef`; preserve existing public ref behavior when modifying a component.
-- [ ] No raw `<button>`, `<a>`, `<input>`, `<table>` or similar tag is rendered where an Enchanted component exists, unless a comment says why ([Reuse Enchanted Components](#reuse-enchanted-components)).
+- [ ] No raw HTML element is rendered where an Enchanted component already provides it, unless a comment says why ([Reuse Enchanted Components](#reuse-enchanted-components)).
 - [ ] Every Figma component property is implemented as a typed prop, or its omission is recorded with a reason. Interaction states such as hover and focus are CSS, not props.
 - [ ] The `<Component>.figma.ts` template uses the exact Figma property names and maps every implemented prop.
 - [ ] Styles live in `<Component>.shadow.scss` with component-prefixed class names, are registered in `src/theme/boundaryStyles.ts`, with every rule inside `@layer enchanted.components { ... }`, and use no `!important`. The root element has `part="root"` ([Style Isolation](#theme-provider-boundary), [CUSTOMIZATION-GUIDE.md](CUSTOMIZATION-GUIDE.md)).
