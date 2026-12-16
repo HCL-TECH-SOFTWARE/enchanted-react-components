@@ -389,6 +389,25 @@
               "name": "boolean"
             }
           },
+          "style": {
+            "defaultValue": null,
+            "description": "Inline style for the dialog popup; use it to override tokens for one instance.",
+            "name": "style",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/AlertDialog/AlertDialog.tsx",
+              "name": "AlertDialogProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/AlertDialog/AlertDialog.tsx",
+                "name": "AlertDialogProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            }
+          },
           "children": {
             "defaultValue": null,
             "description": "Body of the dialog. It is the accessible description. Figma `content`.",
@@ -1175,6 +1194,694 @@
         }
       ],
       "import": "import { AssetCard, Avatar, MenuItem } from '@hcl-software/enchanted-react-components';\nimport ImageIcon from '@hcl-software/enchanted-icons-react/carbon/es/image';\nimport { Avatar, AvatarVariant, AvatarSize } from '../Avatar';\nimport { MenuItem } from '../Menu';\nimport { fn } from 'storybook/test';"
+    },
+    "components-inputs-autocomplete": {
+      "id": "components-inputs-autocomplete",
+      "name": "Autocomplete",
+      "path": "./src/components/Autocomplete/Autocomplete.stories.tsx",
+      "jsDocTags": {},
+      "description": "A text input with a list of suggestions. Users can type any text, and picking a suggestion fills\nthe input: the value is the text, not a remembered choice. Use it for search fields and lookups.\nTo pick one item from a short list, use a Select; to require a value from a long list, use a\nCombobox.\n\nBuilds on the Base UI `Autocomplete`: the label, helper text and error message are linked to the\ninput automatically. Styles live in the `ThemeProvider` boundary, and the popup renders inside it\ntoo; override with tokens or `::part(root)`. Hover and focus appearances (the Figma `state`\nproperty) and `filled` are CSS states, not props.",
+      "reactDocgenTypescript": {
+        "tags": {
+          "example": "```tsx\n<Autocomplete label=\"City\" placeholder=\"Start typing\" items={['Berlin', 'Boston', 'Bristol']} />\n```"
+        },
+        "filePath": "/home/runner/work/enchanted-react-components/enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+        "description": "A text input with a list of suggestions. Users can type any text, and picking a suggestion fills\nthe input: the value is the text, not a remembered choice. Use it for search fields and lookups.\nTo pick one item from a short list, use a Select; to require a value from a long list, use a\nCombobox.\n\nBuilds on the Base UI `Autocomplete`: the label, helper text and error message are linked to the\ninput automatically. Styles live in the `ThemeProvider` boundary, and the popup renders inside it\ntoo; override with tokens or `::part(root)`. Hover and focus appearances (the Figma `state`\nproperty) and `filled` are CSS states, not props.",
+        "displayName": "Autocomplete",
+        "methods": [],
+        "props": {
+          "className": {
+            "defaultValue": null,
+            "description": "Extra class name for the root element.",
+            "name": "className",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+              "name": "AutocompleteProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+                "name": "AutocompleteProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "string"
+            }
+          },
+          "style": {
+            "defaultValue": null,
+            "description": "Inline style for the root element.",
+            "name": "style",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+              "name": "AutocompleteProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+                "name": "AutocompleteProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            }
+          },
+          "size": {
+            "defaultValue": {
+              "value": "medium"
+            },
+            "description": "Height of the field: `medium` (36px) or `small` (24px).",
+            "name": "size",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+              "name": "AutocompleteProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+                "name": "AutocompleteProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "AutocompleteSizeType",
+              "value": [
+                {
+                  "value": "\"small\""
+                },
+                {
+                  "value": "\"medium\""
+                }
+              ]
+            }
+          },
+          "inverse": {
+            "defaultValue": {
+              "value": "false"
+            },
+            "description": "Uses light colors so the field stays readable on a dark or colored background. The popup keeps\nits normal colors. Figma `inverse`.",
+            "name": "inverse",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+              "name": "AutocompleteProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+                "name": "AutocompleteProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "invalid": {
+            "defaultValue": {
+              "value": "false"
+            },
+            "description": "Marks the field as failing validation: error colors and icon, `aria-invalid`, and the\n`errorMessage`. Figma `invalid`.",
+            "name": "invalid",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+              "name": "AutocompleteProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+                "name": "AutocompleteProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "disabled": {
+            "defaultValue": {
+              "value": "false"
+            },
+            "description": "Blocks interaction and dims the field. Figma `disabled`.",
+            "name": "disabled",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+              "name": "AutocompleteProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+                "name": "AutocompleteProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "readOnly": {
+            "defaultValue": {
+              "value": "false"
+            },
+            "description": "Shows the text without a border or fill, and cannot be changed or opened. Figma `readOnly`.",
+            "name": "readOnly",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+              "name": "AutocompleteProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+                "name": "AutocompleteProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "required": {
+            "defaultValue": {
+              "value": "false"
+            },
+            "description": "Marks the field as required for form validation and shows an asterisk after the `label`.",
+            "name": "required",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+              "name": "AutocompleteProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+                "name": "AutocompleteProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "placeholder": {
+            "defaultValue": null,
+            "description": "Hint shown, in italic, while the field is empty. Figma `placeholder`.",
+            "name": "placeholder",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+              "name": "AutocompleteProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+                "name": "AutocompleteProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "string"
+            }
+          },
+          "items": {
+            "defaultValue": null,
+            "description": "The suggestions, as plain strings. Typing filters them; picking one fills the input. Not a Figma\nproperty: Figma shows the list as the `menu` instance, and this prop builds that list for the\ncommon case. Ignored when `menu` is set.",
+            "name": "items",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+              "name": "AutocompleteProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+                "name": "AutocompleteProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "readonly string[]"
+            }
+          },
+          "menu": {
+            "defaultValue": null,
+            "description": "Content of the suggestions list, replacing the list built from `items`; use\n{@link AutocompleteItem}s. Figma `menu` (instance swap). You filter it yourself.",
+            "name": "menu",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+              "name": "AutocompleteProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+                "name": "AutocompleteProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            }
+          },
+          "showStartAdornment": {
+            "defaultValue": {
+              "value": "false"
+            },
+            "description": "Shows `startAdornment` before the text, such as a search icon. Figma `showStartAdornment`.",
+            "name": "showStartAdornment",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+              "name": "AutocompleteProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+                "name": "AutocompleteProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "startAdornment": {
+            "defaultValue": null,
+            "description": "Icon or other content shown before the text while `showStartAdornment` is on. Figma `startAdornment`.",
+            "name": "startAdornment",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+              "name": "AutocompleteProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+                "name": "AutocompleteProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            }
+          },
+          "showTrigger": {
+            "defaultValue": {
+              "value": "false"
+            },
+            "description": "Shows a button at the end that opens and closes the suggestions. A read-only field never shows\nit. Figma `showTrigger` (off by default).",
+            "name": "showTrigger",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+              "name": "AutocompleteProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+                "name": "AutocompleteProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "showSearchButton": {
+            "defaultValue": {
+              "value": "false"
+            },
+            "description": "Shows a search button at the end that submits the form, for a field that is a search form on its\nown. Pair it with `submitOnItemClick` so picking a suggestion also submits. A read-only field\nnever shows it. Figma `showSearchButton`.",
+            "name": "showSearchButton",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+              "name": "AutocompleteProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+                "name": "AutocompleteProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "label": {
+            "defaultValue": null,
+            "description": "Text above the field, linked to it. Without it the field needs an `aria-label`. `required` also\nshows an asterisk after it. Figma `label` (on the nested FormLabel).",
+            "name": "label",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+              "name": "AutocompleteProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+                "name": "AutocompleteProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "string"
+            }
+          },
+          "showLabel": {
+            "defaultValue": {
+              "value": "true"
+            },
+            "description": "Shows the `label`. Set to `false` for a field without visible text; then provide an `aria-label`.\nFigma `showLabel`.",
+            "name": "showLabel",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+              "name": "AutocompleteProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+                "name": "AutocompleteProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "labelProps": {
+            "defaultValue": null,
+            "description": "Extra options of the label, which is a {@link FormLabel}: the help icon, an action, an error icon\nand helper text under the label. The label text, `required`, `invalid`, `disabled` and `inverse`\ncome from the field's own props.",
+            "name": "labelProps",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+              "name": "AutocompleteProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+                "name": "AutocompleteProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "Omit<FormLabelProps, \"label\" | \"disabled\" | \"part\" | \"inverse\" | \"required\" | \"invalid\">"
+            }
+          },
+          "helperText": {
+            "defaultValue": null,
+            "description": "Supporting text under the field. Rendered only when set and `showHelperText` is `true`. Figma `helperText`.",
+            "name": "helperText",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+              "name": "AutocompleteProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+                "name": "AutocompleteProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "string"
+            }
+          },
+          "showHelperText": {
+            "defaultValue": {
+              "value": "true"
+            },
+            "description": "Shows the `helperText`. Figma `showHelperText` (off by default there, but the text only renders\nwhen you set it).",
+            "name": "showHelperText",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+              "name": "AutocompleteProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+                "name": "AutocompleteProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "errorMessage": {
+            "defaultValue": null,
+            "description": "Message shown under the field while `invalid` is `true`. Ignored otherwise. Figma `errorMessage`.",
+            "name": "errorMessage",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+              "name": "AutocompleteProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+                "name": "AutocompleteProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "string"
+            }
+          },
+          "showErrorMessage": {
+            "defaultValue": {
+              "value": "true"
+            },
+            "description": "Shows the `errorMessage` while `invalid` is `true`. Figma `showErrorMessage`.",
+            "name": "showErrorMessage",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+              "name": "AutocompleteProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+                "name": "AutocompleteProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "clearLabel": {
+            "defaultValue": {
+              "value": "Clear"
+            },
+            "description": "Accessible name of the clear button, which shows while the field is focused and has text.",
+            "name": "clearLabel",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+              "name": "AutocompleteProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+                "name": "AutocompleteProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "string"
+            }
+          },
+          "triggerLabel": {
+            "defaultValue": {
+              "value": "Show suggestions"
+            },
+            "description": "Accessible name of the button that shows the suggestions, while `showTrigger` is on.",
+            "name": "triggerLabel",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+              "name": "AutocompleteProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+                "name": "AutocompleteProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "string"
+            }
+          },
+          "searchLabel": {
+            "defaultValue": {
+              "value": "Search"
+            },
+            "description": "Accessible name of the search button, while `showSearchButton` is on.",
+            "name": "searchLabel",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+              "name": "AutocompleteProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+                "name": "AutocompleteProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "string"
+            }
+          },
+          "aria-label": {
+            "defaultValue": null,
+            "description": "Accessible name of the field when there is no visible `label`.",
+            "name": "aria-label",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+              "name": "AutocompleteProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Autocomplete/Autocomplete.tsx",
+                "name": "AutocompleteProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "string"
+            }
+          }
+        },
+        "exportName": "Autocomplete"
+      },
+      "stories": [
+        {
+          "id": "components-inputs-autocomplete--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Autocomplete\n    label=\"City\"\n    placeholder=\"Placeholder\"\n    items={['Amsterdam', 'Barcelona', 'Berlin', 'Boston', 'Brussels', 'Dublin', 'Paris', 'Prague']}\n    openOnInputClick\n    style={{ width: fieldWidth }} />;",
+          "description": "A labelled, empty text field with eight city suggestions. Type to filter the list; picking a suggestion\nfills the input. Start here: every other story changes one thing about it.",
+          "warning": "Incomplete snippet: `fieldWidth` could not be resolved statically."
+        },
+        {
+          "id": "components-inputs-autocomplete--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = (args) => (\n  <Row>\n    {values(AutocompleteSize).map((size) => (\n      <Autocomplete key={size} {...args} size={size} label={size} />\n    ))}\n  </Row>\n);",
+          "description": "`medium` is the default; `small` suits dense layouts such as table cells and toolbars. Figma `size`.",
+          "warning": "Incomplete snippet: `fieldWidth` could not be resolved statically."
+        },
+        {
+          "id": "components-inputs-autocomplete--filled",
+          "name": "Filled",
+          "snippet": "const Filled = () => <Autocomplete\n    label=\"City\"\n    placeholder=\"Placeholder\"\n    items={['Amsterdam', 'Barcelona', 'Berlin', 'Boston', 'Brussels', 'Dublin', 'Paris', 'Prague']}\n    openOnInputClick\n    style={{ width: fieldWidth }}\n    defaultValue=\"Berlin\" />;",
+          "description": "`defaultValue` (or `value`) puts text in the field. While it is focused a clear button shows.",
+          "warning": "Incomplete snippet: `fieldWidth` could not be resolved statically."
+        },
+        {
+          "id": "components-inputs-autocomplete--open",
+          "name": "Open",
+          "snippet": "const Open = () => <Autocomplete\n    label=\"City\"\n    placeholder=\"Placeholder\"\n    items={['Amsterdam', 'Barcelona', 'Berlin', 'Boston', 'Brussels', 'Dublin', 'Paris', 'Prague']}\n    openOnInputClick\n    style={{ width: fieldWidth }}\n    defaultOpen />;",
+          "description": "`defaultOpen` shows the suggestions. Figma `open`.",
+          "warning": "Incomplete snippet: `fieldWidth` could not be resolved statically."
+        },
+        {
+          "id": "components-inputs-autocomplete--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => <Autocomplete\n    label=\"City\"\n    placeholder=\"Placeholder\"\n    items={['Amsterdam', 'Barcelona', 'Berlin', 'Boston', 'Brussels', 'Dublin', 'Paris', 'Prague']}\n    openOnInputClick\n    style={{ width: fieldWidth }}\n    invalid\n    errorMessage=\"Error message\" />;",
+          "description": "`invalid` switches to error colors, adds the warning icon and shows the `errorMessage`. Figma `invalid`.",
+          "warning": "Incomplete snippet: `fieldWidth` could not be resolved statically."
+        },
+        {
+          "id": "components-inputs-autocomplete--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Autocomplete\n    label=\"City\"\n    placeholder=\"Placeholder\"\n    items={['Amsterdam', 'Barcelona', 'Berlin', 'Boston', 'Brussels', 'Dublin', 'Paris', 'Prague']}\n    openOnInputClick\n    style={{ width: fieldWidth }}\n    disabled\n    defaultValue=\"Berlin\" />;",
+          "description": "`disabled` blocks interaction and dims the field and label. Figma `disabled`.",
+          "warning": "Incomplete snippet: `fieldWidth` could not be resolved statically."
+        },
+        {
+          "id": "components-inputs-autocomplete--read-only",
+          "name": "Read Only",
+          "snippet": "const ReadOnly = () => <Autocomplete\n    label=\"City\"\n    placeholder=\"Placeholder\"\n    items={['Amsterdam', 'Barcelona', 'Berlin', 'Boston', 'Brussels', 'Dublin', 'Paris', 'Prague']}\n    openOnInputClick\n    style={{ width: fieldWidth }}\n    readOnly\n    defaultValue=\"Berlin\" />;",
+          "description": "`readOnly` shows the text without a border, fill or buttons, and it cannot be changed. Figma `readOnly`.",
+          "warning": "Incomplete snippet: `fieldWidth` could not be resolved statically."
+        },
+        {
+          "id": "components-inputs-autocomplete--required",
+          "name": "Required",
+          "snippet": "const Required = () => <Autocomplete\n    label=\"City\"\n    placeholder=\"Placeholder\"\n    items={['Amsterdam', 'Barcelona', 'Berlin', 'Boston', 'Brussels', 'Dublin', 'Paris', 'Prague']}\n    openOnInputClick\n    style={{ width: fieldWidth }}\n    required />;",
+          "description": "`required` adds the asterisk after the label and marks the input required.",
+          "warning": "Incomplete snippet: `fieldWidth` could not be resolved statically."
+        },
+        {
+          "id": "components-inputs-autocomplete--with-helper-text",
+          "name": "With Helper Text",
+          "snippet": "const WithHelperText = () => <Autocomplete\n    label=\"City\"\n    placeholder=\"Placeholder\"\n    items={['Amsterdam', 'Barcelona', 'Berlin', 'Boston', 'Brussels', 'Dublin', 'Paris', 'Prague']}\n    openOnInputClick\n    style={{ width: fieldWidth }}\n    helperText=\"This is a helper text.\" />;",
+          "description": "Supporting text under the field, for context the label alone cannot give. Figma `helperText`.",
+          "warning": "Incomplete snippet: `fieldWidth` could not be resolved statically."
+        },
+        {
+          "id": "components-inputs-autocomplete--with-start-adornment",
+          "name": "With Start Adornment",
+          "snippet": "const WithStartAdornment = () => <Autocomplete\n    label=\"City\"\n    placeholder=\"Placeholder\"\n    items={['Amsterdam', 'Barcelona', 'Berlin', 'Boston', 'Brussels', 'Dublin', 'Paris', 'Prague']}\n    openOnInputClick\n    style={{ width: fieldWidth }}\n    showStartAdornment\n    startAdornment={<InformationIcon aria-hidden />} />;",
+          "description": "A start adornment, such as an icon, shows before the text. Figma `showStartAdornment`.",
+          "warning": "Incomplete snippet: `fieldWidth` could not be resolved statically."
+        },
+        {
+          "id": "components-inputs-autocomplete--with-trigger",
+          "name": "With Trigger",
+          "snippet": "const WithTrigger = () => <Autocomplete\n    label=\"City\"\n    placeholder=\"Placeholder\"\n    items={['Amsterdam', 'Barcelona', 'Berlin', 'Boston', 'Brussels', 'Dublin', 'Paris', 'Prague']}\n    openOnInputClick\n    style={{ width: fieldWidth }}\n    showTrigger />;",
+          "description": "`showTrigger` adds a button that opens the suggestions, for fields where users may not know what to\ntype. The caret points up while the list is open. Figma `showTrigger`.",
+          "warning": "Incomplete snippet: `fieldWidth` could not be resolved statically."
+        },
+        {
+          "id": "components-inputs-autocomplete--with-search-button",
+          "name": "With Search Button",
+          "snippet": "const WithSearchButton = () => <Autocomplete\n    label=\"City\"\n    placeholder=\"Placeholder\"\n    items={['Amsterdam', 'Barcelona', 'Berlin', 'Boston', 'Brussels', 'Dublin', 'Paris', 'Prague']}\n    openOnInputClick\n    style={{ width: fieldWidth }}\n    showSearchButton\n    submitOnItemClick\n    startAdornment={<SearchIcon aria-hidden />} />;",
+          "description": "`showSearchButton` adds a submit button for a field that is a search form on its own. Pair it with\n`submitOnItemClick` so picking a suggestion also submits. Figma `showSearchButton`.",
+          "warning": "Incomplete snippet: `fieldWidth` could not be resolved statically."
+        },
+        {
+          "id": "components-inputs-autocomplete--with-menu",
+          "name": "With Menu",
+          "snippet": "const WithMenu = () => <Autocomplete\n    label=\"City\"\n    placeholder=\"Placeholder\"\n    items={['Amsterdam', 'Barcelona', 'Berlin', 'Boston', 'Brussels', 'Dublin', 'Paris', 'Prague']}\n    openOnInputClick\n    style={{ width: fieldWidth }}\n    defaultOpen\n    menu={(<>\n      <AutocompleteItem value=\"Berlin\" showDescription description=\"Germany\">\n        Berlin\n      </AutocompleteItem>\n      <AutocompleteItem value=\"Boston\" showDescription description=\"United States\">\n        Boston\n      </AutocompleteItem>\n      <AutocompleteItem value=\"Paris\" showDescription description=\"France\">\n        Paris\n      </AutocompleteItem>\n    </>)} />;",
+          "description": "Pass `menu` with {@link AutocompleteItem}s when a suggestion needs more than its text, such as a\ndescription or an icon. You filter this list yourself. Figma `menu`.",
+          "warning": "Incomplete snippet: `fieldWidth` could not be resolved statically."
+        },
+        {
+          "id": "components-inputs-autocomplete--long-value",
+          "name": "Long Value",
+          "snippet": "const LongValue = () => <Autocomplete\n    label=\"City\"\n    placeholder=\"Placeholder\"\n    items={['Amsterdam', 'Barcelona', 'Berlin', 'Boston', 'Brussels', 'Dublin', 'Paris', 'Prague']}\n    openOnInputClick\n    style={{ width: fieldWidth }}\n    defaultValue=\"A very long text that does not fit in the width of the field\" />;",
+          "description": "A long value is cut at the end of the field, so the field keeps its height.",
+          "warning": "Incomplete snippet: `fieldWidth` could not be resolved statically."
+        },
+        {
+          "id": "components-inputs-autocomplete--long-list",
+          "name": "Long List",
+          "snippet": "const LongList = () => <Autocomplete\n    label=\"City\"\n    placeholder=\"Placeholder\"\n    items={[\n      'Amsterdam',\n      'Athens',\n      'Barcelona',\n      'Basel',\n      'Beijing',\n      'Berlin',\n      'Bern',\n      'Birmingham',\n      'Boston',\n      'Brussels',\n      'Budapest',\n      'Cairo',\n      'Copenhagen',\n      'Dublin',\n      'Frankfurt',\n      'Geneva',\n      'Hamburg',\n      'Helsinki',\n      'Lisbon',\n      'London',\n      'Madrid',\n      'Munich',\n      'Oslo',\n      'Paris',\n      'Porto',\n      'Portland',\n      'Prague',\n      'Rome',\n      'San Diego',\n      'San Francisco',\n      'San Jose',\n      'Santiago',\n      'Stockholm',\n      'Vienna',\n      'Zurich',\n    ]}\n    openOnInputClick\n    style={{ width: fieldWidth }}\n    defaultOpen />;",
+          "description": "A long list of cities that scrolls inside the popup, so the list keeps a steady height. Use it to\ncheck scrolling and keyboard navigation through many suggestions.",
+          "warning": "Incomplete snippet: `fieldWidth` could not be resolved statically."
+        },
+        {
+          "id": "components-inputs-autocomplete--no-match",
+          "name": "No Match",
+          "snippet": "const NoMatch = () => <Autocomplete\n    label=\"City\"\n    placeholder=\"Placeholder\"\n    items={[\n      'Amsterdam',\n      'Athens',\n      'Barcelona',\n      'Basel',\n      'Beijing',\n      'Berlin',\n      'Bern',\n      'Birmingham',\n      'Boston',\n      'Brussels',\n      'Budapest',\n      'Cairo',\n      'Copenhagen',\n      'Dublin',\n      'Frankfurt',\n      'Geneva',\n      'Hamburg',\n      'Helsinki',\n      'Lisbon',\n      'London',\n      'Madrid',\n      'Munich',\n      'Oslo',\n      'Paris',\n      'Porto',\n      'Portland',\n      'Prague',\n      'Rome',\n      'San Diego',\n      'San Francisco',\n      'San Jose',\n      'Santiago',\n      'Stockholm',\n      'Vienna',\n      'Zurich',\n    ]}\n    openOnInputClick\n    style={{ width: fieldWidth }} />;",
+          "description": "Text that matches no suggestion stays in the field: the value is the typed text, not a choice from\nthe list. The play function types a city that is not in the data.",
+          "warning": "Incomplete snippet: `fieldWidth` could not be resolved statically."
+        },
+        {
+          "id": "components-inputs-autocomplete--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n    const [value, setValue] = useState('Berlin');\n\n    return (\n        <Autocomplete\n            label=\"City\"\n            placeholder=\"Placeholder\"\n            items={[\n              'Amsterdam',\n              'Athens',\n              'Barcelona',\n              'Basel',\n              'Beijing',\n              'Berlin',\n              'Bern',\n              'Birmingham',\n              'Boston',\n              'Brussels',\n              'Budapest',\n              'Cairo',\n              'Copenhagen',\n              'Dublin',\n              'Frankfurt',\n              'Geneva',\n              'Hamburg',\n              'Helsinki',\n              'Lisbon',\n              'London',\n              'Madrid',\n              'Munich',\n              'Oslo',\n              'Paris',\n              'Porto',\n              'Portland',\n              'Prague',\n              'Rome',\n              'San Diego',\n              'San Francisco',\n              'San Jose',\n              'Santiago',\n              'Stockholm',\n              'Vienna',\n              'Zurich',\n            ]}\n            openOnInputClick\n            style={{ width: fieldWidth }}\n            value={value}\n            onValueChange={setValue}\n            helperText={`Text: ${value}`} />\n    );\n};",
+          "description": "Controlled use: the parent owns `value` (the text) and updates it from `onValueChange`, for example\nto search as the user types. It documents the API for developers and has no Figma state, so\nChromatic does not snapshot it.",
+          "warning": "Incomplete snippet: `fieldWidth` could not be resolved statically."
+        },
+        {
+          "id": "components-inputs-autocomplete--all-variants-light",
+          "name": "AllVariants-Light",
+          "snippet": "const AllVariantsLight = () => <AllVariantsGrid\n    label=\"City\"\n    placeholder=\"Placeholder\"\n    items={['Amsterdam', 'Barcelona', 'Berlin', 'Boston', 'Brussels', 'Dublin', 'Paris', 'Prague']}\n    openOnInputClick\n    style={{ width: fieldWidth }} />;",
+          "description": "Every state and size in the light theme, for visual regression review. Not documentation: learn\nfrom the stories above. The open popup, hover and focus are checked by hand.",
+          "warning": "Incomplete snippet: `fieldWidth` could not be resolved statically."
+        },
+        {
+          "id": "components-inputs-autocomplete--all-variants-dark",
+          "name": "AllVariants-Dark",
+          "snippet": "const AllVariantsDark = () => <AllVariantsGrid\n    label=\"City\"\n    placeholder=\"Placeholder\"\n    items={['Amsterdam', 'Barcelona', 'Berlin', 'Boston', 'Brussels', 'Dublin', 'Paris', 'Prague']}\n    openOnInputClick\n    style={{ width: fieldWidth }} />;",
+          "description": "Every state and size in the dark theme, for visual regression review. Not documentation: learn\nfrom the stories above. The open popup, hover and focus are checked by hand.",
+          "warning": "Incomplete snippet: `fieldWidth` could not be resolved statically."
+        }
+      ],
+      "import": "import { Autocomplete, AutocompleteItem } from '@hcl-software/enchanted-react-components';\nimport InformationIcon from '@hcl-software/enchanted-icons-react/carbon/es/information';\nimport SearchIcon from '@hcl-software/enchanted-icons-react/carbon/es/search';\nimport { AutocompleteItem } from './AutocompleteItem';"
     },
     "components-data-display-avatar": {
       "id": "components-data-display-avatar",
@@ -2751,6 +3458,450 @@
       ],
       "import": "import AddIcon from '@hcl-software/enchanted-icons-react/carbon/es/add';\nimport ArrowRightIcon from '@hcl-software/enchanted-icons-react/carbon/es/arrow--right';\nimport { Button } from '@hcl-software/enchanted-react-components';\nimport { Fragment } from 'react';\nimport { ButtonVariant } from './Button';"
     },
+    "components-surfaces-card": {
+      "id": "components-surfaces-card",
+      "name": "Card",
+      "path": "./src/components/Card/Card.stories.tsx",
+      "jsDocTags": {},
+      "description": "Groups content and actions about one subject on a single surface: a header with an optional\nselection control, avatar, icon, title, description and header actions, a content area, and a\nfooter with actions. For an asset or folder in a grid, use AssetCard; for supplementary content\nnext to the main view, use Panel.\n\nIt is a custom component rendered as a `div` (Base UI has no card primitive), composed from the\nlibrary's {@link Checkbox}, {@link Radio} and {@link Avatar}; other props are passed to the `div`.\nThe card is interactive as a whole only while it shows a checkbox or radio: then a click anywhere\non it toggles the selection, and it gets the hover, active and focus looks. Restyle it with tokens,\nthe `className` or `style` props, or `::part(root)` on the `ThemeProvider` host.",
+      "reactDocgenTypescript": {
+        "tags": {
+          "example": "```tsx\n<Card\n  title=\"Weekly report\"\n  description=\"Updated 2 hours ago\"\n  headerActions={<Button variant=\"text\" color=\"neutral\" iconButton icon={<DownloadIcon />} aria-label=\"Download\" />}\n  footerActions={<Button>Open</Button>}\n>\n  Revenue grew 4% week over week.\n</Card>\n```"
+        },
+        "filePath": "/home/runner/work/enchanted-react-components/enchanted-react-components/src/components/Card/Card.tsx",
+        "description": "Groups content and actions about one subject on a single surface: a header with an optional\nselection control, avatar, icon, title, description and header actions, a content area, and a\nfooter with actions. For an asset or folder in a grid, use AssetCard; for supplementary content\nnext to the main view, use Panel.\n\nIt is a custom component rendered as a `div` (Base UI has no card primitive), composed from the\nlibrary's {@link Checkbox}, {@link Radio} and {@link Avatar}; other props are passed to the `div`.\nThe card is interactive as a whole only while it shows a checkbox or radio: then a click anywhere\non it toggles the selection, and it gets the hover, active and focus looks. Restyle it with tokens,\nthe `className` or `style` props, or `::part(root)` on the `ThemeProvider` host.",
+        "displayName": "Card",
+        "methods": [],
+        "props": {
+          "size": {
+            "defaultValue": {
+              "value": "sm"
+            },
+            "description": "Padding, gaps, avatar and type scale. Switching it updates all of them together.",
+            "name": "size",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+              "name": "CardProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+                "name": "CardProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "CardSizeType",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                }
+              ]
+            }
+          },
+          "title": {
+            "defaultValue": null,
+            "description": "Title in the header. Figma `title`. It is also the accessible name of the selection checkbox or\nradio, so set it whenever `showCheckbox` or `showRadio` is on.",
+            "name": "title",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+              "name": "CardProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+                "name": "CardProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "string"
+            }
+          },
+          "description": {
+            "defaultValue": null,
+            "description": "Text under the title. Omit it to hide it. Figma `description` and `showDescription`.",
+            "name": "description",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+              "name": "CardProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+                "name": "CardProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "string"
+            }
+          },
+          "icon": {
+            "defaultValue": null,
+            "description": "Icon before the title, shown at 16×16px. Omit it to hide it. It is decorative, so pass it with\n`aria-hidden`. Figma `icon` and `showIcon`.",
+            "name": "icon",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+              "name": "CardProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+                "name": "CardProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            }
+          },
+          "avatar": {
+            "defaultValue": null,
+            "description": "Props of the {@link Avatar} shown at the start of the header, such as `children` (initials), `src`\nor `color`. Omit it to hide the avatar. The card sets the avatar `size` from its own `size`, and\nthe avatar is rounded unless `variant` says otherwise. Figma `showAvatar`.",
+            "name": "avatar",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+              "name": "CardProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+                "name": "CardProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "Omit<AvatarProps, \"size\">"
+            }
+          },
+          "showHeader": {
+            "defaultValue": {
+              "value": "true"
+            },
+            "description": "Shows the header row (selection control, avatar, icon, title, description and header actions).\nFigma `showHeader`.",
+            "name": "showHeader",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+              "name": "CardProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+                "name": "CardProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "showCheckbox": {
+            "defaultValue": {
+              "value": "false"
+            },
+            "description": "Shows a checkbox that selects the card. Use it when several cards can be selected. It is checked\nwhile the card is selected, and its hit area covers the card. Figma `showCheckbox`.",
+            "name": "showCheckbox",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+              "name": "CardProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+                "name": "CardProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "showRadio": {
+            "defaultValue": {
+              "value": "false"
+            },
+            "description": "Shows a radio that selects the card. Use it when exactly one of several cards can be selected:\nrender the cards inside a `RadioGroup`, give each a `value`, and the group's value decides which\nradio is checked and which card looks selected. Its hit area covers the card. Figma `showRadio`.",
+            "name": "showRadio",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+              "name": "CardProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+                "name": "CardProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "value": {
+            "defaultValue": null,
+            "description": "Value of the radio inside its `RadioGroup`. Not a Figma property; the radio needs it to be\nselectable. Defaults to an id generated per card.",
+            "name": "value",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+              "name": "CardProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+                "name": "CardProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "string"
+            }
+          },
+          "headerActions": {
+            "defaultValue": null,
+            "description": "Actions at the end of the header, usually medium text icon buttons with an `aria-label`. Omit it\nto hide them. They stay above the card's selection hit area. Figma `headerActions` and\n`showHeaderActions`.",
+            "name": "headerActions",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+              "name": "CardProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+                "name": "CardProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            }
+          },
+          "children": {
+            "defaultValue": null,
+            "description": "Body of the card. Omit it to hide the content area. Interactive elements in it (links, buttons,\ninputs) stay above the card's selection hit area. Figma `content` and `showContent`.",
+            "name": "children",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+              "name": "CardProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+                "name": "CardProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            }
+          },
+          "footerActions": {
+            "defaultValue": null,
+            "description": "Actions at the end of the footer, usually an outlined secondary and a contained primary\n{@link Button }. Omit it to hide the footer. They stay above the card's selection hit area. Figma\n`footerActions`, `showFooter` and `showFooterActions`.",
+            "name": "footerActions",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+              "name": "CardProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+                "name": "CardProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            }
+          },
+          "selected": {
+            "defaultValue": null,
+            "description": "Whether the card is selected. Makes the selection controlled. Figma `selected`. It sets\n`data-selected`, adds the 2px selected border and tint, and checks the checkbox; the outline alone\nis not enough, so show the checkbox or radio too. A radio card takes its checked state from its\n`RadioGroup` instead, and looks selected while its radio is checked.",
+            "name": "selected",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+              "name": "CardProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+                "name": "CardProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "defaultSelected": {
+            "defaultValue": {
+              "value": "false"
+            },
+            "description": "Initial selection of an uncontrolled card.",
+            "name": "defaultSelected",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+              "name": "CardProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+                "name": "CardProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "onSelectedChange": {
+            "defaultValue": null,
+            "description": "Called with the new selection when the user toggles the checkbox.",
+            "name": "onSelectedChange",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+              "name": "CardProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+                "name": "CardProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "((selected: boolean) => void)"
+            }
+          },
+          "disabled": {
+            "defaultValue": {
+              "value": "false"
+            },
+            "description": "Whether the card is disabled. Figma `disabled`. It dims the card and disables the checkbox or\nradio. It does not disable the actions you pass in `headerActions`, `footerActions` or `children`:\nset `disabled` on them too.",
+            "name": "disabled",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+              "name": "CardProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Card/Card.tsx",
+                "name": "CardProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          }
+        },
+        "exportName": "Card"
+      },
+      "stories": [
+        {
+          "id": "components-surfaces-card--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Grid>\n    <Card\n        title=\"Title\"\n        headerActions={(<Button\n          variant={ButtonVariant.Text}\n          color={ButtonColor.Neutral}\n          iconButton\n          icon={<DownloadIcon aria-hidden />}\n          aria-label=\"Download\"\n        />)}\n        footerActions={(<>\n          <Button variant={ButtonVariant.Outlined} color={ButtonColor.Neutral}>\n            Secondary\n          </Button>\n          <Button>Primary</Button>\n        </>)}>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.</Card>\n</Grid>;",
+          "description": "A small card with a title, a download action, body text and secondary and primary actions. Start here: it is the Figma default."
+        },
+        {
+          "id": "components-surfaces-card--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = (args) => (\n  <Grid>\n    {getEnumValues(CardSize).map((size) => (\n      <Card key={size} {...args} size={size} title={size} />\n    ))}\n  </Grid>\n);",
+          "description": "`sm` (12px padding) for dense grids, `md` (16px) and `lg` (24px) for more prominent cards. Padding, gaps, avatar and type change together. Figma `size`."
+        },
+        {
+          "id": "components-surfaces-card--with-description",
+          "name": "With Description",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected render to be an arrow function or function expression\n  148 | export const WithDescription: Story = {\n  149 |   args: { description: 'Updated 2 hours ago' },\n> 150 |   render: Default.render,\n      |           ^^^^^^^^^^^^^^\n  151 | };\n  152 |\n  153 | /** Add an `icon` before the title to show the type of the subject. Figma `showIcon`. */"
+          }
+        },
+        {
+          "id": "components-surfaces-card--with-icon",
+          "name": "With Icon",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected render to be an arrow function or function expression\n  154 | export const WithIcon: Story = {\n  155 |   args: { icon: <ReportIcon aria-hidden />, title: 'Weekly report' },\n> 156 |   render: Default.render,\n      |           ^^^^^^^^^^^^^^\n  157 | };\n  158 |\n  159 | /** Add an `avatar` for a person or team. The card sizes it to 32, 40 or 56px with its own `size`. Figma `showAvatar`. */"
+          }
+        },
+        {
+          "id": "components-surfaces-card--with-avatar",
+          "name": "With Avatar",
+          "snippet": "const WithAvatar = (args) => (\n  <Grid>\n    {getEnumValues(CardSize).map((size) => (\n      <Card key={size} {...args} size={size} />\n    ))}\n  </Grid>\n);",
+          "description": "Add an `avatar` for a person or team. The card sizes it to 32, 40 or 56px with its own `size`. Figma `showAvatar`."
+        },
+        {
+          "id": "components-surfaces-card--with-checkbox",
+          "name": "With Checkbox",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected render to be an arrow function or function expression\n  176 | export const WithCheckbox: Story = {\n  177 |   args: { showCheckbox: true, onSelectedChange: fn() },\n> 178 |   render: Default.render,\n      |           ^^^^^^^^^^^^^^\n  179 |   play: async ({ canvasElement, args }) => {\n  180 |     const root = await findRoot(canvasElement);\n  181 |     if (!root) return;"
+          }
+        },
+        {
+          "id": "components-surfaces-card--with-radio",
+          "name": "With Radio",
+          "snippet": "const WithRadio = () => <RadioGroup label=\"Plan\" defaultValue=\"basic\">\n    <Grid>\n        <Card\n            headerActions={(<Button\n              variant={ButtonVariant.Text}\n              color={ButtonColor.Neutral}\n              iconButton\n              icon={<DownloadIcon aria-hidden />}\n              aria-label=\"Download\"\n            />)}\n            showRadio\n            value=\"basic\"\n            title=\"Basic\"\n            footerActions={undefined}>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.</Card>\n        <Card\n            headerActions={(<Button\n              variant={ButtonVariant.Text}\n              color={ButtonColor.Neutral}\n              iconButton\n              icon={<DownloadIcon aria-hidden />}\n              aria-label=\"Download\"\n            />)}\n            showRadio\n            value=\"standard\"\n            title=\"Standard\"\n            footerActions={undefined}>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.</Card>\n        <Card\n            headerActions={(<Button\n              variant={ButtonVariant.Text}\n              color={ButtonColor.Neutral}\n              iconButton\n              icon={<DownloadIcon aria-hidden />}\n              aria-label=\"Download\"\n            />)}\n            showRadio\n            value=\"premium\"\n            title=\"Premium\"\n            footerActions={undefined}>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.</Card>\n    </Grid>\n</RadioGroup>;",
+          "description": "Use radios when exactly one of several cards can be selected: put the cards in a `RadioGroup` and give each a `value`. The checked card looks selected. Figma `showRadio`."
+        },
+        {
+          "id": "components-surfaces-card--selected",
+          "name": "Selected",
+          "snippet": "const Selected = () => <Grid>\n    <Card\n        headerActions={(<Button\n          variant={ButtonVariant.Text}\n          color={ButtonColor.Neutral}\n          iconButton\n          icon={<DownloadIcon aria-hidden />}\n          aria-label=\"Download\"\n        />)}\n        footerActions={(<>\n          <Button variant={ButtonVariant.Outlined} color={ButtonColor.Neutral}>\n            Secondary\n          </Button>\n          <Button>Primary</Button>\n        </>)}\n        showCheckbox\n        selected={false}\n        title=\"Not selected\">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.</Card>\n    <Card\n        headerActions={(<Button\n          variant={ButtonVariant.Text}\n          color={ButtonColor.Neutral}\n          iconButton\n          icon={<DownloadIcon aria-hidden />}\n          aria-label=\"Download\"\n        />)}\n        footerActions={(<>\n          <Button variant={ButtonVariant.Outlined} color={ButtonColor.Neutral}>\n            Secondary\n          </Button>\n          <Button>Primary</Button>\n        </>)}\n        showCheckbox\n        selected\n        title=\"Selected\">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.</Card>\n</Grid>;",
+          "description": "A selected card has a 2px selected border and a tint, and its checkbox is checked. Figma `selected`."
+        },
+        {
+          "id": "components-surfaces-card--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Grid>\n    <Card\n        headerActions={(<Button\n          variant={ButtonVariant.Text}\n          color={ButtonColor.Neutral}\n          iconButton\n          icon={<DownloadIcon aria-hidden />}\n          aria-label=\"Download\"\n        />)}\n        footerActions={(<>\n          <Button variant={ButtonVariant.Outlined} color={ButtonColor.Neutral}>\n            Secondary\n          </Button>\n          <Button>Primary</Button>\n        </>)}\n        showCheckbox\n        title=\"Enabled\">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.</Card>\n    <Card\n        showCheckbox\n        disabled\n        title=\"Disabled\"\n        headerActions={\n          <Button\n            variant={ButtonVariant.Text}\n            color={ButtonColor.Neutral}\n            iconButton\n            icon={<DownloadIcon aria-hidden />}\n            aria-label=\"Download\"\n            disabled\n          />\n        }\n        footerActions={\n          <>\n            <Button variant={ButtonVariant.Outlined} color={ButtonColor.Neutral} disabled>\n              Secondary\n            </Button>\n            <Button disabled>Primary</Button>\n          </>\n        }>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.</Card>\n</Grid>;",
+          "description": "A disabled card dims its content and disables its checkbox or radio. Disable the actions you pass in too. Figma `disabled`."
+        },
+        {
+          "id": "components-surfaces-card--header-only",
+          "name": "Header Only",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected render to be an arrow function or function expression\n  254 | export const HeaderOnly: Story = {\n  255 |   args: { children: undefined, footerActions: undefined, showCheckbox: true, description: 'Updated 2 hours ago' },\n> 256 |   render: Default.render,\n      |           ^^^^^^^^^^^^^^\n  257 | };\n  258 |\n  259 | /** Long titles and descriptions stay on one line and end in an ellipsis; body text wraps. */"
+          }
+        },
+        {
+          "id": "components-surfaces-card--long-text",
+          "name": "Long Text",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected render to be an arrow function or function expression\n  264 |     children: `${content} ${content}`,\n  265 |   },\n> 266 |   render: Default.render,\n      |           ^^^^^^^^^^^^^^\n  267 | };\n  268 |\n  269 | /** Use controlled selection when the parent must coordinate it with other state, such as a bulk-action bar. */"
+          }
+        },
+        {
+          "id": "components-surfaces-card--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = args => {\n    const [selected, setSelected] = useState(false);\n\n    return (\n        <Grid>\n            <Card\n                title=\"Title\"\n                headerActions={(<Button\n                  variant={ButtonVariant.Text}\n                  color={ButtonColor.Neutral}\n                  iconButton\n                  icon={<DownloadIcon aria-hidden />}\n                  aria-label=\"Download\"\n                />)}\n                footerActions={(<>\n                  <Button variant={ButtonVariant.Outlined} color={ButtonColor.Neutral}>\n                    Secondary\n                  </Button>\n                  <Button>Primary</Button>\n                </>)}\n                showCheckbox\n                selected={selected}\n                onSelectedChange={(value) => {\n                  setSelected(value);\n                  args.onSelectedChange?.(value);\n                }}>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.</Card>\n        </Grid>\n    );\n};",
+          "description": "Use controlled selection when the parent must coordinate it with other state, such as a bulk-action bar."
+        },
+        {
+          "id": "components-surfaces-card--all-variants-light",
+          "name": "AllVariants-Light",
+          "snippet": "const AllVariantsLight = (args) => (\n  <Grid>\n    {getEnumValues(CardSize).flatMap((size) => [\n      <Card key={`${size}`} {...args} size={size} showCheckbox title={size} />,\n      <Card key={`${size}-selected`} {...args} size={size} showCheckbox selected title={`${size} selected`} />,\n      <Card key={`${size}-disabled`} {...args} size={size} showCheckbox disabled title={`${size} disabled`} />,\n      <Card\n        key={`${size}-selected-disabled`}\n        {...args}\n        size={size}\n        showCheckbox\n        selected\n        disabled\n        title={`${size} selected disabled`}\n      />,\n    ])}\n  </Grid>\n);",
+          "description": "Review every size in the default, selected, disabled and selected-disabled states against the light theme during visual regression checks."
+        },
+        {
+          "id": "components-surfaces-card--all-variants-dark",
+          "name": "AllVariants-Dark",
+          "snippet": "const AllVariantsDark = (args) => (\n  <Grid>\n    {getEnumValues(CardSize).flatMap((size) => [\n      <Card key={`${size}`} {...args} size={size} showCheckbox title={size} />,\n      <Card key={`${size}-selected`} {...args} size={size} showCheckbox selected title={`${size} selected`} />,\n      <Card key={`${size}-disabled`} {...args} size={size} showCheckbox disabled title={`${size} disabled`} />,\n      <Card\n        key={`${size}-selected-disabled`}\n        {...args}\n        size={size}\n        showCheckbox\n        selected\n        disabled\n        title={`${size} selected disabled`}\n      />,\n    ])}\n  </Grid>\n);",
+          "description": "Review every size in the default, selected, disabled and selected-disabled states against the dark theme during visual regression checks."
+        }
+      ],
+      "import": "import { Button, Card, RadioGroup } from '@hcl-software/enchanted-react-components';\nimport DownloadIcon from '@hcl-software/enchanted-icons-react/carbon/es/download';\nimport ReportIcon from '@hcl-software/enchanted-icons-react/carbon/es/report';\nimport { Button, ButtonVariant, ButtonColor } from '../Button';\nimport { AvatarColor } from '../Avatar';\nimport { fn } from 'storybook/test';"
+    },
     "components-inputs-checkbox": {
       "id": "components-inputs-checkbox",
       "name": "Checkbox",
@@ -2783,6 +3934,25 @@
             "required": false,
             "type": {
               "name": "string"
+            }
+          },
+          "style": {
+            "defaultValue": null,
+            "description": "Inline style for the root element; use it to override tokens for one instance.",
+            "name": "style",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Checkbox/Checkbox.tsx",
+              "name": "CheckboxProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Checkbox/Checkbox.tsx",
+                "name": "CheckboxProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
             }
           },
           "label": {
@@ -2947,21 +4117,6 @@
               "name": "boolean"
             }
           },
-          "style": {
-            "defaultValue": null,
-            "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
-            "name": "style",
-            "declarations": [
-              {
-                "fileName": "enchanted-react-components/node_modules/@base-ui/react/internals/types.d.mts",
-                "name": "TypeLiteral"
-              }
-            ],
-            "required": false,
-            "type": {
-              "name": "CSSProperties | ((state: CheckboxRootState) => CSSProperties)"
-            }
-          },
           "render": {
             "defaultValue": null,
             "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
@@ -3104,6 +4259,25 @@
             "required": false,
             "type": {
               "name": "string"
+            }
+          },
+          "style": {
+            "defaultValue": null,
+            "description": "Inline style for the root element; use it to override tokens for one instance.",
+            "name": "style",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/CheckboxGroup/CheckboxGroup.tsx",
+              "name": "CheckboxGroupProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/CheckboxGroup/CheckboxGroup.tsx",
+                "name": "CheckboxGroupProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
             }
           },
           "children": {
@@ -3338,21 +4512,6 @@
               "name": "boolean"
             }
           },
-          "style": {
-            "defaultValue": null,
-            "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
-            "name": "style",
-            "declarations": [
-              {
-                "fileName": "enchanted-react-components/node_modules/@base-ui/react/internals/types.d.mts",
-                "name": "TypeLiteral"
-              }
-            ],
-            "required": false,
-            "type": {
-              "name": "CSSProperties | ((state: CheckboxGroupState) => CSSProperties)"
-            }
-          },
           "render": {
             "defaultValue": null,
             "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
@@ -3381,7 +4540,7 @@
         {
           "id": "components-inputs-checkboxgroup--orientation",
           "name": "Orientation",
-          "snippet": "const Orientation = () => <div\n    style={{\n      display: 'flex',\n      flexWrap: 'wrap',\n      gap: 48,\n      alignItems: 'flex-start',\n    }}>\n    <CheckboxGroup label=\"Vertical\" orientation={CheckboxGroupOrientation.Vertical}>\n        <Options />\n    </CheckboxGroup>\n    <CheckboxGroup label=\"Horizontal\" orientation={CheckboxGroupOrientation.Horizontal}>\n        <Options />\n    </CheckboxGroup>\n</div>;",
+          "snippet": "const Orientation = () => <div\n    style={{\n      display: 'flex',\n      flexWrap: 'wrap',\n      gap: 'calc(var(--padding-xl) * 2)',\n      alignItems: 'flex-start',\n    }}>\n    <CheckboxGroup label=\"Vertical\" orientation={CheckboxGroupOrientation.Vertical}>\n        <Options />\n    </CheckboxGroup>\n    <CheckboxGroup label=\"Horizontal\" orientation={CheckboxGroupOrientation.Horizontal}>\n        <Options />\n    </CheckboxGroup>\n</div>;",
           "description": "`orientation` lays the checkboxes out in a column (default) or a wrapping row. Figma `orientation`."
         },
         {
@@ -7125,7 +8284,7 @@
           "name": "AllVariants-Dark",
           "error": {
             "name": "SyntaxError",
-            "message": "Expected render to be an arrow function or function expression\n  214 |   tags: ['visual'],\n  215 |   globals: { theme: ThemeMode.Dark },\n> 216 |   render: AllVariantsLight.render,\n      |           ^^^^^^^^^^^^^^^^^^^^^^^\n  217 | };\n  218 |"
+            "message": "Expected render to be an arrow function or function expression\n  218 |   tags: ['visual'],\n  219 |   globals: { theme: ThemeMode.Dark },\n> 220 |   render: AllVariantsLight.render,\n      |           ^^^^^^^^^^^^^^^^^^^^^^^\n  221 | };\n  222 |"
           }
         }
       ],
@@ -7416,6 +8575,25 @@
             "required": false,
             "type": {
               "name": "string"
+            }
+          },
+          "style": {
+            "defaultValue": null,
+            "description": "Inline style for the menu popup; use it to override tokens for one instance.",
+            "name": "style",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Menu/Menu.tsx",
+              "name": "MenuProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Menu/Menu.tsx",
+                "name": "MenuProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
             }
           }
         },
@@ -8975,8 +10153,8 @@
         {
           "id": "components-data-display-presencebadge--sizes",
           "name": "Sizes",
-          "snippet": "const Sizes = (args) => (\n  <div style={rowStyle}>\n    {['8px', '12px', '16px'].map((size) => (\n      <PresenceBadge key={size} {...args} style={{ '--presence-badge-size': size } as object} />\n    ))}\n  </div>\n);",
-          "description": "Set `--presence-badge-size` to match the avatar: 8px on 24px, 12px on 32px to 56px, 16px on 72px."
+          "snippet": "const Sizes = (args) => (\n  <div style={rowStyle}>\n    {['px24', 'px32', 'px72'].map((avatarSize) => (\n      <PresenceBadge\n        key={avatarSize}\n        {...args}\n        style={{ '--presence-badge-size': `var(--avatar-badge-${avatarSize}-size)` } as object}\n      />\n    ))}\n  </div>\n);",
+          "description": "Set `--presence-badge-size` to match the avatar, with the avatar badge size token for its size. There are\nthree badge sizes: `px24` (8px) on a 24px avatar, `px32` (12px) on 32px to 56px, and `px72` (16px) on a\n72px avatar."
         },
         {
           "id": "components-data-display-presencebadge--all-variants-light",
@@ -10034,6 +11212,25 @@
               "name": "string"
             }
           },
+          "style": {
+            "defaultValue": null,
+            "description": "Inline style for the root element; use it to override tokens for one instance.",
+            "name": "style",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Radio/Radio.tsx",
+              "name": "RadioProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Radio/Radio.tsx",
+                "name": "RadioProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            }
+          },
           "label": {
             "defaultValue": null,
             "description": "Text shown next to the radio, and its accessible name. Figma `label`.",
@@ -10155,21 +11352,6 @@
             "type": {
               "name": "RadioDisablePaddingType"
             }
-          },
-          "style": {
-            "defaultValue": null,
-            "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
-            "name": "style",
-            "declarations": [
-              {
-                "fileName": "enchanted-react-components/node_modules/@base-ui/react/internals/types.d.mts",
-                "name": "TypeLiteral"
-              }
-            ],
-            "required": false,
-            "type": {
-              "name": "CSSProperties | ((state: RadioRootState) => CSSProperties)"
-            }
           }
         },
         "exportName": "Radio"
@@ -10271,6 +11453,25 @@
             "required": false,
             "type": {
               "name": "string"
+            }
+          },
+          "style": {
+            "defaultValue": null,
+            "description": "Inline style for the root element; use it to override tokens for one instance.",
+            "name": "style",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/RadioGroup/RadioGroup.tsx",
+              "name": "RadioGroupProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/RadioGroup/RadioGroup.tsx",
+                "name": "RadioGroupProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
             }
           },
           "label": {
@@ -10442,21 +11643,6 @@
                   "value": "\"vertical\""
                 }
               ]
-            }
-          },
-          "style": {
-            "defaultValue": null,
-            "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
-            "name": "style",
-            "declarations": [
-              {
-                "fileName": "enchanted-react-components/node_modules/@base-ui/react/internals/types.d.mts",
-                "name": "TypeLiteral"
-              }
-            ],
-            "required": false,
-            "type": {
-              "name": "CSSProperties | ((state: RadioGroupState) => CSSProperties)"
             }
           }
         },
@@ -11544,6 +12730,532 @@
         }
       ],
       "import": "import { Select } from '@hcl-software/enchanted-react-components';"
+    },
+    "components-navigation-sidebarlistitem": {
+      "id": "components-navigation-sidebarlistitem",
+      "name": "SidebarListItem",
+      "path": "./src/components/SidebarListItem/SidebarListItem.stories.tsx",
+      "jsDocTags": {},
+      "description": "The navigation row of a product sidebar: an indent, a chevron, an icon, the label link and an\noptional quick action, with its child items below it while expanded. For menus and plain lists,\nuse ListItem; for hierarchical data such as files, use TreeItem.\n\nRenders an `li`. Place items in a `ul` inside a `nav` with an `aria-label`. The label is a link\nwhose hit area covers the row; the chevron and the quick action are Buttons with their own tab\nstops and hover looks, and while one of them is hovered the row shows no hover. Built on the Base\nUI `Collapsible` (the chevron is its trigger, the child list its panel), and composed from\nListIndent, Button and Tooltip. There is no disabled state: hide items the user cannot use.\n\nStyles live in the `ThemeProvider` boundary; override with tokens or `::part(root)`.",
+      "reactDocgenTypescript": {
+        "tags": {
+          "example": "```tsx\n<nav aria-label=\"Main\">\n  <ul>\n    <SidebarListItem label=\"Settings\" href=\"/settings\" current={SidebarListItemCurrent.Ancestor} defaultExpanded>\n      <SidebarListItem label=\"Profile\" href=\"/settings/profile\" level={SidebarListItemLevel.Two} current={SidebarListItemCurrent.True} showExpandButton={false} />\n    </SidebarListItem>\n  </ul>\n</nav>\n```"
+        },
+        "filePath": "/home/runner/work/enchanted-react-components/enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+        "description": "The navigation row of a product sidebar: an indent, a chevron, an icon, the label link and an\noptional quick action, with its child items below it while expanded. For menus and plain lists,\nuse ListItem; for hierarchical data such as files, use TreeItem.\n\nRenders an `li`. Place items in a `ul` inside a `nav` with an `aria-label`. The label is a link\nwhose hit area covers the row; the chevron and the quick action are Buttons with their own tab\nstops and hover looks, and while one of them is hovered the row shows no hover. Built on the Base\nUI `Collapsible` (the chevron is its trigger, the child list its panel), and composed from\nListIndent, Button and Tooltip. There is no disabled state: hide items the user cannot use.\n\nStyles live in the `ThemeProvider` boundary; override with tokens or `::part(root)`.",
+        "displayName": "SidebarListItem",
+        "methods": [],
+        "props": {
+          "label": {
+            "defaultValue": null,
+            "description": "Text of the link. It stays on one line and truncates with an ellipsis, and the full text then\nshows in a Tooltip on hover and focus. Set `wrap` to let it wrap instead. Figma `label`.",
+            "name": "label",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+              "name": "SidebarListItemProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+                "name": "SidebarListItemProps"
+              }
+            ],
+            "required": true,
+            "type": {
+              "name": "string"
+            }
+          },
+          "href": {
+            "defaultValue": null,
+            "description": "Where the link goes. The label is rendered as an `<a>` with this `href`.",
+            "name": "href",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+              "name": "SidebarListItemProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+                "name": "SidebarListItemProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "string"
+            }
+          },
+          "current": {
+            "defaultValue": {
+              "value": "False"
+            },
+            "description": "Where the item sits relative to the current page. `True` sets `aria-current=\"page\"` on the\nlink; `ancestor` is visual only. Figma `current`.",
+            "name": "current",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+              "name": "SidebarListItemProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+                "name": "SidebarListItemProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "SidebarListItemCurrentType",
+              "value": [
+                {
+                  "value": "\"False\""
+                },
+                {
+                  "value": "\"True\""
+                },
+                {
+                  "value": "\"ancestor\""
+                }
+              ]
+            }
+          },
+          "icon": {
+            "defaultValue": {
+              "value": "a Rocket icon"
+            },
+            "description": "Icon before the label, shown at 20px. It is decorative. Keep icons consistent per level: all\nsiblings show one, or none do. Figma `icon`.",
+            "name": "icon",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+              "name": "SidebarListItemProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+                "name": "SidebarListItemProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            }
+          },
+          "showIcon": {
+            "defaultValue": {
+              "value": "true"
+            },
+            "description": "Shows the icon. Figma `showIcon`.",
+            "name": "showIcon",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+              "name": "SidebarListItemProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+                "name": "SidebarListItemProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "showExpandColumn": {
+            "defaultValue": {
+              "value": "true"
+            },
+            "description": "Reserves the 24px chevron column. Keep it on for leaf items (with `showExpandButton` off) so\ntheir labels line up with siblings that have children; turn it off only when no item in the\nlist has children. Figma `showExpandColumn`.",
+            "name": "showExpandColumn",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+              "name": "SidebarListItemProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+                "name": "SidebarListItemProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "showExpandButton": {
+            "defaultValue": {
+              "value": "true"
+            },
+            "description": "Shows the chevron that expands and collapses `children`, inside the expand column. It is its\nown tab stop and sets `aria-expanded` and `aria-controls`. Ignored when `showExpandColumn` is\n`false`. Figma `showExpandButton`.",
+            "name": "showExpandButton",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+              "name": "SidebarListItemProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+                "name": "SidebarListItemProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "expanded": {
+            "defaultValue": null,
+            "description": "Shows `children` (controlled) and turns the chevron down. Figma `expanded`.",
+            "name": "expanded",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+              "name": "SidebarListItemProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+                "name": "SidebarListItemProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "defaultExpanded": {
+            "defaultValue": {
+              "value": "false"
+            },
+            "description": "Initial `expanded` value when uncontrolled.",
+            "name": "defaultExpanded",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+              "name": "SidebarListItemProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+                "name": "SidebarListItemProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "onExpandedChange": {
+            "defaultValue": null,
+            "description": "Called with the new value when the chevron expands or collapses the item.",
+            "name": "onExpandedChange",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+              "name": "SidebarListItemProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+                "name": "SidebarListItemProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "((expanded: boolean, eventDetails: CollapsibleRootChangeEventDetails) => void)"
+            }
+          },
+          "level": {
+            "defaultValue": {
+              "value": "1"
+            },
+            "description": "Nesting depth, from 1 to 3. Each level adds 28px of indent, so a child's chevron sits under its\nparent's icon. Set a child to its parent's level + 1. Figma `level` on the exposed `indent`\ninstance.",
+            "name": "level",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+              "name": "SidebarListItemProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+                "name": "SidebarListItemProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "SidebarListItemLevelType",
+              "value": [
+                {
+                  "value": "\"1\""
+                },
+                {
+                  "value": "\"2\""
+                },
+                {
+                  "value": "\"3\""
+                }
+              ]
+            }
+          },
+          "showLevelLines": {
+            "defaultValue": {
+              "value": "false"
+            },
+            "description": "Draws a guide line under each ancestor's chevron. Rows stack without a gap, so the lines join\ninto continuous guides. Figma `showLevelLines` on the exposed `indent` instance.",
+            "name": "showLevelLines",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+              "name": "SidebarListItemProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+                "name": "SidebarListItemProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "wrap": {
+            "defaultValue": {
+              "value": "false"
+            },
+            "description": "Lets the label wrap onto several lines instead of truncating. The chevron, icon and action stay\naligned to the first line and the current indicator stretches with the row. Figma: truncation\nturned off on the label.",
+            "name": "wrap",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+              "name": "SidebarListItemProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+                "name": "SidebarListItemProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "showEndAction": {
+            "defaultValue": {
+              "value": "false"
+            },
+            "description": "Shows one quick action without leaving the page, such as \"Create page\". It is an icon-only\nButton with its own tab stop, an `aria-label` and a Tooltip. Its width is always reserved while\nshown, so labels do not reflow. Figma `showEndAction`.",
+            "name": "showEndAction",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+              "name": "SidebarListItemProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+                "name": "SidebarListItemProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "boolean"
+            }
+          },
+          "endActionIcon": {
+            "defaultValue": {
+              "value": "an Add icon"
+            },
+            "description": "Icon of the quick action. Figma `startIcon` on the exposed `endAction` Button.",
+            "name": "endActionIcon",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+              "name": "SidebarListItemProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+                "name": "SidebarListItemProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            }
+          },
+          "endActionLabel": {
+            "defaultValue": {
+              "value": "Add"
+            },
+            "description": "Accessible name and Tooltip text of the quick action.",
+            "name": "endActionLabel",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+              "name": "SidebarListItemProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+                "name": "SidebarListItemProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "string"
+            }
+          },
+          "onEndActionClick": {
+            "defaultValue": null,
+            "description": "Called when the quick action is clicked.",
+            "name": "onEndActionClick",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+              "name": "SidebarListItemProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+                "name": "SidebarListItemProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)"
+            }
+          },
+          "expandLabel": {
+            "defaultValue": {
+              "value": "Expand"
+            },
+            "description": "Accessible name of the chevron while collapsed. The chevron also sets `aria-expanded`.",
+            "name": "expandLabel",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+              "name": "SidebarListItemProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+                "name": "SidebarListItemProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "string"
+            }
+          },
+          "collapseLabel": {
+            "defaultValue": {
+              "value": "Collapse"
+            },
+            "description": "Accessible name of the chevron while expanded.",
+            "name": "collapseLabel",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+              "name": "SidebarListItemProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+                "name": "SidebarListItemProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "string"
+            }
+          },
+          "children": {
+            "defaultValue": null,
+            "description": "Child `SidebarListItem`s, rendered in a nested `ul` while expanded. Give them this item's\n`level` + 1. Figma `children` slot.",
+            "name": "children",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+              "name": "SidebarListItemProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/SidebarListItem/SidebarListItem.tsx",
+                "name": "SidebarListItemProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            }
+          }
+        },
+        "exportName": "SidebarListItem"
+      },
+      "stories": [
+        {
+          "id": "components-navigation-sidebarlistitem--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Sidebar>\n    <SidebarListItem label=\"Item\" href=\"#\"><SidebarListItem\n            label=\"Child item\"\n            href=\"#\"\n            level={SidebarListItemLevel.Two}\n            showExpandButton={false} /></SidebarListItem>\n</Sidebar>;",
+          "description": "A collapsed top-level item with an icon and the chevron column. Start here."
+        },
+        {
+          "id": "components-navigation-sidebarlistitem--current",
+          "name": "Current",
+          "snippet": "const Current = (args) => (\n  <Sidebar>\n    {getEnumValues(SidebarListItemCurrent).map((current) => (\n      <SidebarListItem key={current} {...args} label={current} current={current} />\n    ))}\n  </Sidebar>\n);",
+          "description": "`True` marks the page shown in the main area (once per sidebar), `ancestor` marks each of its\nparents, and `False` every other item."
+        },
+        {
+          "id": "components-navigation-sidebarlistitem--expanded",
+          "name": "Expanded",
+          "snippet": "const Expanded = (args) => (\n  <Sidebar>\n    {[false, true].map((expanded) => (\n      <SidebarListItem key={String(expanded)} {...args} label={expanded ? 'Expanded' : 'Collapsed'} defaultExpanded={expanded}>\n        <SidebarListItem label=\"Child item\" href=\"#\" level={SidebarListItemLevel.Two} showExpandButton={false} />\n      </SidebarListItem>\n    ))}\n  </Sidebar>\n);",
+          "description": "`expanded` turns the chevron down and shows the child items. This story sets only the initial state (`defaultExpanded`), so the chevrons still work."
+        },
+        {
+          "id": "components-navigation-sidebarlistitem--levels",
+          "name": "Levels",
+          "snippet": "const Levels = () => (\n  <Sidebar>\n    <SidebarListItem label=\"Level 1\" href=\"#\" level={SidebarListItemLevel.One} defaultExpanded>\n      <SidebarListItem label=\"Level 2\" href=\"#\" level={SidebarListItemLevel.Two} defaultExpanded>\n        <SidebarListItem label=\"Level 3\" href=\"#\" level={SidebarListItemLevel.Three} showExpandButton={false} />\n      </SidebarListItem>\n    </SidebarListItem>\n  </Sidebar>\n);",
+          "description": "Each level adds 28px, so a child at its parent's level + 1 has its chevron under the parent's\nicon. Prefer two levels in a 240px sidebar."
+        },
+        {
+          "id": "components-navigation-sidebarlistitem--with-level-lines",
+          "name": "With Level Lines",
+          "snippet": "const WithLevelLines = () => (\n  <Sidebar>\n    <SidebarListItem label=\"Content\" href=\"#\" defaultExpanded showLevelLines>\n      <SidebarListItem label=\"Pages\" href=\"#\" level={SidebarListItemLevel.Two} defaultExpanded showLevelLines>\n        <SidebarListItem label=\"Home\" href=\"#\" level={SidebarListItemLevel.Three} showExpandButton={false} showLevelLines />\n        <SidebarListItem label=\"About\" href=\"#\" level={SidebarListItemLevel.Three} showExpandButton={false} showLevelLines />\n      </SidebarListItem>\n      <SidebarListItem label=\"Assets\" href=\"#\" level={SidebarListItemLevel.Two} showLevelLines />\n    </SidebarListItem>\n  </Sidebar>\n);",
+          "description": "Guide lines under each ancestor's chevron join into continuous lines across stacked rows. Off by default."
+        },
+        {
+          "id": "components-navigation-sidebarlistitem--leaf-items",
+          "name": "Leaf Items",
+          "snippet": "const LeafItems = () => (\n  <Sidebar>\n    <SidebarListItem label=\"With children\" href=\"#\" />\n    <SidebarListItem label=\"Leaf, column kept\" href=\"#\" showExpandButton={false} />\n    <SidebarListItem label=\"No column\" href=\"#\" showExpandColumn={false} />\n  </Sidebar>\n);",
+          "description": "Leaf items keep the chevron column and hide the button, so their labels line up with siblings\nthat have children. Turn the column off only when no item in the list has children."
+        },
+        {
+          "id": "components-navigation-sidebarlistitem--without-icons",
+          "name": "Without Icons",
+          "snippet": "const WithoutIcons = () => <Sidebar>\n    <SidebarListItem label=\"Item\" href=\"#\" showIcon={false}><SidebarListItem\n            label=\"Child item\"\n            href=\"#\"\n            level={SidebarListItemLevel.Two}\n            showExpandButton={false} /></SidebarListItem>\n</Sidebar>;",
+          "description": "Without icons, a child's chevron sits under its parent's label. Keep icons consistent per level."
+        },
+        {
+          "id": "components-navigation-sidebarlistitem--with-end-action",
+          "name": "With End Action",
+          "snippet": "const WithEndAction = () => <Sidebar>\n    <SidebarListItem label=\"Item\" href=\"#\" showEndAction endActionLabel=\"Create page\"><SidebarListItem\n            label=\"Child item\"\n            href=\"#\"\n            level={SidebarListItemLevel.Two}\n            showExpandButton={false} /></SidebarListItem>\n</Sidebar>;",
+          "description": "One quick action without leaving the page, such as \"Create page\". It has its own tab stop,\n`aria-label` and Tooltip, and its hover does not tint the row."
+        },
+        {
+          "id": "components-navigation-sidebarlistitem--long-label",
+          "name": "Long Label",
+          "snippet": "const LongLabel = () => (\n  <Sidebar>\n    <SidebarListItem\n      label=\"A very long navigation label that does not fit in the sidebar\"\n      href=\"#\"\n      showEndAction\n      current={SidebarListItemCurrent.True}\n    />\n    <SidebarListItem\n      label=\"A very long navigation label that wraps onto several lines\"\n      href=\"#\"\n      showEndAction\n      current={SidebarListItemCurrent.True}\n      wrap\n    />\n  </Sidebar>\n);",
+          "description": "Long labels truncate with an ellipsis and show the full text in a Tooltip on hover and focus.\nWith `wrap`, the label wraps instead and the controls stay on the first line."
+        },
+        {
+          "id": "components-navigation-sidebarlistitem--navigation",
+          "name": "Navigation",
+          "snippet": "const Navigation = () => (\n  <Sidebar>\n    <SidebarListItem label=\"Dashboard\" href=\"#\" icon={<DashboardIcon />} showExpandButton={false} />\n    <SidebarListItem label=\"Content\" href=\"#\" icon={<DocumentIcon />} current={SidebarListItemCurrent.Ancestor} defaultExpanded>\n      <SidebarListItem label=\"Pages\" href=\"#\" level={SidebarListItemLevel.Two} current={SidebarListItemCurrent.True} showIcon={false} showExpandButton={false} showEndAction endActionLabel=\"Create page\" />\n      <SidebarListItem label=\"Assets\" href=\"#\" level={SidebarListItemLevel.Two} showIcon={false} showExpandButton={false} />\n    </SidebarListItem>\n    <SidebarListItem label=\"Settings\" href=\"#\" icon={<SettingsIcon />}>\n      <SidebarListItem label=\"Profile\" href=\"#\" level={SidebarListItemLevel.Two} showIcon={false} showExpandButton={false} />\n    </SidebarListItem>\n  </Sidebar>\n);",
+          "description": "A realistic sidebar: the current page, its expanded ancestor, and other items. The chevron\nexpands and collapses a group."
+        },
+        {
+          "id": "components-navigation-sidebarlistitem--all-variants-light",
+          "name": "AllVariants-Light",
+          "snippet": "const AllVariantsLight = () => (\n  <Sidebar>\n    {getEnumValues(SidebarListItemCurrent).flatMap((current) =>\n      [false, true].map((expanded) => (\n        <SidebarListItem key={`${current}-${expanded}`} label={`${current}, ${expanded ? 'expanded' : 'collapsed'}`} href=\"#\" current={current} expanded={expanded} showEndAction />\n      )),\n    )}\n  </Sidebar>\n);",
+          "description": "Visual regression matrix of `current` × `expanded`, light theme."
+        },
+        {
+          "id": "components-navigation-sidebarlistitem--all-variants-dark",
+          "name": "AllVariants-Dark",
+          "snippet": "const AllVariantsDark = () => (\n  <Sidebar>\n    {getEnumValues(SidebarListItemCurrent).flatMap((current) =>\n      [false, true].map((expanded) => (\n        <SidebarListItem key={`${current}-${expanded}`} label={`${current}, ${expanded ? 'expanded' : 'collapsed'}`} href=\"#\" current={current} expanded={expanded} showEndAction />\n      )),\n    )}\n  </Sidebar>\n);",
+          "description": "Visual regression matrix of `current` × `expanded`, dark theme."
+        }
+      ],
+      "import": "import DashboardIcon from '@hcl-software/enchanted-icons-react/carbon/es/dashboard';\nimport DocumentIcon from '@hcl-software/enchanted-icons-react/carbon/es/document';\nimport SettingsIcon from '@hcl-software/enchanted-icons-react/carbon/es/settings';\nimport { SidebarListItem } from '@hcl-software/enchanted-react-components';\nimport { SidebarListItem, SidebarListItemLevel } from './SidebarListItem';"
     },
     "components-inputs-splitbutton": {
       "id": "components-inputs-splitbutton",
@@ -15767,7 +17479,7 @@
       "jsDocTags": {},
       "error": {
         "name": "No component import found",
-        "message": "No component file found for the \"Demo\" component.\n  83 | };\n  84 |\n> 85 | const meta = {\n     | ^\n  86 |   title: 'Components/Feedback/Toast',\n  87 |   component: Demo,\n  88 |   tags: ['autodocs'],\n\n./src/components/Toast/Toast.stories.tsx:\n/* ======================================================================== *\n * Copyright 2026 HCL America Inc.                                          *\n * Licensed under the Apache License, Version 2.0 (the \"License\");          *\n * you may not use this file except in compliance with the License.         *\n * You may obtain a copy of the License at                                  *\n *                                                                          *\n * http://www.apache.org/licenses/LICENSE-2.0                               *\n *                                                                          *\n * Unless required by applicable law or agreed to in writing, software      *\n * distributed under the License is distributed on an \"AS IS\" BASIS,        *\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *\n * See the License for the specific language governing permissions and      *\n * limitations under the License.                                           *\n * ======================================================================== */\n\nimport { useCallback, useEffect, useRef } from 'react';\nimport type { ReactElement } from 'react';\nimport type { Meta, StoryObj } from '@storybook/react-vite';\nimport { Button } from '../Button';\nimport { ThemeMode, usePortalContainer } from '../../theme';\nimport { ToastProvider, ToastType, useToast } from './Toast';\nimport type { ToastOptions } from './Toast';\n\n/**\n * Extract values from const objects while filtering out Storybook's injected metadata\n * (`displayName` and `__docgenInfo`).\n */\nconst getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>\n  Object.entries(options)\n    .filter(([key]) => key !== 'displayName' && key !== '__docgenInfo')\n    .map(([, value]) => value as T[keyof T]);\n\ninterface DemoProps extends ToastOptions {\n  /** Text of the button that shows the toast. */\n  triggerLabel?: string;\n  /**\n   * Most toasts shown at once. This is the `limit` of the `ToastProvider`, which the story sets from this\n   * control, and not an option of one toast. Press the button more than `limit` times to see the oldest hide.\n   * @default 3\n   */\n  limit?: number;\n}\n\n/**\n * A toast with the given options, shown on load. A toast is created from code, so the story also has a\n * button to show it again. While the toast is open, changing a control updates it in place.\n */\nconst Demo = ({ triggerLabel = 'Show toast', ...options }: DemoProps) => {\n  const toast = useToast();\n  const openId = useRef<string | undefined>(undefined);\n  const { message, type, actionLabel, showClose, timeout, priority } = options;\n\n  const show = useCallback(() => {\n    const id = toast.add({\n      message,\n      type,\n      actionLabel,\n      showClose,\n      timeout,\n      priority,\n      onClose: () => {\n        // A toast closed to make room for its replacement must not clear the replacement's id.\n        if (openId.current === id) openId.current = undefined;\n      },\n    });\n    openId.current = id;\n  }, [toast, message, type, actionLabel, showClose, timeout, priority]);\n\n  // Show the toast once the `ThemeProvider` boundary is ready, so the story is not empty on load.\n  const container = usePortalContainer();\n  useEffect(() => {\n    if (container) show();\n    // Only the container decides when to show the first toast; the button shows more.\n  }, [container]);\n\n  useEffect(() => {\n    if (openId.current === undefined) return;\n    toast.update(openId.current, { message, type, actionLabel, showClose, timeout, priority });\n    // Runs when a control changes, not when the toast opens or closes.\n  }, [message, type, actionLabel, showClose, timeout, priority]);\n\n  return <Button onClick={show}>{triggerLabel}</Button>;\n};\n\nconst meta = {\n  title: 'Components/Feedback/Toast',\n  component: Demo,\n  tags: ['autodocs'],\n  args: { message: 'Alert message.', limit: 3, timeout: 0 },\n  argTypes: {\n    type: { control: 'select', options: getEnumValues(ToastType) },\n    limit: { control: { type: 'number', min: 1, step: 1 } },\n  },\n  decorators: [\n    (Story, { args }) => (\n      <ToastProvider limit={args.limit}>\n        <Story />\n      </ToastProvider>\n    ),\n  ],\n} satisfies Meta<typeof Demo>;\n\nexport default meta;\n\ntype Story = StoryObj<typeof meta>;\n\n/** A toast with a message, shown on load. Change the controls to try the other options, and press the button to show it again. */\nexport const Default: Story = {};\n\n/**\n * Shows the given toasts once the `ThemeProvider` boundary is ready, and keeps them open unless a toast sets its own `timeout`. Without the container the toasts would render outside the style boundary.\n */\nconst ShowToasts = ({ toasts }: { toasts: ToastOptions[] }) => {\n  const toast = useToast();\n  const container = usePortalContainer();\n\n  useEffect(() => {\n    if (!container) return undefined;\n    const ids = toasts.map((options) => toast.add({ timeout: 0, ...options }));\n    return () => ids.forEach((id) => toast.close(id));\n    // The toasts are fixed for the story; only the container decides when to show them.\n  }, [container]);\n\n  return null;\n};\n\nconst typeToasts = (options?: Partial<ToastOptions>): ToastOptions[] =>\n  getEnumValues(ToastType).map((type) => ({ type, message: 'Alert message.', ...options }));\n\n/** One toast per type, shown on load. The provider `limit` is raised so all of them fit. */\nconst typesStory = (options?: Partial<ToastOptions>): Story => ({\n  decorators: [\n    (Story: () => ReactElement) => (\n      <ToastProvider limit={getEnumValues(ToastType).length}>\n        <Story />\n      </ToastProvider>\n    ),\n  ],\n  render: () => <ShowToasts toasts={typeToasts(options)} />,\n});\n\n/** The four types: `warning`, `info`, `error` and `success` change the icon and the color. */\nexport const Types: Story = typesStory();\n\n/** An `actionLabel` adds an action button. `onAction` runs when it is clicked, and the toast stays open. */\nexport const WithAction: Story = typesStory({ actionLabel: 'Undo' });\n\n/** `showClose` adds a close button, for a toast that should stay until the user dismisses it. */\nexport const WithClose: Story = typesStory({ showClose: true });\n\n/** `timeout: 0` keeps the toast open until it is closed, so a toast with an action does not vanish before it is used. */\nexport const Persistent: Story = typesStory({ timeout: 0, showClose: true, actionLabel: 'Undo' });\n\nconst everyToast: ToastOptions[] = getEnumValues(ToastType).flatMap((type) => [\n  { type, message: 'Alert message.' },\n  { type, message: 'Alert message.', actionLabel: 'Button', showClose: true },\n]);\n\n// The stories below show every type, with and without the action and close buttons, on load, for visual\n// regression review in Chromatic. Not documentation, so they stay out of the docs page. All eight toasts\n// fit because the provider `limit` is raised to eight.\nconst visual = {\n  tags: ['visual', '!autodocs'],\n  parameters: { chromatic: { delay: 500 } },\n  decorators: [\n    (Story: () => ReactElement) => (\n      <ToastProvider limit={everyToast.length}>\n        <Story />\n      </ToastProvider>\n    ),\n  ],\n  render: () => <ShowToasts toasts={everyToast} />,\n};\n\n/** Every type, with and without the action and close buttons, in the light theme, for visual regression review. */\nexport const AllVariantsLight: Story = {\n  ...visual,\n  name: 'AllVariants-Light',\n  globals: { theme: ThemeMode.Light },\n};\n\n/** Every type, with and without the action and close buttons, in the dark theme, for visual regression review. */\nexport const AllVariantsDark: Story = {\n  ...visual,\n  name: 'AllVariants-Dark',\n  globals: { theme: ThemeMode.Dark },\n};\n"
+        "message": "No component file found for the \"Demo\" component.\n  83 | };\n  84 |\n> 85 | const meta = {\n     | ^\n  86 |   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.\n  87 |   parameters: { chromatic: { disableSnapshot: true } },\n  88 |   title: 'Components/Feedback/Toast',\n\n./src/components/Toast/Toast.stories.tsx:\n/* ======================================================================== *\n * Copyright 2026 HCL America Inc.                                          *\n * Licensed under the Apache License, Version 2.0 (the \"License\");          *\n * you may not use this file except in compliance with the License.         *\n * You may obtain a copy of the License at                                  *\n *                                                                          *\n * http://www.apache.org/licenses/LICENSE-2.0                               *\n *                                                                          *\n * Unless required by applicable law or agreed to in writing, software      *\n * distributed under the License is distributed on an \"AS IS\" BASIS,        *\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *\n * See the License for the specific language governing permissions and      *\n * limitations under the License.                                           *\n * ======================================================================== */\n\nimport { useCallback, useEffect, useRef } from 'react';\nimport type { ReactElement } from 'react';\nimport type { Meta, StoryObj } from '@storybook/react-vite';\nimport { Button } from '../Button';\nimport { ThemeMode, usePortalContainer } from '../../theme';\nimport { ToastProvider, ToastType, useToast } from './Toast';\nimport type { ToastOptions } from './Toast';\n\n/**\n * Extract values from const objects while filtering out Storybook's injected metadata\n * (`displayName` and `__docgenInfo`).\n */\nconst getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>\n  Object.entries(options)\n    .filter(([key]) => key !== 'displayName' && key !== '__docgenInfo')\n    .map(([, value]) => value as T[keyof T]);\n\ninterface DemoProps extends ToastOptions {\n  /** Text of the button that shows the toast. */\n  triggerLabel?: string;\n  /**\n   * Most toasts shown at once. This is the `limit` of the `ToastProvider`, which the story sets from this\n   * control, and not an option of one toast. Press the button more than `limit` times to see the oldest hide.\n   * @default 3\n   */\n  limit?: number;\n}\n\n/**\n * A toast with the given options, shown on load. A toast is created from code, so the story also has a\n * button to show it again. While the toast is open, changing a control updates it in place.\n */\nconst Demo = ({ triggerLabel = 'Show toast', ...options }: DemoProps) => {\n  const toast = useToast();\n  const openId = useRef<string | undefined>(undefined);\n  const { message, type, actionLabel, showClose, timeout, priority } = options;\n\n  const show = useCallback(() => {\n    const id = toast.add({\n      message,\n      type,\n      actionLabel,\n      showClose,\n      timeout,\n      priority,\n      onClose: () => {\n        // A toast closed to make room for its replacement must not clear the replacement's id.\n        if (openId.current === id) openId.current = undefined;\n      },\n    });\n    openId.current = id;\n  }, [toast, message, type, actionLabel, showClose, timeout, priority]);\n\n  // Show the toast once the `ThemeProvider` boundary is ready, so the story is not empty on load.\n  const container = usePortalContainer();\n  useEffect(() => {\n    if (container) show();\n    // Only the container decides when to show the first toast; the button shows more.\n  }, [container]);\n\n  useEffect(() => {\n    if (openId.current === undefined) return;\n    toast.update(openId.current, { message, type, actionLabel, showClose, timeout, priority });\n    // Runs when a control changes, not when the toast opens or closes.\n  }, [message, type, actionLabel, showClose, timeout, priority]);\n\n  return <Button onClick={show}>{triggerLabel}</Button>;\n};\n\nconst meta = {\n  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.\n  parameters: { chromatic: { disableSnapshot: true } },\n  title: 'Components/Feedback/Toast',\n  component: Demo,\n  tags: ['autodocs'],\n  args: { message: 'Alert message.', limit: 3, timeout: 0 },\n  argTypes: {\n    type: { control: 'select', options: getEnumValues(ToastType) },\n    limit: { control: { type: 'number', min: 1, step: 1 } },\n  },\n  decorators: [\n    (Story, { args }) => (\n      <ToastProvider limit={args.limit}>\n        <Story />\n      </ToastProvider>\n    ),\n  ],\n} satisfies Meta<typeof Demo>;\n\nexport default meta;\n\ntype Story = StoryObj<typeof meta>;\n\n/** A toast with a message, shown on load. Change the controls to try the other options, and press the button to show it again. */\nexport const Default: Story = {};\n\n/**\n * Shows the given toasts once the `ThemeProvider` boundary is ready, and keeps them open unless a toast sets its own `timeout`. Without the container the toasts would render outside the style boundary.\n */\nconst ShowToasts = ({ toasts }: { toasts: ToastOptions[] }) => {\n  const toast = useToast();\n  const container = usePortalContainer();\n\n  useEffect(() => {\n    if (!container) return undefined;\n    const ids = toasts.map((options) => toast.add({ timeout: 0, ...options }));\n    return () => ids.forEach((id) => toast.close(id));\n    // The toasts are fixed for the story; only the container decides when to show them.\n  }, [container]);\n\n  return null;\n};\n\nconst typeToasts = (options?: Partial<ToastOptions>): ToastOptions[] =>\n  getEnumValues(ToastType).map((type) => ({ type, message: 'Alert message.', ...options }));\n\n/** One toast per type, shown on load. The provider `limit` is raised so all of them fit. */\nconst typesStory = (options?: Partial<ToastOptions>): Story => ({\n  decorators: [\n    (Story: () => ReactElement) => (\n      <ToastProvider limit={getEnumValues(ToastType).length}>\n        <Story />\n      </ToastProvider>\n    ),\n  ],\n  render: () => <ShowToasts toasts={typeToasts(options)} />,\n});\n\n/** The four types: `warning`, `info`, `error` and `success` change the icon and the color. */\nexport const Types: Story = typesStory();\n\n/** An `actionLabel` adds an action button. `onAction` runs when it is clicked, and the toast stays open. */\nexport const WithAction: Story = typesStory({ actionLabel: 'Undo' });\n\n/** `showClose` adds a close button, for a toast that should stay until the user dismisses it. */\nexport const WithClose: Story = typesStory({ showClose: true });\n\n/** `timeout: 0` keeps the toast open until it is closed, so a toast with an action does not vanish before it is used. */\nexport const Persistent: Story = typesStory({ timeout: 0, showClose: true, actionLabel: 'Undo' });\n\nconst everyToast: ToastOptions[] = getEnumValues(ToastType).flatMap((type) => [\n  { type, message: 'Alert message.' },\n  { type, message: 'Alert message.', actionLabel: 'Button', showClose: true },\n]);\n\n// The stories below show every type, with and without the action and close buttons, on load, for visual\n// regression review in Chromatic. Not documentation, so they stay out of the docs page. All eight toasts\n// fit because the provider `limit` is raised to eight.\nconst visual = {\n  tags: ['visual', '!autodocs'],\n  parameters: { chromatic: { delay: 500, disableSnapshot: false } },\n  decorators: [\n    (Story: () => ReactElement) => (\n      <ToastProvider limit={everyToast.length}>\n        <Story />\n      </ToastProvider>\n    ),\n  ],\n  render: () => <ShowToasts toasts={everyToast} />,\n};\n\n/** Every type, with and without the action and close buttons, in the light theme, for visual regression review. */\nexport const AllVariantsLight: Story = {\n  ...visual,\n  name: 'AllVariants-Light',\n  globals: { theme: ThemeMode.Light },\n};\n\n/** Every type, with and without the action and close buttons, in the dark theme, for visual regression review. */\nexport const AllVariantsDark: Story = {\n  ...visual,\n  name: 'AllVariants-Dark',\n  globals: { theme: ThemeMode.Dark },\n};\n"
       },
       "stories": [
         {
@@ -15783,7 +17495,7 @@
           "name": "Types",
           "error": {
             "name": "SyntaxError",
-            "message": "Expected story to be csf factory, function or an object expression\n  141 |\n  142 | /** The four types: `warning`, `info`, `error` and `success` change the icon and the color. */\n> 143 | export const Types: Story = typesStory();\n      |                             ^^^^^^^^^^^^\n  144 |\n  145 | /** An `actionLabel` adds an action button. `onAction` runs when it is clicked, and the toast stays open. */\n  146 | export const WithAction: Story = typesStory({ actionLabel: 'Undo' });"
+            "message": "Expected story to be csf factory, function or an object expression\n  143 |\n  144 | /** The four types: `warning`, `info`, `error` and `success` change the icon and the color. */\n> 145 | export const Types: Story = typesStory();\n      |                             ^^^^^^^^^^^^\n  146 |\n  147 | /** An `actionLabel` adds an action button. `onAction` runs when it is clicked, and the toast stays open. */\n  148 | export const WithAction: Story = typesStory({ actionLabel: 'Undo' });"
           }
         },
         {
@@ -15791,7 +17503,7 @@
           "name": "With Action",
           "error": {
             "name": "SyntaxError",
-            "message": "Expected story to be csf factory, function or an object expression\n  144 |\n  145 | /** An `actionLabel` adds an action button. `onAction` runs when it is clicked, and the toast stays open. */\n> 146 | export const WithAction: Story = typesStory({ actionLabel: 'Undo' });\n      |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  147 |\n  148 | /** `showClose` adds a close button, for a toast that should stay until the user dismisses it. */\n  149 | export const WithClose: Story = typesStory({ showClose: true });"
+            "message": "Expected story to be csf factory, function or an object expression\n  146 |\n  147 | /** An `actionLabel` adds an action button. `onAction` runs when it is clicked, and the toast stays open. */\n> 148 | export const WithAction: Story = typesStory({ actionLabel: 'Undo' });\n      |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  149 |\n  150 | /** `showClose` adds a close button, for a toast that should stay until the user dismisses it. */\n  151 | export const WithClose: Story = typesStory({ showClose: true });"
           }
         },
         {
@@ -15799,7 +17511,7 @@
           "name": "With Close",
           "error": {
             "name": "SyntaxError",
-            "message": "Expected story to be csf factory, function or an object expression\n  147 |\n  148 | /** `showClose` adds a close button, for a toast that should stay until the user dismisses it. */\n> 149 | export const WithClose: Story = typesStory({ showClose: true });\n      |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  150 |\n  151 | /** `timeout: 0` keeps the toast open until it is closed, so a toast with an action does not vanish before it is used. */\n  152 | export const Persistent: Story = typesStory({ timeout: 0, showClose: true, actionLabel: 'Undo' });"
+            "message": "Expected story to be csf factory, function or an object expression\n  149 |\n  150 | /** `showClose` adds a close button, for a toast that should stay until the user dismisses it. */\n> 151 | export const WithClose: Story = typesStory({ showClose: true });\n      |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  152 |\n  153 | /** `timeout: 0` keeps the toast open until it is closed, so a toast with an action does not vanish before it is used. */\n  154 | export const Persistent: Story = typesStory({ timeout: 0, showClose: true, actionLabel: 'Undo' });"
           }
         },
         {
@@ -15807,7 +17519,7 @@
           "name": "Persistent",
           "error": {
             "name": "SyntaxError",
-            "message": "Expected story to be csf factory, function or an object expression\n  150 |\n  151 | /** `timeout: 0` keeps the toast open until it is closed, so a toast with an action does not vanish before it is used. */\n> 152 | export const Persistent: Story = typesStory({ timeout: 0, showClose: true, actionLabel: 'Undo' });\n      |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  153 |\n  154 | const everyToast: ToastOptions[] = getEnumValues(ToastType).flatMap((type) => [\n  155 |   { type, message: 'Alert message.' },"
+            "message": "Expected story to be csf factory, function or an object expression\n  152 |\n  153 | /** `timeout: 0` keeps the toast open until it is closed, so a toast with an action does not vanish before it is used. */\n> 154 | export const Persistent: Story = typesStory({ timeout: 0, showClose: true, actionLabel: 'Undo' });\n      |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  155 |\n  156 | const everyToast: ToastOptions[] = getEnumValues(ToastType).flatMap((type) => [\n  157 |   { type, message: 'Alert message.' },"
           }
         },
         {
@@ -16110,7 +17822,7 @@
           "name": "AllVariants-Dark",
           "error": {
             "name": "SyntaxError",
-            "message": "Expected render to be an arrow function or function expression\n  209 |   tags: ['visual', '!autodocs'],\n  210 |   globals: { theme: ThemeMode.Dark },\n> 211 |   render: AllVariantsLight.render,\n      |           ^^^^^^^^^^^^^^^^^^^^^^^\n  212 | };\n  213 |"
+            "message": "Expected render to be an arrow function or function expression\n  213 |   tags: ['visual', '!autodocs'],\n  214 |   globals: { theme: ThemeMode.Dark },\n> 215 |   render: AllVariantsLight.render,\n      |           ^^^^^^^^^^^^^^^^^^^^^^^\n  216 | };\n  217 |"
           }
         }
       ],
@@ -16324,7 +18036,7 @@
           "name": "AllVariants-Dark",
           "error": {
             "name": "SyntaxError",
-            "message": "Expected render to be an arrow function or function expression\n  174 |   tags: ['visual', '!autodocs'],\n  175 |   globals: { theme: ThemeMode.Dark },\n> 176 |   render: AllVariantsLight.render,\n      |           ^^^^^^^^^^^^^^^^^^^^^^^\n  177 | };\n  178 |"
+            "message": "Expected render to be an arrow function or function expression\n  178 |   tags: ['visual', '!autodocs'],\n  179 |   globals: { theme: ThemeMode.Dark },\n> 180 |   render: AllVariantsLight.render,\n      |           ^^^^^^^^^^^^^^^^^^^^^^^\n  181 | };\n  182 |"
           }
         }
       ],
@@ -16433,7 +18145,7 @@
         {
           "id": "components-navigation-toolbar--sizes",
           "name": "Sizes",
-          "snippet": "const Sizes = (args) => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: 24, alignItems: 'flex-start' }}>\n    {getEnumValues(ToolbarSize).map((size) => (\n      <Toolbar key={size} {...args} size={size} aria-label={`${size} toolbar`}>\n        {sampleItems(size)}\n      </Toolbar>\n    ))}\n  </div>\n);",
+          "snippet": "const Sizes = (args) => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--padding-xl)', alignItems: 'flex-start' }}>\n    {getEnumValues(ToolbarSize).map((size) => (\n      <Toolbar key={size} {...args} size={size} aria-label={`${size} toolbar`}>\n        {sampleItems(size)}\n      </Toolbar>\n    ))}\n  </div>\n);",
           "description": "`medium` pairs with medium Buttons and `small` with small ones, for dense layouts. Set the same\nsize on the Buttons inside, because the toolbar does not pass it down."
         },
         {
@@ -16605,6 +18317,25 @@
             "required": false,
             "type": {
               "name": "string"
+            }
+          },
+          "style": {
+            "defaultValue": null,
+            "description": "Inline style for the tooltip popup; use it to override tokens for one instance.",
+            "name": "style",
+            "parent": {
+              "fileName": "enchanted-react-components/src/components/Tooltip/Tooltip.tsx",
+              "name": "TooltipProps"
+            },
+            "declarations": [
+              {
+                "fileName": "enchanted-react-components/src/components/Tooltip/Tooltip.tsx",
+                "name": "TooltipProps"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
             }
           }
         },
@@ -17366,6 +19097,6 @@
   },
   "meta": {
     "docgen": "react-docgen-typescript",
-    "durationMs": 3519
+    "durationMs": 3147
   }
 }

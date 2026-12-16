@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{_ as t,c as n,m as r,y as i}from"./reason-parts-BkjZatq6.js";function a(e){return e==null?t:e.type.startsWith(`key`)?r:e.type.startsWith(`mouse`)||e.type.startsWith(`pointer`)?i:t}function o(){return(o=e((()=>{n()})))()}export{o as n,a as t};
