@@ -275,8 +275,8 @@ export const Autocomplete = ({
             placeholder={placeholder}
             aria-label={ariaLabel}
             onMouseDown={(event) => {
-              // A press neither focuses the text box nor places a text caret in it (some browsers draw one
-              // despite `caret-color`).
+              // A press neither focuses the text box nor places a text caret in it. The caret a keyboard-focused
+              // read-only field would draw is hidden in the styles (`caret-color`).
               if (readOnly) event.preventDefault();
             }}
           />

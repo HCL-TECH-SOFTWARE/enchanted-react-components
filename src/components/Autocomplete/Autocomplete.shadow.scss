@@ -234,6 +234,8 @@
 
     .autocompleteInput {
       padding: var(--padding-none);
+      // Keyboard focus still reaches the field, but it cannot be edited, so it shows no insertion caret.
+      caret-color: transparent;
     }
   }
 
