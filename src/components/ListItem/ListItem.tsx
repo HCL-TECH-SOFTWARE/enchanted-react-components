@@ -166,7 +166,7 @@ export const ListItem = ({
   showCheckbox = false,
   checked = false,
   showAvatar = false,
-  avatar = <UserIcon />,
+  avatar,
   showIcon = false,
   icon,
   showDescription = false,
@@ -217,7 +217,12 @@ export const ListItem = ({
           )}
           {/* Figma groups the avatar, icon and text as "start", with a wider gap than the rest of the row. */}
           <span className="listItemStart">
-            {showAvatar && <span className="listItemAvatar">{avatar}</span>}
+            {showAvatar && (
+              // The grey tile belongs to the placeholder icon; a given avatar, such as an Avatar, brings its own look.
+              <span className="listItemAvatar" data-placeholder={avatar === undefined ? '' : undefined}>
+                {avatar ?? <UserIcon />}
+              </span>
+            )}
             {showIcon && icon && <span className="listItemIcon">{icon}</span>}
             <span className="listItemTitle">
               <span className="listItemLabel">{label}</span>

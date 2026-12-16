@@ -276,7 +276,6 @@ export const AvatarGroup = ({
               <MenuItem
                 key={person.name}
                 showAvatar
-                className="avatarGroupMenuItem"
                 avatar={renderPersonAvatar(person)}
                 onClick={person.onSelect}
               >

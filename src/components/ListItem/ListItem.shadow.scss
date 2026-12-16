@@ -168,9 +168,6 @@
     inline-size: var(--size-control-sm);
     block-size: var(--size-control-sm);
     overflow: clip;
-    border: var(--stroke-default) solid var(--color-accent-grey-subtle-border);
-    border-radius: var(--corner-radius-sm);
-    background-color: var(--color-accent-grey-subtle-background);
 
     svg {
       flex: none;
@@ -178,6 +175,13 @@
       block-size: var(--size-icon-sm);
       fill: currentcolor;
     }
+  }
+
+  // Only the placeholder icon sits on the grey tile; a given avatar draws itself.
+  .listItemAvatar[data-placeholder] {
+    border: var(--stroke-default) solid var(--color-accent-grey-subtle-border);
+    border-radius: var(--corner-radius-sm);
+    background-color: var(--color-accent-grey-subtle-background);
   }
 
   // Avatar, icon and text. A wider gap than the row's own.

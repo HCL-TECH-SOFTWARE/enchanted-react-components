@@ -17,7 +17,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { AvatarGroup, AvatarGroupSize, AvatarGroupSurface } from './AvatarGroup';
 import type { AvatarGroupSurfaceType } from './AvatarGroup';
-import { Avatar, AvatarColor } from '../Avatar';
+import { Avatar, AvatarColor, AvatarSize } from '../Avatar';
 import { Menu, MenuItem } from '../Menu';
 import { ThemeMode } from '../../theme/ThemeProvider';
 
@@ -40,7 +40,17 @@ const PEOPLE = [
   { initials: 'MH', color: AvatarColor.Magenta },
 ];
 
-const REMAINING = ['Dennis Ritchie', 'Barbara Liskov'];
+// People the group does not show; their menu avatars match the colored, borderless group avatars.
+const REMAINING = [
+  { name: 'Dennis Ritchie', initials: 'DR', color: AvatarColor.Red },
+  { name: 'Barbara Liskov', initials: 'BL', color: AvatarColor.Yellow },
+];
+
+const remainingAvatar = ({ initials, color }: (typeof REMAINING)[number]) => (
+  <Avatar size={AvatarSize.Size24} color={color} border={false}>
+    {initials}
+  </Avatar>
+);
 
 const avatars = PEOPLE.map((person) => (
   <Avatar key={person.initials} color={person.color}>
@@ -57,7 +67,7 @@ const meta = {
     overflowLabel: '+2',
     overflowAriaLabel: 'Show 2 more people',
     // The overflow count is clickable, so by default it opens the list of the remaining people.
-    overflowPeople: REMAINING.map((name) => ({ name })),
+    overflowPeople: REMAINING.map((person) => ({ name: person.name, avatar: remainingAvatar(person) })),
   },
   argTypes: {
     size: { control: 'select', options: getEnumValues(AvatarGroupSize) },
@@ -142,14 +152,16 @@ const findRoot = async (canvasElement: HTMLElement): Promise<HTMLElement | null>
 
 /**
  * Use `renderOverflow` to make the overflow count the trigger of a `Menu` (or `Popover`) that
- * lists the people the group does not show.
+ * lists the people the group does not show, each row with the avatar and name of the person.
  */
 export const WithOverflowMenu: Story = {
   args: {
     renderOverflow: (button) => (
       <Menu trigger={button}>
-        {REMAINING.map((name) => (
-          <MenuItem key={name}>{name}</MenuItem>
+        {REMAINING.map((person) => (
+          <MenuItem key={person.name} showAvatar avatar={remainingAvatar(person)}>
+            {person.name}
+          </MenuItem>
         ))}
       </Menu>
     ),
@@ -160,23 +172,7 @@ export const WithOverflowMenu: Story = {
     const canvas = within(root);
     await userEvent.click(await canvas.findByRole('button', { name: 'Show 2 more people' }));
     const items = await canvas.findAllByRole('menuitem');
-    await expect(items.map((item) => item.textContent)).toEqual(REMAINING);
-  },
-};
-
-/**
- * Pass `overflowPeople` and the overflow count opens a `Menu` with one row per person, showing
- * their avatar and name. Without an `avatar`, the row shows the initials of the name.
- */
-export const WithOverflowPeople: Story = {
-  play: async ({ canvasElement }) => {
-    const root = await findRoot(canvasElement);
-    if (!root) return;
-    const canvas = within(root);
-    await userEvent.click(await canvas.findByRole('button', { name: 'Show 2 more people' }));
-    const items = await canvas.findAllByRole('menuitem');
-    await expect(items).toHaveLength(REMAINING.length);
-    await expect(items[0]).toHaveTextContent('Dennis Ritchie');
+    await expect(items.map((item) => item.textContent)).toEqual(REMAINING.map((person) => `${person.initials}${person.name}`));
   },
 };
 
