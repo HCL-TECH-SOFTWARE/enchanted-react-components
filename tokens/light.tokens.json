@@ -2263,6 +2263,13 @@
         "unit": "px"
       }
     },
+    "xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
     "xxs": {
       "$type": "dimension",
       "$value": {

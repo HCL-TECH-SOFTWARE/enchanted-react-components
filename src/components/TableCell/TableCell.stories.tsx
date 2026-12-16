@@ -21,6 +21,8 @@ import OverflowMenuIcon from '@hcl-software/enchanted-icons-react/carbon/es/over
 import { Avatar, AvatarSize } from '../Avatar';
 import { Button, ButtonColor, ButtonSize, ButtonVariant } from '../Button';
 import { Switch } from '../Switch';
+import { Table } from '../Table';
+import { TableRow } from '../TableRow';
 import { Tag, TagType } from '../Tag';
 import { TextField, TextFieldSize } from '../TextField';
 import { TableCell, TableCellSize, TableCellType } from './TableCell';
@@ -35,6 +37,9 @@ const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T]
 const TRUNCATED_DEMO_WIDTH = 160;
 const MULTILINE_DEMO_WIDTH = 200;
 
+// The Table frame adds side padding and a border around its rows, so add them back to keep the cell at the demo width.
+const frameWidth = (width: number) => `calc(${width}px + 2 * var(--padding-md) + 2 * var(--stroke-default))`;
+
 const meta = {
   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
   parameters: { chromatic: { disableSnapshot: true } },
@@ -47,24 +52,24 @@ const meta = {
     size: { control: 'select', options: getEnumValues(TableCellSize) },
   },
   // A cell only makes sense inside a table row.
+  // Stories that render their own table set the `ownTable` parameter to skip this frame.
   decorators: [
-    (Story) => (
-      <table style={{ tableLayout: 'fixed', width: '100%' }}>
-        <tbody>
-          <tr>
+    (Story, { parameters }) =>
+      parameters.ownTable ? (
+        <Story />
+      ) : (
+        <Table>
+          <TableRow>
             <Story />
-          </tr>
-        </tbody>
-      </table>
-    ),
+          </TableRow>
+        </Table>
+      ),
   ],
 } satisfies Meta<typeof TableCell>;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
-
-const tableStyle = { tableLayout: 'fixed', width: '100%' } as const;
 
 /** Sample content for each cell type. Select and combobox have no Enchanted component yet, so they are left out. */
 const typeContent: Partial<Record<TableCellTypeType, ReactNode>> = {
@@ -78,54 +83,58 @@ const typeContent: Partial<Record<TableCellTypeType, ReactNode>> = {
 };
 
 const typesTable = (args: Story['args'], size: TableCellSizeType = TableCellSize.Medium) => (
-  <table style={tableStyle}>
-    <tbody>
-      {getEnumValues(TableCellType).map((type) => (
-        <tr key={type}>
-          <TableCell
-            {...args}
-            type={type}
-            size={size}
-            avatar={
-              type === TableCellType.Identifier ? (
-                <Avatar size={size === TableCellSize.Small ? AvatarSize.Size24 : AvatarSize.Size32}>DJ</Avatar>
-              ) : undefined
-            }
-            action1={
-              type === TableCellType.Actions ? (
-                <Button
-                  variant={ButtonVariant.Text}
-                  color={ButtonColor.Neutral}
-                  size={ButtonSize.Small}
-                  iconButton
-                  aria-label="Edit"
-                  icon={<EditIcon />}
-                />
-              ) : undefined
-            }
-            overflowMenu={
-              type === TableCellType.Actions ? (
-                <Button
-                  variant={ButtonVariant.Text}
-                  color={ButtonColor.Neutral}
-                  size={ButtonSize.Small}
-                  iconButton
-                  aria-label="More actions"
-                  icon={<OverflowMenuIcon />}
-                />
-              ) : undefined
-            }
-          >
-            {typeContent[type]}
-          </TableCell>
-        </tr>
-      ))}
-    </tbody>
-  </table>
+  <Table>
+    {getEnumValues(TableCellType).map((type) => (
+      <TableRow key={type}>
+        <TableCell
+          {...args}
+          type={type}
+          size={size}
+          avatar={
+            type === TableCellType.Identifier ? (
+              <Avatar size={size === TableCellSize.Small ? AvatarSize.Size24 : AvatarSize.Size32}>DJ</Avatar>
+            ) : undefined
+          }
+          action1={
+            type === TableCellType.Actions ? (
+              <Button
+                variant={ButtonVariant.Text}
+                color={ButtonColor.Neutral}
+                size={ButtonSize.Small}
+                iconButton
+                aria-label="Edit"
+                icon={<EditIcon />}
+              />
+            ) : undefined
+          }
+          overflowMenu={
+            type === TableCellType.Actions ? (
+              <Button
+                variant={ButtonVariant.Text}
+                color={ButtonColor.Neutral}
+                size={ButtonSize.Small}
+                iconButton
+                aria-label="More actions"
+                icon={<OverflowMenuIcon />}
+              />
+            ) : undefined
+          }
+        >
+          {typeContent[type]}
+        </TableCell>
+      </TableRow>
+    ))}
+  </Table>
 );
 
 const renderAllVariants: NonNullable<Story['render']> = (args) => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--padding-xl)' }}>
+  <div
+    style={{
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 'var(--padding-xl)',
+    }}
+  >
     {getEnumValues(TableCellSize).map((size) => (
       <div key={size}>{typesTable(args, size)}</div>
     ))}
@@ -137,25 +146,23 @@ export const Default: Story = {};
 
 /** Every cell type, each with the content it is made for. Numbers and actions align to the end. */
 export const Types: Story = {
-  decorators: [],
+  parameters: { ownTable: true },
   render: (args) => typesTable(args),
 };
 
 /** The two cell sizes: medium is 48px high, small is 36px for dense tables. */
 export const Sizes: Story = {
-  decorators: [],
+  parameters: { ownTable: true },
   render: (args) => (
-    <table style={tableStyle}>
-      <tbody>
-        {getEnumValues(TableCellSize).map((size) => (
-          <tr key={size}>
-            <TableCell {...args} size={size}>
-              {size}
-            </TableCell>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <Table>
+      {getEnumValues(TableCellSize).map((size) => (
+        <TableRow key={size}>
+          <TableCell {...args} size={size}>
+            {size}
+          </TableCell>
+        </TableRow>
+      ))}
+    </Table>
   ),
 };
 
@@ -174,16 +181,17 @@ export const WithCaption: Story = { args: { caption: 'Updated today' } };
 
 /** A long text on one line ends with an ellipsis. Keep the full value reachable, for example in a tooltip. */
 export const Truncated: Story = {
-  args: { children: 'A very long text that does not fit into the width of the column and is cut off' },
+  args: {
+    children: 'A very long text that does not fit into the width of the column and is cut off',
+  },
+  parameters: { ownTable: true },
   decorators: [
     (Story) => (
-      <table style={{ tableLayout: 'fixed', width: TRUNCATED_DEMO_WIDTH }}>
-        <tbody>
-          <tr>
-            <Story />
-          </tr>
-        </tbody>
-      </table>
+      <Table style={{ inlineSize: frameWidth(TRUNCATED_DEMO_WIDTH) }}>
+        <TableRow>
+          <Story />
+        </TableRow>
+      </Table>
     ),
   ],
 };
@@ -194,15 +202,14 @@ export const Multiline: Story = {
     type: TableCellType.TextMultiline,
     children: 'A long description that does not fit on one line and wraps onto a second line',
   },
+  parameters: { ownTable: true },
   decorators: [
     (Story) => (
-      <table style={{ tableLayout: 'fixed', width: MULTILINE_DEMO_WIDTH }}>
-        <tbody>
-          <tr>
-            <Story />
-          </tr>
-        </tbody>
-      </table>
+      <Table style={{ inlineSize: frameWidth(MULTILINE_DEMO_WIDTH) }}>
+        <TableRow>
+          <Story />
+        </TableRow>
+      </Table>
     ),
   ],
 };
@@ -237,7 +244,7 @@ export const WithActions: Story = {
 
 /** A visual-regression matrix for the light theme. Not documentation: see the axis stories above. */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { chromatic: { disableSnapshot: false }, ownTable: true },
   name: 'AllVariants-Light',
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
@@ -246,7 +253,7 @@ export const AllVariantsLight: Story = {
 
 /** A visual-regression matrix for the dark theme. Not documentation: see the axis stories above. */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { chromatic: { disableSnapshot: false }, ownTable: true },
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
