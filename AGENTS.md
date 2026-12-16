@@ -20,9 +20,10 @@ Run from the repository root. Use the narrowest check that covers your change, t
 | `npm test` | Vitest |
 | `npm run fonts:build` | Bundle Inter into `src/styles` (runs before build and Storybook) |
 | `npm run build` | Declarations, Sass, library build, and font files in `dist/fonts` |
+| `npm run figma:validate` | Parse and validate every `.figma.ts` Code Connect template (local only, never publishes). **Required before opening a pull request.** |
 | `npm run storybook` | Storybook on port 6006 |
 
-Report which checks you ran and their results. Never claim a check passed unless you ran it.
+Run `npm run figma:validate` before opening a pull request and fix every failure it reports; do not open the PR while it fails. Report which checks you ran and their results. Never claim a check passed unless you ran it.
 
 ## Hard rules
 

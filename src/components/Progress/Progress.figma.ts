@@ -1,3 +1,7 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=14455-162382
+// source=src/components/Progress/Progress.tsx
+// component=Progress
+
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -13,9 +17,6 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=14455-162382
-// source=src/components/Progress/Progress.tsx
-// component=Progress
 // `value` (the sample text, "25%") is not mapped: the text comes from the numeric `value` prop, which has no
 // Figma property.
 import figma from 'figma';

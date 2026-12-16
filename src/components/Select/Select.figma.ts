@@ -1,3 +1,7 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=29412-27437
+// source=src/components/Select/Select.tsx
+// component=Select
+
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -13,9 +17,6 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=29412-27437
-// source=src/components/Select/Select.tsx
-// component=Select
 // Omitted on purpose: `state` (default, hover, focus) and `filled` are CSS states, not props.
 // Not mapped: the `value` TEXT property (sample text of the chosen option; the code `value` is the
 // option's value, not its label), and the FormLabel instance's `showHelpIcon`, `showActionButton`,

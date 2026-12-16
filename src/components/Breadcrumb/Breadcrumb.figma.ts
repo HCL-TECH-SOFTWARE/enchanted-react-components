@@ -1,3 +1,7 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1388-21353
+// source=src/components/Breadcrumb/Breadcrumb.tsx
+// component=Breadcrumb
+
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -13,9 +17,6 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1388-21353
-// source=src/components/Breadcrumb/Breadcrumb.tsx
-// component=Breadcrumb
 // Not mapped, with the reason:
 // - `state` (default, hover, focus, active): CSS states (:hover, :focus-visible, :active), as for Link.
 // - `label` (TEXT): becomes `children`.
