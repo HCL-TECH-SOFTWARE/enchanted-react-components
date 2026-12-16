@@ -416,6 +416,7 @@ Chromatic can also snapshot a story in several of these combinations through **m
 
 - Chromatic bills per snapshot (stories × modes). Cover all variants, but do not duplicate near-identical stories or add modes to stories that do not need them.
 - Exclude a story from snapshots only with a reason in a comment, using `parameters: { chromatic: { disableSnapshot: true } }` (for example a controls-only playground).
+- When a component has `AllVariants-Light` and `AllVariants-Dark` stories, only those two are snapshotted: the component's `meta` sets `parameters: { chromatic: { disableSnapshot: true } }` and the two matrix stories set `disableSnapshot: false`. Components without the pair keep snapshotting every story.
 - Remove flakiness at the source: fixed data, no animations running at capture time (Chromatic can pause CSS animations; confirm current options in its docs), and fonts and images that load deterministically.
 - The `chromatic` script does not use `--exit-zero-on-changes` (confirm in `package.json`), and `.github/workflows/chromatic.yml` does not call it: it uses `chromaui/action@v18`, which does not set `exitZeroOnChanges` either. Chromatic's default is to exit non-zero when it finds visual changes, so a changed snapshot can fail the CI job until a reviewer accepts or rejects it in Chromatic; confirm the exact exit behavior against the Chromatic documentation for the installed version. Do not accept a diff you cannot explain.
 
