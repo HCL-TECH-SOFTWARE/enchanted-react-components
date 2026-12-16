@@ -115,4 +115,13 @@ $surfaces: (
   .avatarGroupRoot[data-surface='canvasInverse'] .avatarGroupOverflow .buttonLabel {
     color: var(--color-actions-default-inverse);
   }
+
+  // The menu row's avatar slot is a bordered, rounded tile around a placeholder icon. The row holds
+  // a circular Avatar instead, so the tile gives up its border, corners and fill and the Avatar
+  // shows on its own. Two classes in the layer, so it wins over `.listItemAvatar` without `!important`.
+  .avatarGroupMenuItem .listItemAvatar {
+    border: 0;
+    border-radius: var(--corner-radius-circular);
+    background-color: transparent;
+  }
 }

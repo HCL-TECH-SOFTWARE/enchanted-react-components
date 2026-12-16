@@ -16,7 +16,7 @@
 import { Children, cloneElement, isValidElement } from 'react';
 import type { ComponentProps, ReactElement, ReactNode } from 'react';
 import { cn } from '../../utils/cn';
-import { Avatar, AvatarSize } from '../Avatar';
+import { Avatar, AvatarSize, AvatarVariant } from '../Avatar';
 import type { AvatarProps } from '../Avatar';
 import { Button, ButtonColor, ButtonVariant } from '../Button';
 import type { ButtonProps } from '../Button';
@@ -82,6 +82,28 @@ const getInitials = (name: string): string => {
   const first = words[0]?.charAt(0) ?? '';
   const last = words.length > 1 ? words[words.length - 1]?.charAt(0) ?? '' : '';
   return (first + last).toUpperCase();
+};
+
+/**
+ * Avatar of a menu row: circular, as for people, and without a border like the avatars in the group
+ * unless the given {@link Avatar} sets `border` itself.
+ */
+const renderPersonAvatar = (person: AvatarGroupPerson): ReactNode => {
+  const { avatar } = person;
+  if (isValidElement<AvatarProps>(avatar) && avatar.type === Avatar) {
+    return cloneElement(avatar, {
+      size: AvatarSize.Size24,
+      variant: avatar.props.variant ?? AvatarVariant.Circular,
+      border: avatar.props.border ?? false,
+    });
+  }
+  return (
+    avatar ?? (
+      <Avatar size={AvatarSize.Size24} variant={AvatarVariant.Circular} border={false}>
+        {getInitials(person.name)}
+      </Avatar>
+    )
+  );
 };
 
 /**
@@ -254,13 +276,8 @@ export const AvatarGroup = ({
               <MenuItem
                 key={person.name}
                 showAvatar
-                avatar={
-                  person.avatar ?? (
-                    <Avatar size={AvatarSize.Size24} border={false}>
-                      {getInitials(person.name)}
-                    </Avatar>
-                  )
-                }
+                className="avatarGroupMenuItem"
+                avatar={renderPersonAvatar(person)}
                 onClick={person.onSelect}
               >
                 {person.name}

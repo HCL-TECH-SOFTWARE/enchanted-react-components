@@ -196,6 +196,10 @@ describe('AvatarGroup', () => {
     expect(items[0]).toHaveTextContent('DR');
     expect(items[0]).toHaveTextContent('Dennis Ritchie');
     expect(items[1]).toHaveTextContent('BL');
+    // People are circular, and borderless like the avatars in the group.
+    const avatar = items[0]?.querySelector('.avatarRoot');
+    expect(avatar).toHaveAttribute('data-variant', 'circular');
+    expect(avatar).not.toHaveAttribute('data-border');
     await user.click(items[0] as HTMLElement);
     expect(onSelect).toHaveBeenCalledTimes(1);
   });
