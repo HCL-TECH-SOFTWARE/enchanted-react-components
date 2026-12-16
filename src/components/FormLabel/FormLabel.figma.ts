@@ -1,3 +1,7 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=22891-21455
+// source=src/components/FormLabel/FormLabel.tsx
+// component=FormLabel
+
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -13,9 +17,6 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=22891-21455
-// source=src/components/FormLabel/FormLabel.tsx
-// component=FormLabel
 // Omitted on purpose: `state` (default, focus) is a CSS state, not a prop.
 // Property names come from the FormLabel instance inside TextField (`label`, `required`,
 // `showHelpIcon`, `showActionButton`, `showErrorIcon`, `showHelperText`, `helperText`); the
