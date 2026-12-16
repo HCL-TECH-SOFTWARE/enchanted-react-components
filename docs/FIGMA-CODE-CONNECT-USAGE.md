@@ -218,11 +218,11 @@ export default {
 Run these commands and verify the output:
 
 ```bash
-# Parse and validate all templates
-npx figma connect parse --exit-on-unreadable-files
+# Parse and validate all templates (wraps `figma connect parse --exit-on-unreadable-files`)
+npm run figma:validate
 ```
 
-The command must exit without errors before the template is considered ready.
+The command must exit without errors before the template is considered ready. **`npm run figma:validate` must also pass before a pull request is opened**, even when the change does not touch a `.figma.ts` file, because one unreadable template fails the whole project.
 
 ---
 
@@ -281,10 +281,10 @@ Validation happens at three levels.
 
 ### 1. Local Template Validation
 
-Parse and validate all templates:
+Parse and validate all templates. This is a required gate before opening a pull request:
 
 ```bash
-npx figma connect parse --exit-on-unreadable-files
+npm run figma:validate
 ```
 
 Also run the owning package's existing type-check, unit tests, and visual or Storybook review commands. Code Connect verifies snippet construction; it does not prove the component itself behaves correctly.
@@ -381,7 +381,7 @@ Until then, templates are **local artifacts only** — they are validated with `
 
 Recommended pipeline behavior:
 
-1. On every pull request that changes a `.figma.ts`, run `parse --exit-on-unreadable-files` and the owning package's normal checks (lint, typecheck, test, build).
+1. Before opening any pull request, run `npm run figma:validate` locally. In CI, run it on every pull request (it wraps `parse --exit-on-unreadable-files`) alongside the owning package's normal checks (lint, typecheck, test, build).
 2. Require a reviewer who owns the code component; require design-system review when the Figma property contract or component API changes.
 3. **Do not add any publish job to CI.** Publishing is forbidden in this phase. CI validates templates only.
 
@@ -481,7 +481,7 @@ Everything else is derived automatically:
    - Omit default props where appropriate.
 
 9. Validate:
-   - Run: npx figma connect parse --exit-on-unreadable-files
+   - Run: npm run figma:validate (also required before opening a pull request)
 
 10. Report to the user:
    - What files were created or modified.
