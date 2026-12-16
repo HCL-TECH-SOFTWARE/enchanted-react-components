@@ -59,6 +59,8 @@ const avatars = PEOPLE.map((person) => (
 ));
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Data display/AvatarGroup',
   component: AvatarGroup,
   tags: ['autodocs'],
@@ -198,6 +200,7 @@ const matrix = (args: Story['args']) => (
 export const AllVariantsLight: Story = {
   name: 'AllVariants-Light',
   tags: ['visual'],
+  parameters: { chromatic: { disableSnapshot: false } },
   globals: { theme: ThemeMode.Light },
   render: (args) => matrix(args),
 };
@@ -209,6 +212,7 @@ export const AllVariantsLight: Story = {
 export const AllVariantsDark: Story = {
   name: 'AllVariants-Dark',
   tags: ['visual'],
+  parameters: { chromatic: { disableSnapshot: false } },
   globals: { theme: ThemeMode.Dark },
   render: (args) => matrix(args),
 };
