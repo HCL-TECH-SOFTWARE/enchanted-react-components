@@ -1,3 +1,7 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30809-6436
+// source=src/components/Breadcrumbs/Breadcrumbs.tsx
+// component=Breadcrumbs
+
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -13,9 +17,6 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30809-6436
-// source=src/components/Breadcrumbs/Breadcrumbs.tsx
-// component=Breadcrumbs
 // Not mapped, with the reason:
 // - `showOverflow` (BOOLEAN): derived. The trail collapses its middle levels when it has more than
 //   `maxItems` entries, so there is no prop to force it.

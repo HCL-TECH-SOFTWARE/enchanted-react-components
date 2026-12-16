@@ -1,3 +1,7 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=31099-17849
+// source=src/components/SplitButton/SplitButton.tsx
+// component=SplitButton
+
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -13,9 +17,6 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=31099-17849
-// source=src/components/SplitButton/SplitButton.tsx
-// component=SplitButton
 // Not mapped: the nested `button` and `trigger` instances' icons and states. Their icons are code
 // props (`startIcon`, `endIcon`, `triggerIcon`), their hover, focus and active states are CSS, and
 // the trigger keeps its active look and shows a caret up while the menu is open. The menu rows have no
