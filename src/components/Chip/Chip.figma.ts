@@ -1,3 +1,7 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1443-48830
+// source=src/components/Chip/Chip.tsx
+// component=Chip
+
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -13,9 +17,6 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1443-48830
-// source=src/components/Chip/Chip.tsx
-// component=Chip
 // Omitted on purpose: `state` (default, hover, focus, active are CSS states, not props).
 import figma from 'figma';
 
