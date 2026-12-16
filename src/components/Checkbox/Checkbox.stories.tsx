@@ -20,6 +20,8 @@ import { ThemeMode } from '../../theme';
 import { Checkbox } from './Checkbox';
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Inputs/Checkbox',
   component: Checkbox,
   tags: ['autodocs'],
@@ -243,6 +245,7 @@ export const IndeterminateTest: Story = {
 
 /** Review the full Checkbox state matrix against the light theme during visual regression checks. */
 export const AllVariantsLight: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
@@ -251,6 +254,7 @@ export const AllVariantsLight: Story = {
 
 /** Review the full Checkbox state matrix against the dark theme during visual regression checks. */
 export const AllVariantsDark: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },

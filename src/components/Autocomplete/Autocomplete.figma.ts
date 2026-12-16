@@ -1,3 +1,7 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30227-15293
+// source=src/components/Autocomplete/Autocomplete.tsx
+// component=Autocomplete
+
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -13,9 +17,6 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30227-15293
-// source=src/components/Autocomplete/Autocomplete.tsx
-// component=Autocomplete
 // Not mapped, with the reason:
 // - `state` (default, hover, focus) and `filled`: CSS states (:hover, :focus, data-filled).
 // - `open`: a Base UI prop; pass `open` to show the suggestions.

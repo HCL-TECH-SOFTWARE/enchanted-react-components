@@ -1,3 +1,7 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=1343-550541
+// source=src/components/Menu/Menu.tsx
+// component=Menu
+
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -13,9 +17,6 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=1343-550541
-// source=src/components/Menu/Menu.tsx
-// component=Menu
 // Not mapped: the `ul` slot (the rows) and the footer action are content passed as children and
 // `footerAction`; the rows are ListItems, see ListItem.figma.ts.
 import figma from 'figma';

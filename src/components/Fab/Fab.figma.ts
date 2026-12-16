@@ -1,3 +1,7 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=19860-177710
+// source=src/components/Fab/Fab.tsx
+// component=Fab
+
 // ========================================================================
 // Copyright 2026 HCL America Inc.
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -13,9 +17,6 @@
 // limitations under the License.
 // ========================================================================
 
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=19860-177710
-// source=src/components/Fab/Fab.tsx
-// component=Fab
 // Omitted on purpose: `state` (default, hover, focus, active) is CSS, not a prop. `showBadge` is
 // left out until the Badge component exists.
 import figma from 'figma';

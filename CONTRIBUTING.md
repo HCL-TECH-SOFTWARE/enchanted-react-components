@@ -31,4 +31,5 @@ If you want to get involved in a role (including ones we may have missed!) reach
 
 - When ready, complete a PR and submit.
 - Review the requirements for submitting a PR, for example updating documentation.
+- Run `npm run figma:validate` and make sure it passes before opening the PR. It validates all Figma Code Connect templates (`*.figma.ts`) locally and never publishes to Figma.
 - Ensure that your CLA is signed. If the CLA check in the PR fails, you can sign the CLA here: https://cla-assistant.io/HCL-TECH-SOFTWARE/enchanted-react-components

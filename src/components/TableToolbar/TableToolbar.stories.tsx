@@ -37,6 +37,8 @@ const labelledActions: TableToolbarAction[] = [
 ];
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Data display/TableToolbar',
   component: TableToolbar,
   tags: ['autodocs'],
@@ -70,6 +72,7 @@ export const WithLabels: Story = { args: { actions: labelledActions } };
 
 /** A visual-regression matrix for the light theme. Not documentation: see the axis stories above. */
 export const AllVariantsLight: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
@@ -78,6 +81,7 @@ export const AllVariantsLight: Story = {
 
 /** A visual-regression matrix for the dark theme. Not documentation: see the axis stories above. */
 export const AllVariantsDark: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
