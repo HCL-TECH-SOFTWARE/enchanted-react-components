@@ -22,6 +22,7 @@ import listIndentStyles from '../components/ListIndent/ListIndent.shadow.scss?in
 import sidebarListItemStyles from '../components/SidebarListItem/SidebarListItem.shadow.scss?inline';
 import listItemStyles from '../components/ListItem/ListItem.shadow.scss?inline';
 import menuStyles from '../components/Menu/Menu.shadow.scss?inline';
+import autocompleteStyles from '../components/Autocomplete/Autocomplete.shadow.scss?inline';
 import selectStyles from '../components/Select/Select.shadow.scss?inline';
 import formLabelStyles from '../components/FormLabel/FormLabel.shadow.scss?inline';
 import textFieldStyles from '../components/TextField/TextField.shadow.scss?inline';
@@ -101,6 +102,7 @@ const componentStyles: string[] = [
   listItemStyles,
   menuStyles,
   selectStyles,
+  autocompleteStyles,
   textFieldStyles,
   toggleButtonStyles,
   toggleButtonGroupStyles,

@@ -1,3 +1,7 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30692-6888
+// source=src/components/SectionHeader/SectionHeader.tsx
+// component=SectionHeader
+
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -13,9 +17,6 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30692-6888
-// source=src/components/SectionHeader/SectionHeader.tsx
-// component=SectionHeader
 // Omitted on purpose: the maximize and dock buttons have no Figma property (no visibility toggle),
 // so they are not mapped; they belong in the `actions` slot.
 

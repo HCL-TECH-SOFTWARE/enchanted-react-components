@@ -1,3 +1,5 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1519-114494
+
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -17,7 +19,6 @@ import figma from 'figma';
 
 const instance = figma.selectedInstance;
 
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1519-114494
 
 // VARIANT: every Figma option is mapped explicitly.
 const type = instance.getEnum('type', {

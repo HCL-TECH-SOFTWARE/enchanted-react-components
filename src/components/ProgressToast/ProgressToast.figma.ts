@@ -1,3 +1,7 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=3325-42432
+// source=src/components/ProgressToast/ProgressToast.tsx
+// component=ProgressToast
+
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -13,9 +17,6 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=3325-42432
-// source=src/components/ProgressToast/ProgressToast.tsx
-// component=ProgressToast
 // Not mapped, with the reason:
 // - `showScrollBar`: the list scrolls natively when it is taller than the area, so the bar is not a prop.
 // - `pauseButton`, `expandButton`, `cancelAllButton`: Figma instances of Button. They become the

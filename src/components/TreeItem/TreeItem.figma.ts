@@ -1,3 +1,7 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30614-7743
+// source=src/components/TreeItem/TreeItem.tsx
+// component=TreeItem
+
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -13,9 +17,6 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30614-7743
-// source=src/components/TreeItem/TreeItem.tsx
-// component=TreeItem
 // Omitted on purpose: `state` (default, hover, focus, active) is CSS (`:hover`, `:active`,
 // `:focus-visible`). Not mapped: the `children` SLOT, because child TreeItems are written as JSX
 // children; the `icon` swap, passed as a node; and the exposed Checkbox's `checked` and

@@ -1,3 +1,7 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30605-7691
+// source=src/components/SidebarListItem/SidebarListItem.tsx
+// component=SidebarListItem
+
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -13,9 +17,6 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30605-7691
-// source=src/components/SidebarListItem/SidebarListItem.tsx
-// component=SidebarListItem
 // Omitted on purpose: `state` (default, hover, focus, active) is CSS (`:hover`, `:active` and
 // `:focus-visible` on the link). Not mapped: the `children` SLOT, because child items are written as
 // JSX children; the `icon` swap, passed as a node; and the exposed `endAction` Button's icon, which is

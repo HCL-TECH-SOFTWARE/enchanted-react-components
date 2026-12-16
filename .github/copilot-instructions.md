@@ -11,5 +11,6 @@ The canonical instructions for AI agents are in [AGENTS.md](../AGENTS.md). Read 
 - Document every public API with TSDoc (description, `@example` for components, a comment and `@default` on every prop, a comment on every `as const` member, `@param`/`@returns` on functions). See the component guide, section Code Documentation.
 - Never commit or print secrets (`.env`, `CHROMATIC_ENCHANTED_PROJECT_TOKEN`).
 - Run the narrowest relevant check (`npm run lint`, `npm run typecheck`, `npm test`, `npm run build`) and report only what you actually ran.
+- Run `npm run figma:validate` and fix any failure before a pull request is opened.
 
 Details: [component guide](../docs/COMPONENT-GUIDE.md), [design tokens guide](../docs/DESIGN-TOKENS-GUIDE.md), [repo setup guide](../docs/REPO-SETUP-GUIDE.md).
