@@ -89,6 +89,15 @@ describe('Menu', () => {
     expect(screen.getByRole('menu')).toHaveClass('menuPopup', 'custom');
   });
 
+  it('applies style to the popup', () => {
+    render(
+      <Menu defaultOpen style={{ width: '123px' }}>
+        <MenuItem>Item 1</MenuItem>
+      </Menu>,
+    );
+    expect(screen.getByRole('menu')).toHaveStyle({ width: '123px' });
+  });
+
   it('shows the footer action under a divider while showFooterAction is on', () => {
     render(
       <Menu

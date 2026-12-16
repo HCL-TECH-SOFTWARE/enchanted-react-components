@@ -141,9 +141,8 @@ export interface ComboboxBaseProps {
    */
   showTrigger?: boolean;
   /**
-   * Shows the button that clears every chosen option, when `multiple` and something is chosen. A
-   * single-choice field always offers it while it has a value. Never shown when `readOnly` or
-   * `disabled`. Figma `showClearIcon` (multiple only).
+   * Shows the button that clears the chosen option(s) while something is chosen. Never shown when
+   * `readOnly` or `disabled`. Figma `showClearIcon`.
    * @default true
    */
   showClearIcon?: boolean;
@@ -332,7 +331,7 @@ export const Combobox = (props: ComboboxProps) => {
   const hasHelper = showHelperText && Boolean(helperText);
   const hasError = invalid && showErrorMessage && Boolean(errorMessage);
   const editable = !readOnly && !disabled;
-  const hasClear = editable && hasValue && (multiple ? showClearIcon : true);
+  const hasClear = editable && hasValue && showClearIcon;
   const hasTrigger = showTrigger && !readOnly;
 
   const clearButton = hasClear && (

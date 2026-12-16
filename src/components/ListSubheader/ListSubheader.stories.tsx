@@ -17,6 +17,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ThemeMode } from '../../theme';
 import { ListSubheader, ListSubheaderSize } from './ListSubheader';
 
+// Width of the demo frame; not a design value.
+const DEMO_WIDTH = 240;
+
 /**
  * Values of an `as const` object, without the keys Storybook's docgen adds to it.
  * Used so a new option shows up in the controls and the stories by itself.
@@ -38,7 +41,7 @@ const meta = {
   // Figma shows a subheader 240px wide, like the list or menu it labels.
   decorators: [
     (Story) => (
-      <div style={{ inlineSize: 240 }}>
+      <div style={{ inlineSize: DEMO_WIDTH }}>
         <Story />
       </div>
     ),
@@ -70,7 +73,7 @@ export const Sizes: Story = {
 
 // Every size, stacked in one 240px column.
 const AllVariantsMatrix = () => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--padding-sm)', inlineSize: 240 }}>
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--padding-sm)', inlineSize: DEMO_WIDTH }}>
     {getEnumValues(ListSubheaderSize).map((size) => (
       <ListSubheader key={size} size={size}>
         Subheader label
