@@ -178,7 +178,8 @@ describe('FilterButton', () => {
     await user.click(button);
     expect(await screen.findByRole('menu')).toBeInTheDocument();
     expect(button).toHaveAttribute('data-popup-open');
-    expect(button).toHaveAttribute('data-pressed', 'true');
+    expect(button).toHaveAttribute('data-active', 'true');
+    expect(button).not.toHaveAttribute('data-pressed');
     expect(button).toHaveAttribute('aria-expanded', 'true');
     // The open popup is portaled outside any landmark, so the page-level `region` rule does not apply.
     expect(await axe(document.body, { rules: { region: { enabled: false } } })).toHaveNoViolations();
@@ -186,7 +187,7 @@ describe('FilterButton', () => {
     await user.keyboard('{Escape}');
     await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());
     expect(button).not.toHaveAttribute('data-popup-open');
-    expect(button).not.toHaveAttribute('data-pressed');
+    expect(button).not.toHaveAttribute('data-active');
   });
 
   it('opens a Popover as its trigger', async () => {
@@ -194,7 +195,8 @@ describe('FilterButton', () => {
     render(<Popover trigger={<FilterButton>Date</FilterButton>} title="Date range" showClose={false} />);
     await user.click(screen.getByRole('button', { name: 'Date' }));
     expect(await screen.findByText('Date range')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Date' })).toHaveAttribute('data-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Date' })).toHaveAttribute('data-active', 'true');
+    expect(screen.getByRole('button', { name: 'Date' })).not.toHaveAttribute('data-pressed');
   });
 
   it('has no accessibility violations', async () => {

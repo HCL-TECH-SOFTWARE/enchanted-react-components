@@ -92,8 +92,9 @@ export const WithStartIcon: Story = { args: { startIcon: <FilterIcon /> } };
 export const WithoutEndIcon: Story = { args: { showEndIcon: false } };
 
 /**
- * `pressed` shows the look of an open panel. Set it only when you open the panel yourself; inside a
- * `Menu` or `Popover` the button is pressed while the panel is open, as in the `InFilterMenu` story.
+ * `pressed` shows the Selected look (blue outline and count badge) of an applied filter while the
+ * panel is closed. The open panel is not this look: inside a `Menu` or `Popover` the button shows
+ * the active look and an up caret while open, as in the `InFilterMenu` story.
  */
 export const Pressed: Story = { args: { pressed: true, count: '2' } };
 
@@ -105,7 +106,7 @@ export const LongLabel: Story = { args: { children: 'Last modified by a member o
 
 /**
  * The common use: the trigger of a `Menu` of checkbox items. The count follows the checked items and
- * is hidden while none is checked, and the button looks pressed while the menu is open.
+ * is hidden while none is checked, the button is selected while a filter is applied, and shows the active look with an up caret while the menu is open.
  */
 export const InFilterMenu: Story = {
   render: function Render(args: FilterButtonProps) {
@@ -118,6 +119,7 @@ export const InFilterMenu: Story = {
           <FilterButton
             {...args}
             count={count > 0 ? String(count) : undefined}
+            pressed={count > 0}
             aria-label={count > 0 ? `Status, ${count} ${count === 1 ? 'filter' : 'filters'} applied` : 'Status'}
           >
             Status
@@ -148,7 +150,8 @@ export const InFilterMenu: Story = {
     await userEvent.click(button);
     await userEvent.click(await canvas.findByRole('menuitemcheckbox', { name: 'Closed' }));
     await expect(button).toHaveAccessibleName('Status, 2 filters applied');
-    await expect(button).toHaveAttribute('data-pressed');
+    await expect(button).toHaveAttribute('data-active');
+    await expect(button).not.toHaveAttribute('data-pressed');
   },
 };
 

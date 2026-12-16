@@ -15,6 +15,7 @@
 
 import type { ReactNode } from 'react';
 import CaretDownIcon from '@hcl-software/enchanted-icons-react/carbon/es/caret--down';
+import CaretUpIcon from '@hcl-software/enchanted-icons-react/carbon/es/caret--up';
 import { Button, ButtonColor, ButtonVariant } from '../Button';
 import type { ButtonProps } from '../Button';
 import { mergeClassName } from '../../utils/mergeClassName';
@@ -43,9 +44,10 @@ export interface FilterButtonProps extends Omit<ButtonProps, 'variant' | 'color'
    */
   size?: FilterButtonSizeType;
   /**
-   * Shows the button in its pressed look, used while its filter panel is open. When the button is
-   * the trigger of a `Menu` or `Popover`, it is pressed automatically while the panel is open, so
-   * set this only when you control the panel yourself. Like on `Button`, it sets `aria-pressed`.
+   * Shows the Selected look (light-blue tint, blue outline and text) for an applied filter, while
+   * the panel is closed. It is not the open look: while the panel of a `Menu` or `Popover` trigger
+   * is open the button shows the active look and an up caret instead, whatever this is set to. Like
+   * on `Button`, it sets `aria-pressed`.
    * @default false
    */
   pressed?: boolean;
@@ -60,7 +62,9 @@ export interface FilterButtonProps extends Omit<ButtonProps, 'variant' | 'color'
    */
   count?: string;
   /**
-   * Icon shown after the count, which tells users the button opens a panel. Figma `endIcon`.
+   * Icon shown after the count, which tells users the button opens a panel. Figma `endIcon`. The
+   * default caret points up while the panel is open and down when it closes; a custom icon does not
+   * change.
    * @default <CaretDownIcon />
    */
   endIcon?: ReactNode;
@@ -95,13 +99,14 @@ export const FilterButton = ({
   pressed = false,
   children,
   count,
-  endIcon = <CaretDownIcon />,
+  endIcon,
   showEndIcon = true,
   className,
   ...props
 }: FilterButtonProps) => {
-  // A Base UI Menu or Popover trigger passes `data-popup-open` while its panel is open. Figma shows
-  // the open panel as the pressed look, so the button is pressed then.
+  // A Base UI Menu or Popover trigger passes `data-popup-open` while its panel is open. The open
+  // state uses the active tokens (`data-active`), never the Selected look, which is only for an
+  // applied filter while closed.
   const open = (props as Record<string, unknown>)['data-popup-open'] !== undefined;
 
   return (
@@ -111,8 +116,9 @@ export const FilterButton = ({
       color={ButtonColor.Neutral}
       size={size}
       // `undefined` rather than `false`, so the button is not announced as a toggle while closed.
-      pressed={pressed || open || undefined}
-      endIcon={showEndIcon ? endIcon : undefined}
+      pressed={(pressed && !open) || undefined}
+      data-active={open || undefined}
+      endIcon={showEndIcon ? (endIcon ?? (open ? <CaretUpIcon /> : <CaretDownIcon />)) : undefined}
       className={mergeClassName('filterButtonRoot', className)}
     >
       {(children || count) && (
