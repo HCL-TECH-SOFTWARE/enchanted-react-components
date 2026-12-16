@@ -1,3 +1,7 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1326-452192
+// source=src/components/Alert/Alert.tsx
+// component=Alert
+
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -12,10 +16,6 @@
  * See the License for the specific language governing permissions and      *
  * limitations under the License.                                           *
  * ======================================================================== */
-
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1326-452192
-// source=src/components/Alert/Alert.tsx
-// component=Alert
 import figma from 'figma';
 
 const instance = figma.selectedInstance;

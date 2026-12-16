@@ -40,6 +40,8 @@ const Sidebar = ({ children, label = 'Main' }: { children: ReactNode; label?: st
 );
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Navigation/SidebarListItem',
   component: SidebarListItem,
   tags: ['autodocs'],
@@ -226,6 +228,7 @@ export const Navigation: Story = {
 
 /** Visual regression matrix of `current` × `expanded`, light theme. */
 export const AllVariantsLight: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
@@ -242,6 +245,7 @@ export const AllVariantsLight: Story = {
 
 /** Visual regression matrix of `current` × `expanded`, dark theme. */
 export const AllVariantsDark: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   ...AllVariantsLight,
   name: 'AllVariants-Dark',
   globals: { theme: ThemeMode.Dark },

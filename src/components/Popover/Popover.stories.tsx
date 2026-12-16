@@ -76,6 +76,8 @@ const Demo = ({ triggerLabel = 'Show popover', autoOpen = true, ...popoverProps 
 
 // Annotated, not `satisfies`: the inferred type would reference a Base UI handle type that cannot be named.
 const meta: Meta<typeof Popover> = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Feedback/Popover',
   component: Popover,
   tags: ['autodocs'],
@@ -212,6 +214,7 @@ const renderMatrix = (args: PopoverProps) => (
  * documentation: learn from the axis stories above.
  */
 export const AllVariantsLight: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
@@ -223,6 +226,7 @@ export const AllVariantsLight: Story = {
  * documentation: learn from the axis stories above.
  */
 export const AllVariantsDark: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },

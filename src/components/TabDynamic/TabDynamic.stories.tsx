@@ -30,6 +30,8 @@ const values = <T extends Record<string, string>>(options: T): T[keyof T][] =>
     .map(([, value]) => value as T[keyof T]);
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Navigation/TabDynamic',
   component: TabDynamic,
   tags: ['autodocs'],
@@ -174,6 +176,7 @@ const renderAllVariants: NonNullable<Story['render']> = (args) => (
 
 /** Review every TabDynamic variant (surface, width, close, icon, selected, disabled) against the light theme during visual regression checks. */
 export const AllVariantsLight: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
@@ -182,6 +185,7 @@ export const AllVariantsLight: Story = {
 
 /** Review every TabDynamic variant (surface, width, close, icon, selected, disabled) against the dark theme during visual regression checks. */
 export const AllVariantsDark: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },

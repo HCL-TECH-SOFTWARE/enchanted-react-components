@@ -32,6 +32,8 @@ const values = <T extends Record<string, string>>(options: T): T[keyof T][] =>
 const row = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'calc(var(--padding-sm) * 3)' } as const;
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Navigation/Link',
   component: Link,
   tags: ['autodocs'],
@@ -171,6 +173,7 @@ const AllVariantsGrid = () => (
  * Hover, focus, active and visited are checked by hand.
  */
 export const AllVariantsLight: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
@@ -183,6 +186,7 @@ export const AllVariantsLight: Story = {
  * Hover, focus, active and visited are checked by hand.
  */
 export const AllVariantsDark: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },

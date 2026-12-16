@@ -53,6 +53,8 @@ const Row = ({ children }: { children: ReactNode }) => (
 );
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Data Display/Panel',
   component: Panel,
   tags: ['autodocs'],
@@ -292,6 +294,7 @@ const renderMatrix: Story['render'] = (args) => (
  * the axis stories above.
  */
 export const AllVariantsLight: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
@@ -304,6 +307,7 @@ export const AllVariantsLight: Story = {
  * the axis stories above.
  */
 export const AllVariantsDark: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },

@@ -28,6 +28,8 @@ import { eventArgs, withEventLogging } from '../../storybook/events';
 const SIZES = [TooltipSize.Small, TooltipSize.Medium];
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Data Display/Tooltip',
   component: Tooltip,
   tags: ['autodocs'],
@@ -98,6 +100,7 @@ const renderAllVariants: NonNullable<Story['render']> = (args) => (
 
 /** Review every Tooltip variant (size, long text) against the light theme during visual regression checks. */
 export const AllVariantsLight: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
@@ -106,6 +109,7 @@ export const AllVariantsLight: Story = {
 
 /** Review every Tooltip variant (size, long text) against the dark theme during visual regression checks. */
 export const AllVariantsDark: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },

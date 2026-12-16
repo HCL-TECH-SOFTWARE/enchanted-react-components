@@ -34,6 +34,8 @@ const values = <T extends Record<string, string>>(options: T): T[keyof T][] =>
     .map(([, value]) => value as T[keyof T]);
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Navigation/Menu',
   component: Menu,
   tags: ['autodocs'],
@@ -187,6 +189,7 @@ const MenuSurfaces = () => (
 
 /** Every size, with and without the footer action, in the light theme, for visual regression review. Not documentation. */
 export const AllVariantsLight: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
@@ -195,6 +198,7 @@ export const AllVariantsLight: Story = {
 
 /** Every size, with and without the footer action, in the dark theme, for visual regression review. Not documentation. */
 export const AllVariantsDark: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },

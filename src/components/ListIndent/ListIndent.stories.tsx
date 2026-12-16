@@ -28,6 +28,8 @@ const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T]
     .map(([, value]) => value as T[keyof T]);
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Navigation/ListIndent',
   component: ListIndent,
   tags: ['autodocs'],
@@ -103,6 +105,7 @@ const AllVariantsMatrix = () => (
 
 /** Every level, with and without level lines, in the light theme, for visual regression review. Not documentation: learn from `Levels`. */
 export const AllVariantsLight: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
@@ -111,6 +114,7 @@ export const AllVariantsLight: Story = {
 
 /** Every level, with and without level lines, in the dark theme, for visual regression review. Not documentation: learn from `Levels`. */
 export const AllVariantsDark: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },

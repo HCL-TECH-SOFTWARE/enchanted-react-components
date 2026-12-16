@@ -36,6 +36,8 @@ const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T]
     .map(([, value]) => value as T[keyof T]);
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Inputs/ToggleButtonGroup',
   component: ToggleButtonGroup,
   tags: ['autodocs'],
@@ -157,6 +159,7 @@ const GroupTable = ({ inverse }: { inverse: boolean }) => (
  * theme, for visual regression review. The inverse colors are below on a dark surface. Not documentation.
  */
 export const AllVariantsLight: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Light },
@@ -172,6 +175,7 @@ export const AllVariantsLight: Story = {
 
 /** The same table in the dark theme, for visual regression review. */
 export const AllVariantsDark: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Dark },

@@ -28,6 +28,8 @@ const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T]
     .map(([, value]) => value as T[keyof T]);
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Feedback/Alert',
   component: Alert,
   tags: ['autodocs'],
@@ -134,6 +136,7 @@ const AllVariantsGrid = (args: Parameters<typeof Alert>[0]) => {
  * from the axis stories above. Types are rows and variants are columns, repeated per configuration.
  */
 export const AllVariantsLight: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
@@ -145,6 +148,7 @@ export const AllVariantsLight: Story = {
  * from the axis stories above. Types are rows and variants are columns, repeated per configuration.
  */
 export const AllVariantsDark: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },

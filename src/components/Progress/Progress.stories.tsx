@@ -28,6 +28,8 @@ const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T]
     .map(([, value]) => value as T[keyof T]);
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Feedback/Progress',
   component: Progress,
   tags: ['autodocs'],
@@ -93,6 +95,7 @@ const renderMatrix: NonNullable<Story['render']> = (args) => (
 
 /** Every size and value (25%, 75%, indeterminate), in the light theme, for visual regression review. Not documentation. */
 export const AllVariantsLight: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
@@ -101,6 +104,7 @@ export const AllVariantsLight: Story = {
 
 /** Every size and value (25%, 75%, indeterminate), in the dark theme, for visual regression review. Not documentation. */
 export const AllVariantsDark: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
