@@ -1,3 +1,7 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=10812-145652
+// source=src/components/Link/Link.tsx
+// component=Link
+
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -13,9 +17,6 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=10812-145652
-// source=src/components/Link/Link.tsx
-// component=Link
 // Not mapped, with the reason:
 // - `state` (default, hover, focus, active, visited): CSS states (:hover, :focus-visible, :active, :visited).
 // - `textStyle` (body-sm, body-md, label-sm, label-md): a design-time preview only; a link inherits the font.

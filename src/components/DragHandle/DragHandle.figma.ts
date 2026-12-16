@@ -1,3 +1,7 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=22344-21744
+// source=src/components/DragHandle/DragHandle.tsx
+// component=DragHandle
+
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -13,9 +17,6 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=22344-21744
-// source=src/components/DragHandle/DragHandle.tsx
-// component=DragHandle
 // Omitted on purpose: `state` (default, hover, focus, active) is CSS, not a prop. `min`, `max`, `value`,
 // `step`, `panelSide` and `onValueChange` have no Figma property; they carry the resize behavior.
 import figma from 'figma';

@@ -1,3 +1,7 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=1418-23335
+// source=src/components/TextField/TextField.tsx
+// component=TextField
+
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -13,9 +17,6 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=1418-23335
-// source=src/components/TextField/TextField.tsx
-// component=TextField
 // Omitted on purpose: `state` (default, hover, focus) and `filled` are CSS states, not props.
 // Not mapped: the FormLabel instance's `showHelpIcon`, `showActionButton`, `showErrorIcon` and
 // `helperText` (FormLabel is a separate component that is not built yet), and `value`/`placeholder`

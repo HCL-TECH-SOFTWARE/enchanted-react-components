@@ -1,3 +1,7 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30613-6439
+// source=src/components/ListIndent/ListIndent.tsx
+// component=ListIndent
+
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -13,9 +17,6 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30613-6439
-// source=src/components/ListIndent/ListIndent.tsx
-// component=ListIndent
 // Every Figma property is mapped: `level` and `showLevelLines`.
 
 import figma from 'figma';

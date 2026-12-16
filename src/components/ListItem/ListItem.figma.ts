@@ -1,3 +1,7 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=1341-549439
+// source=src/components/ListItem/ListItem.tsx
+// component=ListItem
+
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -13,9 +17,6 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=1341-549439
-// source=src/components/ListItem/ListItem.tsx
-// component=ListItem
 // Omitted on purpose: `state` (default, hover, focus, active) is CSS, driven by `data-highlighted`,
 // `:active` and `:focus-visible`. The `Checkbox` instance is the Enchanted Checkbox, drawn by `showCheckbox`; its checked state is the code-only `checked` prop. The `Avatar` instance and the `icon` and
 // `descriptionIcon` swaps are slots passed as nodes, so they are not mapped here.
