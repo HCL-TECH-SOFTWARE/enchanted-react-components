@@ -92,9 +92,9 @@ export const WithStartIcon: Story = { args: { startIcon: <FilterIcon /> } };
 export const WithoutEndIcon: Story = { args: { showEndIcon: false } };
 
 /**
- * `pressed` shows the Selected look (blue outline and count badge) of an applied filter while the
- * panel is closed. The open panel is not this look: inside a `Menu` or `Popover` the button shows
- * the active look and an up caret while open, as in the `InFilterMenu` story.
+ * `pressed` shows the Selected look (blue outline and count badge) of an applied filter. Inside a
+ * `Menu` or `Popover` the open panel holds the active state of the look: darker blue here, grey
+ * without `pressed`, with an up caret, as in the `InFilterMenu` story.
  */
 export const Pressed: Story = { args: { pressed: true, count: '2' } };
 
@@ -106,7 +106,7 @@ export const LongLabel: Story = { args: { children: 'Last modified by a member o
 
 /**
  * The common use: the trigger of a `Menu` of checkbox items. The count follows the checked items and
- * is hidden while none is checked, the button is selected while a filter is applied, and shows the active look with an up caret while the menu is open.
+ * is hidden while none is checked, the button is selected while a filter is applied, and while the menu is open it shows the active state of its look (selected blue with a filter applied, grey without) with an up caret.
  */
 export const InFilterMenu: Story = {
   render: function Render(args: FilterButtonProps) {
@@ -151,7 +151,7 @@ export const InFilterMenu: Story = {
     await userEvent.click(await canvas.findByRole('menuitemcheckbox', { name: 'Closed' }));
     await expect(button).toHaveAccessibleName('Status, 2 filters applied');
     await expect(button).toHaveAttribute('data-active');
-    await expect(button).not.toHaveAttribute('data-pressed');
+    await expect(button).toHaveAttribute('data-pressed');
   },
 };
 

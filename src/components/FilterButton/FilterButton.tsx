@@ -44,10 +44,10 @@ export interface FilterButtonProps extends Omit<ButtonProps, 'variant' | 'color'
    */
   size?: FilterButtonSizeType;
   /**
-   * Shows the Selected look (light-blue tint, blue outline and text) for an applied filter, while
-   * the panel is closed. It is not the open look: while the panel of a `Menu` or `Popover` trigger
-   * is open the button shows the active look and an up caret instead, whatever this is set to. Like
-   * on `Button`, it sets `aria-pressed`.
+   * Shows the Selected look (light-blue tint, blue outline and text) for an applied filter. While
+   * the panel of a `Menu` or `Popover` trigger is open, the button shows the active state of the
+   * look it has: the Selected active look (darker blue) when this is set, and the neutral active
+   * look (grey) when it is not. Like on `Button`, it sets `aria-pressed`.
    * @default false
    */
   pressed?: boolean;
@@ -105,8 +105,9 @@ export const FilterButton = ({
   ...props
 }: FilterButtonProps) => {
   // A Base UI Menu or Popover trigger passes `data-popup-open` while its panel is open. The open
-  // state uses the active tokens (`data-active`), never the Selected look, which is only for an
-  // applied filter while closed.
+  // state holds the active look (`data-active`) of whichever variant the button has: Button's
+  // pressed rules take `data-active` too, so an applied filter shows the Selected active look and
+  // no filter shows the neutral one.
   const open = (props as Record<string, unknown>)['data-popup-open'] !== undefined;
 
   return (
@@ -116,7 +117,7 @@ export const FilterButton = ({
       color={ButtonColor.Neutral}
       size={size}
       // `undefined` rather than `false`, so the button is not announced as a toggle while closed.
-      pressed={(pressed && !open) || undefined}
+      pressed={pressed || undefined}
       data-active={open || undefined}
       endIcon={showEndIcon ? (endIcon ?? (open ? <CaretUpIcon /> : <CaretDownIcon />)) : undefined}
       className={mergeClassName('filterButtonRoot', className)}
