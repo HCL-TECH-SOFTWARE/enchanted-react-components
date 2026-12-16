@@ -29,4 +29,6 @@ jobs:
       - uses: chromaui/action@v18
         with:
           projectToken: ${{ secrets.CHROMATIC_ENCHANTED_PROJECT_TOKEN }}
+          onlyChanged: true
+          externals: 'tokens/**'
           autoAcceptChanges: true
