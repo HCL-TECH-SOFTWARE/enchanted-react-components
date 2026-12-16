@@ -18,6 +18,7 @@ import avatarStyles from '../components/Avatar/Avatar.shadow.scss?inline';
 import avatarGroupStyles from '../components/AvatarGroup/AvatarGroup.shadow.scss?inline';
 import dialogStyles from '../components/Dialog/Dialog.shadow.scss?inline';
 import buttonStyles from '../components/Button/Button.shadow.scss?inline';
+import filterButtonStyles from '../components/FilterButton/FilterButton.shadow.scss?inline';
 import checkboxStyles from '../components/Checkbox/Checkbox.shadow.scss?inline';
 import listIndentStyles from '../components/ListIndent/ListIndent.shadow.scss?inline';
 import sidebarListItemStyles from '../components/SidebarListItem/SidebarListItem.shadow.scss?inline';
@@ -80,6 +81,7 @@ const componentStyles: string[] = [
   avatarStyles,
   avatarGroupStyles,
   buttonStyles,
+  filterButtonStyles,
   checkboxStyles,
   chipStyles,
   dialogStyles,
