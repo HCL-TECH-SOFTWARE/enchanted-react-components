@@ -77,6 +77,8 @@ const sampleTabs = (
 );
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Navigation/Header',
   component: Header,
   tags: ['autodocs'],
@@ -268,6 +270,7 @@ const AllVariantsMatrix = () => (
 /** Visual regression snapshot of every size and surface in the light theme. */
 export const AllVariantsLight: Story = {
   tags: ['visual'],
+  parameters: { chromatic: { disableSnapshot: false } },
   globals: { theme: ThemeMode.Light },
   render: () => <AllVariantsMatrix />,
 };
@@ -275,6 +278,7 @@ export const AllVariantsLight: Story = {
 /** Visual regression snapshot of every size and surface in the dark theme. */
 export const AllVariantsDark: Story = {
   tags: ['visual'],
+  parameters: { chromatic: { disableSnapshot: false } },
   globals: { theme: ThemeMode.Dark },
   render: () => <AllVariantsMatrix />,
 };
