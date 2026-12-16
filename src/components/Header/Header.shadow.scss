@@ -115,7 +115,9 @@
     display: flex;
     flex-direction: column;
     gap: var(--gap-none);
-    align-items: flex-start;
+    // Stretch, not flex-start: the title must take the width of the column, not of its text, or it
+    // never overflows and `text-overflow: ellipsis` has nothing to cut.
+    align-items: stretch;
     min-inline-size: 0;
     padding: var(--padding-none);
     overflow: clip;

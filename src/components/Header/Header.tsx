@@ -13,21 +13,21 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-import { createElement } from 'react';
-import type { ComponentProps, ReactNode } from 'react';
-import ArrowLeftIcon from '@hcl-software/enchanted-icons-react/carbon/es/arrow--left';
-import EditIcon from '@hcl-software/enchanted-icons-react/carbon/es/edit';
-import { cn } from '../../utils/cn';
-import { Avatar, AvatarSize, AvatarVariant } from '../Avatar';
-import { Button, ButtonColor, ButtonSize, ButtonVariant } from '../Button';
-import { Tooltip } from '../Tooltip';
+import { createElement } from "react";
+import type { ComponentProps, ReactNode } from "react";
+import ArrowLeftIcon from "@hcl-software/enchanted-icons-react/carbon/es/arrow--left";
+import EditIcon from "@hcl-software/enchanted-icons-react/carbon/es/edit";
+import { cn } from "../../utils/cn";
+import { Avatar, AvatarSize, AvatarVariant } from "../Avatar";
+import { Button, ButtonColor, ButtonSize, ButtonVariant } from "../Button";
+import { Tooltip } from "../Tooltip";
 
 /** Title size and vertical spacing of a {@link Header}. Maps to the Figma `size` property. */
 export const HeaderSize = {
   /** `heading/md` title, `body/md` description and subheader, `padding/xl` at the sides. The default. */
-  Medium: 'medium',
+  Medium: "medium",
   /** `heading/sm` title, `body/sm` description and subheader, `padding/md` at the sides. */
-  Small: 'small',
+  Small: "small",
 } as const;
 
 /** Union of the {@link HeaderSize} values. */
@@ -36,13 +36,14 @@ export type HeaderSizeType = (typeof HeaderSize)[keyof typeof HeaderSize];
 /** Background of a {@link Header}. Maps to the Figma `surface` property. */
 export const HeaderSurface = {
   /** `background/primary`. Use when the header sits on a raised surface. The default. */
-  Primary: 'primary',
+  Primary: "primary",
   /** `background/canvas`. Use when the header sits directly on the page canvas. */
-  Canvas: 'canvas',
+  Canvas: "canvas",
 } as const;
 
 /** Union of the {@link HeaderSurface} values. */
-export type HeaderSurfaceType = (typeof HeaderSurface)[keyof typeof HeaderSurface];
+export type HeaderSurfaceType =
+  (typeof HeaderSurface)[keyof typeof HeaderSurface];
 
 /** Heading level of the title, `1` to `6`. */
 export type HeaderTitleLevel = 1 | 2 | 3 | 4 | 5 | 6;
@@ -51,7 +52,7 @@ export type HeaderTitleLevel = 1 | 2 | 3 | 4 | 5 | 6;
  * Props of the {@link Header}. Extends the attributes of the `header` element, which are passed
  * through, except `title`, which is not used: the title is `label`, as in Figma.
  */
-export interface HeaderProps extends Omit<ComponentProps<'header'>, 'title'> {
+export interface HeaderProps extends Omit<ComponentProps<"header">, "title"> {
   /**
    * Title size and spacing. Figma `size`.
    * @default HeaderSize.Medium
@@ -89,14 +90,15 @@ export interface HeaderProps extends Omit<ComponentProps<'header'>, 'title'> {
    */
   showBackButton?: boolean;
   /**
-   * Shows `icon` before the title. Figma `showIcon`.
+   * Shows `icon` before the title. Figma `showIcon`. The icon and the avatar never show together:
+   * while `showAvatar` is on, the avatar replaces the icon.
    * @default true
    */
   showIcon?: boolean;
   /** Icon shown before the title while `showIcon` is on. Figma `icon`. */
   icon?: ReactNode;
   /**
-   * Shows `avatar` after the icon. Figma `showAvatar`.
+   * Shows `avatar` in place of the icon. Figma `showAvatar`.
    * @default false
    */
   showAvatar?: boolean;
@@ -151,12 +153,14 @@ export interface HeaderProps extends Omit<ComponentProps<'header'>, 'title'> {
   tabs?: ReactNode;
   /**
    * Shows a line at the bottom edge. Figma `showDivider`. While it is off, the line still appears
-   * when `scrolled` is on.
+   * when `scrolled` is on; while it is on, `scrolled` adds nothing. With `showTabs`, the line under
+   * the tabs is the only line, so neither prop adds a second one.
    * @default false
    */
   showDivider?: boolean;
   /**
-   * Shows the bottom line because the content below has scrolled under the header. Not a Figma
+   * Shows the bottom line because the content below has scrolled under the header. Has no effect
+   * while `showDivider` is on or the tabs show their own line. Not a Figma
    * property; Figma describes this state, so it is set in code. Drive it from the scroll position
    * of the content, as the Dialog does for its dividers.
    * @default false
@@ -253,55 +257,78 @@ export const Header = ({
   scrolled = false,
   onBackClick,
   onEditClick,
-  backLabel = 'Back',
-  editLabel = 'Edit',
+  backLabel = "Back",
+  editLabel = "Edit",
   className,
   ...props
-}: HeaderProps) => (
-  <header
-    {...props}
-    // React's DOM types have no `part` attribute, so it is passed through a spread.
-    {...{ part: 'root' }}
-    className={cn('headerRoot', className)}
-    data-size={size}
-    data-surface={surface}
-    data-divider={showDivider || scrolled ? '' : undefined}
-  >
-    <div className="headerBlock">
-      {showBreadcrumbs && breadcrumbs && <div className="headerBreadcrumbs">{breadcrumbs}</div>}
-      <div className="headerRow">
-        <div className="headerStart">
-          {showBackButton && (
-            <HeaderIconButton
-              label={backLabel}
-              icon={<ArrowLeftIcon />}
-              size={ButtonSize.Medium}
-              onClick={onBackClick}
-            />
-          )}
-          <div className="headerLabel">
-            {showIcon && icon && <span className="headerIcon">{icon}</span>}
-            {showAvatar &&
-              (avatar ?? <Avatar variant={AvatarVariant.Circular} size={AvatarSize.Size32} />)}
-            <div className="headerText">
-              {createElement(`h${labelLevel}`, { className: 'headerTitle' }, label)}
-              {showDescription && description && <p className="headerDescription">{description}</p>}
-            </div>
-            {showEditButton && (
+}: HeaderProps) => {
+  // The tab strip draws its own line at the bottom edge, so the root line must not stack on it.
+  const hasTabs = showTabs && Boolean(tabs);
+  // The icon and the avatar are alternatives for the same slot.
+  const showIconSlot = showIcon && Boolean(icon) && !showAvatar;
+  return (
+    <header
+      {...props}
+      // React's DOM types have no `part` attribute, so it is passed through a spread.
+      {...{ part: "root" }}
+      className={cn("headerRoot", className)}
+      data-size={size}
+      data-surface={surface}
+      data-divider={(showDivider || scrolled) && !hasTabs ? "" : undefined}
+    >
+      <div className="headerBlock">
+        {showBreadcrumbs && breadcrumbs && (
+          <div className="headerBreadcrumbs">{breadcrumbs}</div>
+        )}
+        <div className="headerRow">
+          <div className="headerStart">
+            {showBackButton && (
               <HeaderIconButton
-                label={editLabel}
-                icon={<EditIcon />}
-                size={ButtonSize.Small}
-                onClick={onEditClick}
+                label={backLabel}
+                icon={<ArrowLeftIcon />}
+                size={ButtonSize.Medium}
+                onClick={onBackClick}
               />
             )}
-            {showTag && tag}
+            <div className="headerLabel">
+              {showIconSlot && <span className="headerIcon">{icon}</span>}
+              {showAvatar &&
+                (avatar ?? (
+                  <Avatar
+                    variant={AvatarVariant.Circular}
+                    size={AvatarSize.Size32}
+                  />
+                ))}
+              <div className="headerText">
+                {createElement(
+                  `h${labelLevel}`,
+                  { className: "headerTitle" },
+                  label
+                )}
+                {showDescription && description && (
+                  <p className="headerDescription">{description}</p>
+                )}
+              </div>
+              {showEditButton && (
+                <HeaderIconButton
+                  label={editLabel}
+                  icon={<EditIcon />}
+                  size={ButtonSize.Small}
+                  onClick={onEditClick}
+                />
+              )}
+              {showTag && tag}
+            </div>
           </div>
+          {showActions && actions && (
+            <div className="headerActions">{actions}</div>
+          )}
         </div>
-        {showActions && actions && <div className="headerActions">{actions}</div>}
+        {showSubheader && subheader && (
+          <p className="headerSubheader">{subheader}</p>
+        )}
       </div>
-      {showSubheader && subheader && <p className="headerSubheader">{subheader}</p>}
-    </div>
-    {showTabs && tabs && <div className="headerTabs">{tabs}</div>}
-  </header>
-);
+      {hasTabs && <div className="headerTabs">{tabs}</div>}
+    </header>
+  );
+};

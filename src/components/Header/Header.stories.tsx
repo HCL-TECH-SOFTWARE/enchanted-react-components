@@ -141,7 +141,7 @@ export const WithDescription: Story = {
   args: { showDescription: true, description: '16 participants' },
 };
 
-/** An avatar after the icon, for a page about a person or a team. It is a 32px circular Avatar. */
+/** An avatar in place of the icon, for a page about a person or a team. It is a 32px circular Avatar. */
 export const WithAvatar: Story = {
   args: { showAvatar: true },
 };
@@ -167,19 +167,19 @@ export const WithSubheader: Story = {
   },
 };
 
-/** Tabs below the title row, with the divider of the header under them. */
+/** Tabs below the title row, with one divider under them. Scrolling does not stack a second line. */
 export const WithTabs: Story = {
   args: { showTabs: true, tabs: sampleTabs },
 };
 
-/** `showDivider` draws a line along the bottom edge. */
+/** `showDivider` draws a line along the bottom edge. Scrolling adds no second line. */
 export const WithDivider: Story = {
   args: { showDivider: true },
 };
 
-/** Without the Figma breadcrumbs, back button and actions: only an icon and a title. */
+/** Without the Figma breadcrumbs, back button, icon and actions: only a title. */
 export const TitleOnly: Story = {
-  args: { breadcrumbs: undefined, showBackButton: false, showActions: false },
+  args: { breadcrumbs: undefined, showBackButton: false, showIcon: false, showActions: false },
 };
 
 /** A long title is cut with an ellipsis and keeps the actions on the row. */
