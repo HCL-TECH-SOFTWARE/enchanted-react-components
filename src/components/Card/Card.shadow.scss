@@ -1,0 +1,263 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from Figma node 31176:3889 (Card): the `sm`, `md` and `lg` sizes in the default
+// state, and `sm` in the hover, focus, active, selected (default, hover, focus, active) and disabled
+// (selected and not) states. Token names in comments are the Figma variable names.
+//
+// Not read from Figma, so inferred from `sm` and to be checked against the design: the states of
+// `md` and `lg`, which Figma draws with the same tokens.
+//
+// Not styled from a token: Figma dims the header, content and footer of a disabled card with a 50%
+// layer opacity, which has no opacity token, so the value is written out (as in AssetCard).
+
+@layer enchanted.components {
+  .cardRoot {
+    --card-tint: transparent;
+    --card-border: var(--color-border-secondary); // border/secondary
+    // Width of the state border beyond the 1px base border, drawn inside so the layout never moves.
+    --card-border-extra: 0px;
+    --card-padding: var(--padding-md); // padding/md
+    --card-gap: var(--gap-sm); // gap/sm
+    --card-header-gap: var(--gap-md); // gap/md
+    --card-label-gap: var(--gap-sm); // gap/sm
+
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--card-gap);
+    align-items: flex-start;
+    margin: 0;
+    padding: var(--card-padding);
+    border: var(--stroke-default) solid var(--card-border); // stroke/default
+    border-radius: var(--corner-radius-lg); // corner-radius/lg
+    box-shadow: inset 0 0 0 var(--card-border-extra) var(--card-border);
+    // The tint is a layer over the background, so a translucent state color adds to it.
+    background:
+      linear-gradient(var(--card-tint), var(--card-tint)),
+      var(--color-background-primary); // background/primary
+    color: var(--color-text-primary); // text/primary
+    font-family: var(--type-font-family);
+    letter-spacing: var(--type-letter-spacing-default);
+  }
+
+  .cardRoot[data-size='md'] {
+    --card-padding: var(--padding-lg); // padding/lg
+    --card-gap: var(--gap-md); // gap/md
+  }
+
+  .cardRoot[data-size='lg'] {
+    --card-padding: var(--padding-xl); // padding/xl
+    --card-gap: var(--gap-lg); // gap/lg
+    --card-header-gap: var(--gap-lg); // gap/lg
+    --card-label-gap: var(--gap-md); // gap/md
+  }
+
+  // Selected: a 2px `actions/selected` border and the selected tint. A radio card follows its radio,
+  // whose checked state comes from the surrounding RadioGroup.
+  .cardRoot:is([data-selected], :has(.cardSelection .radioControl[data-checked])) {
+    --card-tint: var(--color-actions-selected-opacity); // actions/selectedOpacity
+    --card-border: var(--color-actions-selected); // actions/selected
+    --card-border-extra: calc(var(--stroke-strong) - var(--stroke-default)); // stroke/strong
+  }
+
+  // Hover, active and focus apply only to a card that is interactive as a whole (it shows a
+  // checkbox or radio and is not disabled), as the Figma description says.
+  .cardRoot[data-interactive]:hover {
+    --card-tint: var(--color-actions-hover-opacity); // actions/hoverOpacity
+  }
+
+  .cardRoot[data-interactive]:is([data-selected], :has(.cardSelection .radioControl[data-checked])):hover {
+    --card-tint: var(--color-actions-selected-opacity-hover); // actions/selectedOpacityHover
+  }
+
+  .cardRoot[data-interactive]:active {
+    --card-tint: var(--color-actions-active-opacity); // actions/activeOpacity
+  }
+
+  .cardRoot[data-interactive]:is([data-selected], :has(.cardSelection .radioControl[data-checked])):active {
+    --card-tint: var(--color-actions-selected-opacity-active); // actions/selectedOpacityActive
+  }
+
+  // Focus swaps the border for a 2px `actions/focus` one; a selected card keeps its tint.
+  .cardRoot[data-interactive]:has(.cardSelection :focus-visible) {
+    --card-border: var(--color-actions-focus); // actions/focus
+    --card-border-extra: calc(var(--stroke-focus) - var(--stroke-default)); // stroke/focus
+  }
+
+  // Disabled, selected or not: `border/disabled`, no tint and no state border.
+  .cardRoot[data-disabled] {
+    --card-tint: transparent;
+    --card-border: var(--color-border-disabled); // border/disabled
+    --card-border-extra: 0px;
+  }
+
+  .cardRoot[data-disabled] > * {
+    opacity: 0.5;
+  }
+
+  .cardHeader {
+    box-sizing: border-box;
+    display: flex;
+    flex: none;
+    gap: var(--card-header-gap);
+    align-items: center;
+    inline-size: 100%;
+    // Figma fixes the `sm` and `md` header at the height of a medium control (36px).
+    min-block-size: var(--size-control-md); // size/control-md
+    padding: var(--padding-none);
+  }
+
+  .cardRoot[data-size='lg'] .cardHeader {
+    min-block-size: auto;
+  }
+
+  .cardSelection,
+  .cardAvatar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  // The selection control's label covers the card, so a click anywhere on an interactive card toggles
+  // the selection. The control sits in a label that is not positioned, so the layer resolves against
+  // the card root.
+  .cardRoot[data-interactive] .cardSelection > [part='root']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .cardText {
+    display: flex;
+    flex: 1 0 0;
+    flex-direction: column;
+    gap: var(--gap-none);
+    align-items: flex-start;
+    min-inline-size: 1px;
+    overflow: clip;
+    word-break: break-word;
+  }
+
+  .cardLabel {
+    display: flex;
+    gap: var(--card-label-gap);
+    align-items: center;
+    inline-size: 100%;
+    overflow: clip;
+  }
+
+  .cardIcon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--size-icon-sm); // 16px icon
+    block-size: var(--size-icon-sm);
+
+    svg {
+      inline-size: 100%;
+      block-size: 100%;
+    }
+  }
+
+  .cardTitle,
+  .cardDescription {
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // heading/sm (sm, md) and heading/md (lg)
+  .cardTitle {
+    flex: 1 0 0;
+    min-inline-size: 1px;
+    color: var(--color-text-primary); // text/primary
+    font-size: var(--type-heading-sm-font-size);
+    font-weight: var(--type-heading-sm-font-weight);
+    line-height: var(--type-heading-sm-line-height);
+  }
+
+  .cardRoot[data-size='lg'] .cardTitle {
+    font-size: var(--type-heading-md-font-size);
+    font-weight: var(--type-heading-md-font-weight);
+    line-height: var(--type-heading-md-line-height);
+  }
+
+  // body/sm (sm) and body/md (md, lg)
+  .cardDescription {
+    inline-size: 100%;
+    color: var(--color-text-secondary); // text/secondary
+    font-size: var(--type-body-sm-font-size);
+    font-weight: var(--type-body-sm-font-weight);
+    line-height: var(--type-body-sm-line-height);
+  }
+
+  .cardRoot:is([data-size='md'], [data-size='lg']) .cardDescription {
+    font-size: var(--type-body-md-font-size);
+    font-weight: var(--type-body-md-font-weight);
+    line-height: var(--type-body-md-line-height);
+  }
+
+  .cardHeaderActions {
+    display: flex;
+    flex: none;
+    gap: var(--gap-xxs); // gap/xxs
+    align-items: center;
+  }
+
+  // body/md
+  .cardContent {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-none);
+    align-items: flex-start;
+    inline-size: 100%;
+    padding: var(--padding-none);
+    overflow: clip;
+    color: var(--color-text-primary); // text/primary
+    font-size: var(--type-body-md-font-size);
+    font-weight: var(--type-body-md-font-weight);
+    line-height: var(--type-body-md-line-height);
+  }
+
+  .cardFooter {
+    display: flex;
+    gap: var(--gap-md); // gap/md
+    align-items: center;
+    inline-size: 100%;
+  }
+
+  .cardFooterActions {
+    display: flex;
+    flex: 1 0 0;
+    gap: var(--gap-md); // gap/md
+    align-items: center;
+    justify-content: flex-end;
+    min-inline-size: 1px;
+  }
+
+  // Actions and interactive content stay above the selection hit area, so they keep their own clicks.
+  .cardHeaderActions,
+  .cardFooterActions,
+  .cardContent :is(a[href], button, input, select, textarea, [tabindex]) {
+    position: relative;
+    z-index: var(--z-index-raised);
+  }
+}
