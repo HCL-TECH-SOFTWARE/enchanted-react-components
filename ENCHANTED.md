@@ -21,6 +21,7 @@ Enchanted is a reusable React component library for HCL products, initially focu
 - **Menu and ListItem:** Approved for implementation as their own components, from [Menu Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=1343-550541&m=dev) and [ListItem Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=1341-549439&m=dev). Menu is built on the [Base UI Menu](https://base-ui.com/react/components/menu); ListItem is the row, composed with the Base UI `Menu.Item` and `Select.Item` through `render`. Select uses the Menu surface and ListItem rows for its list.
 - **Toolbar:** Implemented as its own component on this branch, from [Toolbar Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=29682-52370&m=dev). It is built on the [Base UI Toolbar](https://base-ui.com/react/components/toolbar).
 - **SectionHeader:** Implemented as its own component on this branch, from [SectionHeader Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30692-6888&m=dev). It has no Base UI primitive and renders a `header` element.
+- **Header:** Implemented as its own component on this branch, from [Header Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30731-90084&m=dev). It has no Base UI primitive and renders a `header` element.
 - **Module federation:** It's partially out of scope for this repository. See [MODULE-FEDERATION-GUIDE.md](docs/MODULE-FEDERATION-GUIDE.md).
 
 ## First-Release Scope
@@ -74,6 +75,7 @@ This table is the source of truth for the proposed first-release component set, 
 | Tabs | [Base UI Tabs](https://base-ui.com/react/components/tabs) | [Tabs Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30626-5420&m=dev) |
 | TabDynamic | [Base UI Tabs](https://base-ui.com/react/components/tabs) (`Tabs.Tab`) | [TabDynamic Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30111-45710&m=dev) |
 | TabsDynamic | [Base UI Tabs](https://base-ui.com/react/components/tabs) | [TabsDynamic Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30656-6597&m=dev) |
+| Header | NONE | [Header Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30731-90084&m=dev) |
 | SectionHeader | NONE | [SectionHeader Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30692-6888&m=dev) |
 | AssetCard | NONE | [AssetCard Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30259-20092&m=dev) |
 | Card | NONE | [Card Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=31176-3889&m=dev) |
