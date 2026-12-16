@@ -16,8 +16,10 @@
 import alertDialogStyles from '../components/AlertDialog/AlertDialog.shadow.scss?inline';
 import avatarStyles from '../components/Avatar/Avatar.shadow.scss?inline';
 import drawerStyles from '../components/Drawer/Drawer.shadow.scss?inline';
+import avatarGroupStyles from '../components/AvatarGroup/AvatarGroup.shadow.scss?inline';
 import dialogStyles from '../components/Dialog/Dialog.shadow.scss?inline';
 import buttonStyles from '../components/Button/Button.shadow.scss?inline';
+import filterButtonStyles from '../components/FilterButton/FilterButton.shadow.scss?inline';
 import checkboxStyles from '../components/Checkbox/Checkbox.shadow.scss?inline';
 import listIndentStyles from '../components/ListIndent/ListIndent.shadow.scss?inline';
 import sidebarListItemStyles from '../components/SidebarListItem/SidebarListItem.shadow.scss?inline';
@@ -62,6 +64,7 @@ import tabStyles from '../components/Tab/Tab.shadow.scss?inline';
 import tabsStyles from '../components/Tabs/Tabs.shadow.scss?inline';
 import tabDynamicStyles from '../components/TabDynamic/TabDynamic.shadow.scss?inline';
 import tabsDynamicStyles from '../components/TabsDynamic/TabsDynamic.shadow.scss?inline';
+import headerStyles from '../components/Header/Header.shadow.scss?inline';
 import sectionHeaderStyles from '../components/SectionHeader/SectionHeader.shadow.scss?inline';
 import toolbarStyles from '../components/Toolbar/Toolbar.shadow.scss?inline';
 import tooltipStyles from '../components/Tooltip/Tooltip.shadow.scss?inline';
@@ -77,7 +80,9 @@ const componentStyles: string[] = [
   alertStyles,
   alertDialogStyles,
   avatarStyles,
+  avatarGroupStyles,
   buttonStyles,
+  filterButtonStyles,
   checkboxStyles,
   chipStyles,
   dialogStyles,
@@ -123,6 +128,7 @@ const componentStyles: string[] = [
   tabsStyles,
   tabDynamicStyles,
   tabsDynamicStyles,
+  headerStyles,
   sectionHeaderStyles,
   toolbarStyles,
   tooltipStyles,

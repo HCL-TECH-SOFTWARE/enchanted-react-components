@@ -187,6 +187,15 @@ export const Button = ({ variant = ButtonVariant.Contained, ...props }: ButtonPr
 );
 ```
 
+## Reuse Enchanted Components
+
+When a component needs a control or element that Enchanted already provides, render the Enchanted component instead of a raw HTML tag. Raw tags bring their own browser styles and behavior, so the result drifts from the design system and the same control ends up styled in two places.
+
+- Before writing any HTML element, check the component list in `src/components` and [ENCHANTED.md](../ENCHANTED.md) for an Enchanted component that already renders it or covers its purpose (an interactive control, a form field or its label, a link, a table part, and so on). If one exists, use it instead of the raw tag. Build on the matching Base UI primitive only when no Enchanted component exists.
+- Keep the raw tag when the component *is* the implementation of that element (`Table` renders the `<table>`; `TableRow` the `<tr>`), or when the Enchanted component would force you to invent styling that Figma does not define. Say why in a short comment at the tag, for example `AssetCard`'s title action, which is `all: unset` with an overlay that covers the card, so `Link` and `Button` do not fit.
+- Structural and text tags with no Enchanted counterpart stay as they are. An Enchanted component replaces a tag only when it renders that element or covers its purpose, so check the component list rather than assuming a tag is exempt: a component added later can change the answer.
+- The same applies to stories: see [STORYBOOK-GUIDE.md](STORYBOOK-GUIDE.md#use-library-components-in-stories).
+
 ## Styling and Design Tokens
 
 - Do not invent component styling or CSS values. Generate component styles only from a confirmed Figma design and write them into `Component.shadow.scss`. Every design-system value MUST map to an approved DTCG 2025.10 token; do not copy raw Figma values into SCSS or substitute hard-coded values. If a required token is missing, leave the affected styles unimplemented and record the missing token. If the confirmed design or approved tokens are unavailable, leave the stylesheet empty. Follow [DESIGN-TOKENS-GUIDE.md](DESIGN-TOKENS-GUIDE.md).
@@ -413,6 +422,7 @@ Apply this checklist to newly added or modified code; do not refactor unrelated 
 - [ ] Every export has TSDoc as [Code Documentation](#code-documentation) requires: component description with `@example`, a comment on every prop with `@default`, a comment on every `as const` member, and `@param`/`@returns` on functions. Inline comments explain why, not what.
 - [ ] Every component declares and exports its own `<Component>Props` interface, uses it in the component signature, and re-exports it from its barrel.
 - [ ] New components avoid `React.FC` and manual `React.forwardRef`; preserve existing public ref behavior when modifying a component.
+- [ ] No raw HTML element is rendered where an Enchanted component already provides it, unless a comment says why ([Reuse Enchanted Components](#reuse-enchanted-components)).
 - [ ] Every Figma component property is implemented as a typed prop, or its omission is recorded with a reason. Interaction states such as hover and focus are CSS, not props.
 - [ ] The `<Component>.figma.ts` template uses the exact Figma property names and maps every implemented prop.
 - [ ] `npm run figma:validate` passes. It is required before a pull request is opened, whether or not this change touched a `.figma.ts` file.
