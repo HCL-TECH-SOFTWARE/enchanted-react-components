@@ -1,0 +1,228 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from Figma node 30926:2592 (Drawer) and resolve through the tokens in tokens/.
+// Component-specific values with no design token: the width per `size` (444, 600, 960px) and the
+// 96px viewport gutter (padding/xxxl) used for the max width, both from the Figma description.
+// The design defines no motion, so the drawer has no open or close transition.
+
+@layer enchanted.components {
+  .drawerBackdrop {
+    position: fixed;
+    inset: 0;
+    background: var(--color-background-overlay); // Figma Overlay
+    z-index: var(--z-index-overlay);
+  }
+
+  // Full-screen layer that places the popup on its edge. Flex alignment follows `dir`, so `end`
+  // and `start` flip in right-to-left layouts without extra rules.
+  .drawerViewport {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-index-modal);
+    display: flex;
+    justify-content: flex-end;
+    pointer-events: none;
+
+    &[data-placement='start'] {
+      justify-content: flex-start;
+    }
+  }
+
+  .drawerRoot {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: var(--gap-none);
+    padding: var(--padding-none);
+    box-sizing: border-box;
+    block-size: 100dvh; // Figma: always the full viewport height (shown at 1080px).
+    max-inline-size: calc(100vw - 96px); // Figma description: 100vw minus padding/xxxl.
+    overflow: clip;
+    pointer-events: auto;
+    background: var(--color-background-primary);
+    color: var(--color-text-primary);
+    box-shadow: var(--shadow-24); // Figma Shadows/shadows.24; no corner radius on the edge-attached popup.
+    font-family: var(--font-family);
+    letter-spacing: var(--letter-spacing-default);
+    // Base UI sets these while the user swipes the drawer away.
+    translate: var(--drawer-swipe-movement-x, 0) var(--drawer-swipe-movement-y, 0);
+
+    &[data-size='small'] {
+      inline-size: 444px;
+    }
+
+    &[data-size='medium'] {
+      inline-size: 600px;
+    }
+
+    &[data-size='large'] {
+      inline-size: 960px;
+    }
+  }
+
+  // Wraps the whole popup content so text stays selectable while swiping.
+  .drawerInner {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--gap-none);
+    min-block-size: 0;
+  }
+
+  .drawerHeader {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: var(--gap-none);
+    overflow: clip;
+  }
+
+  // Overlaid so the divider sits inside the header height, as in the Figma header Divider.
+  .drawerHeader::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: var(--stroke-default);
+    background: var(--color-border-secondary);
+    pointer-events: none;
+  }
+
+  .drawerHeaderContent {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-xxs);
+    padding: var(--padding-lg) var(--padding-xl);
+    overflow: clip;
+  }
+
+  // Aligned to the top so a long title wraps while the buttons stay on its first line.
+  .drawerTitleRow {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--gap-md);
+    overflow: clip;
+  }
+
+  .drawerTitleGroup {
+    display: flex;
+    flex: 1 0 0;
+    align-items: flex-start;
+    gap: var(--gap-sm);
+    min-inline-size: 0;
+    overflow: clip;
+  }
+
+  .drawerHeading {
+    display: flex;
+    flex: 1 0 0;
+    align-items: flex-start;
+    gap: var(--gap-sm);
+    min-inline-size: 0;
+    padding: var(--padding-xxxs) var(--padding-none);
+    overflow: clip;
+  }
+
+  .drawerIcon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    // Centres the 20px icon on the first title line (Figma icon wrapper, padding/xs vertical).
+    padding: var(--padding-xs) var(--padding-none);
+    box-sizing: content-box;
+    inline-size: var(--size-icon-md);
+    block-size: var(--size-icon-md);
+
+    // Icons default to 1em (16px); Figma uses 20x20px (size/icon-md).
+    svg {
+      inline-size: 100%;
+      block-size: 100%;
+    }
+  }
+
+  .drawerTitleText {
+    display: flex;
+    flex: 1 0 0;
+    flex-direction: column;
+    min-inline-size: 0;
+    padding: var(--padding-xxxxs) var(--padding-none);
+    overflow: clip;
+  }
+
+  .drawerTitle {
+    margin: 0;
+    font-family: var(--font-family);
+    font-size: var(--heading-md-font-size); // Figma heading/md
+    font-weight: var(--heading-md-font-weight);
+    line-height: var(--heading-md-line-height);
+    letter-spacing: var(--letter-spacing-default);
+    color: var(--color-text-primary);
+    overflow-wrap: anywhere;
+  }
+
+  .drawerHeaderActions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--gap-sm);
+    overflow: clip;
+  }
+
+  .drawerDescription {
+    margin: 0;
+    font-family: var(--font-family);
+    font-size: var(--body-md-font-size); // Figma body/md
+    font-weight: var(--body-md-font-weight);
+    line-height: var(--body-md-line-height);
+    letter-spacing: var(--letter-spacing-default);
+    color: var(--color-text-secondary);
+  }
+
+  // Scrolls on its own so the header and footer stay in place.
+  .drawerContent {
+    display: flex;
+    flex: 1 0 0;
+    flex-direction: column;
+    gap: var(--gap-none);
+    min-block-size: 0;
+    padding: var(--padding-xl);
+    overflow: auto;
+    // Stops scroll chaining, so reaching the end does not scroll the page behind.
+    overscroll-behavior: contain;
+    font-family: var(--font-family);
+    font-size: var(--body-md-font-size); // Figma body/md
+    font-weight: var(--body-md-font-weight);
+    line-height: var(--body-md-line-height);
+    letter-spacing: var(--letter-spacing-default);
+    color: var(--color-text-primary);
+  }
+
+  .drawerRoot[data-disable-padding] .drawerContent {
+    padding: var(--padding-none);
+  }
+
+  .drawerFooter {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--gap-md);
+    padding: var(--padding-lg) var(--padding-xl);
+    overflow: clip;
+    border-block-start: var(--stroke-default) solid var(--color-border-secondary); // Figma footer Divider
+  }
+}

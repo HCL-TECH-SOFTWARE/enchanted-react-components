@@ -24,6 +24,7 @@ export * from './components/Chip';
 export * from './components/Radio';
 export * from './components/RadioGroup';
 export * from './components/Dialog';
+export * from './components/Drawer';
 export * from './components/CheckboxGroup';
 export * from './components/Switch';
 export * from './components/Avatar';
