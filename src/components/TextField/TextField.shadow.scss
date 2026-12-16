@@ -249,6 +249,12 @@
       padding: var(--padding-none) var(--padding-sm) var(--padding-none) var(--padding-none);
     }
 
+    // The native input still shows a caret on click; hide it. Text stays selectable and focusable.
+    input,
+    textarea {
+      caret-color: transparent;
+    }
+
     &[data-focused] .textFieldInput {
       --text-field-ring: var(--stroke-default);
       --text-field-ring-color: transparent;
