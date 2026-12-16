@@ -83,6 +83,8 @@ const Demo = ({ triggerLabel = 'Show toast', ...options }: DemoProps) => {
 };
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Feedback/Toast',
   component: Demo,
   tags: ['autodocs'],
@@ -161,7 +163,7 @@ const everyToast: ToastOptions[] = getEnumValues(ToastType).flatMap((type) => [
 // fit because the provider `limit` is raised to eight.
 const visual = {
   tags: ['visual', '!autodocs'],
-  parameters: { chromatic: { delay: 500 } },
+  parameters: { chromatic: { delay: 500, disableSnapshot: false } },
   decorators: [
     (Story: () => ReactElement) => (
       <ToastProvider limit={everyToast.length}>

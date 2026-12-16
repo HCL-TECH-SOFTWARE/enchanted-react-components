@@ -39,6 +39,8 @@ const Column = ({ children }: { children: ReactNode }) => (
 );
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Data display/ListItem',
   component: ListItem,
   tags: ['autodocs'],
@@ -181,6 +183,7 @@ const columns = values(ListItemSize);
  * documentation: learn from the stories above. Focus is checked by hand.
  */
 export const AllVariantsLight: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
@@ -210,6 +213,7 @@ export const AllVariantsLight: Story = {
  * documentation: learn from the stories above. Focus is checked by hand.
  */
 export const AllVariantsDark: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },

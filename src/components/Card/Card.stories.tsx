@@ -53,6 +53,8 @@ const content =
   'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.';
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Surfaces/Card',
   component: Card,
   tags: ['autodocs'],
@@ -294,6 +296,7 @@ export const Controlled: Story = {
 
 /** Review every size in the default, selected, disabled and selected-disabled states against the light theme during visual regression checks. */
 export const AllVariantsLight: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
@@ -302,6 +305,7 @@ export const AllVariantsLight: Story = {
 
 /** Review every size in the default, selected, disabled and selected-disabled states against the dark theme during visual regression checks. */
 export const AllVariantsDark: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },

@@ -67,6 +67,8 @@ const InteractiveToast = ({ expanded: initialExpanded = true, onExpandedChange, 
 };
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Feedback/ProgressToast',
   component: ProgressToast,
   tags: ['autodocs'],
@@ -226,6 +228,7 @@ const AllVariantsGrid = (args: ToastArgs) => (
  * documentation: learn from the stories above. Statuses are rows and the two expanded values are columns.
  */
 export const AllVariantsLight: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
@@ -237,6 +240,7 @@ export const AllVariantsLight: Story = {
  * documentation: learn from the stories above. Statuses are rows and the two expanded values are columns.
  */
 export const AllVariantsDark: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
