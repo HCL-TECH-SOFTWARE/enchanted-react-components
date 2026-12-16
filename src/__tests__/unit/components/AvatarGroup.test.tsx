@@ -19,7 +19,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from '../../axe';
 import { AvatarGroup, AvatarGroupSize, AvatarGroupSurface } from '../../../components/AvatarGroup';
-import { Avatar, AvatarSize } from '../../../components/Avatar';
+import { Avatar, AvatarSize, AvatarVariant } from '../../../components/Avatar';
 import { ButtonColor, ButtonVariant } from '../../../components/Button';
 import { Menu, MenuItem } from '../../../components/Menu';
 import { ThemeProvider, ShadowRootType, ThemeMode } from '../../../theme/ThemeProvider';
@@ -202,6 +202,35 @@ describe('AvatarGroup', () => {
     expect(avatar).not.toHaveAttribute('data-border');
     await user.click(items[0] as HTMLElement);
     expect(onSelect).toHaveBeenCalledTimes(1);
+  });
+
+  it('gives a given Avatar in overflowPeople the circular, borderless look unless it sets its own', async () => {
+    const user = userEvent.setup();
+    render(
+      <AvatarGroup
+        overflowAriaLabel="Show more people"
+        overflowPeople={[
+          { name: 'Plain', avatar: <Avatar>PL</Avatar> },
+          { name: 'Custom', avatar: <Avatar variant={AvatarVariant.Rounded} border>CU</Avatar> },
+          { name: 'Node', avatar: <span data-testid="node">N</span> },
+          { name: 'Single' },
+          { name: '  ' },
+        ]}
+      >
+        {threeAvatars}
+      </AvatarGroup>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Show more people' }));
+    const items = await screen.findAllByRole('menuitem');
+    const [plain, custom, node, single] = items;
+    expect(plain?.querySelector('.avatarRoot')).toHaveAttribute('data-variant', 'circular');
+    expect(plain?.querySelector('.avatarRoot')).not.toHaveAttribute('data-border');
+    expect(custom?.querySelector('.avatarRoot')).toHaveAttribute('data-variant', 'rounded');
+    expect(custom?.querySelector('.avatarRoot')).toHaveAttribute('data-border');
+    // A node that is not an Avatar is used as given.
+    expect(node).toContainElement(screen.getByTestId('node'));
+    // Initials come from the first and last word of the name; a blank name has none.
+    expect(single).toHaveTextContent('SSingle');
   });
 
   it('lets renderOverflow win over overflowPeople', () => {
