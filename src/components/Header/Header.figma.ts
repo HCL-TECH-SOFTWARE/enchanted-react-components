@@ -1,3 +1,7 @@
+// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30731-90084
+// source=src/components/Header/Header.tsx
+// component=Header
+
 /* ======================================================================== *
  * Copyright 2026 HCL America Inc.                                          *
  * Licensed under the Apache License, Version 2.0 (the "License");          *
@@ -13,9 +17,6 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-// url=https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30731-90084
-// source=src/components/Header/Header.tsx
-// component=Header
 // Omitted on purpose: the breadcrumbs, avatar, back button, edit button and tag are nested instances
 // without a component property, so they are not mapped. In code they are the `breadcrumbs`, `avatar`
 // and `tag` props, `showBackButton` and `onEditClick`. `scrolled` is a code-only state.
