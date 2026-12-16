@@ -40,6 +40,8 @@ const inList: Decorator = (Story, { tags }) =>
   );
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Feedback/ProgressListItem',
   component: ProgressListItem,
   tags: ['autodocs'],
@@ -141,6 +143,7 @@ const AllVariantsGrid = (args: Parameters<typeof ProgressListItem>[0]) => (
  * review. Not documentation: learn from the stories above. Statuses are rows and configurations are columns.
  */
 export const AllVariantsLight: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
@@ -152,6 +155,7 @@ export const AllVariantsLight: Story = {
  * review. Not documentation: learn from the stories above. Statuses are rows and configurations are columns.
  */
 export const AllVariantsDark: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
