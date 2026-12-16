@@ -14,7 +14,7 @@
  * ======================================================================== */
 
 import { useId } from 'react';
-import type { ComponentProps as ReactComponentProps } from 'react';
+import type { ComponentProps as ReactComponentProps, CSSProperties } from 'react';
 import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox';
 import CheckboxIcon from '@hcl-software/enchanted-icons-react/carbon/es/checkbox';
 import CheckboxCheckedFilledIcon from '@hcl-software/enchanted-icons-react/carbon/es/checkbox--checked--filled';
@@ -22,9 +22,11 @@ import CheckboxIndeterminateFilledIcon from '@hcl-software/enchanted-icons-react
 import { cn } from '../../utils/cn';
 
 /** Props of the {@link Checkbox}. Extends the Base UI `Checkbox.Root` props, which are passed through. */
-export interface CheckboxProps extends Omit<ReactComponentProps<typeof BaseCheckbox.Root>, 'children' | 'className'> {
+export interface CheckboxProps extends Omit<ReactComponentProps<typeof BaseCheckbox.Root>, 'children' | 'className' | 'style'> {
   /** Extra class name for the root element. Unlike the Base UI prop, it cannot be a function of the state. */
   className?: string;
+  /** Inline style for the root element; use it to override tokens for one instance. */
+  style?: CSSProperties;
   /**
    * Text shown next to the control. When omitted, no label is rendered and the control needs an
    * `aria-label`. Figma `label`.
@@ -89,6 +91,7 @@ export const Checkbox = ({
   required,
   disabled,
   className,
+  style,
   ...props
 }: CheckboxProps) => {
   const id = useId();
@@ -102,6 +105,7 @@ export const Checkbox = ({
   return (
     <label
       className={cn('checkboxRoot', className)}
+      style={style}
       // React's DOM types have no `part` attribute, so it is passed through a spread.
       {...{ part: 'root' }}
       data-disable-padding={disablePadding ? '' : undefined}

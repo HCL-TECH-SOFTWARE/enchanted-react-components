@@ -14,7 +14,7 @@
  * ======================================================================== */
 
 import { useId } from 'react';
-import type { ComponentProps as ReactComponentProps, ReactNode } from 'react';
+import type { ComponentProps as ReactComponentProps, CSSProperties, ReactNode } from 'react';
 import { CheckboxGroup as BaseCheckboxGroup } from '@base-ui/react/checkbox-group';
 import { Field } from '@base-ui/react/field';
 import { Fieldset } from '@base-ui/react/fieldset';
@@ -32,9 +32,11 @@ export type CheckboxGroupOrientationType = (typeof CheckboxGroupOrientation)[key
 
 /** Props of the {@link CheckboxGroup}. Extends the Base UI `CheckboxGroup` props (`value`, `defaultValue`, `onValueChange`, `allValues`), which are passed through. */
 export interface CheckboxGroupProps
-  extends Omit<ReactComponentProps<typeof BaseCheckboxGroup>, 'children' | 'className'> {
+  extends Omit<ReactComponentProps<typeof BaseCheckboxGroup>, 'children' | 'className' | 'style'> {
   /** Extra class name for the root element. Unlike the Base UI prop, it cannot be a function of the state. Figma `className`. */
   className?: string;
+  /** Inline style for the root element; use it to override tokens for one instance. */
+  style?: CSSProperties;
   /** The `Checkbox` elements of the group (the Figma `formGroup` slot). Pass each checkbox its own `value`. */
   children?: ReactNode;
   /**
@@ -96,6 +98,7 @@ export interface CheckboxGroupProps
  */
 export const CheckboxGroup = ({
   className,
+  style,
   children,
   label,
   showLabel = true,
@@ -119,6 +122,7 @@ export const CheckboxGroup = ({
   return (
     <Field.Root
       className={cn('checkboxGroupRoot', className)}
+      style={style}
       // React's DOM types have no `part` attribute, so it is passed through a spread.
       {...{ part: 'root' }}
       disabled={disabled}
