@@ -128,20 +128,18 @@ export const CheckboxAtRest: Story = {
 
 /** A visual-regression matrix for the light theme. Not documentation: see the axis stories above. */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { chromatic: { disableSnapshot: false }, ownTable: true },
   name: 'AllVariants-Light',
   tags: ['visual'],
-  parameters: { ownTable: true },
   globals: { theme: ThemeMode.Light },
   render: renderAllVariants,
 };
 
 /** A visual-regression matrix for the dark theme. Not documentation: see the axis stories above. */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { chromatic: { disableSnapshot: false }, ownTable: true },
   name: 'AllVariants-Dark',
   tags: ['visual'],
-  parameters: { ownTable: true },
   globals: { theme: ThemeMode.Dark },
   render: renderAllVariants,
 };
