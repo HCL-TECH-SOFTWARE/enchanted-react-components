@@ -96,7 +96,8 @@ const Paragraphs = ({ scrollTo }: { scrollTo?: 'middle' | 'bottom' }) => {
   );
 };
 
-const meta = {
+// Annotated, not `satisfies`: the inferred type would reference a Base UI handle type that cannot be named.
+const meta: Meta<typeof AlertDialog> = {
   title: 'Components/Feedback/AlertDialog',
   component: AlertDialog,
   tags: ['autodocs'],
@@ -115,7 +116,7 @@ const meta = {
     defaultOpen: { control: false },
   },
   render: (args) => <Demo {...args} />,
-} satisfies Meta<typeof AlertDialog>;
+};
 
 export default meta;
 
