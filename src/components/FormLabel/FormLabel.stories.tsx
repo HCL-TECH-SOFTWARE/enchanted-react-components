@@ -37,7 +37,11 @@ const Row = ({ children }: { children: ReactNode }) => (
 
 const meta = {
   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
-  parameters: { chromatic: { disableSnapshot: true } },
+  parameters: {
+    chromatic: { disableSnapshot: true },
+    // Show code writes out the sample button instead of the story helper.
+    snippet: { inline: { ActionButton: '<Button variant={ButtonVariant.Text} size={ButtonSize.ExtraSmall}>Action</Button>' } },
+  },
   title: 'Components/Inputs/FormLabel',
   component: FormLabel,
   tags: ['autodocs'],

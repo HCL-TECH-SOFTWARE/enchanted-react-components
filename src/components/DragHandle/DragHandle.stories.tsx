@@ -34,7 +34,15 @@ const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T]
 
 const meta = {
   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
-  parameters: { chromatic: { disableSnapshot: true } },
+  parameters: {
+    chromatic: { disableSnapshot: true },
+    // Show code names the real component; `ResizablePanel` only wires the handle to a panel's width.
+    snippet: {
+      helper: 'ResizablePanel',
+      component: 'DragHandle',
+      extraProps: 'aria-controls="panel" value={width} onValueChange={setWidth}',
+    },
+  },
   title: 'Components/Inputs/DragHandle',
   component: DragHandle,
   tags: ['autodocs'],

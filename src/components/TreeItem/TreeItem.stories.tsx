@@ -236,7 +236,34 @@ const MultiSelectionTree = ({ nodes, initialChecked, initialExpanded }: { nodes:
 
 const meta = {
   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
-  parameters: { chromatic: { disableSnapshot: true } },
+  parameters: {
+    chromatic: { disableSnapshot: true },
+    // Show code writes out one branch of the tree. The story helpers build every row from sample data.
+    snippet: {
+      inline: {
+        SelectionTree: `<TreeItem
+  label="Campaigns"
+  level={ListIndentLevel.One}
+  showExpandButton
+  defaultExpanded
+  selected={TreeItemSelected.Selected}
+  onItemSelect={() => setValue('campaigns')}
+>
+  <TreeItem label="Spring 2026" level={ListIndentLevel.Two} icon={<DocumentIcon />} />
+</TreeItem>`,
+        MultiSelectionTree: `<TreeItem
+  label="Campaigns"
+  level={ListIndentLevel.One}
+  showExpandButton
+  showCheckbox
+  defaultExpanded
+  indeterminate
+>
+  <TreeItem label="Spring 2026" level={ListIndentLevel.Two} showCheckbox checked />
+</TreeItem>`,
+      },
+    },
+  },
   title: 'Components/Navigation/TreeItem',
   component: TreeItem,
   tags: ['autodocs'],

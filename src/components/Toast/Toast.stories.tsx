@@ -84,7 +84,23 @@ const Demo = ({ triggerLabel = 'Show toast', ...options }: DemoProps) => {
 
 const meta = {
   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
-  parameters: { chromatic: { disableSnapshot: true } },
+  parameters: {
+    chromatic: { disableSnapshot: true },
+    docs: {
+      source: {
+        // A toast is created from code, and `Demo` is only the story's trigger button, so Show code
+        // shows the real API instead of `<Demo />`.
+        code: `// Wrap the app once:
+<ToastProvider limit={3}>
+  <App />
+</ToastProvider>
+
+// Then show a toast from any component below it:
+const toast = useToast();
+toast.add({ message: 'Alert message.', type: ToastType.Info, timeout: 0 });`,
+      },
+    },
+  },
   title: 'Components/Feedback/Toast',
   component: Demo,
   tags: ['autodocs'],
