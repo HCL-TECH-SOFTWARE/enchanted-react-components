@@ -94,6 +94,15 @@ Always check a component's events when you write or change its stories. Every ev
 5. **A story that wraps a handler** (such as `Controlled`) keeps calling `args.onX?.(...)` so the event still reaches Actions.
 6. **Verify.** Open the story, trigger each event, and confirm a row appears under Actions. Chromatic does not check this.
 
+### Use library components in stories
+
+Stories show components as consumers use them, so build every demo from Enchanted components, not raw HTML. Do not write a raw HTML element in a story when an Enchanted component already renders it or covers its purpose (see [COMPONENT-GUIDE.md](COMPONENT-GUIDE.md#reuse-enchanted-components)). Plain layout wrappers and text elements with no Enchanted counterpart are fine.
+
+- **A component that needs a parent** is shown inside the real one: table cells and rows go in `Table`, `TableRow` and `TableHeaderRow` (a header cell goes in a `TableHeaderRow` passed to the `Table` `header`), not in a bare `<table>`. Put the frame in a metadata `decorators` entry, with a comment saying why.
+- **Stories that render their own parent** skip that frame. A story-level `decorators: []` does **not** remove a metadata decorator, so the frame would nest. Set `parameters: { ownTable: true }` on those stories (or the equivalent flag for the component) and have the metadata decorator return `<Story />` when it is set.
+- **Fixed-width demos** (for truncation or wrapping) go on the `Table` through its `style`. The `Table` adds side padding and a border, so add them back with tokens (`calc(<width>px + 2 * var(--padding-md) + 2 * var(--stroke-default))`) to keep the demo at the width it names.
+- **Check the result in light, dark and RTL.** Moving a demo into the real component changes its look (frame, dividers), so expect new Chromatic baselines for that component.
+
 ## Required Stories
 
 Keep this order. Storybook's manifest shows the first three stories in full, so the most useful ones come first.
@@ -166,6 +175,7 @@ Per-component stories do not teach how to build a screen. Add:
 - [ ] Story names follow the vocabulary in this guide and describe intent.
 - [ ] Prop descriptions live in JSDoc, and `argTypes` only add `control` and `options` from the exported const objects.
 - [ ] The story file adds `withEventLogging` and `eventArgs` from `src/storybook/events.tsx`, naming every non-DOM callback the component declares or inherits, and each callback has TSDoc so it shows in Controls. Nothing is added to `.storybook/preview.tsx`.
+- [ ] Demos use Enchanted components, not raw HTML elements that have an Enchanted counterpart; stories that render their own parent skip the metadata frame (`ownTable`).
 - [ ] Behavior stories have a `play` function with accessible queries.
 - [ ] The title follows `Components/<Group>/<Component>`, with the Figma page as the group.
 - [ ] The `.figma.ts` template and the stories use the same prop names and values.

@@ -17,7 +17,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ThemeMode } from '../../theme/ThemeProvider';
 import { Checkbox } from '../Checkbox';
 import { TableCell, TableCellType } from '../TableCell';
-import { TableSize } from '../Table';
+import { Table, TableSize } from '../Table';
 import { TableRow } from './TableRow';
 import { withEventLogging } from '../../storybook/events';
 
@@ -45,15 +45,17 @@ const meta = {
     size: { control: 'select', options: getEnumValues(TableSize) },
   },
   // A row only makes sense inside a table.
+  // Stories that render their own table set the `ownTable` parameter to skip this frame.
   decorators: [
     withEventLogging,
-    (Story) => (
-      <table style={{ tableLayout: 'fixed', width: '100%' }}>
-        <tbody>
+    (Story, { parameters }) =>
+      parameters.ownTable ? (
+        <Story />
+      ) : (
+        <Table>
           <Story />
-        </tbody>
-      </table>
-    ),
+        </Table>
+      ),
   ],
 } satisfies Meta<typeof TableRow>;
 
@@ -62,28 +64,26 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const renderAllVariants: NonNullable<Story['render']> = (args) => (
-  <table style={{ tableLayout: 'fixed', width: '100%' }}>
-    <tbody>
-      {getEnumValues(TableSize).flatMap((size) => [
-        <TableRow key={`${size}-default`} {...args} size={size} />,
-        <TableRow
-          key={`${size}-selected`}
-          {...args}
-          size={size}
-          selected
-          showCheckboxAtRest
-          checkbox={<Checkbox aria-label="Select Dave Jones" disablePadding checked />}
-        />,
-        <TableRow
-          key={`${size}-checkbox`}
-          {...args}
-          size={size}
-          showCheckboxAtRest
-          checkbox={<Checkbox aria-label="Select Dave Jones" disablePadding />}
-        />,
-      ])}
-    </tbody>
-  </table>
+  <Table>
+    {getEnumValues(TableSize).flatMap((size) => [
+      <TableRow key={`${size}-default`} {...args} size={size} />,
+      <TableRow
+        key={`${size}-selected`}
+        {...args}
+        size={size}
+        selected
+        showCheckboxAtRest
+        checkbox={<Checkbox aria-label="Select Dave Jones" disablePadding checked />}
+      />,
+      <TableRow
+        key={`${size}-checkbox`}
+        {...args}
+        size={size}
+        showCheckboxAtRest
+        checkbox={<Checkbox aria-label="Select Dave Jones" disablePadding />}
+      />,
+    ])}
+  </Table>
 );
 
 /** The default TableRow: cells only. Hover the row to see its fill. Start here. */
@@ -91,25 +91,25 @@ export const Default: Story = {};
 
 /** The row heights: small is 36px, medium 48px and large 56px. Set the same size on the table, the rows and the cells. */
 export const Sizes: Story = {
-  decorators: [],
+  parameters: { ownTable: true },
   render: (args) => (
-    <table style={{ tableLayout: 'fixed', width: '100%' }}>
-      <tbody>
-        {getEnumValues(TableSize).map((size) => (
-          <TableRow key={size} {...args} size={size}>
-            <TableCell>{size}</TableCell>
-            <TableCell>Administrator</TableCell>
-            <TableCell type={TableCellType.Number}>1,250</TableCell>
-          </TableRow>
-        ))}
-      </tbody>
-    </table>
+    <Table>
+      {getEnumValues(TableSize).map((size) => (
+        <TableRow key={size} {...args} size={size}>
+          <TableCell>{size}</TableCell>
+          <TableCell>Administrator</TableCell>
+          <TableCell type={TableCellType.Number}>1,250</TableCell>
+        </TableRow>
+      ))}
+    </Table>
   ),
 };
 
 /** A row with a checkbox. The checkbox shows on hover and focus, so hover the row to see it. */
 export const WithCheckbox: Story = {
-  args: { checkbox: <Checkbox aria-label="Select Dave Jones" disablePadding /> },
+  args: {
+    checkbox: <Checkbox aria-label="Select Dave Jones" disablePadding />,
+  },
 };
 
 /** A selected row has a tinted fill and a checked checkbox. Never rely on the fill alone. */
@@ -130,7 +130,7 @@ export const CheckboxAtRest: Story = {
 
 /** A visual-regression matrix for the light theme. Not documentation: see the axis stories above. */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { chromatic: { disableSnapshot: false }, ownTable: true },
   name: 'AllVariants-Light',
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
@@ -139,7 +139,7 @@ export const AllVariantsLight: Story = {
 
 /** A visual-regression matrix for the dark theme. Not documentation: see the axis stories above. */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { chromatic: { disableSnapshot: false }, ownTable: true },
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },

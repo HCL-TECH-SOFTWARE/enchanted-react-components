@@ -1,0 +1,118 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from Figma node 31190:13581 (AvatarGroup), read per size and surface, and resolve
+// through the tokens in tokens/. The overlaps have no Figma variable, so they are the
+// `avatarGroup.*` tokens; the other values reuse existing tokens. The avatars are the library
+// Avatar and the overflow count is the library Button (contained, neutral), restyled here to the
+// Figma overflow: as tall as the avatars, circular, `body/sm` text and 4px label padding.
+
+// Figma `size` value -> token suffix.
+$sizes: ('24px': px24, '32px': px32, '40px': px40);
+
+// Figma `surface` value -> background token of the ring. `none` has no ring.
+$surfaces: (
+  'primary': primary,
+  'canvas': canvas,
+  'secondary': secondary,
+  'tertiary': tertiary,
+  'primaryInverse': primary-inverse,
+  'canvasInverse': canvas-inverse,
+);
+
+@layer enchanted.components {
+  .avatarGroupRoot {
+    --avatar-group-size: var(--avatar-size-px24);
+    --avatar-group-overlap: var(--avatar-group-overlap-px24);
+    --avatar-group-overflow-overlap: var(--avatar-group-overflow-overlap-px24);
+    --avatar-group-ring: transparent;
+    --avatar-group-ring-width: var(--stroke-strong);
+
+    display: inline-flex;
+    align-items: center;
+    // The avatars are stacked with z-index; keep that stacking inside the group.
+    isolation: isolate;
+    vertical-align: middle;
+  }
+
+  @each $value, $suffix in $sizes {
+    .avatarGroupRoot[data-size='#{$value}'] {
+      --avatar-group-size: var(--avatar-size-#{$suffix});
+      --avatar-group-overlap: var(--avatar-group-overlap-#{$suffix});
+      --avatar-group-overflow-overlap: var(--avatar-group-overflow-overlap-#{$suffix});
+    }
+  }
+
+  @each $value, $token in $surfaces {
+    .avatarGroupRoot[data-surface='#{$value}'] {
+      --avatar-group-ring: var(--color-background-#{$token});
+    }
+  }
+
+  .avatarGroupRoot[data-surface='none'] {
+    --avatar-group-ring-width: 0px;
+  }
+
+  // The avatars are drawn above the overflow count, which they overlap (Figma z-order).
+  .avatarGroupAvatars {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: none;
+    align-items: center;
+  }
+
+  .avatarGroupAvatars:not(:last-child) {
+    margin-inline-end: calc(-1 * var(--avatar-group-overflow-overlap));
+  }
+
+  .avatarGroupItem {
+    position: relative;
+    display: flex;
+    flex: none;
+    border-radius: var(--corner-radius-circular);
+    // The Figma ring is an outside stroke: it does not take space from the avatar, so it is a shadow.
+    box-shadow: 0 0 0 var(--avatar-group-ring-width) var(--avatar-group-ring);
+  }
+
+  .avatarGroupItem:not(:last-child) {
+    margin-inline-end: calc(-1 * var(--avatar-group-overlap));
+  }
+
+  // Overflow count. Scoped to the group so it wins over the Button base rule without raising
+  // specificity on its own. The focus radius is set so the Button focus ring sits `focus-offset`
+  // outside, 3px to its outer edge as in the hidden Figma `Focus` layer.
+  .avatarGroupRoot .avatarGroupOverflow {
+    --button-min: var(--avatar-group-size);
+    --button-padding-block: var(--padding-none);
+    --button-padding-inline: var(--padding-none);
+    --button-radius: var(--corner-radius-circular);
+    --button-radius-focus: calc(var(--corner-radius-circular) + var(--stroke-focus) + var(--focus-offset));
+    --button-font-size: var(--type-body-sm-font-size);
+    --button-line-height: var(--type-body-sm-line-height);
+    --button-label-padding: var(--padding-xxs);
+
+    flex: none;
+    block-size: var(--avatar-group-size);
+    font-weight: var(--type-body-sm-font-weight);
+  }
+
+  // Figma uses `actions/defaultInverse` for the inverse label; the inverse Button uses a stronger
+  // text color, so the label sets its own.
+  .avatarGroupRoot[data-surface='primaryInverse'] .avatarGroupOverflow .buttonLabel,
+  .avatarGroupRoot[data-surface='canvasInverse'] .avatarGroupOverflow .buttonLabel {
+    color: var(--color-actions-default-inverse);
+  }
+}
