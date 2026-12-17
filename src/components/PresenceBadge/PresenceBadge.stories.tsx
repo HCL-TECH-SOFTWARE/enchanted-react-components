@@ -14,7 +14,7 @@
  * ======================================================================== */
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ThemeMode } from '../../theme';
+import { Direction, ThemeMode } from '../../theme';
 import { PresenceBadge, PresenceBadgeBackground, PresenceBadgeStatus } from './PresenceBadge';
 
 const getEnumValues = <T extends Record<string, string>>(enumObj: T) =>
@@ -136,5 +136,29 @@ export const AllVariantsDark: Story = {
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
+  render: renderMatrix,
+};
+
+/**
+ * Every status and background combination, in the light theme, for visual regression review. Not
+ * documentation: learn from the axis stories above. Statuses are rows, backgrounds are columns. Same as the left-to-right story, in right-to-left (RTL).
+ */
+export const AllVariantsLightRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  name: 'AllVariants-Light-RTL',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
+  render: renderMatrix,
+};
+
+/**
+ * Every status and background combination, in the dark theme, for visual regression review. Not
+ * documentation: learn from the axis stories above. Statuses are rows, backgrounds are columns. Same as the left-to-right story, in right-to-left (RTL).
+ */
+export const AllVariantsDarkRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  name: 'AllVariants-Dark-RTL',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
   render: renderMatrix,
 };

@@ -18,7 +18,7 @@ import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import SearchIcon from '@hcl-software/enchanted-icons-react/carbon/es/search';
-import { ShadowRootType, ThemeMode } from '../../theme';
+import { Direction, ShadowRootType, ThemeMode } from '../../theme';
 import { Combobox, ComboboxSize } from './Combobox';
 import type { ComboboxOption, ComboboxProps } from './Combobox';
 
@@ -341,5 +341,23 @@ export const AllVariantsDark: Story = {
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
+  render: (args) => <Matrix args={args as ComboboxProps} />,
+};
+
+/** Every state, size and selection mode in the light theme, for visual regression review. Same as the left-to-right story, in right-to-left (RTL). */
+export const AllVariantsLightRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  name: 'AllVariants-Light-RTL',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
+  render: (args) => <Matrix args={args as ComboboxProps} />,
+};
+
+/** Every state, size and selection mode in the dark theme, for visual regression review. Same as the left-to-right story, in right-to-left (RTL). */
+export const AllVariantsDarkRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  name: 'AllVariants-Dark-RTL',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
   render: (args) => <Matrix args={args as ComboboxProps} />,
 };

@@ -19,7 +19,7 @@ import { useState } from 'react';
 import ImageIcon from '@hcl-software/enchanted-icons-react/carbon/es/image';
 import { Avatar, AvatarSize, AvatarVariant } from '../Avatar';
 import { MenuItem } from '../Menu';
-import { ThemeMode } from '../../theme';
+import { Direction, ThemeMode } from '../../theme';
 import { AssetCard, AssetCardTitlePosition, AssetCardVariant } from './AssetCard';
 
 const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>
@@ -257,5 +257,23 @@ export const AllVariantsDark: Story = {
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
+  render: renderAllVariants,
+};
+
+/** Review the card state matrix (every variant and title position, default, selected and disabled) against the light theme during visual regression checks. Same as the left-to-right story, in right-to-left (RTL). */
+export const AllVariantsLightRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  name: 'AllVariants-Light-RTL',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
+  render: renderAllVariants,
+};
+
+/** Review the card state matrix (every variant and title position, default, selected and disabled) against the dark theme during visual regression checks. Same as the left-to-right story, in right-to-left (RTL). */
+export const AllVariantsDarkRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  name: 'AllVariants-Dark-RTL',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
   render: renderAllVariants,
 };

@@ -14,7 +14,7 @@
  * ======================================================================== */
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ThemeMode } from '../../theme';
+import { Direction, ThemeMode } from '../../theme';
 import { ListIndent, ListIndentLevel } from './ListIndent';
 
 /**
@@ -116,5 +116,23 @@ export const AllVariantsDark: Story = {
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
+  render: () => <AllVariantsMatrix />,
+};
+
+/** Every level, with and without level lines, in the light theme, for visual regression review. Not documentation: learn from `Levels`. Same as the left-to-right story, in right-to-left (RTL). */
+export const AllVariantsLightRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  name: 'AllVariants-Light-RTL',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
+  render: () => <AllVariantsMatrix />,
+};
+
+/** Every level, with and without level lines, in the dark theme, for visual regression review. Not documentation: learn from `Levels`. Same as the left-to-right story, in right-to-left (RTL). */
+export const AllVariantsDarkRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  name: 'AllVariants-Dark-RTL',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
   render: () => <AllVariantsMatrix />,
 };

@@ -20,7 +20,7 @@ import FilterIcon from '@hcl-software/enchanted-icons-react/carbon/es/filter';
 import { Menu, MenuItem } from '../Menu';
 import { FilterButton, FilterButtonSize } from './FilterButton';
 import type { FilterButtonProps } from './FilterButton';
-import { ThemeMode } from '../../theme/ThemeProvider';
+import { Direction, ThemeMode } from '../../theme/ThemeProvider';
 
 /**
  * Extract enum values from const objects while filtering out Storybook's injected metadata
@@ -216,5 +216,29 @@ export const AllVariantsDark: Story = {
   tags: ['visual'],
   parameters: { chromatic: { disableSnapshot: false } },
   globals: { theme: ThemeMode.Dark },
+  render: matrix,
+};
+
+/**
+ * Every size with each state prop, in the light theme, for visual regression review. Not documentation:
+ * learn from the stories above. Hover, focus and active are CSS states and are not shown. Same as the left-to-right story, in right-to-left (RTL).
+ */
+export const AllVariantsLightRtl: Story = {
+  name: 'AllVariants-Light-RTL',
+  tags: ['visual'],
+  parameters: { chromatic: { disableSnapshot: false } },
+  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
+  render: matrix,
+};
+
+/**
+ * Every size with each state prop, in the dark theme, for visual regression review. Not documentation:
+ * learn from the stories above. Hover, focus and active are CSS states and are not shown. Same as the left-to-right story, in right-to-left (RTL).
+ */
+export const AllVariantsDarkRtl: Story = {
+  name: 'AllVariants-Dark-RTL',
+  tags: ['visual'],
+  parameters: { chromatic: { disableSnapshot: false } },
+  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
   render: matrix,
 };

@@ -17,7 +17,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { Fragment } from 'react';
 import UserAvatarIcon from '@hcl-software/enchanted-icons-react/carbon/es/user--avatar';
-import { ThemeMode } from '../../theme';
+import { Direction, ThemeMode } from '../../theme';
 import { Avatar, AvatarSize } from '../Avatar';
 import { Chip, ChipVariant } from './Chip';
 
@@ -219,5 +219,23 @@ export const AllVariantsDark: Story = {
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
+  render: renderAllVariants,
+};
+
+/** Every variant, pressed and disabled combination, in the light theme, for visual regression review. Not documentation. Same as the left-to-right story, in right-to-left (RTL). */
+export const AllVariantsLightRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  name: 'AllVariants-Light-RTL',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
+  render: renderAllVariants,
+};
+
+/** Every variant, pressed and disabled combination, in the dark theme, for visual regression review. Not documentation. Same as the left-to-right story, in right-to-left (RTL). */
+export const AllVariantsDarkRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  name: 'AllVariants-Dark-RTL',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
   render: renderAllVariants,
 };

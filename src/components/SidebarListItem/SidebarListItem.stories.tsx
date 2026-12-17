@@ -19,7 +19,7 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 import DashboardIcon from '@hcl-software/enchanted-icons-react/carbon/es/dashboard';
 import DocumentIcon from '@hcl-software/enchanted-icons-react/carbon/es/document';
 import SettingsIcon from '@hcl-software/enchanted-icons-react/carbon/es/settings';
-import { ThemeMode } from '../../theme';
+import { Direction, ThemeMode } from '../../theme';
 import { SidebarListItem, SidebarListItemCurrent, SidebarListItemLevel } from './SidebarListItem';
 
 /**
@@ -246,4 +246,29 @@ export const AllVariantsDark: Story = {
   ...AllVariantsLight,
   name: 'AllVariants-Dark',
   globals: { theme: ThemeMode.Dark },
+};
+
+/** Visual regression matrix of `current` × `expanded`, light theme. Same as the left-to-right story, in right-to-left (RTL). */
+export const AllVariantsLightRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  name: 'AllVariants-Light-RTL',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
+  render: () => (
+    <Sidebar>
+      {getEnumValues(SidebarListItemCurrent).flatMap((current) =>
+        [false, true].map((expanded) => (
+          <SidebarListItem key={`${current}-${expanded}`} label={`${current}, ${expanded ? 'expanded' : 'collapsed'}`} href="#" current={current} expanded={expanded} showEndAction />
+        )),
+      )}
+    </Sidebar>
+  ),
+};
+
+/** Visual regression matrix of `current` × `expanded`, dark theme. Same as the left-to-right story, in right-to-left (RTL). */
+export const AllVariantsDarkRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  ...AllVariantsLight,
+  name: 'AllVariants-Dark-RTL',
+  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
 };

@@ -16,7 +16,7 @@
 import { Fragment } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Link, LinkColor, LinkUnderline } from './Link';
-import { ThemeMode } from '../../theme/ThemeProvider';
+import { Direction, ThemeMode } from '../../theme/ThemeProvider';
 
 /**
  * Values of an `as const` object. Storybook's docgen plugin adds `displayName` (a string) and
@@ -188,5 +188,31 @@ export const AllVariantsDark: Story = {
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
+  render: () => <AllVariantsGrid />,
+};
+
+/**
+ * Every color, underline, external and disabled configuration, on the normal and the inverse surface,
+ * in the light theme, for visual regression review. Not documentation: learn from the stories above.
+ * Hover, focus, active and visited are checked by hand. Same as the left-to-right story, in right-to-left (RTL).
+ */
+export const AllVariantsLightRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  name: 'AllVariants-Light-RTL',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
+  render: () => <AllVariantsGrid />,
+};
+
+/**
+ * Every color, underline, external and disabled configuration, on the normal and the inverse surface,
+ * in the dark theme, for visual regression review. Not documentation: learn from the stories above.
+ * Hover, focus, active and visited are checked by hand. Same as the left-to-right story, in right-to-left (RTL).
+ */
+export const AllVariantsDarkRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  name: 'AllVariants-Dark-RTL',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
   render: () => <AllVariantsGrid />,
 };

@@ -17,7 +17,7 @@ import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import AddIcon from '@hcl-software/enchanted-icons-react/carbon/es/add';
-import { ThemeMode } from '../../theme';
+import { Direction, ThemeMode } from '../../theme';
 import { Button, ButtonColor, ButtonVariant } from '../Button';
 import { ToggleButton } from '../ToggleButton';
 import { ToggleButtonGroup } from '../ToggleButtonGroup';
@@ -214,5 +214,21 @@ export const AllVariantsDark: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
+  render: () => <AllVariantsMatrix />,
+};
+
+/** Visual regression snapshot of every toolbar size with pressed and disabled items in the light theme. Same as the left-to-right story, in right-to-left (RTL). */
+export const AllVariantsLightRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
+  render: () => <AllVariantsMatrix />,
+};
+
+/** Visual regression snapshot of every toolbar size with pressed and disabled items in the dark theme. Same as the left-to-right story, in right-to-left (RTL). */
+export const AllVariantsDarkRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
   render: () => <AllVariantsMatrix />,
 };

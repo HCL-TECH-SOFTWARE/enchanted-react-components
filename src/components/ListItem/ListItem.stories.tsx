@@ -19,7 +19,7 @@ import InformationIcon from '@hcl-software/enchanted-icons-react/carbon/es/infor
 import RocketIcon from '@hcl-software/enchanted-icons-react/carbon/es/rocket';
 import type { ListItemProps } from './ListItem';
 import { ListItem, ListItemSize } from './ListItem';
-import { ThemeMode } from '../../theme/ThemeProvider';
+import { Direction, ThemeMode } from '../../theme/ThemeProvider';
 
 /**
  * Values of an `as const` object. Storybook's docgen plugin adds `displayName` (a string) and
@@ -217,5 +217,47 @@ export const AllVariantsDark: Story = {
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
+  render: AllVariantsLight.render,
+};
+
+/**
+ * Every state and size in the light theme, for visual regression review. Not
+ * documentation: learn from the stories above. Focus is checked by hand. Same as the left-to-right story, in right-to-left (RTL).
+ */
+export const AllVariantsLightRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  name: 'AllVariants-Light-RTL',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
+  render: (args) => (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: `repeat(${columns.length}, ${rowWidth})`,
+        gap: 'calc(var(--padding-sm) * 2)',
+        alignItems: 'start',
+      }}
+    >
+      {states.map((state) =>
+        columns.map((size) => (
+          // A row with a divider renders two siblings; the wrapper keeps them in one grid cell.
+          <div key={`${state.name}-${size}`}>
+            <ListItem {...args} {...state.props} size={size} label={`${state.name}, ${size}`} />
+          </div>
+        )),
+      )}
+    </div>
+  ),
+};
+
+/**
+ * Every state and size in the dark theme, for visual regression review. Not
+ * documentation: learn from the stories above. Focus is checked by hand. Same as the left-to-right story, in right-to-left (RTL).
+ */
+export const AllVariantsDarkRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  name: 'AllVariants-Dark-RTL',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
   render: AllVariantsLight.render,
 };

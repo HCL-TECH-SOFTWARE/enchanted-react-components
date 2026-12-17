@@ -21,7 +21,7 @@ import { Button, ButtonVariant } from '../Button';
 import { ListItem } from '../ListItem';
 import { Menu, MenuSize } from './Menu';
 import { MenuItem } from './MenuItem';
-import { ThemeMode } from '../../theme/ThemeProvider';
+import { Direction, ThemeMode } from '../../theme/ThemeProvider';
 
 /**
  * Values of an `as const` object. Storybook's docgen plugin adds `displayName` (a string) and
@@ -200,5 +200,23 @@ export const AllVariantsDark: Story = {
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
+  render: () => <MenuSurfaces />,
+};
+
+/** Every size, with and without the footer action, in the light theme, for visual regression review. Not documentation. Same as the left-to-right story, in right-to-left (RTL). */
+export const AllVariantsLightRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  name: 'AllVariants-Light-RTL',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
+  render: () => <MenuSurfaces />,
+};
+
+/** Every size, with and without the footer action, in the dark theme, for visual regression review. Not documentation. Same as the left-to-right story, in right-to-left (RTL). */
+export const AllVariantsDarkRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  name: 'AllVariants-Dark-RTL',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
   render: () => <MenuSurfaces />,
 };
