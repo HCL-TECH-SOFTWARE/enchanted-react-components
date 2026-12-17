@@ -15,6 +15,7 @@ Consumers can restyle components without forking them, but only through the rout
 
 - To see the token route on any story, switch the **Custom Overrides** toolbar in Storybook to `Custom`. It sets `--color-brand-default` and `--color-brand-hover` on the provider host (see [STORYBOOK-GUIDE.md](STORYBOOK-GUIDE.md#theming-and-setup)).
 - Tokens must be set on the provider host or on an element inside it. A token set on an ancestor of the provider has no effect, because the host declares its own.
+- The `style` prop applies to the component's `part="root"` element: the outer wrapper, or the popup for Menu, Tooltip and AlertDialog (Dialog and Popover take it through `popupProps`). It does not reach inner elements such as a checkbox control; use tokens or `::part(root)` for those.
 - Inline `style` is the safest instance-level route. Do not set `background` or the component's own custom properties inline: an inline value also beats the hover and disabled paint.
 - `::part(root)` applies to every matching part inside that provider, not to a single instance. Each exposed part is public API, so rename or remove one only as a breaking change.
 
@@ -40,6 +41,26 @@ All component rules are wrapped in the cascade layer `enchanted.components`. Ins
 - Order the library's own rules from rest to hover, selected, and disabled at equal specificity, so the last rule wins.
 - Trade-off: an unlayered consumer reset such as `button { padding: 0 }` also beats the layered library styles. Consumers put resets in a layer declared before ours: `@layer reset, enchanted.components;`.
 - The design tokens are not layered, so re-declaring them follows the normal cascade rules.
+
+## Layering and z-index
+
+Components never use raw `z-index` numbers. They use the `zIndex` tokens, generated as `--z-index-<layer>`:
+
+| Custom property | Value | Use |
+|---|---|---|
+| `--z-index-base` | 0 | In-flow content (default, no z-index set; reserved, no component sets it) |
+| `--z-index-raised` | 1 | Inside one component only: indicator, focused or pressed segment, divider, drag anchor |
+| `--z-index-sticky` | 100 | Sticky headers and toolbars (reserved, no component uses it yet) |
+| `--z-index-docked` | 200 | Fixed app shell and floating page controls (`Fab`) |
+| `--z-index-overlay` | 1000 | Backdrop of modal surfaces |
+| `--z-index-modal` | 1100 | `Dialog`, `AlertDialog` |
+| `--z-index-popup` | 1200 | `Popover`, `Menu`, `Select` list (above modals, because they open from inside them) |
+| `--z-index-toast` | 1300 | `Toast` |
+| `--z-index-tooltip` | 1400 | `Tooltip`, always on top |
+
+Order inside one layer comes from DOM order; do not add `+1` or `+2`. Pressed and focused `ToggleButtonGroup` buttons therefore share `--z-index-raised`.
+
+Stacking contexts: popups, tooltips and toasts are portalled into the `ThemeProvider` (its shadow root, or the host element with `shadowRootType={ShadowRootType.None}`), not into `document.body`. The provider does not create a stacking context, so the layers compete with the page's own `z-index` values. If an ancestor of the provider creates one (`transform`, `filter`, `opacity` below 1, `isolation: isolate`), every layer is scoped to it, and a popup cannot rise above page content outside that ancestor. Put the provider at the app root, or set `isolation: isolate` on it, so the layers stay inside the app. A consumer can re-declare a token on the `ThemeProvider` or a wrapper to move a layer, for example to sit below an app shell.
 
 ## Rules for new components
 

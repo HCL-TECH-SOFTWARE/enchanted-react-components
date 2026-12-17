@@ -48,9 +48,11 @@ describe('CheckboxGroup', () => {
 
   it('supports defaultValue and controlled value', async () => {
     const user = userEvent.setup();
-    const { rerender } = renderGroup({ defaultValue: ['apple'] });
+    const { unmount } = renderGroup({ defaultValue: ['apple'] });
     expect(screen.getByRole('checkbox', { name: 'Apple' })).toBeChecked();
-    rerender(
+    // A group cannot switch from uncontrolled to controlled, so mount the controlled one separately.
+    unmount();
+    render(
       <CheckboxGroup label="Fruits" value={[]}>
         <Checkbox value="apple" label="Apple" />
       </CheckboxGroup>
@@ -132,6 +134,14 @@ describe('CheckboxGroup', () => {
     const { container } = renderGroup({ className: 'custom', ref });
     expect(container.firstElementChild).toHaveClass('custom');
     expect(ref.current).toContainElement(screen.getAllByRole('checkbox')[0] ?? null);
+  });
+
+  it('applies style to the root, not to the checkbox container', () => {
+    const ref = createRef<HTMLDivElement>();
+    const { container } = renderGroup({ style: { width: '123px' }, ref });
+    expect(container.firstElementChild).toHaveAttribute('part', 'root');
+    expect(container.firstElementChild).toHaveStyle({ width: '123px' });
+    expect(ref.current).not.toHaveStyle({ width: '123px' });
   });
 
   it('has no accessibility violations in its main states', async () => {

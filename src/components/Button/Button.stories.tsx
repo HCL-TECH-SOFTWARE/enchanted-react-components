@@ -30,6 +30,8 @@ const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T]
     .map(([, value]) => value as T[keyof T]);
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Inputs/Button',
   component: Button,
   tags: ['autodocs'],
@@ -112,6 +114,7 @@ export const WithEndIcon: Story = { args: { endIcon: <ArrowRightIcon /> } };
  * `extraSmall` is defined for the `text` variant only, so its cells are empty for the others.
  */
 export const AllVariantsLight: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
@@ -161,6 +164,7 @@ export const AllVariantsLight: Story = {
  * `extraSmall` is defined for the `text` variant only, so its cells are empty for the others.
  */
 export const AllVariantsDark: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },

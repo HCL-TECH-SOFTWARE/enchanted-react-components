@@ -17,6 +17,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ThemeMode } from '../../theme';
 import { ListSubheader, ListSubheaderSize } from './ListSubheader';
 
+// Width of the demo frame; not a design value.
+const DEMO_WIDTH = 240;
+
 /**
  * Values of an `as const` object, without the keys Storybook's docgen adds to it.
  * Used so a new option shows up in the controls and the stories by itself.
@@ -27,6 +30,8 @@ const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T]
     .map(([, value]) => value as T[keyof T]);
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Data display/ListSubheader',
   component: ListSubheader,
   tags: ['autodocs'],
@@ -38,7 +43,7 @@ const meta = {
   // Figma shows a subheader 240px wide, like the list or menu it labels.
   decorators: [
     (Story) => (
-      <div style={{ inlineSize: 240 }}>
+      <div style={{ inlineSize: DEMO_WIDTH }}>
         <Story />
       </div>
     ),
@@ -70,7 +75,7 @@ export const Sizes: Story = {
 
 // Every size, stacked in one 240px column.
 const AllVariantsMatrix = () => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--padding-sm)', inlineSize: 240 }}>
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--padding-sm)', inlineSize: DEMO_WIDTH }}>
     {getEnumValues(ListSubheaderSize).map((size) => (
       <ListSubheader key={size} size={size}>
         Subheader label
@@ -81,6 +86,7 @@ const AllVariantsMatrix = () => (
 
 /** Every size in the light theme, for visual regression review. Not documentation: learn from `Sizes`. */
 export const AllVariantsLight: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
@@ -89,6 +95,7 @@ export const AllVariantsLight: Story = {
 
 /** Every size in the dark theme, for visual regression review. Not documentation: learn from `Sizes`. */
 export const AllVariantsDark: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },

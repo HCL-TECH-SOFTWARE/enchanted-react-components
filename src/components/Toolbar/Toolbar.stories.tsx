@@ -79,6 +79,8 @@ const sampleItems = (size: ToolbarSizeType): ReactNode => (
 );
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Navigation/Toolbar',
   component: Toolbar,
   tags: ['autodocs'],
@@ -90,7 +92,7 @@ const meta = {
   // Story-owned typography comes from the token, once, on the wrapper.
   decorators: [
     (Story) => (
-      <div style={{ fontFamily: 'var(--font-family)', padding: 16 }}>
+      <div style={{ fontFamily: 'var(--font-family)', padding: 'var(--padding-lg)' }}>
         <Story />
       </div>
     ),
@@ -110,7 +112,7 @@ export const Default: Story = {};
  */
 export const Sizes: Story = {
   render: (args) => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 24, alignItems: 'flex-start' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--padding-xl)', alignItems: 'flex-start' }}>
       {getEnumValues(ToolbarSize).map((size) => (
         <Toolbar key={size} {...args} size={size} aria-label={`${size} toolbar`}>
           {sampleItems(size)}
@@ -172,9 +174,9 @@ export const WithDisabledItem: Story = {
 
 /** Every size with a pressed item and a disabled item, so one snapshot covers each visual state. */
 const AllVariantsMatrix = () => (
-  <div style={{ fontFamily: 'var(--font-family)', display: 'flex', flexDirection: 'column', gap: 24, padding: 16 }}>
+  <div style={{ fontFamily: 'var(--font-family)', display: 'flex', flexDirection: 'column', gap: 'var(--padding-xl)', padding: 'var(--padding-lg)' }}>
     {getEnumValues(ToolbarSize).map((size) => (
-      <div key={size} style={{ display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'flex-start' }}>
+      <div key={size} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--gap-md)', alignItems: 'flex-start' }}>
         <Toolbar size={size} aria-label={`${size} toolbar`}>
           {sampleItems(size)}
         </Toolbar>
@@ -201,6 +203,7 @@ const AllVariantsMatrix = () => (
 
 /** Visual regression snapshot of every toolbar size with pressed and disabled items in the light theme. */
 export const AllVariantsLight: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
   render: () => <AllVariantsMatrix />,
@@ -208,6 +211,7 @@ export const AllVariantsLight: Story = {
 
 /** Visual regression snapshot of every toolbar size with pressed and disabled items in the dark theme. */
 export const AllVariantsDark: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
   render: () => <AllVariantsMatrix />,

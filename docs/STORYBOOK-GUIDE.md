@@ -89,6 +89,15 @@ The example shows the target structure. Props such as `variant` exist once the c
 - For reusable, stateless story content such as a list of checkboxes, use a render helper that returns elements and call it in JSX (`{renderOptions()}`). A helper rendered as `<Options />` appears as that helper in the snippet instead of exposing its children. Do not call components that use hooks as ordinary functions; they must remain React components.
 - When reviewing documentation, check **Show code** in a production Storybook build as well as development. Confirm nested components have readable names and group examples show the controls consumers need.
 
+### Use library components in stories
+
+Stories show components as consumers use them, so build every demo from Enchanted components, not raw HTML. Do not write a raw HTML element in a story when an Enchanted component already renders it or covers its purpose (see [COMPONENT-GUIDE.md](COMPONENT-GUIDE.md#reuse-enchanted-components)). Plain layout wrappers and text elements with no Enchanted counterpart are fine.
+
+- **A component that needs a parent** is shown inside the real one: table cells and rows go in `Table`, `TableRow` and `TableHeaderRow` (a header cell goes in a `TableHeaderRow` passed to the `Table` `header`), not in a bare `<table>`. Put the frame in a metadata `decorators` entry, with a comment saying why.
+- **Stories that render their own parent** skip that frame. A story-level `decorators: []` does **not** remove a metadata decorator, so the frame would nest. Set `parameters: { ownTable: true }` on those stories (or the equivalent flag for the component) and have the metadata decorator return `<Story />` when it is set.
+- **Fixed-width demos** (for truncation or wrapping) go on the `Table` through its `style`. The `Table` adds side padding and a border, so add them back with tokens (`calc(<width>px + 2 * var(--padding-md) + 2 * var(--stroke-default))`) to keep the demo at the width it names.
+- **Check the result in light, dark and RTL.** Moving a demo into the real component changes its look (frame, dividers), so expect new Chromatic baselines for that component.
+
 ## Required Stories
 
 Keep this order. Storybook's manifest shows the first three stories in full, so the most useful ones come first.
@@ -149,6 +158,7 @@ Per-component stories do not teach how to build a screen. Add:
 - **Custom Overrides toolbar.** `.storybook/preview.tsx` defines a global `customOverrides` toolbar with the values `none` and `custom`, defaulting to `none`. Import the `CustomOverrides` `as const` object from `src/theme/ThemeProvider` and compare against it, not against a string literal. With `custom`, the decorator passes the `--color-brand-default` and `--color-brand-hover` tokens as inline `style` on the `ThemeProvider` host, which is the token route in the [CUSTOMIZATION-GUIDE.md](CUSTOMIZATION-GUIDE.md#customization-levels). Use it to check that a story follows the tokens and does not hard-code colors. It works in every shadow root mode, because tokens are inherited into the boundary.
 - Do not read the Shadow root or Custom Overrides globals in a story or set `shadowRootType` on a nested `ThemeProvider` to pick a type. The `Overrides` story is the exception: its cases each set `shadowRootType` explicitly, because it exists to compare modes.
 - Stories must not hard-code colors, spacing, or typography. Use the component's own props and the token custom properties. The approved `fontFamily` token is exposed as `var(--font-family)`; for story-owned text, apply `fontFamily: 'var(--font-family)'` once on the top-level story wrapper so all its text inherits it. Do not hard-code `Inter` or repeat font styles on individual text elements. Stories that only render components should rely on those components to consume the token.
+- **Inline styles in stories.** Use `style` only on the story's own container elements (a `div`, `ul`, `section`, and so on) for layout, and write every design value as a token (`gap: 'var(--padding-sm)'`, `calc(var(--padding-sm) * 2)`). Do not put `style` on the library component being documented. The exceptions are a story that demonstrates the component's `style` prop or a documented custom property (for example `--presence-badge-size`), and sizing an icon from a size token (`var(--size-icon-sm)`), because the icon's `size` prop takes a px number. A fixed size that is not a design value, such as the width of a demo frame, goes in a named constant at the top of the file (`const DEMO_WIDTH = 240;`), not as a literal in the JSX. Do not hard-code `px`, hex, or `rgb` values.
 - Do not import component internals. A story imports only what a consumer would import from the public entry point, plus the component's own files.
 
 ## Review Checklist
@@ -159,8 +169,10 @@ Per-component stories do not teach how to build a screen. Add:
 - [ ] No story renders a combination of axes except the optional `AllVariants` matrix.
 - [ ] Story names follow the vocabulary in this guide and describe intent.
 - [ ] Prop descriptions live in JSDoc, and `argTypes` only add `control` and `options` from the exported const objects.
+- [ ] Demos use Enchanted components, not raw HTML elements that have an Enchanted counterpart; stories that render their own parent skip the metadata frame (`ownTable`).
 - [ ] Behavior stories have a `play` function with accessible queries.
 - [ ] The title follows `Components/<Group>/<Component>`, with the Figma page as the group.
 - [ ] The `.figma.ts` template and the stories use the same prop names and values.
 - [ ] Story-owned typography uses `var(--font-family)` once on the story wrapper; no literal font-family values are used.
+- [ ] Inline `style` appears only on story containers and uses tokens; fixed demo sizes are named constants, with no `px`, hex, or `rgb` literals.
 - [ ] The story file lints, typechecks, and renders in light, dark, LTR, and RTL.

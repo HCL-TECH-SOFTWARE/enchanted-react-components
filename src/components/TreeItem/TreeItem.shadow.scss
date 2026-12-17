@@ -1,0 +1,240 @@
+/* ======================================================================== *
+ * Copyright 2026 HCL America Inc.                                          *
+ * Licensed under the Apache License, Version 2.0 (the "License");          *
+ * you may not use this file except in compliance with the License.         *
+ * You may obtain a copy of the License at                                  *
+ *                                                                          *
+ * http://www.apache.org/licenses/LICENSE-2.0                               *
+ *                                                                          *
+ * Unless required by applicable law or agreed to in writing, software      *
+ * distributed under the License is distributed on an "AS IS" BASIS,        *
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *
+ * See the License for the specific language governing permissions and      *
+ * limitations under the License.                                           *
+ * ======================================================================== */
+
+// Values come from the Figma component set "TreeItem" (HCLED Components V3, node 30614:7743), read
+// per selected, expanded, state and disabled variant. Figma token names are in the comments. The
+// selected indicator's insets (4px start, 8px top and bottom) have no token in Figma, so they are
+// matched by value to padding/xxs and padding/sm. The indent, Buttons and Checkbox keep their own
+// styles; Buttons keep their own hover and active states, independent of the row.
+
+@layer enchanted.components {
+  .treeItemRoot {
+    // Label and icon colors per selection and state, set below.
+    --tree-item-label-color: var(--color-text-primary);
+    --tree-item-icon-color: var(--color-actions-default);
+    --tree-item-background: transparent;
+
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    outline: 0;
+  }
+
+  // Figma: min height size/control-md, corner-radius/md, full width.
+  .treeItemSummary {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    min-block-size: var(--size-control-md);
+    border-radius: var(--corner-radius-md);
+    background-color: var(--tree-item-background);
+    cursor: pointer;
+  }
+
+  // Figma: the indent stretches to the row height so the level lines join between rows.
+  .treeItemSummary > .treeItemIndent {
+    align-self: stretch;
+    block-size: auto;
+  }
+
+  // Figma: padding/xs top and bottom, padding/md at the sides, gap/xxs between columns.
+  .treeItemContent {
+    display: flex;
+    flex: 1 1 0;
+    gap: var(--gap-xxs);
+    align-items: flex-start;
+    min-inline-size: 0;
+    padding-block: var(--padding-xs);
+    padding-inline: var(--padding-md);
+    overflow: hidden;
+  }
+
+  // Figma: 24px (size/control-sm) columns for the chevron and the checkbox.
+  .treeItemExpandColumn,
+  .treeItemCheckbox,
+  .treeItemIcon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--size-control-sm);
+    block-size: var(--size-control-sm);
+  }
+
+  // The collapsed chevron points to the end of the line, so it flips in right-to-left layouts.
+  .treeItemRoot:dir(rtl):not([data-expanded]) .treeItemExpandButton svg {
+    transform: scaleX(-1);
+  }
+
+  // Figma: gap/sm between icon and label.
+  .treeItemStart {
+    display: flex;
+    flex: 1 1 0;
+    gap: var(--gap-sm);
+    align-items: flex-start;
+    min-inline-size: 0;
+    overflow: hidden;
+  }
+
+  // Figma: 20px icon (size/icon-md) in a 24px box.
+  .treeItemIcon {
+    color: var(--tree-item-icon-color);
+
+    svg {
+      flex: none;
+      inline-size: var(--size-icon-md);
+      block-size: var(--size-icon-md);
+      fill: currentcolor;
+    }
+  }
+
+  // Figma: padding/xxxxs top and bottom around the body/md label, which truncates.
+  .treeItemText {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-inline-size: 0;
+    padding-block: var(--padding-xxxxs);
+  }
+
+  .treeItemLabel {
+    overflow: hidden;
+    color: var(--tree-item-label-color);
+    font-family: var(--type-font-family);
+    font-size: var(--type-body-md-font-size);
+    font-weight: var(--type-body-md-font-weight);
+    line-height: var(--type-body-md-line-height);
+    letter-spacing: var(--type-letter-spacing-default);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // Figma: body/sm, text/secondary, 24px high (size/control-sm).
+  .treeItemDetails {
+    display: flex;
+    flex: none;
+    align-items: center;
+    block-size: var(--size-control-sm);
+    color: var(--color-text-secondary);
+    font-family: var(--type-font-family);
+    font-size: var(--type-body-sm-font-size);
+    font-weight: var(--type-body-sm-font-weight);
+    line-height: var(--type-body-sm-line-height);
+    letter-spacing: var(--type-letter-spacing-default);
+    white-space: nowrap;
+  }
+
+  .treeItemAction {
+    flex: none;
+  }
+
+  // Figma: 2px (stroke/strong) bar with square ends, inset 4px from the start and 8px from top and
+  // bottom, so it stretches with multiline rows.
+  .treeItemSelectedIndicator {
+    position: absolute;
+    inset-block: var(--padding-sm);
+    inset-inline-start: var(--padding-xxs);
+    inline-size: var(--stroke-strong);
+    background-color: var(--tree-item-label-color);
+    pointer-events: none;
+  }
+
+  .treeItemGroup {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  // Figma: subSelection rows are square, so they join the selected parent into one block.
+  .treeItemRoot[data-selected='subSelection'] > .treeItemSummary {
+    border-radius: 0;
+  }
+
+  // Figma: a selected, expanded parent and its subSelection children read as one block, so the parent
+  // rounds only its top corners and its children slot clips the block with corner-radius/md bottom
+  // corners. Without subSelection children (Figma example "Defaults") the row keeps all four corners.
+  .treeItemRoot[data-selected='selected']:has(> .treeItemGroup > [data-selected='subSelection']) {
+    > .treeItemSummary {
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+
+    > .treeItemGroup {
+      overflow: hidden;
+      border-end-start-radius: var(--corner-radius-md);
+      border-end-end-radius: var(--corner-radius-md);
+    }
+  }
+
+  // Unselected: actions/hoverOpacity and actions/activeOpacity tint the row.
+  .treeItemRoot[data-selected='none']:not([data-disabled]) > .treeItemSummary {
+    &:hover {
+      --tree-item-background: var(--color-actions-hover-opacity);
+    }
+
+    &:active {
+      --tree-item-background: var(--color-actions-active-opacity);
+    }
+  }
+
+  // Selected and subSelection: actions/selectedOpacity background with actions/selected label and
+  // icon, stepping to selectedHover and selectedActive.
+  .treeItemRoot:is([data-selected='selected'], [data-selected='subSelection']) {
+    --tree-item-label-color: var(--color-actions-selected);
+    --tree-item-icon-color: var(--color-actions-selected);
+    --tree-item-background: var(--color-actions-selected-opacity);
+
+    > .treeItemSummary:hover {
+      --tree-item-label-color: var(--color-actions-selected-hover);
+      --tree-item-icon-color: var(--color-actions-selected-hover);
+      --tree-item-background: var(--color-actions-selected-opacity-hover);
+    }
+
+    > .treeItemSummary:active {
+      --tree-item-label-color: var(--color-actions-selected-active);
+      --tree-item-icon-color: var(--color-actions-selected-active);
+      --tree-item-background: var(--color-actions-selected-opacity-active);
+    }
+  }
+
+  // Figma: body/md-strong on the selected label only; subSelection keeps the regular weight.
+  .treeItemRoot[data-selected='selected'] > .treeItemSummary .treeItemLabel {
+    font-weight: var(--body-md-font-weight-strong);
+  }
+
+  // Figma: the actions/focus ring, stroke/focus wide, drawn inside the row.
+  .treeItemRoot:focus-visible > .treeItemSummary {
+    box-shadow: inset 0 0 0 var(--stroke-focus) var(--color-actions-focus);
+  }
+
+  // Figma: text/disabled label and details, actions/disabled icon; the Buttons show their own
+  // disabled look.
+  .treeItemRoot[data-disabled] {
+    --tree-item-label-color: var(--color-text-disabled);
+    --tree-item-icon-color: var(--color-actions-disabled);
+
+    > .treeItemSummary {
+      cursor: not-allowed;
+
+      .treeItemDetails {
+        color: var(--color-text-disabled);
+      }
+    }
+  }
+}

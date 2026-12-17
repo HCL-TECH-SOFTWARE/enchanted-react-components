@@ -31,6 +31,8 @@ const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T]
     .map(([, value]) => value as T[keyof T]);
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Inputs/CheckboxGroup',
   component: CheckboxGroup,
   tags: ['autodocs'],
@@ -93,7 +95,7 @@ export const Orientation: Story = {
       style={{
         display: 'flex',
         flexWrap: 'wrap',
-        gap: 48,
+        gap: 'calc(var(--padding-xl) * 2)',
         alignItems: 'flex-start',
       }}
     >
@@ -291,6 +293,7 @@ export const NestedIndeterminate: Story = {
 
 /** Review the full CheckboxGroup state matrix against the light theme during visual regression checks. */
 export const AllVariantsLight: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
@@ -299,6 +302,7 @@ export const AllVariantsLight: Story = {
 
 /** Review the full CheckboxGroup state matrix against the dark theme during visual regression checks. */
 export const AllVariantsDark: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },

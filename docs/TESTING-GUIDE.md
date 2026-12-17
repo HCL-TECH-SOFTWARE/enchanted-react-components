@@ -30,7 +30,7 @@ The gate does not block these:
 1. Read the component source, its `<Component>Props` interface and const objects, and neighboring tests and stories. Reuse their patterns. Ignore `*.figma.ts` files: they are Code Connect mappings and are not a source for tests or stories.
 2. Write the unit test file as `src/__tests__/unit/components/<Component>.test.tsx` covering the minimum set in section 8, including the axe check (sections 3 and 5).
 3. Write the stories required by section 10.1, following [STORYBOOK-GUIDE.md](STORYBOOK-GUIDE.md) for structure and naming. Where the two guides differ, the Storybook guide wins.
-4. Run `npm run lint`, `npm run typecheck`, and `npm test`. Fix failures caused by your changes.
+4. Run `npm run lint`, `npm run typecheck`, and `npm test`. Fix failures caused by your changes. Also check the test output for console messages (`console.log`, `console.warn`, `console.error`, and `stderr |` blocks) and fix their cause, as the "Console output" rule in section 8 requires.
 5. Report what you added; which checks ran and their results, including the coverage numbers for the four metrics (section 8); which prop values or variants you left uncovered and why; and which checks are still pending for a person. Chromatic review, the Accessibility panel, and the manual keyboard, screen reader, and cross-browser checks (section 11) are pending unless you or the user actually ran them. You cannot run the manual checks yourself, so end your report with a clearly labeled **Pending manual checks** list that reminds the user these are still to be done and names what to check. Do not claim visual verification, or any check you did not run.
 
 Do not invent props, variants, expected values, or behavior that the component source does not define. If something needed for a test is unclear (for example an undocumented state), ask the user instead of guessing.
@@ -347,6 +347,7 @@ General rules:
 - Coverage from unit tests does not include Storybook or Chromatic.
 - CI runs `npm test` (with coverage) in `.github/workflows/test.yml` on pull requests and manual dispatch.
 - Run `npm run lint`, `npm run typecheck`, and `npm test` before reporting a change done, and report any check you could not run.
+- **Console output: always check and fix it.** Every time you run the tests, check the output for `console.log`, `console.warn`, and `console.error` messages and for `stderr |` blocks (for example React `act(...)` warnings, Base UI controlled/uncontrolled or `nativeButton` warnings, and jsdom "Not implemented" errors), and fix their cause. A passing run that still prints them is not clean. The default reporter can hide `stderr`, so run `npx vitest run --reporter=verbose` and confirm there are no `stderr |` blocks before reporting done. Fix the cause in the test or component (for example unmount instead of re-rendering a different mode, or pass the prop the primitive expects). Add a minimal jsdom stub in `src/__tests__/setup.ts` only for a real jsdom gap (section 3). Do not silence output by mocking or spying on `console`, filtering stderr, or deleting the test. If a message comes from a library and cannot be fixed, say so in your report and ask the user how to proceed.
 
 ## 9. Common failures
 
@@ -362,6 +363,9 @@ General rules:
 | `Failed to resolve @vitest/coverage-v8` or version mismatch error | Coverage package not installed or not the same version as `vitest` | Compare both versions in `package.json` | Pin `@vitest/coverage-v8` to the exact `vitest` version |
 | `describe is not defined` | Vitest globals are off | Missing import | `import { describe, it, expect } from 'vitest'` |
 | Duplicate DOM between tests | Cleanup not running | `afterEach(cleanup)` missing from setup | Restore it in `src/__tests__/setup.ts` |
+| `Not implemented: HTMLCanvasElement's getContext()` on stderr | jsdom has no canvas; axe's icon-ligature check calls it for text such as `+` | Appears only in verbose runs, as a `stderr |` block | Keep the canvas stub in `src/__tests__/setup.ts` |
+| Base UI warns about switching controlled/uncontrolled | A test re-renders the same component with `checked`/`value` after `defaultChecked`/`defaultValue` | `stderr |` block names the component | `unmount()` and `render` a new instance instead of `rerender` |
+| Base UI warns about `nativeButton` | A native `<button>` is passed to `render` on a primitive that expects a non-button (for example `Menu.Item`) | `stderr |` block names the primitive | Set `nativeButton` on the primitive |
 | Position or size assertions fail | jsdom has no layout; `getBoundingClientRect` returns zeros | Values are all 0 | Do not assert layout in unit tests; use Storybook/Chromatic |
 
 ## 10. Visual testing with Chromatic
@@ -412,6 +416,7 @@ Chromatic can also snapshot a story in several of these combinations through **m
 
 - Chromatic bills per snapshot (stories × modes). Cover all variants, but do not duplicate near-identical stories or add modes to stories that do not need them.
 - Exclude a story from snapshots only with a reason in a comment, using `parameters: { chromatic: { disableSnapshot: true } }` (for example a controls-only playground).
+- When a component has `AllVariants-Light` and `AllVariants-Dark` stories, only those two are snapshotted: the component's `meta` sets `parameters: { chromatic: { disableSnapshot: true } }` and the two matrix stories set `disableSnapshot: false`. Components without the pair keep snapshotting every story.
 - Remove flakiness at the source: fixed data, no animations running at capture time (Chromatic can pause CSS animations; confirm current options in its docs), and fonts and images that load deterministically.
 - The `chromatic` script does not use `--exit-zero-on-changes` (confirm in `package.json`), and `.github/workflows/chromatic.yml` does not call it: it uses `chromaui/action@v18`, which does not set `exitZeroOnChanges` either. Chromatic's default is to exit non-zero when it finds visual changes, so a changed snapshot can fail the CI job until a reviewer accepts or rejects it in Chromatic; confirm the exact exit behavior against the Chromatic documentation for the installed version. Do not accept a diff you cannot explain.
 

@@ -89,12 +89,21 @@ describe('Menu', () => {
     expect(screen.getByRole('menu')).toHaveClass('menuPopup', 'custom');
   });
 
+  it('applies style to the popup', () => {
+    render(
+      <Menu defaultOpen style={{ width: '123px' }}>
+        <MenuItem>Item 1</MenuItem>
+      </Menu>,
+    );
+    expect(screen.getByRole('menu')).toHaveStyle({ width: '123px' });
+  });
+
   it('shows the footer action under a divider while showFooterAction is on', () => {
     render(
       <Menu
         defaultOpen
         showFooterAction
-        footerAction={<BaseMenu.Item render={<Button variant="text" />}>Footer</BaseMenu.Item>}
+        footerAction={<BaseMenu.Item nativeButton render={<Button variant="text" />}>Footer</BaseMenu.Item>}
       >
         <MenuItem>Item 1</MenuItem>
       </Menu>,
@@ -210,7 +219,7 @@ describe('Menu', () => {
       <Menu
         defaultOpen
         showFooterAction
-        footerAction={<BaseMenu.Item render={<Button variant="text" />}>Footer</BaseMenu.Item>}
+        footerAction={<BaseMenu.Item nativeButton render={<Button variant="text" />}>Footer</BaseMenu.Item>}
       >
         <MenuItem>Item 1</MenuItem>
         <MenuItem disabled>Item 2</MenuItem>

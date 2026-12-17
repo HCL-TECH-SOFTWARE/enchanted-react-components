@@ -20,6 +20,9 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { ThemeMode } from '../../theme';
 import { DragHandle, DragHandlePanelSide } from './DragHandle';
 
+// Height of the demo frame; not a design value.
+const DEMO_HEIGHT = 160;
+
 /**
  * Values of an `as const` object, without the keys Storybook's docgen adds to it.
  * Used so a new option shows up in the controls and the stories by itself.
@@ -30,6 +33,8 @@ const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T]
     .map(([, value]) => value as T[keyof T]);
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Inputs/DragHandle',
   component: DragHandle,
   tags: ['autodocs'],
@@ -84,7 +89,7 @@ export const States: Story = {
 const ResizablePanel = (args: ComponentProps<typeof DragHandle>) => {
   const [width, setWidth] = useState(args.defaultValue ?? args.min);
   return (
-    <div style={{ display: 'flex', alignItems: 'stretch', blockSize: 160, fontFamily: 'var(--font-family)' }}>
+    <div style={{ display: 'flex', alignItems: 'stretch', blockSize: DEMO_HEIGHT, fontFamily: 'var(--font-family)' }}>
       <aside
         id="drag-handle-panel"
         style={{
@@ -160,6 +165,7 @@ const AllVariantsMatrix = () => (
 
 /** Every state and panel side, enabled and disabled, in the light theme, for visual regression review. */
 export const AllVariantsLight: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
@@ -168,6 +174,7 @@ export const AllVariantsLight: Story = {
 
 /** Every state and panel side, enabled and disabled, in the dark theme, for visual regression review. */
 export const AllVariantsDark: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },

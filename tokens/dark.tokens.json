@@ -2272,10 +2272,24 @@
         "unit": "px"
       }
     },
+    "xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
     "xxs": {
       "$type": "dimension",
       "$value": {
         "value": 4,
+        "unit": "px"
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
         "unit": "px"
       }
     }
@@ -2509,6 +2523,27 @@
         "$value": 600
       }
     }
+,
+    "sm": {
+      "fontSize": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "lineHeight": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "fontWeight": {
+        "$type": "fontWeight",
+        "$value": 600
+      }
+    }
   },
   "body": {
     "md": {
@@ -2562,6 +2597,14 @@
       "$description": "Width of the toast viewport, from the Figma Toast description (the ProgressToast width).",
       "$value": {
         "value": 360,
+        "unit": "px"
+      }
+    },
+    "progressListHeight": {
+      "$type": "dimension",
+      "$description": "Height of the list area of an expanded ProgressToast, from the Figma ProgressToast description. A longer list scrolls.",
+      "$value": {
+        "value": 231,
         "unit": "px"
       }
     }
@@ -3071,6 +3114,26 @@
         }
       }
     },
+    "headingSm": {
+      "fontSize": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "lineHeight": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "fontWeight": {
+        "$type": "fontWeight",
+        "$value": 600
+      }
+    },
     "headingMd": {
       "fontSize": {
         "$type": "dimension",
@@ -3358,6 +3421,60 @@
       }
     }
   },
+  "avatarGroup": {
+    "overlap": {
+      "px24": {
+        "$type": "dimension",
+        "$description": "How far each avatar of a 24px AvatarGroup overlaps the next, from Figma AvatarGroup (31190:13581).",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "px32": {
+        "$type": "dimension",
+        "$description": "How far each avatar of a 32px AvatarGroup overlaps the next, from Figma AvatarGroup (31190:13581).",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "px40": {
+        "$type": "dimension",
+        "$description": "How far each avatar of a 40px AvatarGroup overlaps the next, from Figma AvatarGroup (31190:13581).",
+        "$value": {
+          "value": 6,
+          "unit": "px"
+        }
+      }
+    },
+    "overflowOverlap": {
+      "px24": {
+        "$type": "dimension",
+        "$description": "How far the avatars of a 24px AvatarGroup overlap the overflow count, from Figma AvatarGroup (31190:13581).",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "px32": {
+        "$type": "dimension",
+        "$description": "How far the avatars of a 32px AvatarGroup overlap the overflow count, from Figma AvatarGroup (31190:13581).",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "px40": {
+        "$type": "dimension",
+        "$description": "How far the avatars of a 40px AvatarGroup overlap the overflow count, from Figma AvatarGroup (31190:13581).",
+        "$value": {
+          "value": 6,
+          "unit": "px"
+        }
+      }
+    }
+  },
   "progress": {
     "size": {
       "small": {
@@ -3418,6 +3535,53 @@
           "unit": "px"
         }
       }
+    }
+  },
+  "zIndex": {
+    "base": {
+      "$type": "number",
+      "$description": "In-flow content. The default; no z-index is set. Paint order only; order inside one layer follows DOM order.",
+      "$value": 0
+    },
+    "raised": {
+      "$type": "number",
+      "$description": "Inside one component only: focused or selected segment, indicator, badge, thumb, dragged item. Paint order only; order inside one layer follows DOM order.",
+      "$value": 1
+    },
+    "sticky": {
+      "$type": "number",
+      "$description": "Sticky table header, Header, SectionHeader, Toolbar, filter bar. Paint order only; order inside one layer follows DOM order.",
+      "$value": 100
+    },
+    "docked": {
+      "$type": "number",
+      "$description": "Fixed app shell and floating page controls: navbar, overlay sidebar or Panel, FAB. Paint order only; order inside one layer follows DOM order.",
+      "$value": 200
+    },
+    "overlay": {
+      "$type": "number",
+      "$description": "Backdrop of modal surfaces (Dialog, Drawer). Paint order only; order inside one layer follows DOM order.",
+      "$value": 1000
+    },
+    "modal": {
+      "$type": "number",
+      "$description": "Dialog, AlertDialog, Drawer. Paint order only; order inside one layer follows DOM order.",
+      "$value": 1100
+    },
+    "popup": {
+      "$type": "number",
+      "$description": "Anchored popups, also when opened from a modal: Popover, Menu, Select list, pickers. Paint order only; order inside one layer follows DOM order.",
+      "$value": 1200
+    },
+    "toast": {
+      "$type": "number",
+      "$description": "Toast, ProgressToast. Paint order only; order inside one layer follows DOM order.",
+      "$value": 1300
+    },
+    "tooltip": {
+      "$type": "number",
+      "$description": "Tooltip, always the top layer. Paint order only; order inside one layer follows DOM order.",
+      "$value": 1400
     }
   }
 }

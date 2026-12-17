@@ -20,6 +20,8 @@ Enchanted is a reusable React component library for HCL products, initially focu
 - **FormLabel:** Approved for implementation as its own component, from [FormLabel Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=22891-21455&m=dev). It is built on the Base UI Field label and description, so it sits inside a `Field.Root`, and TextField renders it for its label.
 - **Menu and ListItem:** Approved for implementation as their own components, from [Menu Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=1343-550541&m=dev) and [ListItem Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=1341-549439&m=dev). Menu is built on the [Base UI Menu](https://base-ui.com/react/components/menu); ListItem is the row, composed with the Base UI `Menu.Item` and `Select.Item` through `render`. Select uses the Menu surface and ListItem rows for its list.
 - **Toolbar:** Implemented as its own component on this branch, from [Toolbar Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=29682-52370&m=dev). It is built on the [Base UI Toolbar](https://base-ui.com/react/components/toolbar).
+- **SectionHeader:** Implemented as its own component on this branch, from [SectionHeader Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30692-6888&m=dev). It has no Base UI primitive and renders a `header` element.
+- **Header:** Implemented as its own component on this branch, from [Header Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30731-90084&m=dev). It has no Base UI primitive and renders a `header` element.
 - **Module federation:** It's partially out of scope for this repository. See [MODULE-FEDERATION-GUIDE.md](docs/MODULE-FEDERATION-GUIDE.md).
 
 ## First-Release Scope
@@ -30,6 +32,7 @@ This table is the source of truth for the proposed first-release component set, 
 | --- | --- | --- |
 | Button | [Base UI Button](https://base-ui.com/react/components/button) | [Button Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=1338-465763&m=dev) |
 | Select | [Base UI Select](https://base-ui.com/react/components/select) | [Select Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=29412-27437&m=dev) |
+| Autocomplete | [Base UI Autocomplete](https://base-ui.com/react/components/autocomplete) | [Autocomplete Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30227-15293&m=dev) |
 | Menu | [Base UI Menu](https://base-ui.com/react/components/menu) | [Menu Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=1343-550541&m=dev) |
 | ListItem | [Base UI Menu](https://base-ui.com/react/components/menu) | [ListItem Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=1341-549439&m=dev) |
 | TextField | [Base UI Field](https://base-ui.com/react/components/field) | [TextField Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=1418-23335&m=dev) |
@@ -39,6 +42,7 @@ This table is the source of truth for the proposed first-release component set, 
 | Dialog | [Base UI Dialog](https://base-ui.com/react/components/dialog) | [Dialog Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=29243-2756&m=dev) |
 | AlertDialog | [Base UI Alert Dialog](https://base-ui.com/react/components/alert-dialog) | [AlertDialog Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=29412-1654&m=dev) |
 | Avatar | [Base UI Avatar](https://base-ui.com/react/components/avatar) | [Avatar Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=4278-43247&m=dev) |
+| AvatarGroup | None (native `div`; composes Avatar and Button) | [AvatarGroup Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=31190-13581&m=dev) |
 | Badge | NONE | [Badge Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=11517-142163&m=dev) |
 | Tag | NONE | [Tag Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=23760-19030&m=dev) |
 | Switch | [Base UI Switch](https://base-ui.com/react/components/switch) | [Switch Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1339-468095&m=dev) |
@@ -48,20 +52,42 @@ This table is the source of truth for the proposed first-release component set, 
 | Popover | [Base UI Popover](https://base-ui.com/react/components/popover) | [Popover Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=8909-103485&m=dev) |
 | Alert | NONE | [Alert Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1326-452192&m=dev) |
 | Progress | [Base UI Progress](https://base-ui.com/react/components/progress) | [Progress Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=14455-162382&m=dev) |
+| ProgressListItem | None (native `li`) | [ProgressListItem Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=20360-174498&m=dev) |
+| ProgressToast | None (native `div`; Figma specifies Base UI Toast) | [ProgressToast Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30308-2140&m=dev) |
 | Toast | [Base UI Toast](https://base-ui.com/react/components/toast) | [Toast Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1519-114494&m=dev) |
 | Meter | [Base UI Meter](https://base-ui.com/react/components/meter) | [Meter Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=22227-19577&m=dev) |
 | Chip | NONE | [Chip Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1443-48830&m=dev) |
 | ListSubheader | [Base UI Menu](https://base-ui.com/react/components/menu) (`Menu.GroupLabel`) | [ListSubheader Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30159-160220&m=dev) |
 | Toolbar | [Base UI Toolbar](https://base-ui.com/react/components/toolbar) | [Toolbar Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=29682-52370&m=dev) |
 | PresenceBadge | NONE | [PresenceBadge Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1578-151205&m=dev) |
+| Table/Cell | NONE | [Table/Cell Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30475-26589&m=dev) |
+| Table/HeaderCell | NONE | [Table/HeaderCell Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30475-23340&m=dev) |
+| Table/Row | NONE | [Table/Row Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30477-24621&m=dev) |
+| Table/HeaderRow | NONE | [Table/HeaderRow Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30477-24738&m=dev) |
+| Table/Toolbar | NONE | [Table/Toolbar Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30498-26302&m=dev) |
+| Table/Pagination | NONE | [Table/Pagination Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30477-24739&m=dev) |
+| Table | NONE | [Table Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30478-25803&m=dev) |
+| Combobox | [Base UI Combobox](https://base-ui.com/react/components/combobox) | [Combobox Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=29413-15140&m=dev) |
+| ListIndent | NONE | [ListIndent Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30613-6439&m=dev) |
+| TreeItem | NONE | [TreeItem Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30614-7743&m=dev) |
+| Panel | NONE | [Panel Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1509-110864&m=dev) |
 | Tab | [Base UI Tabs](https://base-ui.com/react/components/tabs) (`Tabs.Tab`) | [Tab Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30111-45543&m=dev) |
 | Tabs | [Base UI Tabs](https://base-ui.com/react/components/tabs) | [Tabs Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30626-5420&m=dev) |
+| TabDynamic | [Base UI Tabs](https://base-ui.com/react/components/tabs) (`Tabs.Tab`) | [TabDynamic Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30111-45710&m=dev) |
+| TabsDynamic | [Base UI Tabs](https://base-ui.com/react/components/tabs) | [TabsDynamic Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30656-6597&m=dev) |
+| Header | NONE | [Header Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30731-90084&m=dev) |
+| SectionHeader | NONE | [SectionHeader Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30692-6888&m=dev) |
 | AssetCard | NONE | [AssetCard Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30259-20092&m=dev) |
+| Card | NONE | [Card Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=31176-3889&m=dev) |
+| ListIndent | NONE | [ListIndent Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30613-6439&m=dev) |
+| SidebarListItem | [Base UI Collapsible](https://base-ui.com/react/components/collapsible) | [SidebarListItem Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30605-7691&m=dev) |
 | DragHandle | NONE | [DragHandle Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=22344-21744&m=dev) |
 | Tooltip | [Base UI Tooltip](https://base-ui.com/react/components/tooltip) | [Tooltip Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1482-50173&m=dev) |
 | Link | None (native `a`; Base UI has no Link primitive) | [Link Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=10812-145652&m=dev) |
 | Breadcrumb | None (native `li`) | [Breadcrumb Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1388-21353&m=dev) |
 | Breadcrumbs | None (native `nav`; overflow uses [Base UI Menu](https://base-ui.com/react/components/menu)) | [Breadcrumbs Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30809-6436&m=dev) |
+| FilterButton | [Base UI Button](https://base-ui.com/react/components/button) (through the library `Button`; trigger of a [Menu](https://base-ui.com/react/components/menu) or [Popover](https://base-ui.com/react/components/popover)) | [FilterButton Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=31100-17897&m=dev) |
+| SplitButton | None (native `div` with `role="group"`; composes Button and [Base UI Menu](https://base-ui.com/react/components/menu)) | [SplitButton Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=31099-17849&m=dev) |
 
 Component specifications and APIs are still deferred.
 

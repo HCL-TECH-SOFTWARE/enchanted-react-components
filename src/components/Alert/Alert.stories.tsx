@@ -18,12 +18,17 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Alert, AlertType, AlertVariant } from './Alert';
 import { ThemeMode } from '../../theme/ThemeProvider';
 
+// Width of each demo column; not a design value.
+const DEMO_COLUMN_WIDTH = '280px';
+
 const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>
   Object.entries(options)
     .filter(([key]) => key !== 'displayName' && key !== '__docgenInfo')
     .map(([, value]) => value as T[keyof T]);
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Feedback/Alert',
   component: Alert,
   tags: ['autodocs'],
@@ -98,7 +103,7 @@ const AllVariantsGrid = (args: Parameters<typeof Alert>[0]) => {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: `max-content repeat(${variants.length}, 280px)`,
+              gridTemplateColumns: `max-content repeat(${variants.length}, ${DEMO_COLUMN_WIDTH})`,
               alignItems: 'start',
               gap: 'calc(var(--padding-sm) * 2) calc(var(--padding-sm) * 3)',
             }}
@@ -129,6 +134,7 @@ const AllVariantsGrid = (args: Parameters<typeof Alert>[0]) => {
  * from the axis stories above. Types are rows and variants are columns, repeated per configuration.
  */
 export const AllVariantsLight: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
@@ -140,6 +146,7 @@ export const AllVariantsLight: Story = {
  * from the axis stories above. Types are rows and variants are columns, repeated per configuration.
  */
 export const AllVariantsDark: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },

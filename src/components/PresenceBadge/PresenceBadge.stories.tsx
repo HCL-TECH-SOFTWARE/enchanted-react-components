@@ -23,6 +23,8 @@ const getEnumValues = <T extends Record<string, string>>(enumObj: T) =>
     .map(([, value]) => value as T[keyof T]);
 
 const meta = {
+  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Data Display/PresenceBadge',
   component: PresenceBadge,
   tags: ['autodocs'],
@@ -71,12 +73,20 @@ export const Backgrounds: Story = {
   ),
 };
 
-/** Set `--presence-badge-size` to match the avatar: 8px on 24px, 12px on 32px to 56px, 16px on 72px. */
+/**
+ * Set `--presence-badge-size` to match the avatar, with the avatar badge size token for its size. There are
+ * three badge sizes: `px24` (8px) on a 24px avatar, `px32` (12px) on 32px to 56px, and `px72` (16px) on a
+ * 72px avatar.
+ */
 export const Sizes: Story = {
   render: (args) => (
     <div style={rowStyle}>
-      {['8px', '12px', '16px'].map((size) => (
-        <PresenceBadge key={size} {...args} style={{ '--presence-badge-size': size } as object} />
+      {['px24', 'px32', 'px72'].map((avatarSize) => (
+        <PresenceBadge
+          key={avatarSize}
+          {...args}
+          style={{ '--presence-badge-size': `var(--avatar-badge-${avatarSize}-size)` } as object}
+        />
       ))}
     </div>
   ),
@@ -110,6 +120,7 @@ const renderMatrix: NonNullable<Story['render']> = (args) => (
  * documentation: learn from the axis stories above. Statuses are rows, backgrounds are columns.
  */
 export const AllVariantsLight: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
@@ -121,6 +132,7 @@ export const AllVariantsLight: Story = {
  * documentation: learn from the axis stories above. Statuses are rows, backgrounds are columns.
  */
 export const AllVariantsDark: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },

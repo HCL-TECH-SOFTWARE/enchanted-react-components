@@ -72,6 +72,11 @@ describe('Tooltip', () => {
     expect(screen.getByText('Add item', { selector: '.tooltipPopup' })).toHaveClass('tooltipPopup', 'custom');
   });
 
+  it('applies style to the popup', () => {
+    renderTooltip({ defaultOpen: true, style: { width: '123px' } });
+    expect(screen.getByText('Add item', { selector: '.tooltipPopup' })).toHaveStyle({ width: '123px' });
+  });
+
   it('keeps the trigger ref', () => {
     const ref = createRef<HTMLButtonElement>();
     render(

@@ -189,6 +189,16 @@ describe('RadioGroup', () => {
     expect(screen.getByTestId('group')).toBe(group);
   });
 
+  it('applies style to the root, not to the group element', () => {
+    render(
+      <RadioGroup aria-label="Options" style={{ width: '123px' }}>
+        <Radio value="a" label="Option A" />
+      </RadioGroup>,
+    );
+    expect(screen.getByRole('radiogroup').closest('[part="root"]')).toHaveStyle({ width: '123px' });
+    expect(screen.getByRole('radiogroup')).not.toHaveStyle({ width: '123px' });
+  });
+
   it('has no accessibility violations in its default, invalid and disabled states', async () => {
     const { container } = render(
       <>

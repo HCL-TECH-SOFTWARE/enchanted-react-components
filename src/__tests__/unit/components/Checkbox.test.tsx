@@ -46,9 +46,11 @@ describe('Checkbox', () => {
   });
 
   it('supports defaultChecked and indeterminate', () => {
-    const { rerender } = render(<Checkbox label="A" defaultChecked />);
+    const { unmount } = render(<Checkbox label="A" defaultChecked />);
     expect(screen.getByRole('checkbox')).toBeChecked();
-    rerender(<Checkbox label="A" indeterminate />);
+    // Removing `defaultChecked` on a mounted checkbox makes Base UI warn, so mount a new one.
+    unmount();
+    render(<Checkbox label="A" indeterminate />);
     expect(screen.getByRole('checkbox')).toHaveAttribute('aria-checked', 'mixed');
   });
 
@@ -124,6 +126,12 @@ describe('Checkbox', () => {
       </form>,
     );
     expect(new FormData(container.querySelector('form')!).get('terms')).toBe('yes');
+  });
+
+  it('applies style to the root, not to the control', () => {
+    render(<Checkbox label="A" style={{ width: '123px' }} />);
+    expect(screen.getByRole('checkbox').closest('[part="root"]')).toHaveStyle({ width: '123px' });
+    expect(screen.getByRole('checkbox')).not.toHaveStyle({ width: '123px' });
   });
 
   it('has no accessibility violations in its main states', async () => {
