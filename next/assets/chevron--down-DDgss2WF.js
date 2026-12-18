@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{n as t,t as n}from"./utils-CCf8FG6h.js";var r,i;function a(){return(a=e((()=>{t(),r=[{elem:`path`,attrs:{d:`M16 22L6 12 7.4 10.6 16 19.2 24.6 10.6 26 12z`}}],i=n(`chevron--down`,`0 0 32 32`,r)})))()}export{a as n,i as t};

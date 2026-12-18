@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{n as t,t as n}from"./utils-CCf8FG6h.js";var r,i;function a(){return(a=e((()=>{t(),r=[{elem:`path`,attrs:{d:`M29,27.5859l-7.5521-7.5521a11.0177,11.0177,0,1,0-1.4141,1.4141L27.5859,29ZM4,13a9,9,0,1,1,9,9A9.01,9.01,0,0,1,4,13Z`}}],i=n(`search`,`0 0 32 32`,r)})))()}export{i as n,a as t};
