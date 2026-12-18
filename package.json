@@ -1,14 +1,17 @@
 {
   "name": "@hcl-software/enchanted-react-components",
-  "version": "0.0.0",
-  "description": "Private internal React component library for HCL products, built on Base UI.",
-  "private": true,
+  "version": "4.0.0",
+  "description": "Preview of the Enchanted React component library for HCL products, matching the Enchanted V3 design system, built on Base UI.",
   "license": "Apache-2.0",
   "author": "Hanjo Hagemeier <hanjo.hagemeier@hcl.com>",
   "contributors": [
     "Angelo rick Asoy <angelorick.asoy@hcl.com>",
     "Satish Kumar <kumarsati@hcl.com>"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HCL-TECH-SOFTWARE/enchanted-react-components.git"
+  },
   "type": "module",
   "sideEffects": [
     "**/*.css"
