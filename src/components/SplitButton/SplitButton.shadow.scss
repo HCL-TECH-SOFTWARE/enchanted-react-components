@@ -92,6 +92,6 @@
   // The focused segment sits above its neighbour so its whole focus ring shows at the seam.
   .splitButtonButton:focus-visible,
   .splitButtonTrigger:focus-visible {
-    z-index: 1;
+    z-index: var(--z-index-raised);
   }
 }

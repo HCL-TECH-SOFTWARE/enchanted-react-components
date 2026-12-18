@@ -23,7 +23,9 @@ import { cn } from '../../utils/cn';
 
 /** How the checkboxes of a {@link CheckboxGroup} are laid out. Figma `orientation`. */
 export const CheckboxGroupOrientation = {
+  /** Checkboxes stacked in a column. */
   Vertical: 'vertical',
+  /** Checkboxes in a row that wraps when there is no room. */
   Horizontal: 'horizontal',
 } as const;
 
@@ -95,6 +97,14 @@ export interface CheckboxGroupProps
  * Builds on the Base UI `CheckboxGroup` inside `Field` and `Fieldset`: the label is the fieldset legend,
  * and the helper text and error message are linked to the group with `aria-describedby`.
  * Styles live in the `ThemeProvider` boundary; override with tokens or `::part(root)`.
+ *
+ * @example
+ * ```tsx
+ * <CheckboxGroup label="Notifications" helperText="Choose at least one.">
+ *   <Checkbox value="email" label="Email" />
+ *   <Checkbox value="sms" label="SMS" />
+ * </CheckboxGroup>
+ * ```
  */
 export const CheckboxGroup = ({
   className,

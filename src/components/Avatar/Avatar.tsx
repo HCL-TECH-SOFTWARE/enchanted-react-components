@@ -60,16 +60,27 @@ export type AvatarSizeType = (typeof AvatarSize)[keyof typeof AvatarSize];
 
 /** Color of an {@link Avatar}. Maps to the Figma `color` property. */
 export const AvatarColor = {
+  /** Grey accent colors. The default. */
   Default: 'default',
+  /** Green accent colors. */
   Green: 'green',
+  /** Red accent colors. */
   Red: 'red',
+  /** Teal accent colors. */
   Teal: 'teal',
+  /** Orange accent colors. */
   Orange: 'orange',
+  /** Blue accent colors. */
   Blue: 'blue',
+  /** Yellow accent colors. */
   Yellow: 'yellow',
+  /** Indigo accent colors. */
   Indigo: 'indigo',
+  /** Lime accent colors. */
   Lime: 'lime',
+  /** Purple accent colors. */
   Purple: 'purple',
+  /** Magenta accent colors. */
   Magenta: 'magenta',
 } as const;
 

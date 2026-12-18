@@ -79,6 +79,7 @@ export const Tabs = ({ showDivider = true, panels, children, className, ...props
 );
 
 /** Props of the {@link TabsPanel}. Extends the Base UI `Tabs.Panel` props, which are passed through. */
+/** Props of {@link TabsPanel}. */
 // The panel adds no props of its own; the interface is still exported as the guide requires.
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface TabsPanelProps extends ComponentProps<typeof BaseTabs.Panel> {}

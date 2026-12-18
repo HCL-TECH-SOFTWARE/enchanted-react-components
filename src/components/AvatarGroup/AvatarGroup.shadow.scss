@@ -68,7 +68,7 @@ $surfaces: (
   // The avatars are drawn above the overflow count, which they overlap (Figma z-order).
   .avatarGroupAvatars {
     position: relative;
-    z-index: 1;
+    z-index: var(--z-index-raised);
     display: flex;
     flex: none;
     align-items: center;

@@ -77,7 +77,7 @@
   // The Buttons sit above the link's hit area, so they keep their own clicks and hover.
   .sidebarListItemButton {
     position: relative;
-    z-index: 1;
+    z-index: var(--z-index-raised);
     flex: none;
   }
 

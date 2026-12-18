@@ -35,7 +35,9 @@ export type TableSizeType = (typeof TableSize)[keyof typeof TableSize];
  */
 export interface TableProps
   extends Omit<ComponentProps<'table'>, 'className' | 'style'> {
+  /** Extra class name for the wrapper element (the `part="root"` element), not the `table`. */
   className?: string;
+  /** Inline style for the wrapper element (the `part="root"` element), not the `table`. */
   style?: ComponentProps<'div'>['style'];
   /**
    * Density of the table. It does not reach the rows: set `size` on each `TableRow`,

@@ -21,19 +21,45 @@ import { PortalContainerContext } from './PortalContainerContext';
 import { boundaryStyles } from './boundaryStyles';
 
 /** Theme modes the provider can apply through `data-theme`. */
-export const ThemeMode = { Light: 'light', Dark: 'dark' } as const;
+export const ThemeMode = {
+  /** The light theme. */
+  Light: 'light',
+  /** The dark theme. */
+  Dark: 'dark',
+} as const;
+/** Union of the {@link ThemeMode} values. */
 export type ThemeMode = (typeof ThemeMode)[keyof typeof ThemeMode];
 
 /** Text directions the provider can apply through `dir`. */
-export const Direction = { Ltr: 'ltr', Rtl: 'rtl' } as const;
+export const Direction = {
+  /** Left to right. */
+  Ltr: 'ltr',
+  /** Right to left. */
+  Rtl: 'rtl',
+} as const;
+/** Union of the {@link Direction} values. */
 export type Direction = (typeof Direction)[keyof typeof Direction];
 
 /** How the provider isolates component styles; `open` and `closed` match `ShadowRootMode`. */
-export const ShadowRootType = { None: 'none', Open: 'open', Closed: 'closed' } as const;
+export const ShadowRootType = {
+  /** No shadow root; component styles are injected into the host's own tree. */
+  None: 'none',
+  /** An open shadow root, so page scripts can reach `host.shadowRoot`. */
+  Open: 'open',
+  /** A closed shadow root, which page scripts cannot reach. */
+  Closed: 'closed',
+} as const;
+/** Union of the {@link ShadowRootType} values. */
 export type ShadowRootType = (typeof ShadowRootType)[keyof typeof ShadowRootType];
 
 /** Token overrides the Storybook toolbar can switch on to demo the customization route. */
-export const CustomOverrides = { None: 'none', Custom: 'custom' } as const;
+export const CustomOverrides = {
+  /** No token overrides. */
+  None: 'none',
+  /** The demo token overrides. */
+  Custom: 'custom',
+} as const;
+/** Union of the {@link CustomOverrides} values. */
 export type CustomOverrides = (typeof CustomOverrides)[keyof typeof CustomOverrides];
 
 /** Props of {@link ThemeProvider}. */
@@ -51,6 +77,7 @@ export interface ThemeProviderProps {
   className?: string;
   /** Inline style for the host element; use it to override tokens. */
   style?: CSSProperties;
+  /** Content rendered inside the style boundary. */
   children?: ReactNode;
 }
 

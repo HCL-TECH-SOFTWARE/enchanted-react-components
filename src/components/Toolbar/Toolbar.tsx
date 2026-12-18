@@ -78,6 +78,7 @@ export const Toolbar = ({ size = ToolbarSize.Medium, className, children, ...pro
 );
 
 /** Props of the {@link ToolbarGroup}. Extends the Base UI `Toolbar.Group` props. */
+/** Props of {@link ToolbarGroup}. */
 // The guide requires a named props interface, even when it adds no props of its own.
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface ToolbarGroupProps extends ComponentProps<typeof BaseToolbar.Group> {}
@@ -89,6 +90,7 @@ export interface ToolbarGroupProps extends ComponentProps<typeof BaseToolbar.Gro
 export const ToolbarGroup = (props: ToolbarGroupProps) => <BaseToolbar.Group {...props} />;
 
 /** Props of the {@link ToolbarButton}. Extends the Base UI `Toolbar.Button` props. */
+/** Props of {@link ToolbarButton}. */
 // The guide requires a named props interface, even when it adds no props of its own.
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface ToolbarButtonProps extends ComponentProps<typeof BaseToolbar.Button> {}
@@ -106,6 +108,7 @@ export interface ToolbarButtonProps extends ComponentProps<typeof BaseToolbar.Bu
 export const ToolbarButton = (props: ToolbarButtonProps) => <BaseToolbar.Button {...props} />;
 
 /** Props of the {@link ToolbarSeparator}. Extends the Base UI `Toolbar.Separator` props. */
+/** Props of {@link ToolbarSeparator}. */
 // The guide requires a named props interface, even when it adds no props of its own.
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface ToolbarSeparatorProps extends ComponentProps<typeof BaseToolbar.Separator> {}

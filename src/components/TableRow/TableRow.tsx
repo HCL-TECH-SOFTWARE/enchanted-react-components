@@ -103,6 +103,15 @@ const moveFocusInRow = (event: KeyboardEvent<HTMLTableRowElement>) => {
  * A body row. It renders a `tr`. Hover and focus looks are CSS, not props. While the row has focus, ArrowLeft and
  * ArrowRight move focus between the controls of the row (checkbox, switch, actions), and ArrowUp and ArrowDown
  * move it to the same control in the row above or below.
+ *
+ * @example
+ * ```tsx
+ * <Table aria-label="People">
+ *   <TableRow selected>
+ *     <TableCell>Ada Lovelace</TableCell>
+ *   </TableRow>
+ * </Table>
+ * ```
  */
 export const TableRow = ({
   size = TableSize.Medium,

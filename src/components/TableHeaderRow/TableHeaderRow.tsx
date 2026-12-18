@@ -36,6 +36,13 @@ export interface TableHeaderRowProps extends ComponentProps<'tr'> {
 
 /**
  * The header row. It renders a `tr`. Hover and focus looks are CSS, not props.
+ *
+ * @example
+ * ```tsx
+ * <Table aria-label="People" header={<TableHeaderRow><TableHeaderCell>Name</TableHeaderCell></TableHeaderRow>}>
+ *   <TableRow>...</TableRow>
+ * </Table>
+ * ```
  */
 export const TableHeaderRow = ({
   size = TableSize.Medium,

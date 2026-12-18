@@ -40,6 +40,7 @@ export interface TableToolbarAction {
  * given, and any `children` after them.
  */
 export interface TableToolbarProps extends Omit<ReactComponentProps<typeof BaseToolbar.Root>, 'className'> {
+  /** Extra class name for the toolbar root (the `part="root"` element). */
   className?: string;
   /** Selection text, for example `2 selected`. Shown when set. */
   selectionLabel?: string;

@@ -162,6 +162,11 @@ const useControllableState = <T,>(value: T | undefined, defaultValue: T): [T, (n
  * The title is the one interactive element that opens the asset (`href` or `onOpen`); its hit area
  * stretches over the card while the checkbox, favorite toggle and menu button stay above it, so no
  * interactive control is nested in another.
+ *
+ * @example
+ * ```tsx
+ * <AssetCard title="Quarterly report" description="Updated 2 hours ago" href="/assets/42" />
+ * ```
  */
 export const AssetCard = ({
   variant = AssetCardVariant.Filled,
