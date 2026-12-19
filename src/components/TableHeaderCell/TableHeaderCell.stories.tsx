@@ -14,7 +14,7 @@
  * ======================================================================== */
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ThemeMode } from '../../theme/ThemeProvider';
+import { Direction, ThemeMode } from '../../theme/ThemeProvider';
 import { Table } from '../Table';
 import { TableHeaderRow } from '../TableHeaderRow';
 import { TableHeaderCell, TableHeaderCellAlign, TableHeaderCellSort } from './TableHeaderCell';
@@ -153,5 +153,23 @@ export const AllVariantsDark: Story = {
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
+  render: renderAllVariants,
+};
+
+/** A visual-regression matrix for the light theme. Not documentation: see the axis stories above. Same as the left-to-right story, in right-to-left (RTL). */
+export const AllVariantsLightRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false }, ownTable: true },
+  name: 'AllVariants-Light-RTL',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
+  render: renderAllVariants,
+};
+
+/** A visual-regression matrix for the dark theme. Not documentation: see the axis stories above. Same as the left-to-right story, in right-to-left (RTL). */
+export const AllVariantsDarkRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false }, ownTable: true },
+  name: 'AllVariants-Dark-RTL',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
   render: renderAllVariants,
 };

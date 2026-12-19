@@ -14,7 +14,7 @@
  * ======================================================================== */
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ThemeMode } from '../../theme';
+import { Direction, ThemeMode } from '../../theme';
 import { Meter, MeterStatus } from './Meter';
 
 const meta = {
@@ -90,5 +90,21 @@ export const AllVariantsDark: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
+  render: () => <AllVariantsMatrix />,
+};
+
+/** Visual regression snapshot of every status, with and without helper text, in the light theme. Same as the left-to-right story, in right-to-left (RTL). */
+export const AllVariantsLightRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
+  render: () => <AllVariantsMatrix />,
+};
+
+/** Visual regression snapshot of every status, with and without helper text, in the dark theme. Same as the left-to-right story, in right-to-left (RTL). */
+export const AllVariantsDarkRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
   render: () => <AllVariantsMatrix />,
 };

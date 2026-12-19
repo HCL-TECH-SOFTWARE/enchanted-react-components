@@ -23,7 +23,7 @@ import ItalicIcon from '@hcl-software/enchanted-icons-react/carbon/es/text--ital
 import UnderlineIcon from '@hcl-software/enchanted-icons-react/carbon/es/text--underline';
 import { ToggleButton } from '../ToggleButton';
 import { ToggleButtonGroup, ToggleButtonGroupSize } from './ToggleButtonGroup';
-import { ThemeMode } from '../../theme/ThemeProvider';
+import { Direction, ThemeMode } from '../../theme/ThemeProvider';
 
 /**
  * Extract enum values from const objects while filtering out Storybook's injected metadata
@@ -177,5 +177,33 @@ export const AllVariantsDark: Story = {
   name: 'AllVariants-Dark',
   tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Dark },
+  render: AllVariantsLight.render,
+};
+
+/**
+ * Every size with and without `disablePadding`, with two neighbors pressed to show the shared border, in the light
+ * theme, for visual regression review. The inverse colors are below on a dark surface. Not documentation. Same as the left-to-right story, in right-to-left (RTL).
+ */
+export const AllVariantsLightRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  name: 'AllVariants-Light-RTL',
+  tags: ['visual', '!autodocs'],
+  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
+  render: () => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'calc(var(--padding-sm) * 4)' }}>
+      <GroupTable inverse={false} />
+      <div style={{ padding: 'calc(var(--padding-sm) * 2)', background: 'var(--color-background-primary-inverse)' }}>
+        <GroupTable inverse />
+      </div>
+    </div>
+  ),
+};
+
+/** The same table in the dark theme, for visual regression review. Same as the left-to-right story, in right-to-left (RTL). */
+export const AllVariantsDarkRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  name: 'AllVariants-Dark-RTL',
+  tags: ['visual', '!autodocs'],
+  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
   render: AllVariantsLight.render,
 };

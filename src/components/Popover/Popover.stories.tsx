@@ -17,7 +17,7 @@ import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button, ButtonSize, ButtonVariant, ButtonColor } from '../Button';
-import { ThemeMode, usePortalContainer } from '../../theme';
+import { Direction, ThemeMode, usePortalContainer } from '../../theme';
 import { Popover, PopoverAlign, PopoverSide } from './Popover';
 import type { PopoverProps } from './Popover';
 
@@ -227,5 +227,29 @@ export const AllVariantsDark: Story = {
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
+  render: renderMatrix,
+};
+
+/**
+ * Every side and alignment combination in the light theme, for visual regression review. Not
+ * documentation: learn from the axis stories above. Same as the left-to-right story, in right-to-left (RTL).
+ */
+export const AllVariantsLightRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  name: 'AllVariants-Light-RTL',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
+  render: renderMatrix,
+};
+
+/**
+ * Every side and alignment combination in the dark theme, for visual regression review. Not
+ * documentation: learn from the axis stories above. Same as the left-to-right story, in right-to-left (RTL).
+ */
+export const AllVariantsDarkRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  name: 'AllVariants-Dark-RTL',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
   render: renderMatrix,
 };

@@ -17,7 +17,7 @@ import { Fragment } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import WarningIcon from '@hcl-software/enchanted-icons-react/carbon/es/warning';
 import { Tag, TagEmphasis, TagType } from './Tag';
-import { ThemeMode } from '../../theme/ThemeProvider';
+import { Direction, ThemeMode } from '../../theme/ThemeProvider';
 
 const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>
   Object.entries(options)
@@ -129,6 +129,86 @@ export const AllVariantsDark: Story = {
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
+  render: (args) => {
+    const emphases = getEnumValues(TagEmphasis);
+    return (
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: `max-content repeat(${emphases.length}, max-content)`,
+          alignItems: 'center',
+          justifyItems: 'start',
+          gap: 'calc(var(--padding-sm) * 2) calc(var(--padding-sm) * 3)',
+        }}
+      >
+        <span />
+        {emphases.map((emphasis) => (
+          <strong key={emphasis}>{emphasis}</strong>
+        ))}
+        {getEnumValues(TagType).map((type) => (
+          <Fragment key={type}>
+            <span>{type}</span>
+            {emphases.map((emphasis) => (
+              <Tag key={emphasis} {...args} type={type} emphasis={emphasis}>
+                Tag
+              </Tag>
+            ))}
+          </Fragment>
+        ))}
+      </div>
+    );
+  },
+};
+
+/**
+ * Every type and emphasis combination, in the light theme, for visual regression review. Not documentation: learn
+ * from the axis stories above. Types are rows and emphasis levels are columns. Same as the left-to-right story, in right-to-left (RTL).
+ */
+export const AllVariantsLightRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  name: 'AllVariants-Light-RTL',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
+  render: (args) => {
+    const emphases = getEnumValues(TagEmphasis);
+    return (
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: `max-content repeat(${emphases.length}, max-content)`,
+          alignItems: 'center',
+          justifyItems: 'start',
+          gap: 'calc(var(--padding-sm) * 2) calc(var(--padding-sm) * 3)',
+        }}
+      >
+        <span />
+        {emphases.map((emphasis) => (
+          <strong key={emphasis}>{emphasis}</strong>
+        ))}
+        {getEnumValues(TagType).map((type) => (
+          <Fragment key={type}>
+            <span>{type}</span>
+            {emphases.map((emphasis) => (
+              <Tag key={emphasis} {...args} type={type} emphasis={emphasis}>
+                Tag
+              </Tag>
+            ))}
+          </Fragment>
+        ))}
+      </div>
+    );
+  },
+};
+
+/**
+ * Every type and emphasis combination, in the dark theme, for visual regression review. Not documentation: learn
+ * from the axis stories above. Types are rows and emphasis levels are columns. Same as the left-to-right story, in right-to-left (RTL).
+ */
+export const AllVariantsDarkRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  name: 'AllVariants-Dark-RTL',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
   render: (args) => {
     const emphases = getEnumValues(TagEmphasis);
     return (

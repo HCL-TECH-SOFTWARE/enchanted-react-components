@@ -18,7 +18,7 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import AddIcon from '@hcl-software/enchanted-icons-react/carbon/es/add';
-import { ThemeMode } from '../../theme';
+import { Direction, ThemeMode } from '../../theme';
 import { Button, ButtonColor, ButtonVariant } from '../Button';
 import { Tooltip, TooltipSize } from './Tooltip';
 
@@ -110,5 +110,23 @@ export const AllVariantsDark: Story = {
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
+  render: renderAllVariants,
+};
+
+/** Review every Tooltip variant (size, long text) against the light theme during visual regression checks. Same as the left-to-right story, in right-to-left (RTL). */
+export const AllVariantsLightRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  name: 'AllVariants-Light-RTL',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
+  render: renderAllVariants,
+};
+
+/** Review every Tooltip variant (size, long text) against the dark theme during visual regression checks. Same as the left-to-right story, in right-to-left (RTL). */
+export const AllVariantsDarkRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  name: 'AllVariants-Dark-RTL',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
   render: renderAllVariants,
 };

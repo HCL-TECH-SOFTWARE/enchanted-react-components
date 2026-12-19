@@ -18,7 +18,7 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import SettingsIcon from '@hcl-software/enchanted-icons-react/carbon/es/settings';
-import { ThemeMode } from '../../theme';
+import { Direction, ThemeMode } from '../../theme';
 import { TabsDynamic } from '../TabsDynamic';
 import { TabDynamic, TabDynamicWidth } from './TabDynamic';
 import { TabDynamicSurface } from './TabDynamicSurfaceContext';
@@ -187,5 +187,23 @@ export const AllVariantsDark: Story = {
   name: 'AllVariants-Dark',
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
+  render: renderAllVariants,
+};
+
+/** Review every TabDynamic variant (surface, width, close, icon, selected, disabled) against the light theme during visual regression checks. Same as the left-to-right story, in right-to-left (RTL). */
+export const AllVariantsLightRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  name: 'AllVariants-Light-RTL',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
+  render: renderAllVariants,
+};
+
+/** Review every TabDynamic variant (surface, width, close, icon, selected, disabled) against the dark theme during visual regression checks. Same as the left-to-right story, in right-to-left (RTL). */
+export const AllVariantsDarkRtl: Story = {
+  parameters: { chromatic: { disableSnapshot: false } },
+  name: 'AllVariants-Dark-RTL',
+  tags: ['visual'],
+  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
   render: renderAllVariants,
 };
