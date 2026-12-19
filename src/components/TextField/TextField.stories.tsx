@@ -112,7 +112,25 @@ const Row = ({ children }: { children: ReactNode }) => (
 
 const meta = {
   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
-  parameters: { chromatic: { disableSnapshot: true } },
+  parameters: {
+    chromatic: { disableSnapshot: true },
+    // Show code writes out the sample slot content instead of the story helpers.
+    snippet: {
+      inline: {
+        ReplyQuote: `<div>
+  <QuotesIcon aria-hidden />
+  <strong>Name Surname</strong>
+  <Button iconButton icon={<CloseIcon aria-hidden />} variant={ButtonVariant.Text} size={ButtonSize.Small} aria-label="Remove quote" />
+  <span>Lorem ipsum dolor sit amet</span>
+</div>`,
+        Attachment: `<div>
+  <DocumentIcon aria-hidden />
+  <span>project-brief.pdf</span>
+  <Button iconButton icon={<CloseIcon aria-hidden />} variant={ButtonVariant.Text} size={ButtonSize.Small} aria-label="Remove attachment" />
+</div>`,
+      },
+    },
+  },
   title: 'Components/Inputs/TextField',
   component: TextField,
   tags: ['autodocs'],

@@ -14,6 +14,7 @@
  * ======================================================================== */
 
 import type { StorybookConfig } from '@storybook/react-vite';
+import { mergeConfig } from 'vite';
 
 const config: StorybookConfig = {
   stories: ['../src/**/*.stories.@(ts|tsx)', '../.storybook/guides/*.mdx'],
@@ -22,6 +23,15 @@ const config: StorybookConfig = {
   // The default `react-docgen` cannot resolve `(typeof Obj)[keyof typeof Obj]`, which is how the
   // `as const` option types are derived, and shows them as `unknown[union]`.
   typescript: { reactDocgen: 'react-docgen-typescript' },
+  viteFinal: (config) =>
+    mergeConfig(config, {
+      build: {
+        rolldownOptions: {
+          // Docs serializes nested components and story helpers using their runtime names.
+          output: { keepNames: true },
+        },
+      },
+    }),
 };
 
 export default config;

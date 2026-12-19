@@ -76,7 +76,11 @@ const Demo = ({ triggerLabel = 'Show popover', autoOpen = true, ...popoverProps 
 // Annotated, not `satisfies`: the inferred type would reference a Base UI handle type that cannot be named.
 const meta: Meta<typeof Popover> = {
   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
-  parameters: { chromatic: { disableSnapshot: true } },
+  parameters: {
+    chromatic: { disableSnapshot: true },
+    // Show code names the real component; `Demo` only adds the trigger button and the open state.
+    snippet: { helper: 'Demo', component: 'Popover', extraProps: 'trigger={<Button>Show popover</Button>}', helperOnlyProps: ['triggerLabel', 'autoOpen'] },
+  },
   title: 'Components/Feedback/Popover',
   component: Popover,
   tags: ['autodocs'],

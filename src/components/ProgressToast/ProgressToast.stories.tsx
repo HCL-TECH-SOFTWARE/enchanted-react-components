@@ -68,7 +68,27 @@ const InteractiveToast = ({ expanded: initialExpanded = true, onExpandedChange, 
 
 const meta = {
   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
-  parameters: { chromatic: { disableSnapshot: true } },
+  parameters: {
+    chromatic: { disableSnapshot: true },
+    // Show code names the real components: `InteractiveToast` only keeps the expanded state for the story,
+    // and `MixedItems` is a list of sample files.
+    snippet: {
+      helper: 'InteractiveToast',
+      component: 'ProgressToast',
+      inline: {
+        // Listed first, so the `MixedItems` it contains is written out too.
+        ControlledToast: `<ProgressToast durationLeft="27 min 45 sec" expanded={expanded} onExpandedChange={setExpanded}>
+  <MixedItems />
+</ProgressToast>`,
+        MixedItems: `<ul>
+  <ProgressListItem status={ProgressListItemStatus.Success} fileName="Brochure.pdf" fileSize="1.2 MB" />
+  <ProgressListItem status={ProgressListItemStatus.Error} fileName="Photo.png" fileSize="3.4 MB" />
+  <ProgressListItem status={ProgressListItemStatus.Processing} fileName="Video.mp4" fileSize="48 MB" />
+  <ProgressListItem status={ProgressListItemStatus.Pending} fileName="Archive.zip" fileSize="12 MB" />
+</ul>`,
+      },
+    },
+  },
   title: 'Components/Feedback/ProgressToast',
   component: ProgressToast,
   tags: ['autodocs'],

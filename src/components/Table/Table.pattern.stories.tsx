@@ -274,7 +274,44 @@ const meta = {
   title: 'Patterns/Table',
   component: PeopleTable,
   tags: ['autodocs'],
-  parameters: { layout: 'padded' },
+  parameters: {
+    layout: 'padded',
+    docs: {
+      source: {
+        // `PeopleTable` is the story's own sample (state, sorting and paging), not a component, so Show code
+        // shows the Table parts it is built from.
+        code: `<Table
+  size={TableSize.Medium}
+  aria-label="People"
+  header={
+    <TableHeaderRow size={TableSize.Medium} checkbox={<Checkbox aria-label="Select all rows" disablePadding />}>
+      <TableHeaderCell sort={TableHeaderCellSort.Ascending} showSortIcon>Name</TableHeaderCell>
+      <TableHeaderCell>Role</TableHeaderCell>
+      <TableHeaderCell align={TableHeaderCellAlign.Right}>Orders</TableHeaderCell>
+    </TableHeaderRow>
+  }
+  pagination={
+    <TablePagination
+      aria-label="Table pagination"
+      rowsPerPageLabel="Rows per page"
+      rowsPerPageOptions={[{ value: '10', label: '10' }]}
+      rowsPerPageValue="10"
+      rangeLabel="1–10 of 42"
+      page={1}
+      totalPages={5}
+      onPageChange={setPage}
+    />
+  }
+>
+  <TableRow size={TableSize.Medium} checkbox={<Checkbox aria-label="Select Ada Lovelace" disablePadding />}>
+    <TableCell type={TableCellType.Identifier} avatar={<Avatar>AL</Avatar>}>Ada Lovelace</TableCell>
+    <TableCell>Engineer</TableCell>
+    <TableCell type={TableCellType.Number}>1,204</TableCell>
+  </TableRow>
+</Table>`,
+      },
+    },
+  },
 } satisfies Meta<typeof PeopleTable>;
 
 export default meta;

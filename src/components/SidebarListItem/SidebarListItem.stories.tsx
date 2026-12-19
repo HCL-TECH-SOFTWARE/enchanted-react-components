@@ -40,7 +40,11 @@ const Sidebar = ({ children, label = 'Main' }: { children: ReactNode; label?: st
 
 const meta = {
   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
-  parameters: { chromatic: { disableSnapshot: true } },
+  parameters: {
+    chromatic: { disableSnapshot: true },
+    // Show code shows the list the items sit in; `Sidebar` is the story's frame (a nav with a fixed width).
+    snippet: { helper: 'Sidebar', component: 'ul', extraProps: 'aria-label="Main"', helperOnlyProps: ['label'] },
+  },
   title: 'Components/Navigation/SidebarListItem',
   component: SidebarListItem,
   tags: ['autodocs'],

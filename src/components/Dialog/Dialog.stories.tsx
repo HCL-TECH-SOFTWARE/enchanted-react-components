@@ -109,6 +109,8 @@ const meta = {
     open: { control: false },
     defaultOpen: { control: false },
   },
+  // Show code names the real component; `Demo` only adds the trigger button and the open state.
+  parameters: { snippet: { helper: 'Demo', component: 'Dialog', extraProps: 'open={open} onOpenChange={setOpen}', helperOnlyProps: ['triggerLabel', 'autoOpen'], inline: { Paragraphs: '<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>' } } },
   render: (args) => <Demo {...args} />,
 } satisfies Meta<typeof Dialog>;
 
