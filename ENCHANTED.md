@@ -41,6 +41,7 @@ This table is the source of truth for the proposed first-release component set, 
 | FormLabel | [Base UI Field](https://base-ui.com/react/components/field) | [FormLabel Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=22891-21455&m=dev) |
 | Dialog | [Base UI Dialog](https://base-ui.com/react/components/dialog) | [Dialog Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=29243-2756&m=dev) |
 | AlertDialog | [Base UI Alert Dialog](https://base-ui.com/react/components/alert-dialog) | [AlertDialog Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3--POC-?node-id=29412-1654&m=dev) |
+| Drawer | [Base UI Drawer](https://base-ui.com/react/components/drawer) | [Drawer Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30926-2592&m=dev) |
 | Avatar | [Base UI Avatar](https://base-ui.com/react/components/avatar) | [Avatar Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=4278-43247&m=dev) |
 | AvatarGroup | None (native `div`; composes Avatar and Button) | [AvatarGroup Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=31190-13581&m=dev) |
 | Badge | NONE | [Badge Figma](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=11517-142163&m=dev) |
