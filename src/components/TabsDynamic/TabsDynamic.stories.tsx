@@ -23,6 +23,7 @@ import { ThemeMode } from '../../theme';
 import { TabDynamic, TabDynamicSurface } from '../TabDynamic';
 import { TabsPanel } from '../Tabs';
 import { TabsDynamic } from './TabsDynamic';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 const values = <T extends Record<string, string>>(options: T): T[keyof T][] =>
   Object.entries(options)
@@ -37,7 +38,11 @@ const meta = {
   title: 'Components/Navigation/TabsDynamic',
   component: TabsDynamic,
   tags: ['autodocs'],
-  args: { defaultValue: 'Pricing rules' },
+  args: {
+    ...eventArgs(TabsDynamic, 'onAddClick', 'onOverflowClick', 'onValueChange'),
+    defaultValue: 'Pricing rules',
+  },
+  decorators: [withEventLogging],
   argTypes: {
     surface: { control: 'select', options: values(TabDynamicSurface) },
     panels: { control: false },

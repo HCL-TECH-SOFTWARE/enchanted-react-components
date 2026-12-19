@@ -19,6 +19,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { ThemeMode } from '../../theme';
 import { DragHandle, DragHandlePanelSide } from './DragHandle';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 // Height of the demo frame; not a design value.
 const DEMO_HEIGHT = 160;
@@ -38,7 +39,14 @@ const meta = {
   title: 'Components/Inputs/DragHandle',
   component: DragHandle,
   tags: ['autodocs'],
-  args: { 'aria-label': 'Resize panel', min: 200, max: 600, defaultValue: 320 },
+  args: {
+    ...eventArgs(DragHandle, 'onValueChange'),
+    'aria-label': 'Resize panel',
+    min: 200,
+    max: 600,
+    defaultValue: 320,
+  },
+  decorators: [withEventLogging],
   argTypes: {
     panelSide: { control: 'select', options: getEnumValues(DragHandlePanelSide) },
   },

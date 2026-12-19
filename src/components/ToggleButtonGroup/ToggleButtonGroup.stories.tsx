@@ -24,6 +24,7 @@ import UnderlineIcon from '@hcl-software/enchanted-icons-react/carbon/es/text--u
 import { ToggleButton } from '../ToggleButton';
 import { ToggleButtonGroup, ToggleButtonGroupSize } from './ToggleButtonGroup';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 /**
  * Extract enum values from const objects while filtering out Storybook's injected metadata
@@ -40,7 +41,8 @@ const meta = {
   title: 'Components/Inputs/ToggleButtonGroup',
   component: ToggleButtonGroup,
   tags: ['autodocs'],
-  args: { 'aria-label': 'Text alignment', defaultValue: ['left'] },
+  args: { ...eventArgs(ToggleButtonGroup, 'onValueChange'), 'aria-label': 'Text alignment', defaultValue: ['left'] },
+  decorators: [withEventLogging],
   argTypes: {
     size: { control: 'select', options: getEnumValues(ToggleButtonGroupSize) },
   },

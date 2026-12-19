@@ -22,6 +22,7 @@ import { ListItem } from '../ListItem';
 import { Menu, MenuSize } from './Menu';
 import { MenuItem } from './MenuItem';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 /**
  * Values of an `as const` object. Storybook's docgen plugin adds `displayName` (a string) and
@@ -39,6 +40,7 @@ const meta = {
   component: Menu,
   tags: ['autodocs'],
   args: {
+    ...eventArgs(Menu, 'onItemHighlighted', 'onOpenChange', 'onOpenChangeComplete'),
     trigger: <Button variant={ButtonVariant.Outlined}>Open menu</Button>,
     defaultOpen: true,
     modal: false,
@@ -62,7 +64,7 @@ const meta = {
     onOpenChangeComplete: { control: false },
   },
   // The popup is portaled and positioned, so the canvas needs room for it.
-  decorators: [(Story) => <div style={{ minHeight: 'calc(var(--padding-md) * 20)' }}>{Story()}</div>],
+  decorators: [withEventLogging, (Story) => <div style={{ minHeight: 'calc(var(--padding-md) * 20)' }}>{Story()}</div>],
 } satisfies Meta<typeof Menu>;
 
 export default meta;

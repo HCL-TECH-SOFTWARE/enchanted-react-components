@@ -16,6 +16,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ThemeMode } from '../../theme';
 import { ListIndent, ListIndentLevel } from './ListIndent';
+import { withEventLogging } from '../../storybook/events';
 
 /**
  * Values of an `as const` object, without the keys Storybook's docgen adds to it.
@@ -32,6 +33,7 @@ const meta = {
   title: 'Components/Navigation/ListIndent',
   component: ListIndent,
   tags: ['autodocs'],
+  decorators: [withEventLogging],
   argTypes: {
     level: { control: 'select', options: getEnumValues(ListIndentLevel) },
     render: { control: false },

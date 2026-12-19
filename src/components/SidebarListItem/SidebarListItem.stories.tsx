@@ -21,6 +21,7 @@ import DocumentIcon from '@hcl-software/enchanted-icons-react/carbon/es/document
 import SettingsIcon from '@hcl-software/enchanted-icons-react/carbon/es/settings';
 import { ThemeMode } from '../../theme';
 import { SidebarListItem, SidebarListItemCurrent, SidebarListItemLevel } from './SidebarListItem';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 /**
  * Values of an `as const` object, without the keys Storybook's docgen adds to it.
@@ -46,10 +47,12 @@ const meta = {
   tags: ['autodocs'],
   // A child item, so the chevron has something to expand in every story that spreads `args`.
   args: {
+    ...eventArgs(SidebarListItem, 'onEndActionClick', 'onExpandedChange'),
     label: 'Item',
     href: '#',
     children: <SidebarListItem label="Child item" href="#" level={SidebarListItemLevel.Two} showExpandButton={false} />,
   },
+  decorators: [withEventLogging],
   argTypes: {
     current: { control: 'select', options: getEnumValues(SidebarListItemCurrent) },
     level: { control: 'select', options: getEnumValues(SidebarListItemLevel) },

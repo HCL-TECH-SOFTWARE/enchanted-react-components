@@ -21,6 +21,7 @@ import { Checkbox } from '../Checkbox';
 import { TableHeaderCell, TableHeaderCellAlign, TableHeaderCellSort } from '../TableHeaderCell';
 import { Table, TableSize } from '../Table';
 import { TableHeaderRow } from './TableHeaderRow';
+import { withEventLogging } from '../../storybook/events';
 
 const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>
   Object.entries(options)
@@ -58,7 +59,10 @@ const meta = {
     size: { control: 'select', options: getEnumValues(TableSize) },
   },
   // A header row only makes sense inside a table. Stories that render their own table set `ownTable`.
-  decorators: [(Story, { parameters }) => (parameters.ownTable ? <Story /> : <Table header={<Story />} />)],
+  decorators: [
+    withEventLogging,
+    (Story, { parameters }) => (parameters.ownTable ? <Story /> : <Table header={<Story />} />),
+  ],
 } satisfies Meta<typeof TableHeaderRow>;
 
 export default meta;

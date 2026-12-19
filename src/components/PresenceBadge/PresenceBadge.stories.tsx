@@ -16,6 +16,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ThemeMode } from '../../theme';
 import { PresenceBadge, PresenceBadgeBackground, PresenceBadgeStatus } from './PresenceBadge';
+import { withEventLogging } from '../../storybook/events';
 
 const getEnumValues = <T extends Record<string, string>>(enumObj: T) =>
   Object.entries(enumObj)
@@ -28,6 +29,7 @@ const meta = {
   title: 'Components/Data Display/PresenceBadge',
   component: PresenceBadge,
   tags: ['autodocs'],
+  decorators: [withEventLogging],
   argTypes: {
     status: { control: 'select', options: getEnumValues(PresenceBadgeStatus) },
     background: { control: 'select', options: getEnumValues(PresenceBadgeBackground) },

@@ -20,6 +20,7 @@ import SaveIcon from '@hcl-software/enchanted-icons-react/carbon/es/save';
 import { SplitButton, SplitButtonColor, SplitButtonSize, SplitButtonVariant } from './SplitButton';
 import { MenuItem } from '../Menu';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 /**
  * Extract enum values from const objects while filtering out Storybook's injected metadata
@@ -52,6 +53,7 @@ const meta = {
   component: SplitButton,
   tags: ['autodocs'],
   args: {
+    ...eventArgs(SplitButton, 'onClick'),
     children: 'Save',
     triggerLabel: 'More save options',
     menuItems: (
@@ -61,6 +63,7 @@ const meta = {
       </>
     ),
   },
+  decorators: [withEventLogging],
   argTypes: {
     variant: { control: 'select', options: getEnumValues(SplitButtonVariant) },
     color: { control: 'select', options: getEnumValues(SplitButtonColor) },

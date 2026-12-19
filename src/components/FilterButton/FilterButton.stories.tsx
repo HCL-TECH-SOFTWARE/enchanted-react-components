@@ -21,6 +21,7 @@ import { Menu, MenuItem } from '../Menu';
 import { FilterButton, FilterButtonSize } from './FilterButton';
 import type { FilterButtonProps } from './FilterButton';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { withEventLogging } from '../../storybook/events';
 
 /**
  * Extract enum values from const objects while filtering out Storybook's injected metadata
@@ -38,6 +39,7 @@ const meta = {
   component: FilterButton,
   tags: ['autodocs'],
   args: { children: 'Status' },
+  decorators: [withEventLogging],
   argTypes: {
     size: { control: 'select', options: getEnumValues(FilterButtonSize) },
     startIcon: { control: false },

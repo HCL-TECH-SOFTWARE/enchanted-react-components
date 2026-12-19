@@ -18,6 +18,7 @@ import { ThemeMode } from '../../theme/ThemeProvider';
 import { Table } from '../Table';
 import { TableHeaderRow } from '../TableHeaderRow';
 import { TableHeaderCell, TableHeaderCellAlign, TableHeaderCellSort } from './TableHeaderCell';
+import { withEventLogging } from '../../storybook/events';
 
 const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>
   Object.entries(options)
@@ -45,6 +46,7 @@ const meta = {
   // A header cell only makes sense inside a header row.
   // Stories that render their own table set the `ownTable` parameter to skip this frame.
   decorators: [
+    withEventLogging,
     (Story, { parameters }) =>
       parameters.ownTable ? (
         <Story />

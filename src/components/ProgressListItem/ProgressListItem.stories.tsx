@@ -19,6 +19,7 @@ import { fn } from 'storybook/test';
 import { ThemeMode } from '../../theme/ThemeProvider';
 import { ProgressListItem, ProgressListItemStatus } from './ProgressListItem';
 import { Link } from '../Link';
+import { withEventLogging } from '../../storybook/events';
 
 // Width of the demo list; not a design value.
 const DEMO_WIDTH = '320px';
@@ -45,7 +46,7 @@ const meta = {
   title: 'Components/Feedback/ProgressListItem',
   component: ProgressListItem,
   tags: ['autodocs'],
-  decorators: [inList],
+  decorators: [withEventLogging, inList],
   args: { fileName: 'File name', fileSize: '00.00 KB' },
   argTypes: {
     status: { control: 'select', options: getEnumValues(ProgressListItemStatus) },

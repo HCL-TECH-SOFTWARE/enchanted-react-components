@@ -21,6 +21,7 @@ import { Avatar, AvatarSize, AvatarVariant } from '../Avatar';
 import { MenuItem } from '../Menu';
 import { ThemeMode } from '../../theme';
 import { AssetCard, AssetCardTitlePosition, AssetCardVariant } from './AssetCard';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>
   Object.entries(options)
@@ -43,12 +44,14 @@ const meta = {
   component: AssetCard,
   tags: ['autodocs'],
   args: {
+    ...eventArgs(AssetCard, 'onFavoriteChange', 'onSelectedChange'),
     title: 'Product photo.jpg',
     description: 'JPG · Dec 31, 2026',
     onOpen: () => undefined,
     preview,
     menuItems,
   },
+  decorators: [withEventLogging],
   argTypes: {
     variant: { control: 'select', options: getEnumValues(AssetCardVariant) },
     titlePosition: { control: 'select', options: getEnumValues(AssetCardTitlePosition) },

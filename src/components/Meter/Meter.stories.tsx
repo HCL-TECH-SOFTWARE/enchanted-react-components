@@ -16,6 +16,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ThemeMode } from '../../theme';
 import { Meter, MeterStatus } from './Meter';
+import { withEventLogging } from '../../storybook/events';
 
 const meta = {
   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
@@ -24,6 +25,7 @@ const meta = {
   component: Meter,
   tags: ['autodocs'],
   args: { label: 'Label', value: 40, valueLabel: 'Text' },
+  decorators: [withEventLogging],
 } satisfies Meta<typeof Meter>;
 
 export default meta;

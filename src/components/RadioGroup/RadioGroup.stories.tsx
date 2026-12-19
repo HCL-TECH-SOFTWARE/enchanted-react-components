@@ -17,6 +17,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ThemeMode } from '../../theme';
 import { Radio } from '../Radio';
 import { RadioGroup, RadioGroupInvalid, RadioGroupOrientation } from './RadioGroup';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 /**
  * Entries of a const object without Storybook's injected metadata (`displayName` and
@@ -58,6 +59,7 @@ const meta = {
   component: RadioGroup,
   tags: ['autodocs'],
   args: {
+    ...eventArgs(RadioGroup, 'onValueChange'),
     label: 'Label',
     errorMessage: 'Error message',
     helperText: 'This is a helper text.',
@@ -68,6 +70,7 @@ const meta = {
       <Radio key="d" value="d" label="Label" />,
     ],
   },
+  decorators: [withEventLogging],
   argTypes: {
     orientation: { control: 'select', options: getValues(RadioGroupOrientation) },
     invalid: { control: 'select', options: getValues(RadioGroupInvalid) },

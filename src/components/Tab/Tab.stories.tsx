@@ -22,6 +22,7 @@ import { ThemeMode } from '../../theme';
 import { Badge, BadgeBackground } from '../Badge';
 import { Tabs } from '../Tabs';
 import { Tab } from './Tab';
+import { withEventLogging } from '../../storybook/events';
 
 const meta = {
   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
@@ -30,6 +31,7 @@ const meta = {
   component: Tab,
   tags: ['autodocs'],
   args: { value: 'tab', children: 'Tab' },
+  decorators: [withEventLogging],
   argTypes: { startIcon: { control: false }, badge: { control: false } },
   // A tab only works inside Tabs, which also draws the indicator under the selected one.
   render: (args) => (

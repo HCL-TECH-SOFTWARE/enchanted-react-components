@@ -22,6 +22,7 @@ import { ThemeMode } from '../../theme';
 import { ListIndentLevel } from '../ListIndent';
 import { TreeItem, TreeItemSelected } from './TreeItem';
 import type { TreeItemSelectedType } from './TreeItem';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 // Width of the demo tree; not a design value.
 const DEMO_WIDTH = 280;
@@ -240,7 +241,12 @@ const meta = {
   title: 'Components/Navigation/TreeItem',
   component: TreeItem,
   tags: ['autodocs'],
-  args: { label: 'Item', onItemSelect: fn(), onExpandedChange: fn() },
+  args: {
+    ...eventArgs(TreeItem, 'onCheckedChange', 'onEndActionClick', 'onMenuActionClick'),
+    label: 'Item',
+    onItemSelect: fn(),
+    onExpandedChange: fn(),
+  },
   argTypes: {
     label: { control: 'text' },
     details: { control: 'text' },
@@ -251,6 +257,7 @@ const meta = {
     children: { control: false },
   },
   decorators: [
+    withEventLogging,
     (Story) => (
       <Tree>
         <Story />

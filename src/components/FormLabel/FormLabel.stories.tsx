@@ -20,6 +20,7 @@ import { ThemeMode } from '../../theme/ThemeProvider';
 import { Button, ButtonSize, ButtonVariant } from '../Button';
 import { TextField } from '../TextField';
 import { FormLabel } from './FormLabel';
+import { withEventLogging } from '../../storybook/events';
 
 /** The text button the Figma `.Actions` instance shows at the end of the label row (Button, text, extra small). */
 const ActionButton = () => (
@@ -43,6 +44,7 @@ const meta = {
   tags: ['autodocs'],
   args: { label: 'Label', style: { width: 'calc(var(--padding-md) * 20)' } },
   decorators: [
+    withEventLogging,
     // FormLabel needs a Field.Root. A story that renders a TextField has its own, so it opts out.
     (Story, { parameters }) =>
       parameters.ownsField ? (

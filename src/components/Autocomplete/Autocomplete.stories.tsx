@@ -23,6 +23,7 @@ import { Autocomplete, AutocompleteSize } from './Autocomplete';
 import type { AutocompleteProps } from './Autocomplete';
 import { AutocompleteItem } from './AutocompleteItem';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 /**
  * Values of an `as const` object. Storybook's docgen plugin adds `displayName` (a string) and
@@ -100,12 +101,14 @@ const meta = {
   // Base UI opens the list only when the user types or presses the down arrow. The stories also open it on
   // a click (`openOnInputClick`), so the suggestions are easy to see while reviewing.
   args: {
+    ...eventArgs(Autocomplete, 'onItemHighlighted', 'onOpenChange', 'onOpenChangeComplete', 'onValueChange'),
     label: 'City',
     placeholder: 'Placeholder',
     items,
     openOnInputClick: true,
     style: { width: fieldWidth },
   },
+  decorators: [withEventLogging],
   argTypes: {
     size: { control: 'select', options: values(AutocompleteSize) },
     // Suggestion lists, slots and objects are structured data, which has no useful control.

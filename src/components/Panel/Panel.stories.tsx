@@ -23,6 +23,7 @@ import SettingsIcon from '@hcl-software/enchanted-icons-react/carbon/es/settings
 import { Button, ButtonColor, ButtonVariant } from '../Button';
 import { ThemeMode } from '../../theme/ThemeProvider';
 import { Panel, PanelPlacement, PanelSize } from './Panel';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 // Height of the demo frame; not a design value.
 const DEMO_HEIGHT = 387;
@@ -57,7 +58,11 @@ const meta = {
   title: 'Components/Data Display/Panel',
   component: Panel,
   tags: ['autodocs'],
-  args: { title: 'Title', children: 'Panel content' },
+  args: {
+    ...eventArgs(Panel, 'onBackClick', 'onClose', 'onHelpClick', 'onLaunchClick', 'onWidthChange'),
+    title: 'Title',
+    children: 'Panel content',
+  },
   argTypes: {
     size: { control: 'select', options: values(PanelSize) },
     placement: { control: 'select', options: values(PanelPlacement) },
@@ -71,6 +76,7 @@ const meta = {
     ref: { control: false },
   },
   decorators: [
+    withEventLogging,
     (Story) => (
       <div style={{ blockSize: DEMO_HEIGHT, inlineSize: 'fit-content', fontFamily: 'var(--font-family)' }}>
         <Story />

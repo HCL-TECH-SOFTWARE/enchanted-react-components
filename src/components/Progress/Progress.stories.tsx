@@ -16,6 +16,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ThemeMode } from '../../theme';
 import { Progress, ProgressSize } from './Progress';
+import { withEventLogging } from '../../storybook/events';
 
 /**
  * Extract values from const objects while filtering out Storybook's injected metadata
@@ -33,6 +34,7 @@ const meta = {
   component: Progress,
   tags: ['autodocs'],
   args: { 'aria-label': 'Progress' },
+  decorators: [withEventLogging],
   argTypes: {
     size: { control: 'select', options: getEnumValues(ProgressSize) },
     value: { control: { type: 'range', min: 0, max: 100, step: 1 } },

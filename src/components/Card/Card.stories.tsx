@@ -24,6 +24,7 @@ import { Button, ButtonColor, ButtonVariant } from '../Button';
 import { RadioGroup } from '../RadioGroup';
 import { ThemeMode } from '../../theme';
 import { Card, CardSize } from './Card';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>
   Object.entries(options)
@@ -59,11 +60,13 @@ const meta = {
   component: Card,
   tags: ['autodocs'],
   args: {
+    ...eventArgs(Card, 'onSelectedChange'),
     title: 'Title',
     children: content,
     headerActions,
     footerActions,
   },
+  decorators: [withEventLogging],
   argTypes: {
     size: { control: 'select', options: getEnumValues(CardSize) },
     icon: { control: false },

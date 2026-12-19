@@ -18,6 +18,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import WarningIcon from '@hcl-software/enchanted-icons-react/carbon/es/warning';
 import { Tag, TagEmphasis, TagType } from './Tag';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { withEventLogging } from '../../storybook/events';
 
 const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>
   Object.entries(options)
@@ -31,6 +32,7 @@ const meta = {
   component: Tag,
   tags: ['autodocs'],
   args: { children: 'Tag', icon: <WarningIcon /> },
+  decorators: [withEventLogging],
   argTypes: {
     type: { control: 'select', options: getEnumValues(TagType) },
     emphasis: { control: 'select', options: getEnumValues(TagEmphasis) },

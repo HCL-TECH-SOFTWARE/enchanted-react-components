@@ -20,6 +20,7 @@ import { Button, ButtonColor } from '../Button';
 import { usePortalContainer } from '../../theme';
 import { AlertDialog, AlertDialogSize } from './AlertDialog';
 import type { AlertDialogProps } from './AlertDialog';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 /**
  * Values of an `as const` object. Storybook's docgen plugin adds `displayName` (a string) and
@@ -95,11 +96,17 @@ const Paragraphs = ({ scrollTo }: { scrollTo?: 'middle' | 'bottom' }) => {
   );
 };
 
-const meta = {
+// Annotated, not `satisfies`: the inferred type would reference a Base UI handle type that cannot be named.
+const meta: Meta<typeof AlertDialog> = {
   title: 'Components/Feedback/AlertDialog',
   component: AlertDialog,
   tags: ['autodocs'],
-  args: { title: 'Title', children: 'This is a copy text.' },
+  args: {
+    ...eventArgs(AlertDialog, 'onHelpClick', 'onOpenChange', 'onOpenChangeComplete'),
+    title: 'Title',
+    children: 'This is a copy text.',
+  },
+  decorators: [withEventLogging],
   argTypes: {
     size: { control: 'select', options: values(AlertDialogSize) },
     // Slots are ReactNode props, which have no useful control. `open` is owned by the demo button.
@@ -109,7 +116,7 @@ const meta = {
     defaultOpen: { control: false },
   },
   render: (args) => <Demo {...args} />,
-} satisfies Meta<typeof AlertDialog>;
+};
 
 export default meta;
 

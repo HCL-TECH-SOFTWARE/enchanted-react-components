@@ -19,6 +19,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Select, SelectSize } from './Select';
 import type { SelectOption, SelectProps } from './Select';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 /**
  * Values of an `as const` object. Storybook's docgen plugin adds `displayName` (a string) and
@@ -52,7 +53,14 @@ const meta = {
   title: 'Components/Inputs/Select',
   component: Select,
   tags: ['autodocs'],
-  args: { label: 'Label', placeholder: 'Placeholder', options, style: { width: fieldWidth } },
+  args: {
+    ...eventArgs(Select, 'onOpenChange', 'onOpenChangeComplete', 'onValueChange'),
+    label: 'Label',
+    placeholder: 'Placeholder',
+    options,
+    style: { width: fieldWidth },
+  },
+  decorators: [withEventLogging],
   argTypes: {
     size: { control: 'select', options: values(SelectSize) },
     // Option lists, slots and objects are structured data, which has no useful control.

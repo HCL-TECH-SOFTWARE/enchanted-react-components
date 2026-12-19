@@ -27,6 +27,7 @@ import { Tag, TagType } from '../Tag';
 import { TextField, TextFieldSize } from '../TextField';
 import { TableCell, TableCellSize, TableCellType } from './TableCell';
 import type { TableCellSizeType, TableCellTypeType } from './TableCell';
+import { withEventLogging } from '../../storybook/events';
 
 const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>
   Object.entries(options)
@@ -54,6 +55,7 @@ const meta = {
   // A cell only makes sense inside a table row.
   // Stories that render their own table set the `ownTable` parameter to skip this frame.
   decorators: [
+    withEventLogging,
     (Story, { parameters }) =>
       parameters.ownTable ? (
         <Story />

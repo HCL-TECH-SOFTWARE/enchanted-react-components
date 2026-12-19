@@ -20,6 +20,7 @@ import type { AvatarGroupSurfaceType } from './AvatarGroup';
 import { Avatar, AvatarColor, AvatarSize } from '../Avatar';
 import { Menu, MenuItem } from '../Menu';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 /**
  * Extract values from const objects while filtering out Storybook's injected metadata
@@ -65,12 +66,14 @@ const meta = {
   component: AvatarGroup,
   tags: ['autodocs'],
   args: {
+    ...eventArgs(AvatarGroup, 'onOverflowClick'),
     children: avatars,
     overflowLabel: '+2',
     overflowAriaLabel: 'Show 2 more people',
     // The overflow count is clickable, so by default it opens the list of the remaining people.
     overflowPeople: REMAINING.map((person) => ({ name: person.name, avatar: remainingAvatar(person) })),
   },
+  decorators: [withEventLogging],
   argTypes: {
     size: { control: 'select', options: getEnumValues(AvatarGroupSize) },
     surface: { control: 'select', options: getEnumValues(AvatarGroupSurface) },

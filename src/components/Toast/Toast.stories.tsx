@@ -20,6 +20,7 @@ import { Button } from '../Button';
 import { ThemeMode, usePortalContainer } from '../../theme';
 import { ToastProvider, ToastType, useToast } from './Toast';
 import type { ToastOptions } from './Toast';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 /**
  * Extract values from const objects while filtering out Storybook's injected metadata
@@ -88,12 +89,13 @@ const meta = {
   title: 'Components/Feedback/Toast',
   component: Demo,
   tags: ['autodocs'],
-  args: { message: 'Alert message.', limit: 3, timeout: 0 },
+  args: { ...eventArgs(Demo, 'onAction', 'onClose'), message: 'Alert message.', limit: 3, timeout: 0 },
   argTypes: {
     type: { control: 'select', options: getEnumValues(ToastType) },
     limit: { control: { type: 'number', min: 1, step: 1 } },
   },
   decorators: [
+    withEventLogging,
     (Story, { args }) => (
       <ToastProvider limit={args.limit}>
         <Story />

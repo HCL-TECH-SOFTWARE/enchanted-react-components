@@ -19,6 +19,7 @@ import { expect, waitFor, within } from 'storybook/test';
 import RocketIcon from '@hcl-software/enchanted-icons-react/carbon/es/rocket';
 import WarningIcon from '@hcl-software/enchanted-icons-react/carbon/es/warning';
 import { ThemeMode } from '../../theme';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 import { Breadcrumb } from '../Breadcrumb';
 import { Breadcrumbs } from '../Breadcrumbs';
 import { Button, ButtonVariant } from '../Button';
@@ -83,6 +84,7 @@ const meta = {
   component: Header,
   tags: ['autodocs'],
   args: {
+    ...eventArgs(Header, 'onBackClick', 'onEditClick'),
     label: 'Title/Name',
     icon: <RocketIcon />,
     breadcrumbs: sampleBreadcrumbs,
@@ -101,6 +103,7 @@ const meta = {
   },
   // Story-owned typography comes from the token, once, on the wrapper.
   decorators: [
+    withEventLogging,
     (Story) => (
       <div style={{ fontFamily: 'var(--font-family)' }}>
         <Story />

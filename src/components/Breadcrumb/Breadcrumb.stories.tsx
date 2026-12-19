@@ -19,6 +19,7 @@ import HomeIcon from '@hcl-software/enchanted-icons-react/carbon/es/home';
 import { Breadcrumb } from './Breadcrumb';
 import type { BreadcrumbProps } from './Breadcrumb';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { withEventLogging } from '../../storybook/events';
 
 // An entry must sit in a list, so every story renders it inside an `ol`. The AllVariants stories build
 // their own lists in a grid, so they skip it.
@@ -37,7 +38,7 @@ const meta = {
   title: 'Components/Navigation/Breadcrumb',
   component: Breadcrumb,
   tags: ['autodocs'],
-  decorators: [inList],
+  decorators: [withEventLogging, inList],
   args: { href: '#', children: 'Breadcrumb' },
   argTypes: {
     // Slots and the link element are structured data, which has no useful control.

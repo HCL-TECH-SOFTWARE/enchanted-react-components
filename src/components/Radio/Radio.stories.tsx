@@ -17,6 +17,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { RadioGroup } from '@base-ui/react/radio-group';
 import { ThemeMode } from '../../theme';
 import { Radio, RadioDisablePadding, RadioInvalid } from './Radio';
+import { withEventLogging } from '../../storybook/events';
 
 /**
  * Entries of a const object without Storybook's injected metadata (`displayName` and
@@ -71,6 +72,7 @@ const meta = {
   // A radio only makes sense inside a group, which owns the checked state. The Base UI group is
   // used so that the Radio stories do not depend on the RadioGroup component.
   decorators: [
+    withEventLogging,
     (Story) => (
       <RadioGroup aria-label="Options">
         <Story />

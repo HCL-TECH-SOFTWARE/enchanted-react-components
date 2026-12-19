@@ -16,6 +16,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ThemeMode } from '../../theme/ThemeProvider';
 import { TablePagination } from './TablePagination';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 const rowsPerPageOptions = [10, 25, 50].map((count) => ({ value: String(count), label: String(count) }));
 
@@ -26,10 +27,12 @@ const meta = {
   component: TablePagination,
   tags: ['autodocs'],
   args: {
+    ...eventArgs(TablePagination, 'onPageChange', 'onRowsPerPageChange'),
     'aria-label': 'Table pagination',
     rangeLabel: '1\u201310 of 21',
     totalPages: 3,
   },
+  decorators: [withEventLogging],
 } satisfies Meta<typeof TablePagination>;
 
 export default meta;

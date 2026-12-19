@@ -16,6 +16,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ThemeMode } from '../../theme';
 import { ListSubheader, ListSubheaderSize } from './ListSubheader';
+import { withEventLogging } from '../../storybook/events';
 
 // Width of the demo frame; not a design value.
 const DEMO_WIDTH = 240;
@@ -42,6 +43,7 @@ const meta = {
   },
   // Figma shows a subheader 240px wide, like the list or menu it labels.
   decorators: [
+    withEventLogging,
     (Story) => (
       <div style={{ inlineSize: DEMO_WIDTH }}>
         <Story />

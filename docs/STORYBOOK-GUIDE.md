@@ -83,6 +83,17 @@ The example shows the target structure. Props such as `variant` exist once the c
 - Use `argTypes` only for what inference cannot provide: `control` types and `options`. Derive options from the exported const objects, as in the example. Never copy value lists into stories.
 - Set shared `args` (such as `children`) in the metadata so each story only states what it changes.
 
+### Events (Controls and Actions)
+
+Always check a component's events when you write or change its stories. Every event the component can raise must show in the **Actions** panel when a user triggers it, and every callback prop must be documented so it shows in **Controls**. Events are set up per component, in the component's own story file, through `src/storybook/events.tsx`. Never add them to `.storybook/preview.tsx` or `.storybook/main.ts`: a change to those files makes Chromatic snapshot every story.
+
+1. **Built-in DOM events** (keyboard, pointer, focus, drag, clipboard, form events and so on): add `withEventLogging` to the story file's `decorators`. It logs them to Actions with no props and no extra markup, so it cannot change how the component renders. Continuously firing events (`mousemove`, `scroll`, `wheel`, `drag`, `dragover`, hover `over`/`out`, `transition*`, `animation*`) are left out on purpose; the list is `LOGGED_DOM_EVENTS` in `events.tsx`.
+2. **Component callbacks** (`onCheckedChange`, `onOpenChange`, `onValueChange`, and so on): spread `eventArgs(Component, 'onX', 'onY')` into `meta.args`. Name every callback the component declares or inherits from its Base UI primitive, except React DOM handlers (`onClick`, `onKeyDown`, ...), which step 1 already logs. The names are typed against the component's props, so a typo or a removed prop fails `npm run typecheck`.
+3. **Presence-sensitive callbacks.** Leave a callback out of `eventArgs` when its presence changes what renders (`onOpen` on `AssetCard`, `onAction` on `ProgressListItem`, `onClose` on `ProgressToast`, `onPressedChange` on `Chip`). Set `fn()` for it in the story that needs it, and note the reason in a comment.
+4. **Controls.** Put a TSDoc comment on each callback in the props interface saying when it fires and what it receives; docgen builds the Controls table from it.
+5. **A story that wraps a handler** (such as `Controlled`) keeps calling `args.onX?.(...)` so the event still reaches Actions.
+6. **Verify.** Open the story, trigger each event, and confirm a row appears under Actions. Chromatic does not check this.
+
 ### Use library components in stories
 
 Stories show components as consumers use them, so build every demo from Enchanted components, not raw HTML. Do not write a raw HTML element in a story when an Enchanted component already renders it or covers its purpose (see [COMPONENT-GUIDE.md](COMPONENT-GUIDE.md#reuse-enchanted-components)). Plain layout wrappers and text elements with no Enchanted counterpart are fine.
@@ -163,6 +174,7 @@ Per-component stories do not teach how to build a screen. Add:
 - [ ] No story renders a combination of axes except the optional `AllVariants` matrix.
 - [ ] Story names follow the vocabulary in this guide and describe intent.
 - [ ] Prop descriptions live in JSDoc, and `argTypes` only add `control` and `options` from the exported const objects.
+- [ ] The story file adds `withEventLogging` and `eventArgs` from `src/storybook/events.tsx`, naming every non-DOM callback the component declares or inherits, and each callback has TSDoc so it shows in Controls. Nothing is added to `.storybook/preview.tsx`.
 - [ ] Demos use Enchanted components, not raw HTML elements that have an Enchanted counterpart; stories that render their own parent skip the metadata frame (`ownTable`).
 - [ ] Behavior stories have a `play` function with accessible queries.
 - [ ] The title follows `Components/<Group>/<Component>`, with the Figma page as the group.

@@ -35,6 +35,7 @@ import { TablePagination } from '../TablePagination';
 import { TableRow } from '../TableRow';
 import { TableToolbar } from '../TableToolbar';
 import { PEOPLE } from './Table.pattern.data';
+import { withEventLogging } from '../../storybook/events';
 
 const ROWS_PER_PAGE_OPTIONS = [10, 25, 50].map((count) => ({ value: String(count), label: String(count) }));
 
@@ -274,6 +275,7 @@ const meta = {
   title: 'Patterns/Table',
   component: PeopleTable,
   tags: ['autodocs'],
+  decorators: [withEventLogging],
   parameters: { layout: 'padded' },
 } satisfies Meta<typeof PeopleTable>;
 

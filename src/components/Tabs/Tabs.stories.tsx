@@ -24,6 +24,7 @@ import { ThemeMode } from '../../theme';
 import { Badge, BadgeBackground } from '../Badge';
 import { Tab } from '../Tab';
 import { Tabs, TabsPanel } from './Tabs';
+import { eventArgs, withEventLogging } from '../../storybook/events';
 
 const meta = {
   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
@@ -31,7 +32,8 @@ const meta = {
   title: 'Components/Navigation/Tabs',
   component: Tabs,
   tags: ['autodocs'],
-  args: { defaultValue: 'overview' },
+  args: { ...eventArgs(Tabs, 'onValueChange'), defaultValue: 'overview' },
+  decorators: [withEventLogging],
   argTypes: {
     orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] },
     panels: { control: false },
