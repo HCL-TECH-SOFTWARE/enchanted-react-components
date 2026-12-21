@@ -18,7 +18,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import StarIcon from '@hcl-software/enchanted-icons-react/carbon/es/star';
 import StarFilledIcon from '@hcl-software/enchanted-icons-react/carbon/es/star--filled';
 import { ToggleButton, ToggleButtonSize, ToggleButtonVariant } from './ToggleButton';
-import { Direction, ThemeMode } from '../../theme/ThemeProvider';
+import { ThemeMode } from '../../theme/ThemeProvider';
+import { withBothDirections } from '../../storybook/withBothDirections';
 
 /**
  * Extract enum values from const objects while filtering out Storybook's injected metadata
@@ -190,10 +191,12 @@ const AllVariantsTable = ({ inverse }: { inverse: boolean }) => {
  * Every variant, size, state and the compact version, in the light theme, for visual regression review. Not
  * documentation: learn from the axis stories above. The inverse colors are in the table on a dark surface.
  * `extraSmall` shows a label, since Figma defines it as text only.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsLight: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
+  decorators: [withBothDirections],
   tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Light },
   render: () => (
@@ -206,40 +209,13 @@ export const AllVariantsLight: Story = {
   ),
 };
 
-/** The same table in the dark theme, for visual regression review. */
+/** The same table in the dark theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsDark: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
+  decorators: [withBothDirections],
   tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Dark },
   render: AllVariantsLight.render,
 };
 
-/**
- * Every variant, size, state and the compact version, in the light theme, for visual regression review. Not
- * documentation: learn from the axis stories above. The inverse colors are in the table on a dark surface.
- * `extraSmall` shows a label, since Figma defines it as text only. Same as the left-to-right story, in right-to-left (RTL).
- */
-export const AllVariantsLightRtl: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
-  name: 'AllVariants-Light-RTL',
-  tags: ['visual', '!autodocs'],
-  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
-  render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 'calc(var(--padding-sm) * 4)' }}>
-      <AllVariantsTable inverse={false} />
-      <div style={{ padding: 'calc(var(--padding-sm) * 2)', background: 'var(--color-background-primary-inverse)' }}>
-        <AllVariantsTable inverse />
-      </div>
-    </div>
-  ),
-};
-
-/** The same table in the dark theme, for visual regression review. Same as the left-to-right story, in right-to-left (RTL). */
-export const AllVariantsDarkRtl: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
-  name: 'AllVariants-Dark-RTL',
-  tags: ['visual', '!autodocs'],
-  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
-  render: AllVariantsLight.render,
-};

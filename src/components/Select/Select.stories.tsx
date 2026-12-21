@@ -18,7 +18,8 @@ import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Select, SelectSize } from './Select';
 import type { SelectOption, SelectProps } from './Select';
-import { Direction, ThemeMode } from '../../theme/ThemeProvider';
+import { ThemeMode } from '../../theme/ThemeProvider';
+import { withBothDirections } from '../../storybook/withBothDirections';
 
 /**
  * Values of an `as const` object. Storybook's docgen plugin adds `displayName` (a string) and
@@ -139,11 +140,13 @@ const columns: Array<{ name: string; props: Partial<SelectProps> }> = [
 /**
  * Every state and size in the light theme, for visual regression review. Not
  * documentation: learn from the stories above. The open popup, hover and focus are checked by hand.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsLight: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
+  decorators: [withBothDirections],
   globals: { theme: ThemeMode.Light },
   render: (args) => (
     <div
@@ -173,11 +176,13 @@ export const AllVariantsLight: Story = {
 /**
  * Every state and size in the dark theme, for visual regression review. Not
  * documentation: learn from the stories above. The open popup, hover and focus are checked by hand.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsDark: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
+  decorators: [withBothDirections],
   globals: { theme: ThemeMode.Dark },
   render: (args) => (
     <div
@@ -204,70 +209,3 @@ export const AllVariantsDark: Story = {
   ),
 };
 
-/**
- * Every state and size in the light theme, for visual regression review. Not
- * documentation: learn from the stories above. The open popup, hover and focus are checked by hand. Same as the left-to-right story, in right-to-left (RTL).
- */
-export const AllVariantsLightRtl: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
-  name: 'AllVariants-Light-RTL',
-  tags: ['visual'],
-  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
-  render: (args) => (
-    <div
-      style={{
-        display: 'grid',
-        gridTemplateColumns: `repeat(${columns.length}, ${fieldWidth})`,
-        gap: 'calc(var(--padding-sm) * 3) calc(var(--padding-sm) * 2)',
-        alignItems: 'start',
-      }}
-    >
-      {states.map((state) =>
-        columns.map((column) => (
-          <Select
-            key={`${state.name}-${column.name}`}
-            {...args}
-            {...column.props}
-            {...state.props}
-            inverse={false}
-            label={`${state.name}, ${column.name}`}
-          />
-        )),
-      )}
-    </div>
-  ),
-};
-
-/**
- * Every state and size in the dark theme, for visual regression review. Not
- * documentation: learn from the stories above. The open popup, hover and focus are checked by hand. Same as the left-to-right story, in right-to-left (RTL).
- */
-export const AllVariantsDarkRtl: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
-  name: 'AllVariants-Dark-RTL',
-  tags: ['visual'],
-  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
-  render: (args) => (
-    <div
-      style={{
-        display: 'grid',
-        gridTemplateColumns: `repeat(${columns.length}, ${fieldWidth})`,
-        gap: 'calc(var(--padding-sm) * 3) calc(var(--padding-sm) * 2)',
-        alignItems: 'start',
-      }}
-    >
-      {states.map((state) =>
-        columns.map((column) => (
-          <Select
-            key={`${state.name}-${column.name}`}
-            {...args}
-            {...column.props}
-            {...state.props}
-            inverse={false}
-            label={`${state.name}, ${column.name}`}
-          />
-        )),
-      )}
-    </div>
-  ),
-};

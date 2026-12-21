@@ -101,7 +101,7 @@ Keep this order. Storybook's manifest shows the first three stories in full, so 
 | 1 | `Default` | Always | The smallest, most common use. Contains no non-default props unless the component requires them. |
 | 2 | One story per axis | One for every VARIANT property of the Figma component that is a prop | Renders every value of one axis side by side. Named after the axis, such as `Variants`, `Colors`, `Sizes`. |
 | 3 | Use-case stories | One for each distinct use or behavior | Named for the intent: `WithIcons`, `WithHelperText`, `Selected`, `Disabled`, `Controlled`. |
-| Last | `AllVariants-Light`, `AllVariants-Dark`, `AllVariants-Light-RTL`, `AllVariants-Dark-RTL` | Optional | A visual-regression matrix for each theme and each text direction. Set the story-level `globals.theme` to `ThemeMode.Light` or `ThemeMode.Dark`, and `globals.direction` to `Direction.Rtl` on the two RTL stories. See below. |
+| Last | `AllVariants-Light`, `AllVariants-Dark` | Optional | A visual-regression matrix for each theme, shown in both text directions. Set the story-level `globals.theme` to `ThemeMode.Light` or `ThemeMode.Dark`, and add the `withBothDirections` decorator. See below. |
 
 ### Axis stories
 
@@ -119,9 +119,9 @@ Keep this order. Storybook's manifest shows the first three stories in full, so 
 
 ### The matrix story
 
-- `AllVariants-Light`, `AllVariants-Dark`, `AllVariants-Light-RTL` and `AllVariants-Dark-RTL` exist for visual regression review in Chromatic. They are not documentation: they have no explanation per variant and are too large to learn from.
-- Give all four stories the tag `visual` so tooling can filter them, and place them last.
-- Set each story's `globals.theme` so its snapshot always uses the named theme. The two RTL stories also set `globals.direction` to `Direction.Rtl`; the LTR stories leave the direction to the toolbar default. The RTL stories reuse the same render function as their LTR twin, so the four always show the same content.
+- `AllVariants-Light` and `AllVariants-Dark` exist for visual regression review in Chromatic. They are not documentation: they have no explanation per variant and are too large to learn from.
+- Give both stories the tag `visual` so tooling can filter them, and place them last.
+- Set each story's `globals.theme` so its snapshot always uses the named theme. Add `decorators: [withBothDirections]` (from `src/storybook/withBothDirections`) to each story. It renders the matrix twice, first as the toolbar sets it (left-to-right by default) and then in a nested `ThemeProvider` with `direction={Direction.Rtl}`, so one snapshot shows both text directions. Use it on the story, never on the meta, and do not set `dir` or `direction` in the story.
 - The matrix shows every combination of the component's variant axes and every state and boolean option the design defines, so a reviewer can see each one without opening another story. When a component gains a variant or option, add it to the matrix in the same change.
 - Skip these stories for components with only a few variants. The axis stories already cover them.
 

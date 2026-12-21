@@ -22,7 +22,8 @@ import ReportIcon from '@hcl-software/enchanted-icons-react/carbon/es/report';
 import { AvatarColor } from '../Avatar';
 import { Button, ButtonColor, ButtonVariant } from '../Button';
 import { RadioGroup } from '../RadioGroup';
-import { Direction, ThemeMode } from '../../theme';
+import { ThemeMode } from '../../theme';
+import { withBothDirections } from '../../storybook/withBothDirections';
 import { Card, CardSize } from './Card';
 
 const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>
@@ -294,38 +295,23 @@ export const Controlled: Story = {
   },
 };
 
-/** Review every size in the default, selected, disabled and selected-disabled states against the light theme during visual regression checks. */
+/** Review every size in the default, selected, disabled and selected-disabled states against the light theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsLight: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
+  decorators: [withBothDirections],
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
   render: renderAllVariants,
 };
 
-/** Review every size in the default, selected, disabled and selected-disabled states against the dark theme during visual regression checks. */
+/** Review every size in the default, selected, disabled and selected-disabled states against the dark theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsDark: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
+  decorators: [withBothDirections],
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
   render: renderAllVariants,
 };
 
-/** Review every size in the default, selected, disabled and selected-disabled states against the light theme during visual regression checks. Same as the left-to-right story, in right-to-left (RTL). */
-export const AllVariantsLightRtl: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
-  name: 'AllVariants-Light-RTL',
-  tags: ['visual'],
-  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
-  render: renderAllVariants,
-};
-
-/** Review every size in the default, selected, disabled and selected-disabled states against the dark theme during visual regression checks. Same as the left-to-right story, in right-to-left (RTL). */
-export const AllVariantsDarkRtl: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
-  name: 'AllVariants-Dark-RTL',
-  tags: ['visual'],
-  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
-  render: renderAllVariants,
-};

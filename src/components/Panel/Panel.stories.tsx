@@ -21,7 +21,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import InformationIcon from '@hcl-software/enchanted-icons-react/carbon/es/information';
 import SettingsIcon from '@hcl-software/enchanted-icons-react/carbon/es/settings';
 import { Button, ButtonColor, ButtonVariant } from '../Button';
-import { Direction, ThemeMode } from '../../theme/ThemeProvider';
+import { ThemeMode } from '../../theme/ThemeProvider';
+import { withBothDirections } from '../../storybook/withBothDirections';
 import { Panel, PanelPlacement, PanelSize } from './Panel';
 
 // Height of the demo frame; not a design value.
@@ -286,11 +287,13 @@ const renderMatrix: Story['render'] = (args) => (
  * Visual-regression matrix in the light theme: every `disablePadding`, `size`, `resizable` and
  * `placement` combination (16 panels). It is for Chromatic review, not documentation; learn from
  * the axis stories above.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsLight: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
+  decorators: [withBothDirections],
   globals: { theme: ThemeMode.Light },
   render: renderMatrix,
 };
@@ -299,37 +302,14 @@ export const AllVariantsLight: Story = {
  * Visual-regression matrix in the dark theme: every `disablePadding`, `size`, `resizable` and
  * `placement` combination (16 panels). It is for Chromatic review, not documentation; learn from
  * the axis stories above.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsDark: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
+  decorators: [withBothDirections],
   globals: { theme: ThemeMode.Dark },
   render: renderMatrix,
 };
 
-/**
- * Visual-regression matrix in the light theme: every `disablePadding`, `size`, `resizable` and
- * `placement` combination (16 panels). It is for Chromatic review, not documentation; learn from
- * the axis stories above. Same as the left-to-right story, in right-to-left (RTL).
- */
-export const AllVariantsLightRtl: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
-  name: 'AllVariants-Light-RTL',
-  tags: ['visual'],
-  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
-  render: renderMatrix,
-};
-
-/**
- * Visual-regression matrix in the dark theme: every `disablePadding`, `size`, `resizable` and
- * `placement` combination (16 panels). It is for Chromatic review, not documentation; learn from
- * the axis stories above. Same as the left-to-right story, in right-to-left (RTL).
- */
-export const AllVariantsDarkRtl: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
-  name: 'AllVariants-Dark-RTL',
-  tags: ['visual'],
-  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
-  render: renderMatrix,
-};

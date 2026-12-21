@@ -18,7 +18,8 @@ import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
 import HomeIcon from '@hcl-software/enchanted-icons-react/carbon/es/home';
 import { Breadcrumb } from './Breadcrumb';
 import type { BreadcrumbProps } from './Breadcrumb';
-import { Direction, ThemeMode } from '../../theme/ThemeProvider';
+import { ThemeMode } from '../../theme/ThemeProvider';
+import { withBothDirections } from '../../storybook/withBothDirections';
 
 // An entry must sit in a list, so every story renders it inside an `ol`. The AllVariants stories build
 // their own lists in a grid, so they skip it.
@@ -132,11 +133,13 @@ const AllVariantsGrid = () => (
 /**
  * Every entry configuration in the light theme, for visual regression review. Not documentation: learn
  * from the stories above. Hover, focus and active are checked by hand.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsLight: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
+  decorators: [withBothDirections],
   globals: { theme: ThemeMode.Light },
   render: () => <AllVariantsGrid />,
 };
@@ -144,35 +147,14 @@ export const AllVariantsLight: Story = {
 /**
  * Every entry configuration in the dark theme, for visual regression review. Not documentation: learn
  * from the stories above. Hover, focus and active are checked by hand.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsDark: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
+  decorators: [withBothDirections],
   globals: { theme: ThemeMode.Dark },
   render: () => <AllVariantsGrid />,
 };
 
-/**
- * Every entry configuration in the light theme, for visual regression review. Not documentation: learn
- * from the stories above. Hover, focus and active are checked by hand. Same as the left-to-right story, in right-to-left (RTL).
- */
-export const AllVariantsLightRtl: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
-  name: 'AllVariants-Light-RTL',
-  tags: ['visual'],
-  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
-  render: () => <AllVariantsGrid />,
-};
-
-/**
- * Every entry configuration in the dark theme, for visual regression review. Not documentation: learn
- * from the stories above. Hover, focus and active are checked by hand. Same as the left-to-right story, in right-to-left (RTL).
- */
-export const AllVariantsDarkRtl: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
-  name: 'AllVariants-Dark-RTL',
-  tags: ['visual'],
-  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
-  render: () => <AllVariantsGrid />,
-};

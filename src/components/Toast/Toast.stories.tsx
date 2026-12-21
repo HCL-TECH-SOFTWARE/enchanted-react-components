@@ -17,7 +17,8 @@ import { useCallback, useEffect, useRef } from 'react';
 import type { ReactElement } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '../Button';
-import { Direction, ThemeMode, usePortalContainer } from '../../theme';
+import { ThemeMode, usePortalContainer } from '../../theme';
+import { withBothDirections } from '../../storybook/withBothDirections';
 import { ToastProvider, ToastType, useToast } from './Toast';
 import type { ToastOptions } from './Toast';
 
@@ -174,30 +175,19 @@ const visual = {
   render: () => <ShowToasts toasts={everyToast} />,
 };
 
-/** Every type, with and without the action and close buttons, in the light theme, for visual regression review. */
+/** Every type, with and without the action and close buttons, in the light theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsLight: Story = {
   ...visual,
   name: 'AllVariants-Light',
+  decorators: [withBothDirections],
   globals: { theme: ThemeMode.Light },
 };
 
-/** Every type, with and without the action and close buttons, in the dark theme, for visual regression review. */
+/** Every type, with and without the action and close buttons, in the dark theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsDark: Story = {
   ...visual,
   name: 'AllVariants-Dark',
+  decorators: [withBothDirections],
   globals: { theme: ThemeMode.Dark },
 };
 
-/** Every type, with and without the action and close buttons, in the light theme, for visual regression review. Same as the left-to-right story, in right-to-left (RTL). */
-export const AllVariantsLightRtl: Story = {
-  ...visual,
-  name: 'AllVariants-Light-RTL',
-  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
-};
-
-/** Every type, with and without the action and close buttons, in the dark theme, for visual regression review. Same as the left-to-right story, in right-to-left (RTL). */
-export const AllVariantsDarkRtl: Story = {
-  ...visual,
-  name: 'AllVariants-Dark-RTL',
-  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
-};

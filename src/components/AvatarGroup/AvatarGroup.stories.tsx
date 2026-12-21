@@ -19,7 +19,8 @@ import { AvatarGroup, AvatarGroupSize, AvatarGroupSurface } from './AvatarGroup'
 import type { AvatarGroupSurfaceType } from './AvatarGroup';
 import { Avatar, AvatarColor, AvatarSize } from '../Avatar';
 import { Menu, MenuItem } from '../Menu';
-import { Direction, ThemeMode } from '../../theme/ThemeProvider';
+import { ThemeMode } from '../../theme/ThemeProvider';
+import { withBothDirections } from '../../storybook/withBothDirections';
 
 /**
  * Extract values from const objects while filtering out Storybook's injected metadata
@@ -196,10 +197,12 @@ const matrix = (args: Story['args']) => (
 /**
  * Every size on every surface in the light theme, for visual regression review. Not
  * documentation: learn from the axis stories above.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsLight: Story = {
   name: 'AllVariants-Light',
   tags: ['visual'],
+  decorators: [withBothDirections],
   parameters: { chromatic: { disableSnapshot: false } },
   globals: { theme: ThemeMode.Light },
   render: (args) => matrix(args),
@@ -208,35 +211,14 @@ export const AllVariantsLight: Story = {
 /**
  * Every size on every surface in the dark theme, for visual regression review. Not
  * documentation: learn from the axis stories above.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsDark: Story = {
   name: 'AllVariants-Dark',
   tags: ['visual'],
+  decorators: [withBothDirections],
   parameters: { chromatic: { disableSnapshot: false } },
   globals: { theme: ThemeMode.Dark },
   render: (args) => matrix(args),
 };
 
-/**
- * Every size on every surface in the light theme, for visual regression review. Not
- * documentation: learn from the axis stories above. Same as the left-to-right story, in right-to-left (RTL).
- */
-export const AllVariantsLightRtl: Story = {
-  name: 'AllVariants-Light-RTL',
-  tags: ['visual'],
-  parameters: { chromatic: { disableSnapshot: false } },
-  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
-  render: (args) => matrix(args),
-};
-
-/**
- * Every size on every surface in the dark theme, for visual regression review. Not
- * documentation: learn from the axis stories above. Same as the left-to-right story, in right-to-left (RTL).
- */
-export const AllVariantsDarkRtl: Story = {
-  name: 'AllVariants-Dark-RTL',
-  tags: ['visual'],
-  parameters: { chromatic: { disableSnapshot: false } },
-  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
-  render: (args) => matrix(args),
-};

@@ -20,7 +20,8 @@ import CloseIcon from '@hcl-software/enchanted-icons-react/carbon/es/close';
 import DocumentIcon from '@hcl-software/enchanted-icons-react/carbon/es/document';
 import QuotesIcon from '@hcl-software/enchanted-icons-react/carbon/es/quotes';
 import SearchIcon from '@hcl-software/enchanted-icons-react/carbon/es/search';
-import { Direction, ThemeMode } from '../../theme/ThemeProvider';
+import { ThemeMode } from '../../theme/ThemeProvider';
+import { withBothDirections } from '../../storybook/withBothDirections';
 import { Button, ButtonColor, ButtonSize, ButtonVariant } from '../Button';
 import { TextField, TextFieldSize } from './TextField';
 import type { TextFieldProps } from './TextField';
@@ -253,38 +254,23 @@ const Matrix = ({ args }: { args: Partial<TextFieldProps> }) => (
   </div>
 );
 
-/** Every state, size and line mode in the light theme, for visual regression review. */
+/** Every state, size and line mode in the light theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsLight: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
+  decorators: [withBothDirections],
   globals: { theme: ThemeMode.Light },
   render: (args) => <Matrix args={args} />,
 };
 
-/** Every state, size and line mode in the dark theme, for visual regression review. */
+/** Every state, size and line mode in the dark theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsDark: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
+  decorators: [withBothDirections],
   globals: { theme: ThemeMode.Dark },
   render: (args) => <Matrix args={args} />,
 };
 
-/** Every state, size and line mode in the light theme, for visual regression review. Same as the left-to-right story, in right-to-left (RTL). */
-export const AllVariantsLightRtl: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
-  name: 'AllVariants-Light-RTL',
-  tags: ['visual'],
-  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
-  render: (args) => <Matrix args={args} />,
-};
-
-/** Every state, size and line mode in the dark theme, for visual regression review. Same as the left-to-right story, in right-to-left (RTL). */
-export const AllVariantsDarkRtl: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
-  name: 'AllVariants-Dark-RTL',
-  tags: ['visual'],
-  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
-  render: (args) => <Matrix args={args} />,
-};

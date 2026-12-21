@@ -16,7 +16,8 @@
 import { Fragment } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Alert, AlertType, AlertVariant } from './Alert';
-import { Direction, ThemeMode } from '../../theme/ThemeProvider';
+import { ThemeMode } from '../../theme/ThemeProvider';
+import { withBothDirections } from '../../storybook/withBothDirections';
 
 // Width of each demo column; not a design value.
 const DEMO_COLUMN_WIDTH = '280px';
@@ -132,11 +133,13 @@ const AllVariantsGrid = (args: Parameters<typeof Alert>[0]) => {
 /**
  * Every type and variant combination with each title, message and close button configuration, in the light theme, for visual regression review. Not documentation: learn
  * from the axis stories above. Types are rows and variants are columns, repeated per configuration.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsLight: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
+  decorators: [withBothDirections],
   globals: { theme: ThemeMode.Light },
   render: (args) => <AllVariantsGrid {...args} />,
 };
@@ -144,35 +147,14 @@ export const AllVariantsLight: Story = {
 /**
  * Every type and variant combination with each title, message and close button configuration, in the dark theme, for visual regression review. Not documentation: learn
  * from the axis stories above. Types are rows and variants are columns, repeated per configuration.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsDark: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
+  decorators: [withBothDirections],
   globals: { theme: ThemeMode.Dark },
   render: (args) => <AllVariantsGrid {...args} />,
 };
 
-/**
- * Every type and variant combination with each title, message and close button configuration, in the light theme, for visual regression review. Not documentation: learn
- * from the axis stories above. Types are rows and variants are columns, repeated per configuration. Same as the left-to-right story, in right-to-left (RTL).
- */
-export const AllVariantsLightRtl: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
-  name: 'AllVariants-Light-RTL',
-  tags: ['visual'],
-  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
-  render: (args) => <AllVariantsGrid {...args} />,
-};
-
-/**
- * Every type and variant combination with each title, message and close button configuration, in the dark theme, for visual regression review. Not documentation: learn
- * from the axis stories above. Types are rows and variants are columns, repeated per configuration. Same as the left-to-right story, in right-to-left (RTL).
- */
-export const AllVariantsDarkRtl: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
-  name: 'AllVariants-Dark-RTL',
-  tags: ['visual'],
-  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
-  render: (args) => <AllVariantsGrid {...args} />,
-};

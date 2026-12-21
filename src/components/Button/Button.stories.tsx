@@ -18,7 +18,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import AddIcon from '@hcl-software/enchanted-icons-react/carbon/es/add';
 import ArrowRightIcon from '@hcl-software/enchanted-icons-react/carbon/es/arrow--right';
 import { Button, ButtonColor, ButtonSize, ButtonVariant } from './Button';
-import { Direction, ThemeMode } from '../../theme/ThemeProvider';
+import { ThemeMode } from '../../theme/ThemeProvider';
+import { withBothDirections } from '../../storybook/withBothDirections';
 
 /**
  * Extract enum values from const objects while filtering out Storybook's injected metadata
@@ -112,11 +113,13 @@ export const WithEndIcon: Story = { args: { endIcon: <ArrowRightIcon /> } };
  * Every variant, color and size combination, in the light theme, for visual regression review. Not documentation: learn
  * from the axis stories above. One table per variant, with colors as rows and sizes as columns.
  * `extraSmall` is defined for the `text` variant only, so its cells are empty for the others.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsLight: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
+  decorators: [withBothDirections],
   globals: { theme: ThemeMode.Light },
   render: (args) => {
     const sizes = getEnumValues(ButtonSize);
@@ -162,112 +165,14 @@ export const AllVariantsLight: Story = {
  * Every variant, color and size combination, in the dark theme, for visual regression review. Not documentation: learn
  * from the axis stories above. One table per variant, with colors as rows and sizes as columns.
  * `extraSmall` is defined for the `text` variant only, so its cells are empty for the others.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsDark: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
+  decorators: [withBothDirections],
   globals: { theme: ThemeMode.Dark },
-  render: (args) => {
-    const sizes = getEnumValues(ButtonSize);
-    return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 'calc(var(--padding-sm) * 4)' }}>
-        {getEnumValues(ButtonVariant).map((variant) => (
-          <div
-            key={variant}
-            style={{
-              display: 'grid',
-              gridTemplateColumns: `max-content repeat(${sizes.length}, max-content)`,
-              alignItems: 'center',
-              justifyItems: 'start',
-              gap: `calc(var(--padding-sm) * 2) calc(var(--padding-sm) * 3)`,
-            }}
-          >
-            <strong>{variant}</strong>
-            {sizes.map((size) => (
-              <span key={size}>{size}</span>
-            ))}
-            {getEnumValues(ButtonColor).map((color) => (
-              <Fragment key={color}>
-                <span>{color}</span>
-                {sizes.map((size) =>
-                  size === ButtonSize.ExtraSmall && variant !== ButtonVariant.Text ? (
-                    <span key={size} />
-                  ) : (
-                    <Button key={size} {...args} variant={variant} color={color} size={size}>
-                      Button
-                    </Button>
-                  ),
-                )}
-              </Fragment>
-            ))}
-          </div>
-        ))}
-      </div>
-    );
-  },
-};
-
-/**
- * Every variant, color and size combination, in the light theme, for visual regression review. Not documentation: learn
- * from the axis stories above. One table per variant, with colors as rows and sizes as columns.
- * `extraSmall` is defined for the `text` variant only, so its cells are empty for the others. Same as the left-to-right story, in right-to-left (RTL).
- */
-export const AllVariantsLightRtl: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
-  name: 'AllVariants-Light-RTL',
-  tags: ['visual'],
-  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
-  render: (args) => {
-    const sizes = getEnumValues(ButtonSize);
-    return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 'calc(var(--padding-sm) * 4)' }}>
-        {getEnumValues(ButtonVariant).map((variant) => (
-          <div
-            key={variant}
-            style={{
-              display: 'grid',
-              gridTemplateColumns: `max-content repeat(${sizes.length}, max-content)`,
-              alignItems: 'center',
-              justifyItems: 'start',
-              gap: `calc(var(--padding-sm) * 2) calc(var(--padding-sm) * 3)`,
-            }}
-          >
-            <strong>{variant}</strong>
-            {sizes.map((size) => (
-              <span key={size}>{size}</span>
-            ))}
-            {getEnumValues(ButtonColor).map((color) => (
-              <Fragment key={color}>
-                <span>{color}</span>
-                {sizes.map((size) =>
-                  size === ButtonSize.ExtraSmall && variant !== ButtonVariant.Text ? (
-                    <span key={size} />
-                  ) : (
-                    <Button key={size} {...args} variant={variant} color={color} size={size}>
-                      Button
-                    </Button>
-                  ),
-                )}
-              </Fragment>
-            ))}
-          </div>
-        ))}
-      </div>
-    );
-  },
-};
-
-/**
- * Every variant, color and size combination, in the dark theme, for visual regression review. Not documentation: learn
- * from the axis stories above. One table per variant, with colors as rows and sizes as columns.
- * `extraSmall` is defined for the `text` variant only, so its cells are empty for the others. Same as the left-to-right story, in right-to-left (RTL).
- */
-export const AllVariantsDarkRtl: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
-  name: 'AllVariants-Dark-RTL',
-  tags: ['visual'],
-  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
   render: (args) => {
     const sizes = getEnumValues(ButtonSize);
     return (

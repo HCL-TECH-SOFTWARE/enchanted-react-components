@@ -18,7 +18,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import DocumentIcon from '@hcl-software/enchanted-icons-react/carbon/es/document';
 import { Avatar, AvatarColor, AvatarEmphasis, AvatarSize, AvatarVariant } from './Avatar';
 import { PresenceBadgeBackground, PresenceBadgeStatus } from '../PresenceBadge';
-import { Direction, ThemeMode } from '../../theme/ThemeProvider';
+import { ThemeMode } from '../../theme/ThemeProvider';
+import { withBothDirections } from '../../storybook/withBothDirections';
 
 /**
  * Extract values from const objects while filtering out Storybook's injected metadata
@@ -173,11 +174,13 @@ const matrix = (args: Story['args']) => {
 /**
  * Every variant, emphasis, color and size (the thumbnail excepted) with a badge on circular avatars,
  * in the light theme, for visual regression review. Not documentation: learn from the axis stories above.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsLight: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
+  decorators: [withBothDirections],
   globals: { theme: ThemeMode.Light },
   render: (args) => matrix(args),
 };
@@ -185,35 +188,14 @@ export const AllVariantsLight: Story = {
 /**
  * Every variant, emphasis, color and size (the thumbnail excepted) with a badge on circular avatars,
  * in the dark theme, for visual regression review. Not documentation: learn from the axis stories above.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsDark: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
+  decorators: [withBothDirections],
   globals: { theme: ThemeMode.Dark },
   render: (args) => matrix(args),
 };
 
-/**
- * Every variant, emphasis, color and size (the thumbnail excepted) with a badge on circular avatars,
- * in the light theme, for visual regression review. Not documentation: learn from the axis stories above. Same as the left-to-right story, in right-to-left (RTL).
- */
-export const AllVariantsLightRtl: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
-  name: 'AllVariants-Light-RTL',
-  tags: ['visual'],
-  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
-  render: (args) => matrix(args),
-};
-
-/**
- * Every variant, emphasis, color and size (the thumbnail excepted) with a badge on circular avatars,
- * in the dark theme, for visual regression review. Not documentation: learn from the axis stories above. Same as the left-to-right story, in right-to-left (RTL).
- */
-export const AllVariantsDarkRtl: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
-  name: 'AllVariants-Dark-RTL',
-  tags: ['visual'],
-  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
-  render: (args) => matrix(args),
-};

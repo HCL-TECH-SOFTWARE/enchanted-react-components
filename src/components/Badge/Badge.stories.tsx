@@ -14,7 +14,8 @@
  * ======================================================================== */
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Direction, ThemeMode } from '../../theme';
+import { ThemeMode } from '../../theme';
+import { withBothDirections } from '../../storybook/withBothDirections';
 import { Badge, BadgeBackground, BadgeColor, BadgeVariant } from './Badge';
 
 const getEnumValues = <T extends Record<string, string>>(enumObj: T) =>
@@ -127,10 +128,12 @@ const renderMatrix: NonNullable<Story['render']> = (args) => (
  * Every variant, color and background combination, in the light theme, for visual regression review. Not
  * documentation: learn from the axis stories above. One table per variant, with colors as rows and
  * backgrounds as columns.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsLight: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
+  decorators: [withBothDirections],
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
   render: renderMatrix,
@@ -140,37 +143,14 @@ export const AllVariantsLight: Story = {
  * Every variant, color and background combination, in the dark theme, for visual regression review. Not
  * documentation: learn from the axis stories above. One table per variant, with colors as rows and
  * backgrounds as columns.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsDark: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
+  decorators: [withBothDirections],
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
   render: renderMatrix,
 };
 
-/**
- * Every variant, color and background combination, in the light theme, for visual regression review. Not
- * documentation: learn from the axis stories above. One table per variant, with colors as rows and
- * backgrounds as columns. Same as the left-to-right story, in right-to-left (RTL).
- */
-export const AllVariantsLightRtl: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
-  name: 'AllVariants-Light-RTL',
-  tags: ['visual'],
-  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
-  render: renderMatrix,
-};
-
-/**
- * Every variant, color and background combination, in the dark theme, for visual regression review. Not
- * documentation: learn from the axis stories above. One table per variant, with colors as rows and
- * backgrounds as columns. Same as the left-to-right story, in right-to-left (RTL).
- */
-export const AllVariantsDarkRtl: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
-  name: 'AllVariants-Dark-RTL',
-  tags: ['visual'],
-  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
-  render: renderMatrix,
-};

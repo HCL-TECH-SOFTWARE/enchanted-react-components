@@ -14,7 +14,8 @@
  * ======================================================================== */
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Direction, ThemeMode } from '../../theme';
+import { ThemeMode } from '../../theme';
+import { withBothDirections } from '../../storybook/withBothDirections';
 import { ListIndent, ListIndentLevel } from './ListIndent';
 
 /**
@@ -101,38 +102,23 @@ const AllVariantsMatrix = () => (
   </div>
 );
 
-/** Every level, with and without level lines, in the light theme, for visual regression review. Not documentation: learn from `Levels`. */
+/** Every level, with and without level lines, in the light theme, for visual regression review. Not documentation: learn from `Levels`. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsLight: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
+  decorators: [withBothDirections],
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
   render: () => <AllVariantsMatrix />,
 };
 
-/** Every level, with and without level lines, in the dark theme, for visual regression review. Not documentation: learn from `Levels`. */
+/** Every level, with and without level lines, in the dark theme, for visual regression review. Not documentation: learn from `Levels`. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsDark: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
+  decorators: [withBothDirections],
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
   render: () => <AllVariantsMatrix />,
 };
 
-/** Every level, with and without level lines, in the light theme, for visual regression review. Not documentation: learn from `Levels`. Same as the left-to-right story, in right-to-left (RTL). */
-export const AllVariantsLightRtl: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
-  name: 'AllVariants-Light-RTL',
-  tags: ['visual'],
-  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
-  render: () => <AllVariantsMatrix />,
-};
-
-/** Every level, with and without level lines, in the dark theme, for visual regression review. Not documentation: learn from `Levels`. Same as the left-to-right story, in right-to-left (RTL). */
-export const AllVariantsDarkRtl: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
-  name: 'AllVariants-Dark-RTL',
-  tags: ['visual'],
-  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
-  render: () => <AllVariantsMatrix />,
-};

@@ -18,7 +18,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, waitFor, within } from 'storybook/test';
 import RocketIcon from '@hcl-software/enchanted-icons-react/carbon/es/rocket';
 import WarningIcon from '@hcl-software/enchanted-icons-react/carbon/es/warning';
-import { Direction, ThemeMode } from '../../theme';
+import { ThemeMode } from '../../theme';
+import { withBothDirections } from '../../storybook/withBothDirections';
 import { Breadcrumb } from '../Breadcrumb';
 import { Breadcrumbs } from '../Breadcrumbs';
 import { Button, ButtonVariant } from '../Button';
@@ -267,34 +268,21 @@ const AllVariantsMatrix = () => (
   </div>
 );
 
-/** Visual regression snapshot of every size and surface in the light theme. */
+/** Visual regression snapshot of every size and surface in the light theme. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsLight: Story = {
   tags: ['visual'],
   parameters: { chromatic: { disableSnapshot: false } },
+  decorators: [withBothDirections],
   globals: { theme: ThemeMode.Light },
   render: () => <AllVariantsMatrix />,
 };
 
-/** Visual regression snapshot of every size and surface in the dark theme. */
+/** Visual regression snapshot of every size and surface in the dark theme. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsDark: Story = {
   tags: ['visual'],
   parameters: { chromatic: { disableSnapshot: false } },
+  decorators: [withBothDirections],
   globals: { theme: ThemeMode.Dark },
   render: () => <AllVariantsMatrix />,
 };
 
-/** Visual regression snapshot of every size and surface in the light theme. Same as the left-to-right story, in right-to-left (RTL). */
-export const AllVariantsLightRtl: Story = {
-  tags: ['visual'],
-  parameters: { chromatic: { disableSnapshot: false } },
-  globals: { theme: ThemeMode.Light, direction: Direction.Rtl },
-  render: () => <AllVariantsMatrix />,
-};
-
-/** Visual regression snapshot of every size and surface in the dark theme. Same as the left-to-right story, in right-to-left (RTL). */
-export const AllVariantsDarkRtl: Story = {
-  tags: ['visual'],
-  parameters: { chromatic: { disableSnapshot: false } },
-  globals: { theme: ThemeMode.Dark, direction: Direction.Rtl },
-  render: () => <AllVariantsMatrix />,
-};
