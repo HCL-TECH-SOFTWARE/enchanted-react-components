@@ -66,6 +66,6 @@ Generated from the compiled `Tag.shadow.scss`.
 
 ## Related
 
-- Stories: `Components/Data Display/Tag` in Storybook.
+- Stories: `Components/Data display/Tag` in Storybook.
 - Figma: [Tag](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=23760-19030).
 - Components: [Chip](../Chip).

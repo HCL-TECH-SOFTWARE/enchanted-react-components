@@ -39,7 +39,7 @@ const menuItems = (
 const meta = {
   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
   parameters: { chromatic: { disableSnapshot: true } },
-  title: 'Components/Data Display/AssetCard',
+  title: 'Components/Data display/AssetCard',
   component: AssetCard,
   tags: ['autodocs'],
   args: {

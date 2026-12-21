@@ -66,6 +66,6 @@ Generated from the compiled `Tooltip.shadow.scss`.
 
 ## Related
 
-- Stories: `Components/Data Display/Tooltip` in Storybook.
+- Stories: `Components/Data display/Tooltip` in Storybook.
 - Figma: [Tooltip](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1482-50173).
 - Components: [Button](../Button), [Tab](../Tab).

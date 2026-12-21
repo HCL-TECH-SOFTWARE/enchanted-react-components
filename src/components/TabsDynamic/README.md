@@ -34,7 +34,7 @@ Generated from `TabsDynamic.tsx` by `npm run readme:components`. Edit the TSDoc 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `surface?` | `TabDynamicSurfaceType` | `TabDynamicSurface.Canvas` | The background the strip sits on, passed to every TabDynamic inside it: `canvas` (the selected tab is `background/primary`) or `primary` (the selected tab is tinted and its close button is brand). Figma `surface`. |
-| `showOverflowButton?` | `boolean` | `false` | Shows the overflow button after the tabs. Turn it on only when the tabs need more space than they have. Figma `showOverflowButton`. The button only calls `onOverflowClick`: the Menu that lists all open tabs is not implemented, because the library has no Menu component yet. |
+| `showOverflowButton?` | `boolean` | `false` | Shows the overflow button after the tabs. Turn it on only when the tabs need more space than they have. Figma `showOverflowButton`. The button only calls `onOverflowClick`: the component does not render a menu, so listing the hidden tabs, for example in a `Menu`, is up to the app. |
 | `showAddButton?` | `boolean` | `true` | Shows the add button ("New tab") after the tabs. Figma `showAddButton`. The default is read from the Figma example, which shows it, not from the property's stored default. |
 | `onAddClick?` | `() => void` |  | Called when the user clicks the add button. Create the new tab here. |
 | `onOverflowClick?` | `() => void` |  | Called when the user clicks the overflow button. |

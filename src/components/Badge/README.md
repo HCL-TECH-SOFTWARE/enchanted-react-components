@@ -59,5 +59,5 @@ Generated from the compiled `Badge.shadow.scss`.
 
 ## Related
 
-- Stories: `Components/Data Display/Badge` in Storybook.
+- Stories: `Components/Data display/Badge` in Storybook.
 - Figma: [Badge](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=11517-142163).

@@ -93,6 +93,6 @@ Generated from the compiled `Panel.shadow.scss`.
 
 ## Related
 
-- Stories: `Components/Data Display/Panel` in Storybook.
+- Stories: `Components/Data display/Panel` in Storybook.
 - Figma: [Panel](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1509-110864).
 - Components: [Dialog](../Dialog), [DragHandle](../DragHandle), [SectionHeader](../SectionHeader).

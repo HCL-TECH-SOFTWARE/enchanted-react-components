@@ -83,6 +83,6 @@ Generated from the compiled `AssetCard.shadow.scss`.
 
 ## Related
 
-- Stories: `Components/Data Display/AssetCard` in Storybook.
+- Stories: `Components/Data display/AssetCard` in Storybook.
 - Figma: [AssetCard](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=30259-20092).
 - Components: [Avatar](../Avatar), [Checkbox](../Checkbox), [ToggleButton](../ToggleButton), [Menu](../Menu), [Table](../Table).

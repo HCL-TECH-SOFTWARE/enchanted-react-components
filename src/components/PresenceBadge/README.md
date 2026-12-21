@@ -57,6 +57,6 @@ Generated from the compiled `PresenceBadge.shadow.scss`.
 
 ## Related
 
-- Stories: `Components/Data Display/PresenceBadge` in Storybook.
+- Stories: `Components/Data display/PresenceBadge` in Storybook.
 - Figma: [PresenceBadge](https://www.figma.com/design/hSgxFly4e92zns5LJXAsNB/HCLED-Components-V3?node-id=1578-151205).
 - Components: [Badge](../Badge), [Avatar](../Avatar).

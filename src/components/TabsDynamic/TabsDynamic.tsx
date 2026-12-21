@@ -37,8 +37,8 @@ export interface TabsDynamicProps extends ComponentProps<typeof BaseTabs.Root> {
   surface?: TabDynamicSurfaceType;
   /**
    * Shows the overflow button after the tabs. Turn it on only when the tabs need more space than
-   * they have. Figma `showOverflowButton`. The button only calls `onOverflowClick`: the Menu that
-   * lists all open tabs is not implemented, because the library has no Menu component yet.
+   * they have. Figma `showOverflowButton`. The button only calls `onOverflowClick`: the component does
+   * not render a menu, so listing the hidden tabs, for example in a `Menu`, is up to the app.
    * @default false
    */
   showOverflowButton?: boolean;
