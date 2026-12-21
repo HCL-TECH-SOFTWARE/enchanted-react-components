@@ -27,7 +27,7 @@ const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T]
 const meta = {
   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
   parameters: { chromatic: { disableSnapshot: true } },
-  title: 'Components/Data Display/Tag',
+  title: 'Components/Data display/Tag',
   component: Tag,
   tags: ['autodocs'],
   args: { children: 'Tag', icon: <WarningIcon /> },

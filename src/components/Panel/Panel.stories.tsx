@@ -54,7 +54,7 @@ const Row = ({ children }: { children: ReactNode }) => (
 const meta = {
   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
   parameters: { chromatic: { disableSnapshot: true } },
-  title: 'Components/Data Display/Panel',
+  title: 'Components/Data display/Panel',
   component: Panel,
   tags: ['autodocs'],
   args: { title: 'Title', children: 'Panel content' },

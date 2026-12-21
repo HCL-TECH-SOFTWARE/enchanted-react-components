@@ -56,7 +56,7 @@ Run `npm run figma:validate` before opening a pull request and fix every failure
 
 | Topic | Document |
 |---|---|
-| Component structure, scaffolding, tests, review checklist | [docs/COMPONENT-GUIDE.md](docs/COMPONENT-GUIDE.md) |
+| Component structure, scaffolding, tests, component README, review checklist | [docs/COMPONENT-GUIDE.md](docs/COMPONENT-GUIDE.md) |
 | Story structure, naming, and documentation (required for AI-readable stories) | [docs/STORYBOOK-GUIDE.md](docs/STORYBOOK-GUIDE.md) |
 | Token format and authoring rules | [docs/DESIGN-TOKENS-GUIDE.md](docs/DESIGN-TOKENS-GUIDE.md) |
 | Style isolation, the `ThemeProvider` boundary, and custom overrides | [docs/CUSTOMIZATION-GUIDE.md](docs/CUSTOMIZATION-GUIDE.md) |

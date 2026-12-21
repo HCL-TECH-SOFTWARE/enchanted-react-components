@@ -25,7 +25,7 @@ const getEnumValues = <T extends Record<string, string>>(enumObj: T) =>
 const meta = {
   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
   parameters: { chromatic: { disableSnapshot: true } },
-  title: 'Components/Data Display/Badge',
+  title: 'Components/Data display/Badge',
   component: Badge,
   tags: ['autodocs'],
   args: { children: '1' },

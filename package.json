@@ -44,6 +44,7 @@
   "scripts": {
     "tokens:build": "node scripts/build-tokens.mjs",
     "fonts:build": "node scripts/build-fonts.mjs",
+    "readme:components": "npm run tokens:build && node scripts/build-component-readmes.mjs",
     "prebuild": "npm run tokens:build && npm run fonts:build",
     "build": "vite build && tsc -p tsconfig.build.json && sass --no-source-map --style=compressed src/styles/index.scss dist/enchanted.css && cp -R src/styles/fonts dist/fonts",
     "lint": "eslint .",

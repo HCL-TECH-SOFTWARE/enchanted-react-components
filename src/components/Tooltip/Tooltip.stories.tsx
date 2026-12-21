@@ -29,7 +29,7 @@ const SIZES = [TooltipSize.Small, TooltipSize.Medium];
 const meta = {
   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
   parameters: { chromatic: { disableSnapshot: true } },
-  title: 'Components/Data Display/Tooltip',
+  title: 'Components/Data display/Tooltip',
   component: Tooltip,
   tags: ['autodocs'],
   args: {
