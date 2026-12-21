@@ -52,7 +52,7 @@ const Overview = () => (
   <div style={{ fontFamily: 'var(--font-family, Inter)', maxWidth: 900, lineHeight: 1.5 }}>
     <h1>Enchanted</h1>
     <p>
-      Enchanted is the React component library for HCL products, built on Base UI. The package is private and not yet published, and the components, tokens, and guides here may change.
+      Enchanted is the React component library for HCL products, built on Base UI. This is a preview of the next major version of the package, and the components, tokens, and guides here may change.
     </p>
 
     <h2>Version</h2>
