@@ -22,7 +22,9 @@ import InformationIcon from '@hcl-software/enchanted-icons-react/carbon/es/infor
 import SettingsIcon from '@hcl-software/enchanted-icons-react/carbon/es/settings';
 import { Button, ButtonColor, ButtonVariant } from '../Button';
 import { ThemeMode } from '../../theme/ThemeProvider';
-import { Panel, PanelPlacement, PanelSize } from './Panel';
+import { Tab } from '../Tab';
+import { Tabs } from '../Tabs';
+import { Panel, PanelPlacement, PanelSize, PanelSurface } from './Panel';
 
 // Height of the demo frame; not a design value.
 const DEMO_HEIGHT = 387;
@@ -61,12 +63,14 @@ const meta = {
   argTypes: {
     size: { control: 'select', options: values(PanelSize) },
     placement: { control: 'select', options: values(PanelPlacement) },
+    surface: { control: 'select', options: values(PanelSurface) },
     // The slots take React elements, which the controls panel cannot build: its "Set object"
     // button would pass `{}` as a child and React would throw "Objects are not valid as a React child".
     children: { control: 'text' },
     footer: { control: false },
     headerActions: { control: false },
     icon: { control: false },
+    tabs: { control: false },
     style: { control: false },
     ref: { control: false },
   },
@@ -237,6 +241,48 @@ export const WithoutDivider: Story = {
   args: { showDivider: false },
 };
 
+/** `canvas` for panels directly on the page canvas, `primary` for a panel on a raised surface such as next to content cards. */
+export const Surfaces: Story = {
+  render: (args) => (
+    <Row>
+      {values(PanelSurface).map((surface) => (
+        <Panel key={surface} {...args} surface={surface} title={surface} />
+      ))}
+    </Row>
+  ),
+};
+
+/** The header divider is off by default and appears once the content scrolls under the header; `showHeaderDivider` keeps it on. */
+export const HeaderDivider: Story = {
+  render: (args) => {
+    const lines = Array.from({ length: 30 }, (_, index) => <p key={index}>Line {index + 1}</p>);
+    return (
+      <Row>
+        <Panel {...args} title="Off, scroll to show">
+          {lines}
+        </Panel>
+        <Panel {...args} showHeaderDivider title="Always on">
+          {lines}
+        </Panel>
+      </Row>
+    );
+  },
+};
+
+/** `showTabs` puts a `Tabs` strip under the title row. The tabs draw their own line, so the header divider is not added. */
+export const WithTabs: Story = {
+  args: {
+    showTabs: true,
+    tabs: (
+      <Tabs defaultValue="overview">
+        <Tab value="overview">Overview</Tab>
+        <Tab value="activity">Activity</Tab>
+        <Tab value="settings">Settings</Tab>
+      </Tabs>
+    ),
+  },
+};
+
 /** A long title wraps while the icon and buttons stay on its first line. */
 export const LongTitle: Story = {
   args: {
@@ -256,26 +302,29 @@ export const ScrollingContent: Story = {
   },
 };
 
-/** Renders every combination of `disablePadding`, `size`, `resizable` and `placement` (the 16 Figma variants). */
+/** Renders every combination of `surface`, `disablePadding`, `size`, `resizable` and `placement` (the 32 Figma variants). */
 const renderMatrix: Story['render'] = (args) => (
   <Row>
-    {[false, true].flatMap((disablePadding) =>
-      values(PanelSize).flatMap((size) =>
-        [false, true].flatMap((resizable) =>
-          values(PanelPlacement).map((placement) => (
-            <Panel
-              key={`${disablePadding}-${size}-${resizable}-${placement}`}
-              {...args}
-              disablePadding={disablePadding}
-              size={size}
-              resizable={resizable}
-              placement={placement}
-              title={`${size}, ${placement}`}
-            >
-              {disablePadding ? 'No padding' : 'With padding'}
-              {resizable ? ', resizable' : ''}
-            </Panel>
-          )),
+    {values(PanelSurface).flatMap((surface) =>
+      [false, true].flatMap((disablePadding) =>
+        values(PanelSize).flatMap((size) =>
+          [false, true].flatMap((resizable) =>
+            values(PanelPlacement).map((placement) => (
+              <Panel
+                key={`${surface}-${disablePadding}-${size}-${resizable}-${placement}`}
+                {...args}
+                surface={surface}
+                disablePadding={disablePadding}
+                size={size}
+                resizable={resizable}
+                placement={placement}
+                title={`${size}, ${placement}`}
+              >
+                {disablePadding ? 'No padding' : 'With padding'}
+                {resizable ? ', resizable' : ''}
+              </Panel>
+            )),
+          ),
         ),
       ),
     )}
@@ -283,8 +332,8 @@ const renderMatrix: Story['render'] = (args) => (
 );
 
 /**
- * Visual-regression matrix in the light theme: every `disablePadding`, `size`, `resizable` and
- * `placement` combination (16 panels). It is for Chromatic review, not documentation; learn from
+ * Visual-regression matrix in the light theme: every `surface`, `disablePadding`, `size`, `resizable` and
+ * `placement` combination (32 panels). It is for Chromatic review, not documentation; learn from
  * the axis stories above.
  */
 export const AllVariantsLight: Story = {
@@ -296,8 +345,8 @@ export const AllVariantsLight: Story = {
 };
 
 /**
- * Visual-regression matrix in the dark theme: every `disablePadding`, `size`, `resizable` and
- * `placement` combination (16 panels). It is for Chromatic review, not documentation; learn from
+ * Visual-regression matrix in the dark theme: every `surface`, `disablePadding`, `size`, `resizable` and
+ * `placement` combination (32 panels). It is for Chromatic review, not documentation; learn from
  * the axis stories above.
  */
 export const AllVariantsDark: Story = {

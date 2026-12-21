@@ -16,5 +16,5 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-export { Panel, PanelPlacement, PanelSize } from './Panel';
-export type { PanelProps, PanelPlacementType, PanelSizeType } from './Panel';
+export { Panel, PanelPlacement, PanelSize, PanelSurface } from './Panel';
+export type { PanelProps, PanelPlacementType, PanelSizeType, PanelSurfaceType } from './Panel';

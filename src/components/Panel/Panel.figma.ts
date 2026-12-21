@@ -29,6 +29,10 @@ const placement = instance.getEnum('placement', {
   start: 'start',
   end: 'end',
 })
+const surface = instance.getEnum('surface', {
+  canvas: 'canvas',
+  primary: 'primary',
+})
 const resizable = instance.getEnum('resizable', {
   False: false,
   True: true,
@@ -47,8 +51,10 @@ const showHelp = instance.getBoolean('showHelp')
 const showHeaderActions = instance.getBoolean('showHeaderActions')
 const showFooter = instance.getBoolean('showFooter')
 const showDivider = instance.getBoolean('showDivider')
+const showHeaderDivider = instance.getBoolean('showHeaderDivider')
+const showTabs = instance.getBoolean('showTabs')
 
-// Not mapped: the content, footer, headerActions and icon slots are passed as React children and
+// Not mapped: the content, footer, headerActions, icon and tabs slots are passed as React children and
 // props in code, so the example shows placeholder content. showClose is a code-only prop (Figma
 // always shows the close button), and the label props exist only so the labels can be translated.
 
@@ -56,6 +62,7 @@ export default {
   example: figma.code`<Panel
   size="${size}"
   placement="${placement}"
+  surface="${surface}"
   resizable={${resizable}}
   disablePadding={${disablePadding}}
   title="${title}"
@@ -66,6 +73,8 @@ export default {
   showHeaderActions={${showHeaderActions}}
   showFooter={${showFooter}}
   showDivider={${showDivider}}
+  showHeaderDivider={${showHeaderDivider}}
+  showTabs={${showTabs}}
 >
   Content
 </Panel>`,

@@ -48,6 +48,17 @@ export const PanelPlacement = {
 /** Union of the {@link PanelPlacement} values. */
 export type PanelPlacementType = (typeof PanelPlacement)[keyof typeof PanelPlacement];
 
+/** Background of a {@link Panel}. Maps to the Figma `surface` property. */
+export const PanelSurface = {
+  /** `background/canvas`. For side panels and navigation regions directly on the page canvas. The default. */
+  Canvas: 'canvas',
+  /** `background/primary`. For a panel on a raised surface, such as a details panel next to content cards. */
+  Primary: 'primary',
+} as const;
+
+/** Union of the {@link PanelSurface} values. */
+export type PanelSurfaceType = (typeof PanelSurface)[keyof typeof PanelSurface];
+
 const DEFAULT_WIDTH = 320;
 const MIN_WIDTH = 240;
 const MAX_WIDTH = 640;
@@ -78,6 +89,11 @@ export interface PanelProps extends ComponentProps<'aside'> {
    */
   resizable?: boolean;
   /**
+   * Background of the panel. Figma `surface`.
+   * @default PanelSurface.Canvas
+   */
+  surface?: PanelSurfaceType;
+  /**
    * Removes the content padding, for full-bleed content such as lists, trees or media.
    * @default false
    */
@@ -86,6 +102,11 @@ export interface PanelProps extends ComponentProps<'aside'> {
   title?: string;
   /** Body of the panel. It scrolls while the header and footer stay in place. Figma `content`. */
   children?: ReactNode;
+  /**
+   * Tab strip under the title row, inside the header, usually a {@link Tabs} that fills the width.
+   * Shown while `showTabs` is on. Tab text lines up with the title. Figma `tabs`.
+   */
+  tabs?: ReactNode;
   /** Footer content, usually buttons. Shown while `showFooter` is on. Figma `footer`. */
   footer?: ReactNode;
   /**
@@ -131,6 +152,19 @@ export interface PanelProps extends ComponentProps<'aside'> {
    * @default false
    */
   showFooter?: boolean;
+  /**
+   * Shows `tabs` under the title row. The `Tabs` draw their own bottom line, so the header divider
+   * is not drawn on top of them. Figma `showTabs`.
+   * @default false
+   */
+  showTabs?: boolean;
+  /**
+   * Shows the 1px divider under the header. While off, the divider is hidden at rest but still
+   * appears once the content scrolls under the header, like the Dialog dividers. Has no effect
+   * while the tabs show their own line. Figma `showHeaderDivider`.
+   * @default false
+   */
+  showHeaderDivider?: boolean;
   /**
    * Shows the divider on the side facing the main view.
    * @default true
@@ -191,11 +225,13 @@ export interface PanelProps extends ComponentProps<'aside'> {
 export const Panel = ({
   size = PanelSize.Medium,
   placement = PanelPlacement.Start,
+  surface = PanelSurface.Canvas,
   resizable = false,
   disablePadding = false,
   title,
   children,
   footer,
+  tabs,
   headerActions,
   icon,
   showHeader = true,
@@ -205,6 +241,8 @@ export const Panel = ({
   showHeaderActions = true,
   showClose = true,
   showFooter = false,
+  showTabs = false,
+  showHeaderDivider = false,
   showDivider = true,
   onBackClick,
   onHelpClick,
@@ -227,6 +265,9 @@ export const Panel = ({
   const titleId = `${panelId}-title`;
   const [width, setWidth] = useState(DEFAULT_WIDTH);
   const [dragging, setDragging] = useState(false);
+  // True while the content is scrolled under the header; it reveals the header divider.
+  const [scrolled, setScrolled] = useState(false);
+  const hasTabs = showTabs && Boolean(tabs);
 
   // DragHandle clamps the width and only reports changes.
   const updateWidth = (next: number) => {
@@ -246,13 +287,19 @@ export const Panel = ({
       style={resizable ? { inlineSize: width, ...style } : style}
       data-size={size}
       data-placement={placement}
+      data-surface={surface}
       data-resizable={resizable ? '' : undefined}
       data-disable-padding={disablePadding ? '' : undefined}
       data-divider={showDivider ? '' : undefined}
       data-dragging={dragging ? '' : undefined}
     >
       {showHeader && (
-        <div className="panelHeader">
+        <div
+          className="panelHeader"
+          // The tabs draw their own line, so the header divider would be a second one.
+          data-divider={(showHeaderDivider || scrolled) && !hasTabs ? '' : undefined}
+        >
+          <div className="panelHeaderContent">
           <div className="panelTitleGroup">
             {showBackButton && (
               <Button
@@ -307,9 +354,13 @@ export const Panel = ({
               onClick={onClose}
             />
           )}
+          </div>
+          {hasTabs && <div className="panelTabs">{tabs}</div>}
         </div>
       )}
-      <div className="panelContent">{children}</div>
+      <div className="panelContent" onScroll={(event) => setScrolled(event.currentTarget.scrollTop > 0)}>
+        {children}
+      </div>
       {showFooter && <div className="panelFooter">{footer}</div>}
       {resizable && (
         <div className="panelResizeArea">

@@ -36,6 +36,11 @@
     letter-spacing: var(--letter-spacing-default);
   }
 
+  // Figma surface=primary.
+  .panelRoot[data-surface='primary'] {
+    background: var(--color-background-primary);
+  }
+
   // Divider on the side facing the main view (Figma showDivider).
   .panelRoot[data-divider]::after {
     content: '';
@@ -57,16 +62,32 @@
   .panelHeader {
     position: relative;
     display: flex;
+    flex-direction: column;
     flex-shrink: 0;
+  }
+
+  .panelHeaderContent {
+    display: flex;
     align-items: flex-start; // A long title wraps while the buttons stay on the first line.
     gap: var(--gap-md);
     padding: var(--padding-lg) var(--padding-xl);
     overflow: clip;
   }
 
+  // Figma `tabs` slot: the tab text lines up with the title, so the inset is the header padding
+  // minus the 8px padding of a Tab.
+  .panelTabs {
+    padding-inline: var(--padding-lg);
+  }
+
+  .panelRoot[data-size='small'] .panelTabs {
+    padding-inline: var(--padding-xxs);
+  }
+
   // Overlaid so the divider sits inside the header height (68px medium, 48px small), as in
-  // the Figma header Divider; a border would add 1px to it.
-  .panelHeader::after {
+  // the Figma header Divider; a border would add 1px to it. Hidden at rest (Figma
+  // showHeaderDivider off) and shown while `data-divider` is set.
+  .panelHeader[data-divider]::after {
     content: '';
     position: absolute;
     inset-inline: 0;
@@ -76,7 +97,7 @@
     pointer-events: none;
   }
 
-  .panelRoot[data-size='small'] .panelHeader {
+  .panelRoot[data-size='small'] .panelHeaderContent {
     padding: var(--padding-xs) var(--padding-md);
   }
 

@@ -59,6 +59,8 @@ export const SubscriptionsSidebar = ({
     <Panel
       title="Subscriptions"
       showClose={false}
+      // The list carries its own inset so the item text lines up with the title.
+      disablePadding
       showHeaderActions={Boolean(onCollapse)}
       style={{ inlineSize: SIDEBAR_WIDTH }}
       headerActions={
@@ -73,7 +75,7 @@ export const SubscriptionsSidebar = ({
         />
       }
     >
-      <nav aria-label="Subscriptions">
+      <nav aria-label="Subscriptions" style={{ padding: "var(--padding-md)" }}>
         <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
           {ITEMS.map((item) => (
             <SidebarListItem
