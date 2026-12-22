@@ -15,7 +15,7 @@
 
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import SearchIcon from '@hcl-software/enchanted-icons-react/carbon/es/search';
 import { ShadowRootType, ThemeMode } from '../../theme';
@@ -55,6 +55,13 @@ const Row = ({ children }: { children: ReactNode }) => (
   >
     {children}
   </div>
+);
+
+/** Row as a decorator, so Show code shows only the story's own elements. */
+const inRow: Decorator = (Story) => (
+  <Row>
+    <Story />
+  </Row>
 );
 
 const meta = {
@@ -99,12 +106,13 @@ export const Default: Story = {};
 
 /** `medium` is the default; `small` suits dense layouts such as table cells and toolbars. Figma `size`. */
 export const Sizes: Story = {
+  decorators: [inRow],
   render: (args) => (
-    <Row>
+    <>
       {values(ComboboxSize).map((size) => (
         <Combobox key={size} {...args} size={size} label={size} />
       ))}
-    </Row>
+    </>
   ),
 };
 
@@ -330,7 +338,7 @@ const Matrix = ({ args }: { args: ComboboxProps }) => (
 export const AllVariantsLight: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Light },
   render: (args) => <Matrix args={args as ComboboxProps} />,
 };
@@ -339,7 +347,7 @@ export const AllVariantsLight: Story = {
 export const AllVariantsDark: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Dark },
   render: (args) => <Matrix args={args as ComboboxProps} />,
 };

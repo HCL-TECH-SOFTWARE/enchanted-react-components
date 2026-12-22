@@ -13,7 +13,7 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { useState } from 'react';
 import { ThemeMode } from '../../theme';
@@ -48,6 +48,13 @@ const findCheckbox = async (canvasElement: HTMLElement): Promise<HTMLElement | n
 
 const Row = ({ children }: { children: React.ReactNode }) => (
   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--gap-xxs)', alignItems: 'flex-start' }}>{children}</div>
+);
+
+/** Row as a decorator, so Show code shows only the story's own elements. */
+const inRow: Decorator = (Story) => (
+  <Row>
+    <Story />
+  </Row>
 );
 
 const renderAllVariants: NonNullable<Story['render']> = (args) => (
@@ -86,52 +93,57 @@ export const Default: Story = {};
 
 /** Use this comparison when reviewing the selected and unselected appearances. Figma `checked`. */
 export const Checked: Story = {
+  decorators: [inRow],
   render: (args) => (
-    <Row>
+    <>
       <Checkbox {...args} label="Unchecked" checked={false} />
       <Checkbox {...args} label="Checked" checked />
-    </Row>
+    </>
   ),
 };
 
 /** Use this comparison for a parent option whose children may be partly selected. Figma `indeterminate`. */
 export const Indeterminate: Story = {
+  decorators: [inRow],
   render: (args) => (
-    <Row>
+    <>
       <Checkbox {...args} label="Not indeterminate" indeterminate={false} />
       <Checkbox {...args} label="Indeterminate" indeterminate />
-    </Row>
+    </>
   ),
 };
 
 /** Use this comparison to review validation styling and its error message. Figma `invalid`. */
 export const Invalid: Story = {
   args: { errorMessage: 'Error message' },
+  decorators: [inRow],
   render: (args) => (
-    <Row>
+    <>
       <Checkbox {...args} label="Not invalid" invalid={false} />
       <Checkbox {...args} label="Invalid" invalid />
-    </Row>
+    </>
   ),
 };
 
 /** Use this comparison to review the available and unavailable control states. Figma `disabled`. */
 export const Disabled: Story = {
+  decorators: [inRow],
   render: (args) => (
-    <Row>
+    <>
       <Checkbox {...args} label="Enabled" disabled={false} />
       <Checkbox {...args} label="Disabled" disabled />
-    </Row>
+    </>
   ),
 };
 
 /** Use this comparison when choosing between standard and dense table-cell layouts. Figma `disablePadding`. */
 export const DisablePadding: Story = {
+  decorators: [inRow],
   render: (args) => (
-    <Row>
+    <>
       <Checkbox {...args} label="With padding" disablePadding={false} />
       <Checkbox {...args} label="Without padding" disablePadding />
-    </Row>
+    </>
   ),
 };
 
@@ -247,7 +259,7 @@ export const IndeterminateTest: Story = {
 export const AllVariantsLight: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Light },
   render: renderAllVariants,
 };
@@ -256,7 +268,7 @@ export const AllVariantsLight: Story = {
 export const AllVariantsDark: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Dark },
   render: renderAllVariants,
 };

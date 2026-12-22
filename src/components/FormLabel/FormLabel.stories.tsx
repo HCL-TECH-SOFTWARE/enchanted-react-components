@@ -21,8 +21,8 @@ import { Button, ButtonSize, ButtonVariant } from '../Button';
 import { TextField } from '../TextField';
 import { FormLabel } from './FormLabel';
 
-/** The text button the Figma `.Actions` instance shows at the end of the label row (Button, text, extra small). */
-const ActionButton = () => (
+/** The text button the Figma `.Actions` instance shows at the end of the label row (Button, text, extra small). A render helper, called in JSX, so Show code writes out the button. */
+const renderActionButton = () => (
   <Button variant={ButtonVariant.Text} size={ButtonSize.ExtraSmall}>
     Action
   </Button>
@@ -37,11 +37,7 @@ const Row = ({ children }: { children: ReactNode }) => (
 
 const meta = {
   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
-  parameters: {
-    chromatic: { disableSnapshot: true },
-    // Show code writes out the sample button instead of the story helper.
-    snippet: { inline: { ActionButton: '<Button variant={ButtonVariant.Text} size={ButtonSize.ExtraSmall}>Action</Button>' } },
-  },
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Inputs/FormLabel',
   component: FormLabel,
   tags: ['autodocs'],
@@ -106,7 +102,7 @@ export const LongUnbrokenText: Story = {
 export const WithHelpIcon: Story = { args: { showHelpIcon: true } };
 
 /** `actions` puts a link or text button at the end of the row, such as "Forgot password". Figma `showActionButton`. */
-export const WithAction: Story = { args: { showActionButton: true, actions: <ActionButton /> } };
+export const WithAction: Story = { args: { showActionButton: true, actions: renderActionButton() } };
 
 /** `showErrorIcon` shows a warning icon at the end of the row, for a field that failed validation. Figma `showErrorIcon`. */
 export const WithErrorIcon: Story = { args: { showErrorIcon: true, invalid: true } };
@@ -136,7 +132,7 @@ export const WithControl: Story = {
 export const AllVariantsLight: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Light },
   render: (args) => (
     <Row>
@@ -146,7 +142,7 @@ export const AllVariantsLight: Story = {
       <FormLabel {...args} disabled helperText="Helper text" />
       <FormLabel {...args} helperText="Helper text" />
       <FormLabel {...args} showHelpIcon />
-      <FormLabel {...args} showActionButton actions={<ActionButton />} />
+      <FormLabel {...args} showActionButton actions={renderActionButton()} />
     </Row>
   ),
 };
@@ -155,7 +151,7 @@ export const AllVariantsLight: Story = {
 export const AllVariantsDark: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Dark },
   render: (args) => (
     <Row>
@@ -165,7 +161,7 @@ export const AllVariantsDark: Story = {
       <FormLabel {...args} disabled helperText="Helper text" />
       <FormLabel {...args} helperText="Helper text" />
       <FormLabel {...args} showHelpIcon />
-      <FormLabel {...args} showActionButton actions={<ActionButton />} />
+      <FormLabel {...args} showActionButton actions={renderActionButton()} />
     </Row>
   ),
 };

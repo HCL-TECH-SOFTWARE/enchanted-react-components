@@ -81,7 +81,7 @@ const AllVariantsMatrix = () => (
 /** Visual regression snapshot of every off/on, enabled/disabled and helper text combination in the light theme. */
 export const AllVariantsLight: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Light },
   render: () => <AllVariantsMatrix />,
 };
@@ -89,7 +89,7 @@ export const AllVariantsLight: Story = {
 /** Visual regression snapshot of every off/on, enabled/disabled and helper text combination in the dark theme. */
 export const AllVariantsDark: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Dark },
   render: () => <AllVariantsMatrix />,
 };

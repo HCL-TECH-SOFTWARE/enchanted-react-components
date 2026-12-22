@@ -13,9 +13,8 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
 import { Button, ButtonSize, ButtonVariant, ButtonColor } from '../Button';
 import { ThemeMode, usePortalContainer } from '../../theme';
 import { Popover, PopoverAlign, PopoverSide } from './Popover';
@@ -37,69 +36,46 @@ const Row = ({ children }: { children: ReactNode }) => (
   </div>
 );
 
-interface DemoProps extends PopoverProps {
-  /** Text of the button the popover opens from. */
-  triggerLabel?: string;
-  /**
-   * Opens the popover once the `ThemeProvider` boundary is ready, so a story shows the open state.
-   * @default true
-   */
-  autoOpen?: boolean;
-}
-
 /**
- * A button that opens a {@link Popover}. It opens on load by default so every story shows the open
- * state, and stays controlled afterwards so the close button and Esc still work.
+ * Renders the story once the `ThemeProvider` boundary is ready. Without it the popup would portal to
+ * `document.body`, outside the style boundary. A decorator is not part of **Show code**.
  */
-const Demo = ({ triggerLabel = 'Show popover', autoOpen = true, ...popoverProps }: DemoProps) => {
+const whenBoundaryReady: Decorator = (Story) => {
   const container = usePortalContainer();
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    // Wait for the portal container, or the popup would render outside the style boundary.
-    if (autoOpen && container) setOpen(true);
-  }, [autoOpen, container]);
-
-  return (
-    <Popover
-      {...popoverProps}
-      trigger={<Button>{triggerLabel}</Button>}
-      open={autoOpen ? open : undefined}
-      onOpenChange={autoOpen ? setOpen : undefined}
-      // Several popovers open at once would each grab focus and scroll the page to the last one, and
-      // would show a focus ring in snapshots. A popover opened on load needs no focus move.
-      popupProps={autoOpen ? { initialFocus: false, ...popoverProps.popupProps } : popoverProps.popupProps}
-    />
-  );
+  return container ? <Story /> : <></>;
 };
+
+/** Lays several popovers out in a row. A decorator, so **Show code** shows only the popovers. */
+const inRow: Decorator = (Story) => <Row><Story /></Row>;
 
 // Annotated, not `satisfies`: the inferred type would reference a Base UI handle type that cannot be named.
 const meta: Meta<typeof Popover> = {
   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
-  parameters: {
-    chromatic: { disableSnapshot: true },
-    // Show code names the real component; `Demo` only adds the trigger button and the open state.
-    snippet: { helper: 'Demo', component: 'Popover', extraProps: 'trigger={<Button>Show popover</Button>}', helperOnlyProps: ['triggerLabel', 'autoOpen'] },
-  },
+  parameters: { chromatic: { disableSnapshot: true } },
   title: 'Components/Feedback/Popover',
   component: Popover,
   tags: ['autodocs'],
   args: {
     title: 'Title',
     description: 'Description text',
+    trigger: <Button>Show popover</Button>,
+    // Every story shows the open state. Several popovers open at once would each grab focus and scroll
+    // the page to the last one, and a focus ring would show in snapshots, so none moves focus on open.
+    defaultOpen: true,
+    popupProps: { initialFocus: false },
   },
   argTypes: {
     side: { control: 'select', options: values(PopoverSide) },
     align: { control: 'select', options: values(PopoverAlign) },
-    // Slots and the trigger are element props, which have no useful control. `open` is owned by the trigger.
+    // Slots and the trigger are element props, which have no useful control. `open` and `defaultOpen` are fixed so every story shows the popup.
     trigger: { control: false },
     children: { control: false },
     open: { control: false },
     defaultOpen: { control: false },
   },
-  render: (args) => <Demo {...args} />,
   // Leaves room around the trigger so the popover has space on every side.
   decorators: [
+    whenBoundaryReady,
     (Story) => (
       <div style={{ display: 'flex', justifyContent: 'center', padding: 'calc(var(--padding-xl) * 5) calc(var(--padding-xl) * 7)' }}>
         <Story />
@@ -124,23 +100,25 @@ export const Default: Story = {};
  * popover on that side.
  */
 export const Sides: Story = {
+  decorators: [inRow],
   render: (args) => (
-    <Row>
+    <>
       {values(PopoverSide).map((side) => (
-        <Demo key={side} {...args} side={side} triggerLabel={side} />
+        <Popover key={side} {...args} side={side} trigger={<Button>{side}</Button>} />
       ))}
-    </Row>
+    </>
   ),
 };
 
 /** `start`, `center` and `end` align the popover along its side. Each trigger has one. */
 export const Alignments: Story = {
+  decorators: [inRow],
   render: (args) => (
-    <Row>
+    <>
       {values(PopoverAlign).map((align) => (
-        <Demo key={align} {...args} align={align} triggerLabel={align} />
+        <Popover key={align} {...args} align={align} trigger={<Button>{align}</Button>} />
       ))}
-    </Row>
+    </>
   ),
 };
 
@@ -204,7 +182,7 @@ const renderMatrix = (args: PopoverProps) => (
   >
     {values(PopoverSide).flatMap((side) =>
       values(PopoverAlign).map((align) => (
-        <Demo key={`${side}-${align}`} {...args} side={side} align={align} triggerLabel={`${side} ${align}`} />
+        <Popover key={`${side}-${align}`} {...args} side={side} align={align} trigger={<Button>{`${side} ${align}`}</Button>} />
       )),
     )}
   </div>
@@ -217,7 +195,7 @@ const renderMatrix = (args: PopoverProps) => (
 export const AllVariantsLight: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Light },
   render: renderMatrix,
 };
@@ -229,7 +207,7 @@ export const AllVariantsLight: Story = {
 export const AllVariantsDark: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Dark },
   render: renderMatrix,
 };

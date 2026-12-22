@@ -13,7 +13,7 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { Fragment } from 'react';
 import UserAvatarIcon from '@hcl-software/enchanted-icons-react/carbon/es/user--avatar';
@@ -60,17 +60,25 @@ const Row = ({ children }: { children: React.ReactNode }) => (
   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--gap-sm)', alignItems: 'center' }}>{children}</div>
 );
 
+/** Row as a decorator, so Show code shows only the story's own elements. */
+const inRow: Decorator = (Story) => (
+  <Row>
+    <Story />
+  </Row>
+);
+
 /** A removable filled chip with a label and a close button. Start here: every other story changes one thing about it. */
 export const Default: Story = {};
 
 /** `filled` has a subtle background; `outlined` is transparent with a border. Figma `variant`. */
 export const Variants: Story = {
+  decorators: [inRow],
   render: (args) => (
-    <Row>
+    <>
       {getEnumValues(ChipVariant).map((variant) => (
         <Chip key={variant} {...args} variant={variant} label={variant} />
       ))}
-    </Row>
+    </>
   ),
 };
 
@@ -80,11 +88,12 @@ export const Variants: Story = {
  */
 export const Pressed: Story = {
   args: { pressed: false, onPressedChange: fn(), showClose: false },
+  decorators: [inRow],
   render: (args) => (
-    <Row>
+    <>
       <Chip {...args} label="Not pressed" pressed={false} />
       <Chip {...args} label="Pressed" pressed />
-    </Row>
+    </>
   ),
   play: async ({ canvasElement, args }) => {
     const root = await findRoot(canvasElement);
@@ -97,12 +106,13 @@ export const Pressed: Story = {
 
 /** Use `disabled` when the chip is unavailable. Its toggle, like, and close buttons cannot be used. Figma `disabled`. */
 export const Disabled: Story = {
+  decorators: [inRow],
   render: (args) => (
-    <Row>
+    <>
       <Chip {...args} label="Enabled" disabled={false} />
       <Chip {...args} label="Disabled" disabled />
       <Chip {...args} label="Disabled pressed" disabled pressed />
-    </Row>
+    </>
   ),
 };
 
@@ -113,15 +123,16 @@ export const Disabled: Story = {
  */
 export const WithAvatar: Story = {
   args: { showAvatar: true },
+  decorators: [inRow],
   render: (args) => (
-    <Row>
+    <>
       <Chip {...args} label="Placeholder" />
       <Chip
         {...args}
         label="Icon avatar"
         avatar={<Avatar size={AvatarSize.Size16} border={false} icon={<UserAvatarIcon aria-hidden />} aria-hidden="true" />}
       />
-    </Row>
+    </>
   ),
 };
 
@@ -138,12 +149,13 @@ export const Removable: Story = {
 
 /** Hide the actions with `showActions={false}`, or only the close button with `showClose={false}`, for a read-only chip. Figma `showActions` and `showClose`. */
 export const WithoutActions: Story = {
+  decorators: [inRow],
   render: (args) => (
-    <Row>
+    <>
       <Chip {...args} label="Close only" />
       <Chip {...args} label="No close" showClose={false} showToggleButton />
       <Chip {...args} label="No actions" showActions={false} />
-    </Row>
+    </>
   ),
 };
 
@@ -208,7 +220,7 @@ const renderAllVariants: NonNullable<Story['render']> = (args) => (
 export const AllVariantsLight: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Light },
   render: renderAllVariants,
 };
@@ -217,7 +229,7 @@ export const AllVariantsLight: Story = {
 export const AllVariantsDark: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Dark },
   render: renderAllVariants,
 };

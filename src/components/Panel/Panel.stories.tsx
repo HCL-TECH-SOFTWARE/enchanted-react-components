@@ -17,7 +17,7 @@
  * ======================================================================== */
 
 import type { ReactNode } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
 import InformationIcon from '@hcl-software/enchanted-icons-react/carbon/es/information';
 import SettingsIcon from '@hcl-software/enchanted-icons-react/carbon/es/settings';
 import { Button, ButtonColor, ButtonVariant } from '../Button';
@@ -49,6 +49,13 @@ const Row = ({ children }: { children: ReactNode }) => (
   >
     {children}
   </div>
+);
+
+/** Row as a decorator, so Show code shows only the story's own elements. */
+const inRow: Decorator = (Story) => (
+  <Row>
+    <Story />
+  </Row>
 );
 
 const meta = {
@@ -88,54 +95,59 @@ export const Default: Story = {};
 
 /** `medium` for the main panel of a view, `small` for dense or secondary panels. Headers match SectionHeader heights. */
 export const Sizes: Story = {
+  decorators: [inRow],
   render: (args) => (
-    <Row>
+    <>
       {values(PanelSize).map((size) => (
         <Panel key={size} {...args} size={size} title={size} />
       ))}
-    </Row>
+    </>
   ),
 };
 
 /** `start` places the panel before the main view and `end` after it. The divider faces the main view and flips in RTL. */
 export const Placements: Story = {
+  decorators: [inRow],
   render: (args) => (
-    <Row>
+    <>
       {values(PanelPlacement).map((placement) => (
         <Panel key={placement} {...args} placement={placement} title={placement} />
       ))}
-    </Row>
+    </>
   ),
 };
 
 /** Turn `resizable` on when users should change the width. Drag the handle, use the arrow keys, or double-click to reset. */
 export const Resizable: Story = {
+  decorators: [inRow],
   render: (args) => (
-    <Row>
+    <>
       <Panel {...args} resizable={false} title="Fixed width" />
       <Panel {...args} resizable title="Resizable" />
-    </Row>
+    </>
   ),
 };
 
 /** Resizable panels on both sides: the drag handle sits on the divider facing the main view and flips with `placement`. */
 export const ResizablePlacements: Story = {
+  decorators: [inRow],
   render: (args) => (
-    <Row>
+    <>
       {values(PanelPlacement).map((placement) => (
         <Panel key={placement} {...args} resizable placement={placement} title={placement} />
       ))}
-    </Row>
+    </>
   ),
 };
 
 /** Use `disablePadding` for full-bleed content such as lists, trees or media. */
 export const DisablePadding: Story = {
+  decorators: [inRow],
   render: (args) => (
-    <Row>
+    <>
       <Panel {...args} disablePadding={false} title="With padding" />
       <Panel {...args} disablePadding title="No padding" />
-    </Row>
+    </>
   ),
 };
 
@@ -175,8 +187,9 @@ export const WithoutClose: Story = {
 
 /** Every header item at once: back button, icon, help button, header actions and close button, in both sizes. */
 export const AllHeaderItems: Story = {
+  decorators: [inRow],
   render: (args) => (
-    <Row>
+    <>
       {values(PanelSize).map((size) => (
         <Panel
           key={size}
@@ -192,7 +205,7 @@ export const AllHeaderItems: Story = {
           }
         />
       ))}
-    </Row>
+    </>
   ),
 };
 
@@ -290,7 +303,7 @@ const renderMatrix: Story['render'] = (args) => (
 export const AllVariantsLight: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Light },
   render: renderMatrix,
 };
@@ -303,7 +316,7 @@ export const AllVariantsLight: Story = {
 export const AllVariantsDark: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Dark },
   render: renderMatrix,
 };
