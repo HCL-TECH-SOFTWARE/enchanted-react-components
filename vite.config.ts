@@ -40,6 +40,8 @@ export default defineConfig({
         'src/**/__tests__/**',
         'src/**/*.stories.tsx',
         'src/**/*.pattern.data.ts',
+         // Storybook-only demo screens; not part of the published library.
+        'src/patterns/**',
         'src/**/*.figma.ts',
         'src/**/index.ts',
       ],
