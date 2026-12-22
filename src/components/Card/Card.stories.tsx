@@ -13,7 +13,7 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
@@ -92,6 +92,13 @@ const Grid = ({ children }: { children: ReactNode }) => (
   </div>
 );
 
+/** Grid as a decorator, so Show code shows only the story's own elements. */
+const inGrid: Decorator = (Story) => (
+  <Grid>
+    <Story />
+  </Grid>
+);
+
 // Stories render inside the ThemeProvider boundary, so `within(canvasElement)` cannot see the card:
 // with an open shadow root it lives under `host.shadowRoot`, and with `none` directly under the host.
 // A closed root cannot be queried at all, so the play functions skip their checks in that mode.
@@ -126,21 +133,23 @@ const renderAllVariants: NonNullable<Story['render']> = (args) => (
 
 /** A small card with a title, a download action, body text and secondary and primary actions. Start here: it is the Figma default. */
 export const Default: Story = {
+  decorators: [inGrid],
   render: (args) => (
-    <Grid>
+    <>
       <Card {...args} />
-    </Grid>
+    </>
   ),
 };
 
 /** `sm` (12px padding) for dense grids, `md` (16px) and `lg` (24px) for more prominent cards. Padding, gaps, avatar and type change together. Figma `size`. */
 export const Sizes: Story = {
+  decorators: [inGrid],
   render: (args) => (
-    <Grid>
+    <>
       {getEnumValues(CardSize).map((size) => (
         <Card key={size} {...args} size={size} title={size} />
       ))}
-    </Grid>
+    </>
   ),
 };
 
@@ -163,12 +172,13 @@ export const WithAvatar: Story = {
     title: 'User name',
     description: 'Product designer',
   },
+  decorators: [inGrid],
   render: (args) => (
-    <Grid>
+    <>
       {getEnumValues(CardSize).map((size) => (
         <Card key={size} {...args} size={size} />
       ))}
-    </Grid>
+    </>
   ),
 };
 
@@ -188,13 +198,14 @@ export const WithCheckbox: Story = {
 
 /** Use radios when exactly one of several cards can be selected: put the cards in a `RadioGroup` and give each a `value`. The checked card looks selected. Figma `showRadio`. */
 export const WithRadio: Story = {
+  decorators: [inGrid],
   render: (args) => (
     <RadioGroup label="Plan" defaultValue="basic">
-      <Grid>
+      <>
         <Card {...args} showRadio value="basic" title="Basic" footerActions={undefined} />
         <Card {...args} showRadio value="standard" title="Standard" footerActions={undefined} />
         <Card {...args} showRadio value="premium" title="Premium" footerActions={undefined} />
-      </Grid>
+      </>
     </RadioGroup>
   ),
   play: async ({ canvasElement }) => {
@@ -209,18 +220,20 @@ export const WithRadio: Story = {
 
 /** A selected card has a 2px selected border and a tint, and its checkbox is checked. Figma `selected`. */
 export const Selected: Story = {
+  decorators: [inGrid],
   render: (args) => (
-    <Grid>
+    <>
       <Card {...args} showCheckbox selected={false} title="Not selected" />
       <Card {...args} showCheckbox selected title="Selected" />
-    </Grid>
+    </>
   ),
 };
 
 /** A disabled card dims its content and disables its checkbox or radio. Disable the actions you pass in too. Figma `disabled`. */
 export const Disabled: Story = {
+  decorators: [inGrid],
   render: (args) => (
-    <Grid>
+    <>
       <Card {...args} showCheckbox title="Enabled" />
       <Card
         {...args}
@@ -246,7 +259,7 @@ export const Disabled: Story = {
           </>
         }
       />
-    </Grid>
+    </>
   ),
 };
 
@@ -269,10 +282,11 @@ export const LongText: Story = {
 /** Use controlled selection when the parent must coordinate it with other state, such as a bulk-action bar. */
 export const Controlled: Story = {
   args: { showCheckbox: true, onSelectedChange: fn() },
+  decorators: [inGrid],
   render: (args) => {
     const [selected, setSelected] = useState(false);
     return (
-      <Grid>
+      <>
         <Card
           {...args}
           selected={selected}
@@ -281,7 +295,7 @@ export const Controlled: Story = {
             args.onSelectedChange?.(value);
           }}
         />
-      </Grid>
+      </>
     );
   },
   play: async ({ canvasElement, args }) => {
@@ -298,7 +312,7 @@ export const Controlled: Story = {
 export const AllVariantsLight: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Light },
   render: renderAllVariants,
 };
@@ -307,7 +321,7 @@ export const AllVariantsLight: Story = {
 export const AllVariantsDark: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Dark },
   render: renderAllVariants,
 };

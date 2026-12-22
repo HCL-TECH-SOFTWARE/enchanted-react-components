@@ -14,6 +14,7 @@
  * ======================================================================== */
 
 import { useMemo, useState } from 'react';
+import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import TrashCanIcon from '@hcl-software/enchanted-icons-react/carbon/es/trash-can';
@@ -57,12 +58,11 @@ const avatarColorFor = (name: string) => {
 //   actions: '104px',
 // };
 
-interface PeopleTableProps {
-  size?: TableSizeType;
-}
-
-/** Builds the Figma "Table" example: sortable header, row selection, inline actions and pagination. */
-const PeopleTable = ({ size = TableSize.Medium }: PeopleTableProps) => {
+/**
+ * Builds the Figma "Table" example: sortable header, row selection, inline actions and pagination. A hook
+ * that returns the rows, not a component, so Show code writes out the `Table` parts instead of a helper name.
+ */
+const usePeopleTable = (size: TableSizeType): ReactNode => {
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set(['2', '4']));
   const [sort, setSort] = useState<TableHeaderCellSortType>(TableHeaderCellSort.Ascending);
   const [page, setPage] = useState(0);
@@ -272,10 +272,14 @@ const queryRoot = (canvasElement: HTMLElement): HTMLElement | null => {
 
 const meta = {
   title: 'Patterns/Table',
-  component: PeopleTable,
+  component: Table,
   tags: ['autodocs'],
   parameters: { layout: 'padded' },
-} satisfies Meta<typeof PeopleTable>;
+  render: function Render(args) {
+    const rows = usePeopleTable(args.size ?? TableSize.Medium);
+    return <>{rows}</>;
+  },
+} satisfies Meta<typeof Table>;
 
 export default meta;
 

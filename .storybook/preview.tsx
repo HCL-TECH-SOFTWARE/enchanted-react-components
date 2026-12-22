@@ -17,6 +17,7 @@ import type { Preview } from '@storybook/react-vite';
 import { CSSProperties, useEffect } from 'react';
 import { Direction, ShadowRootType, CustomOverrides, ThemeMode, ThemeProvider } from '../src/theme/ThemeProvider';
 import '../src/styles/index.scss';
+import { transformSource } from './snippetSource';
 
 // The tokens are scoped to `[data-theme]`, so mirror the mode onto <html> and paint the
 // preview <body> with them; otherwise the canvas stays white in dark mode.
@@ -113,6 +114,8 @@ const preview: Preview = {
       </>
     ),
   ],
+  // Rewrites every Show code snippet so helpers and icons read as a consumer would write them.
+  parameters: { docs: { source: { transform: transformSource } } },
   tags: ['autodocs'],
 };
 

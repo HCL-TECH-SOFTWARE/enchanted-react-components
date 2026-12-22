@@ -43,7 +43,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 // The indent is only the space before a row's content, so each story shows it in front of a label.
-const Row = ({ level, showLevelLines }: { level: (typeof ListIndentLevel)[keyof typeof ListIndentLevel]; showLevelLines?: boolean }) => (
+// Only the matrix uses this helper; the documented stories write the row out.
+const IndentRow = ({ level, showLevelLines }: { level: (typeof ListIndentLevel)[keyof typeof ListIndentLevel]; showLevelLines?: boolean }) => (
   <div style={{ display: 'flex', alignItems: 'center', fontFamily: 'var(--font-family)' }}>
     <ListIndent level={level} showLevelLines={showLevelLines} />
     <span>Level {level}</span>
@@ -68,7 +69,10 @@ export const Levels: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column' }}>
       {getEnumValues(ListIndentLevel).map((level) => (
-        <Row key={level} level={level} />
+        <div key={level} style={{ display: 'flex', alignItems: 'center', fontFamily: 'var(--font-family)' }}>
+          <ListIndent level={level} />
+          <span>Level {level}</span>
+        </div>
       ))}
     </div>
   ),
@@ -82,7 +86,10 @@ export const WithLevelLines: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column' }}>
       {getEnumValues(ListIndentLevel).map((level) => (
-        <Row key={level} level={level} showLevelLines />
+        <div key={level} style={{ display: 'flex', alignItems: 'center', fontFamily: 'var(--font-family)' }}>
+          <ListIndent level={level} showLevelLines />
+          <span>Level {level}</span>
+        </div>
       ))}
     </div>
   ),
@@ -94,7 +101,7 @@ const AllVariantsMatrix = () => (
     {[false, true].map((showLevelLines) => (
       <div key={String(showLevelLines)} style={{ display: 'flex', flexDirection: 'column' }}>
         {getEnumValues(ListIndentLevel).map((level) => (
-          <Row key={level} level={level} showLevelLines={showLevelLines} />
+          <IndentRow key={level} level={level} showLevelLines={showLevelLines} />
         ))}
       </div>
     ))}
@@ -105,7 +112,7 @@ const AllVariantsMatrix = () => (
 export const AllVariantsLight: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Light },
   render: () => <AllVariantsMatrix />,
 };
@@ -114,7 +121,7 @@ export const AllVariantsLight: Story = {
 export const AllVariantsDark: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Dark },
   render: () => <AllVariantsMatrix />,
 };

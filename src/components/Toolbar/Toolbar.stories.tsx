@@ -204,7 +204,7 @@ const AllVariantsMatrix = () => (
 /** Visual regression snapshot of every toolbar size with pressed and disabled items in the light theme. */
 export const AllVariantsLight: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Light },
   render: () => <AllVariantsMatrix />,
 };
@@ -212,7 +212,7 @@ export const AllVariantsLight: Story = {
 /** Visual regression snapshot of every toolbar size with pressed and disabled items in the dark theme. */
 export const AllVariantsDark: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Dark },
   render: () => <AllVariantsMatrix />,
 };

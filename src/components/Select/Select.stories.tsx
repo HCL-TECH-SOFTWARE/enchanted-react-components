@@ -15,7 +15,7 @@
 
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
 import { Select, SelectSize } from './Select';
 import type { SelectOption, SelectProps } from './Select';
 import { ThemeMode } from '../../theme/ThemeProvider';
@@ -46,6 +46,13 @@ const Row = ({ children }: { children: ReactNode }) => (
   </div>
 );
 
+/** Row as a decorator, so Show code shows only the story's own elements. */
+const inRow: Decorator = (Story) => (
+  <Row>
+    <Story />
+  </Row>
+);
+
 const meta = {
   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
   parameters: { chromatic: { disableSnapshot: true } },
@@ -71,12 +78,13 @@ export const Default: Story = {};
 
 /** `medium` is the default; `small` suits dense layouts such as table cells and toolbars. Figma `size`. */
 export const Sizes: Story = {
+  decorators: [inRow],
   render: (args) => (
-    <Row>
+    <>
       {values(SelectSize).map((size) => (
         <Select key={size} {...args} size={size} label={size} />
       ))}
-    </Row>
+    </>
   ),
 };
 
@@ -143,7 +151,7 @@ const columns: Array<{ name: string; props: Partial<SelectProps> }> = [
 export const AllVariantsLight: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Light },
   render: (args) => (
     <div
@@ -177,7 +185,7 @@ export const AllVariantsLight: Story = {
 export const AllVariantsDark: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Dark },
   render: (args) => (
     <div

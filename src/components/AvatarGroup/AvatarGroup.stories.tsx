@@ -199,7 +199,7 @@ const matrix = (args: Story['args']) => (
  */
 export const AllVariantsLight: Story = {
   name: 'AllVariants-Light',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   parameters: { chromatic: { disableSnapshot: false } },
   globals: { theme: ThemeMode.Light },
   render: (args) => matrix(args),
@@ -211,7 +211,7 @@ export const AllVariantsLight: Story = {
  */
 export const AllVariantsDark: Story = {
   name: 'AllVariants-Dark',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   parameters: { chromatic: { disableSnapshot: false } },
   globals: { theme: ThemeMode.Dark },
   render: (args) => matrix(args),

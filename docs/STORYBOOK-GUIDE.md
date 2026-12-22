@@ -83,6 +83,14 @@ The example shows the target structure. Props such as `variant` exist once the c
 - Use `argTypes` only for what inference cannot provide: `control` types and `options`. Derive options from the exported const objects, as in the example. Never copy value lists into stories.
 - Set shared `args` (such as `children`) in the metadata so each story only states what it changes.
 
+### Readable code snippets
+
+- Docs generates dynamic **Show code** snippets from React elements. The Storybook-only Vite configuration preserves runtime function and class names with `build.rolldownOptions.output.keepNames`, so production snippets do not rename nested components to `<I />` or `<C />`. Keep this setting when changing the build configuration; it does not change the library build.
+- For reusable, stateless story content such as a list of checkboxes, use a render helper that returns elements and call it in JSX (`{renderOptions()}`). A helper rendered as `<Options />` appears as that helper in the snippet instead of exposing its children. Do not call components that use hooks as ordinary functions; they must remain React components.
+- `.storybook/snippetSource.ts` post-processes every snippet (set globally in `.storybook/preview.tsx`). It renames icons from their `displayName` to their import name (`<arrow--right />` becomes `<ArrowRightIcon />`) and logs a `[Show code]` error in the browser console when a snippet contains an unnamed component (`<I />`, `<ForwardRef />`). Fix that error by naming the component (`const Row = ...`, never an anonymous default export).
+- Stories render the real component, never a helper that wraps it (`Demo`, `Sidebar`, `InteractiveToast`): Show code would print the helper name. Put frames, spacing and the portal-ready wait in `decorators` (decorators are not part of the snippet), keep state in a named `render: function Render(args) { ... }` that returns the real elements, and turn stateless sample content into a render helper called in JSX (`{renderOptions()}`) or a hook that returns elements. A modal such as `Dialog` or `AlertDialog` renders open with `defaultOpen` and no trigger button; set `parameters.docs.story: { inline: false }` so it opens in its own frame instead of covering the docs page. Visual-review matrices (`AllVariants-Light`, `AllVariants-Dark`, `AllIconButtonVariants-*`) must carry `tags: ['visual', '!autodocs']`: they are not examples, so they get no docs entry or Show code. If the component has no JSX form (for example a toast created from code), set `parameters.docs.source.code` to a short real usage example.
+- When reviewing documentation, check **Show code** in a production Storybook build as well as development. Confirm nested components have readable names and group examples show the controls consumers need.
+
 ### Use library components in stories
 
 Stories show components as consumers use them, so build every demo from Enchanted components, not raw HTML. Do not write a raw HTML element in a story when an Enchanted component already renders it or covers its purpose (see [COMPONENT-GUIDE.md](COMPONENT-GUIDE.md#reuse-enchanted-components)). Plain layout wrappers and text elements with no Enchanted counterpart are fine.
@@ -119,7 +127,7 @@ Keep this order. Storybook's manifest shows the first three stories in full, so 
 
 ### The matrix story
 
-- `AllVariants-Light` and `AllVariants-Dark` exist for visual regression review in Chromatic. They are not documentation: they have no explanation per variant and are too large to learn from.
+- `AllVariants-Light` and `AllVariants-Dark` exist for visual regression review in Chromatic. They are not documentation: they have no explanation per variant and are too large to learn from, so tag them `tags: ['visual', '!autodocs']` to keep them out of the docs page.
 - Give both stories the tag `visual` so tooling can filter them, and place them last.
 - Set each story's `globals.theme` so its snapshot always uses the named theme.
 - Skip these stories for components with only a few variants. The axis stories already cover them.

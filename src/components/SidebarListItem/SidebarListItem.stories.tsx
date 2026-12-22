@@ -13,8 +13,7 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-import type { ReactNode } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import DashboardIcon from '@hcl-software/enchanted-icons-react/carbon/es/dashboard';
 import DocumentIcon from '@hcl-software/enchanted-icons-react/carbon/es/document';
@@ -32,15 +31,19 @@ const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T]
     .map(([, value]) => value as T[keyof T]);
 
 // Items are `li`s, so every story renders them in a sidebar-sized `nav` › `ul`, as Figma's anatomy shows.
-const Sidebar = ({ children, label = 'Main' }: { children: ReactNode; label?: string }) => (
-  <nav aria-label={label} style={{ inlineSize: 240 }}>
-    <ul style={{ margin: 0, padding: 0, display: 'flex', flexDirection: 'column' }}>{children}</ul>
+// A decorator, so Show code shows the items without the story's frame.
+const inSidebar: Decorator = (Story) => (
+  <nav aria-label="Main" style={{ inlineSize: 240 }}>
+    <ul style={{ margin: 0, padding: 0, display: 'flex', flexDirection: 'column' }}>
+      <Story />
+    </ul>
   </nav>
 );
 
 const meta = {
   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
   parameters: { chromatic: { disableSnapshot: true } },
+  decorators: [inSidebar],
   title: 'Components/Navigation/SidebarListItem',
   component: SidebarListItem,
   tags: ['autodocs'],
@@ -57,11 +60,6 @@ const meta = {
     endActionIcon: { control: false },
     children: { control: false },
   },
-  render: (args) => (
-    <Sidebar>
-      <SidebarListItem {...args} />
-    </Sidebar>
-  ),
 } satisfies Meta<typeof SidebarListItem>;
 
 export default meta;
@@ -90,24 +88,24 @@ export const Default: Story = {};
  */
 export const Current: Story = {
   render: (args) => (
-    <Sidebar>
+    <>
       {getEnumValues(SidebarListItemCurrent).map((current) => (
         <SidebarListItem key={current} {...args} label={current} current={current} />
       ))}
-    </Sidebar>
+    </>
   ),
 };
 
 /** `expanded` turns the chevron down and shows the child items. This story sets only the initial state (`defaultExpanded`), so the chevrons still work. */
 export const Expanded: Story = {
   render: (args) => (
-    <Sidebar>
+    <>
       {[false, true].map((expanded) => (
         <SidebarListItem key={String(expanded)} {...args} label={expanded ? 'Expanded' : 'Collapsed'} defaultExpanded={expanded}>
           <SidebarListItem label="Child item" href="#" level={SidebarListItemLevel.Two} showExpandButton={false} />
         </SidebarListItem>
       ))}
-    </Sidebar>
+    </>
   ),
 };
 
@@ -117,20 +115,20 @@ export const Expanded: Story = {
  */
 export const Levels: Story = {
   render: () => (
-    <Sidebar>
+    <>
       <SidebarListItem label="Level 1" href="#" level={SidebarListItemLevel.One} defaultExpanded>
         <SidebarListItem label="Level 2" href="#" level={SidebarListItemLevel.Two} defaultExpanded>
           <SidebarListItem label="Level 3" href="#" level={SidebarListItemLevel.Three} showExpandButton={false} />
         </SidebarListItem>
       </SidebarListItem>
-    </Sidebar>
+    </>
   ),
 };
 
 /** Guide lines under each ancestor's chevron join into continuous lines across stacked rows. Off by default. */
 export const WithLevelLines: Story = {
   render: () => (
-    <Sidebar>
+    <>
       <SidebarListItem label="Content" href="#" defaultExpanded showLevelLines>
         <SidebarListItem label="Pages" href="#" level={SidebarListItemLevel.Two} defaultExpanded showLevelLines>
           <SidebarListItem label="Home" href="#" level={SidebarListItemLevel.Three} showExpandButton={false} showLevelLines />
@@ -138,7 +136,7 @@ export const WithLevelLines: Story = {
         </SidebarListItem>
         <SidebarListItem label="Assets" href="#" level={SidebarListItemLevel.Two} showLevelLines />
       </SidebarListItem>
-    </Sidebar>
+    </>
   ),
 };
 
@@ -148,11 +146,11 @@ export const WithLevelLines: Story = {
  */
 export const LeafItems: Story = {
   render: () => (
-    <Sidebar>
+    <>
       <SidebarListItem label="With children" href="#" />
       <SidebarListItem label="Leaf, column kept" href="#" showExpandButton={false} />
       <SidebarListItem label="No column" href="#" showExpandColumn={false} />
-    </Sidebar>
+    </>
   ),
 };
 
@@ -175,7 +173,7 @@ export const WithEndAction: Story = {
  */
 export const LongLabel: Story = {
   render: () => (
-    <Sidebar>
+    <>
       <SidebarListItem
         label="A very long navigation label that does not fit in the sidebar"
         href="#"
@@ -189,7 +187,7 @@ export const LongLabel: Story = {
         current={SidebarListItemCurrent.True}
         wrap
       />
-    </Sidebar>
+    </>
   ),
 };
 
@@ -199,7 +197,7 @@ export const LongLabel: Story = {
  */
 export const Navigation: Story = {
   render: () => (
-    <Sidebar>
+    <>
       <SidebarListItem label="Dashboard" href="#" icon={<DashboardIcon />} showExpandButton={false} />
       <SidebarListItem label="Content" href="#" icon={<DocumentIcon />} current={SidebarListItemCurrent.Ancestor} defaultExpanded>
         <SidebarListItem label="Pages" href="#" level={SidebarListItemLevel.Two} current={SidebarListItemCurrent.True} showIcon={false} showExpandButton={false} showEndAction endActionLabel="Create page" />
@@ -208,7 +206,7 @@ export const Navigation: Story = {
       <SidebarListItem label="Settings" href="#" icon={<SettingsIcon />}>
         <SidebarListItem label="Profile" href="#" level={SidebarListItemLevel.Two} showIcon={false} showExpandButton={false} />
       </SidebarListItem>
-    </Sidebar>
+    </>
   ),
   play: async ({ canvasElement }) => {
     const root = await findRoot(canvasElement);
@@ -227,16 +225,16 @@ export const Navigation: Story = {
 export const AllVariantsLight: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Light },
   render: () => (
-    <Sidebar>
+    <>
       {getEnumValues(SidebarListItemCurrent).flatMap((current) =>
         [false, true].map((expanded) => (
           <SidebarListItem key={`${current}-${expanded}`} label={`${current}, ${expanded ? 'expanded' : 'collapsed'}`} href="#" current={current} expanded={expanded} showEndAction />
         )),
       )}
-    </Sidebar>
+    </>
   ),
 };
 

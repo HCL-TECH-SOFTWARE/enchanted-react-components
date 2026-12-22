@@ -13,15 +13,12 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-import { useEffect, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useEffect, useRef } from 'react';
+import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
 import { expect, waitFor, within } from 'storybook/test';
 import InformationIcon from '@hcl-software/enchanted-icons-react/carbon/es/information';
-import { Button } from '../Button';
 import { usePortalContainer } from '../../theme';
 import { Dialog, DialogSize } from './Dialog';
-import type { DialogProps } from './Dialog';
 
 /**
  * Values of an `as const` object. Storybook's docgen plugin adds `displayName` (a string) and
@@ -32,42 +29,26 @@ const values = <T extends Record<string, string>>(options: T): T[keyof T][] =>
     .filter(([key]) => key !== 'displayName' && key !== '__docgenInfo')
     .map(([, value]) => value as T[keyof T]);
 
-/** Lays the trigger buttons out in a wrapping row. */
-const Row = ({ children }: { children: ReactNode }) => (
-  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'calc(var(--padding-sm) * 2)' }}>
-    {children}
-  </div>
-);
-
-interface DemoProps extends DialogProps {
-  /** Text of the button that opens the dialog. */
-  triggerLabel?: string;
-  /** Opens the dialog once the `ThemeProvider` boundary is ready, for visual review. */
-  autoOpen?: boolean;
-}
-
 /**
- * A button that opens a {@link Dialog}. A dialog is modal, so each story opens it on demand and
- * several of them can share a docs page.
+ * Renders the story once the `ThemeProvider` boundary is ready. Without it the popup would portal
+ * to `document.body`, outside the style boundary. A decorator is not part of **Show code**.
  */
-const Demo = ({ triggerLabel = 'Open dialog', autoOpen = false, ...dialogProps }: DemoProps) => {
+const whenBoundaryReady: Decorator = (Story) => {
   const container = usePortalContainer();
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    // Wait for the portal container, or the popup would render outside the style boundary.
-    if (autoOpen && container) setOpen(true);
-  }, [autoOpen, container]);
-
-  return (
-    <>
-      <Button onClick={() => setOpen(true)}>{triggerLabel}</Button>
-      <Dialog {...dialogProps} open={open} onOpenChange={setOpen} />
-    </>
-  );
+  return container ? <Story /> : <></>;
 };
 
-/** Enough paragraphs to make the dialog content scroll in every size. */
+/** Enough content to make the dialog scroll in every size. */
+const longContent = () =>
+  Array.from({ length: 14 }, (_, index) => (
+    <p key={index}>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et
+      dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
+      ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.
+    </p>
+  ));
+
+/** {@link longContent} that scrolls itself to `scrollTo`; only the visual review stories need it. */
 const Paragraphs = ({ scrollTo }: { scrollTo?: 'middle' | 'bottom' }) => {
   const endRef = useRef<HTMLSpanElement>(null);
 
@@ -83,13 +64,7 @@ const Paragraphs = ({ scrollTo }: { scrollTo?: 'middle' | 'bottom' }) => {
 
   return (
     <>
-      {Array.from({ length: 14 }, (_, index) => (
-        <p key={index} style={{ margin: 0 }}>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et
-          dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
-          ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.
-        </p>
-      ))}
+      {longContent()}
       <span ref={endRef} />
     </>
   );
@@ -99,17 +74,19 @@ const meta = {
   title: 'Components/Feedback/Dialog',
   component: Dialog,
   tags: ['autodocs'],
-  args: { title: 'Title', children: 'This is a copy text.' },
+  args: { title: 'Title', children: 'This is a copy text.', defaultOpen: true },
   argTypes: {
     size: { control: 'select', options: values(DialogSize) },
-    // Slots are ReactNode props, which have no useful control. `open` is owned by the demo button.
+    // Slots are ReactNode props, which have no useful control. `open` and `defaultOpen` are fixed so every story shows the popup.
     footer: { control: false },
     headerActions: { control: false },
     icon: { control: false },
     open: { control: false },
     defaultOpen: { control: false },
   },
-  render: (args) => <Demo {...args} />,
+  decorators: [whenBoundaryReady],
+  // The popup is modal, so docs render each story in its own frame instead of covering the page.
+  parameters: { docs: { story: { inline: false, height: '560px' } } },
 } satisfies Meta<typeof Dialog>;
 
 export default meta;
@@ -122,20 +99,6 @@ type Story = StoryObj<typeof meta>;
  */
 export const Default: Story = {};
 
-/**
- * `extraSmall` suits short confirmations, `small` simple forms, `medium` and `large` richer content,
- * and `extraLarge` fills the screen. Each button opens a dialog of that size.
- */
-export const Sizes: Story = {
-  render: (args) => (
-    <Row>
-      {values(DialogSize).map((size) => (
-        <Demo key={size} {...args} size={size} triggerLabel={size} title={size} />
-      ))}
-    </Row>
-  ),
-};
-
 /** Use `showIcon` with `icon` to mark the kind of task or message, such as information. */
 export const WithIcon: Story = {
   args: { showIcon: true, icon: <InformationIcon /> },
@@ -146,7 +109,7 @@ export const WithIcon: Story = {
  * is hidden above and at the bottom while content is hidden below.
  */
 export const LongContent: Story = {
-  args: { children: <Paragraphs /> },
+  args: { children: longContent() },
 };
 
 /**
@@ -158,7 +121,7 @@ export const LongContent: Story = {
  */
 export const ScrollIntoViewKeepsPageStill: Story = {
   parameters: { chromatic: { disableSnapshot: true } },
-  args: { autoOpen: true, children: <Paragraphs /> } as DialogProps,
+  args: { children: <Paragraphs /> },
   play: async ({ canvasElement }) => {
     // The popup is portalled into the ThemeProvider boundary, so it is not under `document.body`
     // as far as queries go: with an open shadow root it lives under `host.shadowRoot`.
@@ -192,61 +155,59 @@ export const ScrollIntoViewKeepsPageStill: Story = {
   },
 };
 
-// The stories below open the dialog on load, one per size, scroll position and slot set, for visual
-// regression review in Chromatic. Not documentation, so they stay out of the docs page. `autoOpen`
-// belongs to the demo button, not to the Dialog, so the args are cast to the Dialog props.
+// The stories below cover each size and scroll position for visual regression review in Chromatic.
 const visual = { tags: ['visual', '!autodocs'] };
 
-/** Visual review: `extraSmall`, open. */
+/** `extraSmall` suits short confirmations. */
 export const SizeExtraSmallOpen: Story = {
-  ...visual,
-  args: { autoOpen: true, size: DialogSize.ExtraSmall } as DialogProps,
+  tags: ['visual'],
+  args: { size: DialogSize.ExtraSmall },
 };
 
-/** Visual review: `small`, open. */
+/** `small` suits simple forms. */
 export const SizeSmallOpen: Story = {
-  ...visual,
-  args: { autoOpen: true, size: DialogSize.Small } as DialogProps,
+  tags: ['visual'],
+  args: { size: DialogSize.Small },
 };
 
-/** Visual review: `medium`, open. */
+/** `medium` suits richer content. */
 export const SizeMediumOpen: Story = {
-  ...visual,
-  args: { autoOpen: true, size: DialogSize.Medium } as DialogProps,
+  tags: ['visual'],
+  args: { size: DialogSize.Medium },
 };
 
-/** Visual review: `large`, open. */
+/** `large` suits richer content with more room. */
 export const SizeLargeOpen: Story = {
-  ...visual,
-  args: { autoOpen: true, size: DialogSize.Large } as DialogProps,
+  tags: ['visual'],
+  args: { size: DialogSize.Large },
 };
 
-/** Visual review: `extraLarge`, open. */
+/** `extraLarge` fills the screen. */
 export const SizeExtraLargeOpen: Story = {
-  ...visual,
-  args: { autoOpen: true, size: DialogSize.ExtraLarge } as DialogProps,
+  tags: ['visual'],
+  args: { size: DialogSize.ExtraLarge },
 };
 
 /** Visual review: content that fits, so no divider shows (Figma `scrollPosition=none`). */
 export const ScrollNoneOpen: Story = {
   ...visual,
-  args: { autoOpen: true } as DialogProps,
+  args: {},
 };
 
 /** Visual review: scrolled to the top, bottom divider only (Figma `scrollPosition=top`). */
 export const ScrollTopOpen: Story = {
   ...visual,
-  args: { autoOpen: true, children: <Paragraphs /> } as DialogProps,
+  args: { children: <Paragraphs /> },
 };
 
 /** Visual review: scrolled to the middle, both dividers (Figma `scrollPosition=middle`). */
 export const ScrollMiddleOpen: Story = {
   ...visual,
-  args: { autoOpen: true, children: <Paragraphs scrollTo="middle" /> } as DialogProps,
+  args: { children: <Paragraphs scrollTo="middle" /> },
 };
 
 /** Visual review: scrolled to the bottom, top divider only (Figma `scrollPosition=bottom`). */
 export const ScrollBottomOpen: Story = {
   ...visual,
-  args: { autoOpen: true, children: <Paragraphs scrollTo="bottom" /> } as DialogProps,
+  args: { children: <Paragraphs scrollTo="bottom" /> },
 };

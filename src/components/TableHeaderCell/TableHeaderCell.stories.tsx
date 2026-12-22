@@ -142,7 +142,7 @@ export const SortedNumeric: Story = {
 export const AllVariantsLight: Story = {
   parameters: { chromatic: { disableSnapshot: false }, ownTable: true },
   name: 'AllVariants-Light',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Light },
   render: renderAllVariants,
 };
@@ -151,7 +151,7 @@ export const AllVariantsLight: Story = {
 export const AllVariantsDark: Story = {
   parameters: { chromatic: { disableSnapshot: false }, ownTable: true },
   name: 'AllVariants-Dark',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Dark },
   render: renderAllVariants,
 };

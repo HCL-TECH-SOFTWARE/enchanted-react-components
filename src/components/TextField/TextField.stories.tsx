@@ -15,7 +15,7 @@
 
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
 import CloseIcon from '@hcl-software/enchanted-icons-react/carbon/es/close';
 import DocumentIcon from '@hcl-software/enchanted-icons-react/carbon/es/document';
 import QuotesIcon from '@hcl-software/enchanted-icons-react/carbon/es/quotes';
@@ -39,9 +39,10 @@ const fieldWidth = 'calc(var(--padding-md) * 20)';
 
 /**
  * A quoted message above the input, as shown when replying: who wrote it, the text and a button to
- * remove the quote. Sample content for `contentTop`; the field only provides the slot.
+ * remove the quote. Sample content for `contentTop`; the field only provides the slot. A render helper, called in JSX,
+ * so Show code writes out its elements.
  */
-const ReplyQuote = () => (
+const renderReplyQuote = () => (
   <div
     style={{
       display: 'flex',
@@ -76,9 +77,10 @@ const ReplyQuote = () => (
 
 /**
  * An attached file under the input, as shown when sending a message: an icon, the file name and a
- * button to remove it. Sample content for `contentBottom`; the field only provides the slot.
+ * button to remove it. Sample content for `contentBottom`; the field only provides the slot. A render helper, called in JSX,
+ * so Show code writes out its elements.
  */
-const Attachment = () => (
+const renderAttachment = () => (
   <div
     style={{
       display: 'inline-flex',
@@ -108,6 +110,13 @@ const Row = ({ children }: { children: ReactNode }) => (
   <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: 'calc(var(--padding-sm) * 2)' }}>
     {children}
   </div>
+);
+
+/** Row as a decorator, so Show code shows only the story's own elements. */
+const inRow: Decorator = (Story) => (
+  <Row>
+    <Story />
+  </Row>
 );
 
 const meta = {
@@ -140,22 +149,24 @@ export const Default: Story = {};
 
 /** `medium` is the default; `small` suits dense layouts such as table cells and toolbars. Figma `size`. */
 export const Sizes: Story = {
+  decorators: [inRow],
   render: (args) => (
-    <Row>
+    <>
       {values(TextFieldSize).map((size) => (
         <TextField key={size} {...args} size={size} label={size} />
       ))}
-    </Row>
+    </>
   ),
 };
 
 /** `multiline` renders a textarea for longer text; it grows as the user types. Figma `multiline`. */
 export const Multiline: Story = {
+  decorators: [inRow],
   render: (args) => (
-    <Row>
+    <>
       <TextField {...args} label="Single line" multiline={false} />
       <TextField {...args} label="Multiline" multiline defaultValue={'A longer text\nthat spans\nseveral lines.'} />
-    </Row>
+    </>
   ),
 };
 
@@ -195,13 +206,13 @@ export const WithEndAdornment: Story = { args: { endAdornment: <SearchIcon aria-
  * `contentTop` adds content above the input row, inside the border. It is for a response or quote
  * while writing a reply, such as the message being answered. Figma `contentTop`.
  */
-export const WithContentTop: Story = { args: { multiline: true, contentTop: <ReplyQuote /> } };
+export const WithContentTop: Story = { args: { multiline: true, contentTop: renderReplyQuote() } };
 
 /**
  * `contentBottom` adds content below the input row, inside the border. It is for attachments while
  * writing a message, such as a file. Figma `contentBottom`.
  */
-export const WithContentBottom: Story = { args: { multiline: true, contentBottom: <Attachment /> } };
+export const WithContentBottom: Story = { args: { multiline: true, contentBottom: renderAttachment() } };
 
 /** `showDragHandle` lets the user resize a multiline field vertically by dragging its corner. Figma `showDragHandle`. */
 export const WithDragHandle: Story = { args: { multiline: true, showDragHandle: true } };
@@ -257,7 +268,7 @@ const Matrix = ({ args }: { args: Partial<TextFieldProps> }) => (
 export const AllVariantsLight: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Light },
   render: (args) => <Matrix args={args} />,
 };
@@ -266,7 +277,7 @@ export const AllVariantsLight: Story = {
 export const AllVariantsDark: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Dark },
   render: (args) => <Matrix args={args} />,
 };

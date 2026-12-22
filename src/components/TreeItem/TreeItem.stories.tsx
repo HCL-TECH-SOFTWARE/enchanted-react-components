@@ -139,16 +139,17 @@ interface SelectionTreeProps {
 
 /**
  * A single-selection tree. By default the selected row shows its quick action and overflow menu, as
- * Figma recommends showing them on selection.
+ * Figma recommends showing them on selection. A hook that returns the rows, not a component, so Show
+ * code writes out the `TreeItem`s instead of a helper name.
  */
-const SelectionTree = ({
+const useSelectionTree = ({
   nodes,
   initialValue,
   initialExpanded,
   showLevelLines = false,
   subSelection = false,
   showActions = true,
-}: SelectionTreeProps) => {
+}: SelectionTreeProps): ReactNode => {
   const [value, setValue] = useState(initialValue);
   const renderNodes = (items: SampleNode[], depth: number, insideSelected: boolean): ReactNode =>
     items.map((node) => {
@@ -179,15 +180,16 @@ const SelectionTree = ({
         </TreeItem>
       );
     });
-  return <>{renderNodes(nodes, 0, false)}</>;
+  return renderNodes(nodes, 0, false);
 };
 
 /**
  * A multi-selection tree with checkboxes, as in the Figma example "Multi-selection". The topmost
  * fully checked row is `selected` and its descendants are `subSelection`, so they read as one block.
  * A folder with only some files checked is `indeterminate` and not selected.
+ * A hook that returns the rows, not a component, so Show code writes out the `TreeItem`s.
  */
-const MultiSelectionTree = ({ nodes, initialChecked, initialExpanded }: { nodes: SampleNode[]; initialChecked: string[]; initialExpanded: string[] }) => {
+const useMultiSelectionTree = ({ nodes, initialChecked, initialExpanded }: { nodes: SampleNode[]; initialChecked: string[]; initialExpanded: string[] }): ReactNode => {
   const [checkedFiles, setCheckedFiles] = useState(new Set(initialChecked));
   const toggle = (node: SampleNode, checked: boolean) =>
     setCheckedFiles((previous) => {
@@ -231,7 +233,7 @@ const MultiSelectionTree = ({ nodes, initialChecked, initialExpanded }: { nodes:
         </TreeItem>
       );
     });
-  return <>{renderNodes(nodes, 0, false)}</>;
+  return renderNodes(nodes, 0, false);
 };
 
 const meta = {
@@ -354,15 +356,16 @@ export const Levels: Story = {
  * to draw a guide under each ancestor's chevron; the rows stack without a gap, so the lines join.
  */
 export const SubSelectionWithLevelLines: Story = {
-  render: () => (
-    <SelectionTree
-      nodes={assetsTree}
-      initialValue="campaigns"
-      initialExpanded={['assets', 'campaigns', 'spring']}
-      showLevelLines
-      subSelection
-    />
-  ),
+  render: function Render() {
+    const rows = useSelectionTree({
+      nodes: assetsTree,
+      initialValue: 'campaigns',
+      initialExpanded: ['assets', 'campaigns', 'spring'],
+      showLevelLines: true,
+      subSelection: true,
+    });
+    return <>{rows}</>;
+  },
   play: async ({ canvasElement }) => {
     const root = await findRoot(canvasElement);
     if (!root) return;
@@ -381,13 +384,14 @@ export const SubSelectionWithLevelLines: Story = {
  * `showCheckbox`.
  */
 export const MultiSelection: Story = {
-  render: () => (
-    <MultiSelectionTree
-      nodes={[campaigns, brand, { ...archive, disabled: true }]}
-      initialChecked={['hero', 'social']}
-      initialExpanded={['campaigns', 'spring']}
-    />
-  ),
+  render: function Render() {
+    const rows = useMultiSelectionTree({
+      nodes: [campaigns, brand, { ...archive, disabled: true }],
+      initialChecked: ['hero', 'social'],
+      initialExpanded: ['campaigns', 'spring'],
+    });
+    return <>{rows}</>;
+  },
   play: async ({ canvasElement }) => {
     const root = await findRoot(canvasElement);
     if (!root) return;
@@ -412,15 +416,16 @@ export const MultiSelection: Story = {
  * show counts. The selected file shows no actions, as in the example.
  */
 export const FiveLevels: Story = {
-  render: () => (
-    <SelectionTree
-      nodes={documentsTree}
-      initialValue="final"
-      initialExpanded={['documents', 'legal', 'legal-2026', 'contracts']}
-      showLevelLines
-      showActions={false}
-    />
-  ),
+  render: function Render() {
+    const rows = useSelectionTree({
+      nodes: documentsTree,
+      initialValue: 'final',
+      initialExpanded: ['documents', 'legal', 'legal-2026', 'contracts'],
+      showLevelLines: true,
+      showActions: false,
+    });
+    return <>{rows}</>;
+  },
 };
 
 /**
@@ -459,9 +464,14 @@ export const LongLabel: Story = {
  * `ArrowRight` and `ArrowLeft` to expand and collapse.
  */
 export const SingleSelection: Story = {
-  render: () => (
-    <SelectionTree nodes={assetsTree} initialValue="campaigns" initialExpanded={['assets', 'campaigns', 'spring']} />
-  ),
+  render: function Render() {
+    const rows = useSelectionTree({
+      nodes: assetsTree,
+      initialValue: 'campaigns',
+      initialExpanded: ['assets', 'campaigns', 'spring'],
+    });
+    return <>{rows}</>;
+  },
   play: async ({ canvasElement }) => {
     const root = await findRoot(canvasElement);
     if (!root) return;
@@ -511,7 +521,7 @@ const AllVariantsMatrix = () => (
 export const AllVariantsLight: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Light },
   render: () => <AllVariantsMatrix />,
 };
@@ -520,7 +530,7 @@ export const AllVariantsLight: Story = {
 export const AllVariantsDark: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Dark },
   render: () => <AllVariantsMatrix />,
 };

@@ -14,7 +14,6 @@
  * ======================================================================== */
 
 import { useState } from 'react';
-import type { ComponentProps } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { ThemeMode } from '../../theme';
@@ -85,36 +84,34 @@ export const States: Story = {
   ),
 };
 
-// A panel next to the handle, so the size can be seen changing.
-const ResizablePanel = (args: ComponentProps<typeof DragHandle>) => {
-  const [width, setWidth] = useState(args.defaultValue ?? args.min);
-  return (
-    <div style={{ display: 'flex', alignItems: 'stretch', blockSize: DEMO_HEIGHT, fontFamily: 'var(--font-family)' }}>
-      <aside
-        id="drag-handle-panel"
-        style={{
-          inlineSize: width,
-          background: 'var(--color-background-secondary)',
-          color: 'var(--color-text-primary)',
-          padding: 'var(--padding-md)',
-          boxSizing: 'border-box',
-        }}
-      >
-        Panel, {width}px
-      </aside>
-      <div style={{ display: 'flex', alignItems: 'center' }}>
-        <DragHandle {...args} aria-controls="drag-handle-panel" value={width} onValueChange={setWidth} />
-      </div>
-    </div>
-  );
-};
-
 /**
  * Resizes a panel from the keyboard and by drag. Arrow keys change the size by `step`, `Home` and
  * `End` go to the limits, `Enter` collapses or restores, and a double-click returns to `defaultValue`.
  */
 export const ResizingAPanel: Story = {
-  render: (args) => <ResizablePanel {...args} />,
+  // A panel next to the handle, so the size can be seen changing. A named function so hooks are allowed.
+  render: function Render(args) {
+    const [width, setWidth] = useState(args.defaultValue ?? args.min);
+    return (
+      <div style={{ display: 'flex', alignItems: 'stretch', blockSize: DEMO_HEIGHT, fontFamily: 'var(--font-family)' }}>
+        <aside
+          id="drag-handle-panel"
+          style={{
+            inlineSize: width,
+            background: 'var(--color-background-secondary)',
+            color: 'var(--color-text-primary)',
+            padding: 'var(--padding-md)',
+            boxSizing: 'border-box',
+          }}
+        >
+          Panel, {width}px
+        </aside>
+        <div style={{ display: 'flex', alignItems: 'center' }}>
+          <DragHandle {...args} aria-controls="drag-handle-panel" value={width} onValueChange={setWidth} />
+        </div>
+      </div>
+    );
+  },
   play: async ({ canvasElement }) => {
     // Stories render inside the ThemeProvider boundary, so `within(canvasElement)` cannot see the handle:
     // with an open shadow root it lives under `host.shadowRoot`, and with `none` directly under the host.
@@ -167,7 +164,7 @@ const AllVariantsMatrix = () => (
 export const AllVariantsLight: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Light },
   render: () => <AllVariantsMatrix />,
 };
@@ -176,7 +173,7 @@ export const AllVariantsLight: Story = {
 export const AllVariantsDark: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Dark },
   render: () => <AllVariantsMatrix />,
 };

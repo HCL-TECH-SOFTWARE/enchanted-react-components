@@ -13,7 +13,7 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { useState } from 'react';
 import ImageIcon from '@hcl-software/enchanted-icons-react/carbon/es/image';
@@ -77,6 +77,13 @@ const Grid = ({ children }: { children: React.ReactNode }) => (
   </div>
 );
 
+/** Grid as a decorator, so Show code shows only the story's own elements. */
+const inGrid: Decorator = (Story) => (
+  <Grid>
+    <Story />
+  </Grid>
+);
+
 // Stories render inside the ThemeProvider boundary, so `within(canvasElement)` cannot see the card:
 // with an open shadow root it lives under `host.shadowRoot`, and with `none` directly under the host.
 // A closed root cannot be queried at all, so the play functions skip their checks in that mode.
@@ -119,43 +126,47 @@ export const Default: Story = {};
 
 /** `filled` on `background/primary` surfaces, `outlined` with a border on `background/canvas`, and `quiet` with no container. Figma `variant`. */
 export const Variants: Story = {
+  decorators: [inGrid],
   render: (args) => (
-    <Grid>
+    <>
       {getEnumValues(AssetCardVariant).map((variant) => (
         <AssetCard key={variant} {...args} variant={variant} title={variant} />
       ))}
-    </Grid>
+    </>
   ),
 };
 
 /** `top` puts the checkbox, title, description and actions above the preview; `bottom` shows the preview first. The DOM order is the same, so keyboard order does not change. Figma `titlePosition`. */
 export const TitlePositions: Story = {
+  decorators: [inGrid],
   render: (args) => (
-    <Grid>
+    <>
       {getEnumValues(AssetCardTitlePosition).map((titlePosition) => (
         <AssetCard key={titlePosition} {...args} titlePosition={titlePosition} title={titlePosition} />
       ))}
-    </Grid>
+    </>
   ),
 };
 
 /** Use the selected card to show items picked for a bulk action. The checkbox is checked too, so the tint is not the only cue. Figma `selected`. */
 export const Selected: Story = {
+  decorators: [inGrid],
   render: (args) => (
-    <Grid>
+    <>
       <AssetCard {...args} selected={false} title="Not selected" />
       <AssetCard {...args} selected title="Selected" />
-    </Grid>
+    </>
   ),
 };
 
 /** Use a disabled card for an asset the user cannot act on right now. It dims the card and disables every control. Figma `disabled`. */
 export const Disabled: Story = {
+  decorators: [inGrid],
   render: (args) => (
-    <Grid>
+    <>
       <AssetCard {...args} disabled={false} title="Enabled" />
       <AssetCard {...args} disabled title="Disabled" />
-    </Grid>
+    </>
   ),
 };
 
@@ -246,7 +257,7 @@ export const Favorite: Story = {
 export const AllVariantsLight: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Light },
   render: renderAllVariants,
 };
@@ -255,7 +266,7 @@ export const AllVariantsLight: Story = {
 export const AllVariantsDark: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
-  tags: ['visual'],
+  tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Dark },
   render: renderAllVariants,
 };
