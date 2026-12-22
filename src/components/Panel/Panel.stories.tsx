@@ -22,6 +22,7 @@ import InformationIcon from '@hcl-software/enchanted-icons-react/carbon/es/infor
 import SettingsIcon from '@hcl-software/enchanted-icons-react/carbon/es/settings';
 import { Button, ButtonColor, ButtonVariant } from '../Button';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { bothDirections } from '../../storybook/withBothDirections';
 import { Panel, PanelPlacement, PanelSize } from './Panel';
 
 // Height of the demo frame; not a design value.
@@ -286,11 +287,13 @@ const renderMatrix: Story['render'] = (args) => (
  * Visual-regression matrix in the light theme: every `disablePadding`, `size`, `resizable` and
  * `placement` combination (16 panels). It is for Chromatic review, not documentation; learn from
  * the axis stories above.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Light },
   render: renderMatrix,
 };
@@ -299,11 +302,14 @@ export const AllVariantsLight: Story = {
  * Visual-regression matrix in the dark theme: every `disablePadding`, `size`, `resizable` and
  * `placement` combination (16 panels). It is for Chromatic review, not documentation; learn from
  * the axis stories above.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Dark },
   render: renderMatrix,
 };
+

@@ -18,6 +18,7 @@ import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button, ButtonSize, ButtonVariant, ButtonColor } from '../Button';
 import { ThemeMode, usePortalContainer } from '../../theme';
+import { bothDirections } from '../../storybook/withBothDirections';
 import { Popover, PopoverAlign, PopoverSide } from './Popover';
 import type { PopoverProps } from './Popover';
 
@@ -209,10 +210,12 @@ const renderMatrix = (args: PopoverProps) => (
 /**
  * Every side and alignment combination in the light theme, for visual regression review. Not
  * documentation: learn from the axis stories above.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
+  decorators: bothDirections.decorators,
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
   render: renderMatrix,
@@ -221,11 +224,14 @@ export const AllVariantsLight: Story = {
 /**
  * Every side and alignment combination in the dark theme, for visual regression review. Not
  * documentation: learn from the axis stories above.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
+  decorators: bothDirections.decorators,
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
   render: renderMatrix,
 };
+

@@ -17,6 +17,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import LaunchIcon from '@hcl-software/enchanted-icons-react/carbon/es/launch';
 import RocketIcon from '@hcl-software/enchanted-icons-react/carbon/es/rocket';
 import { ThemeMode } from '../../theme';
+import { bothDirections } from '../../storybook/withBothDirections';
 import { Button, ButtonColor, ButtonVariant } from '../Button';
 import { TabDynamic } from '../TabDynamic';
 import { TabsDynamic } from '../TabsDynamic';
@@ -141,18 +142,21 @@ const AllVariantsMatrix = () => (
   </div>
 );
 
-/** Visual regression snapshot of every size and surface in the light theme. */
+/** Visual regression snapshot of every size and surface in the light theme. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   tags: ['visual'],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Light },
   render: () => <AllVariantsMatrix />,
 };
 
-/** Visual regression snapshot of every size and surface in the dark theme. */
+/** Visual regression snapshot of every size and surface in the dark theme. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   tags: ['visual'],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Dark },
   render: () => <AllVariantsMatrix />,
 };
+

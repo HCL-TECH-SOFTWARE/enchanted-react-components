@@ -42,6 +42,7 @@ export default defineConfig({
         'src/**/*.pattern.data.ts',
         'src/**/*.figma.ts',
         'src/**/index.ts',
+        'src/storybook/**',
       ],
       reporter: ['text', 'lcov'],
       // Minimum is 80% per file; `npm test` fails below it.

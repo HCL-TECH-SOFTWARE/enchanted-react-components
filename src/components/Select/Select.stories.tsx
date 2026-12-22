@@ -19,6 +19,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Select, SelectSize } from './Select';
 import type { SelectOption, SelectProps } from './Select';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { bothDirections } from '../../storybook/withBothDirections';
 
 /**
  * Values of an `as const` object. Storybook's docgen plugin adds `displayName` (a string) and
@@ -139,11 +140,13 @@ const columns: Array<{ name: string; props: Partial<SelectProps> }> = [
 /**
  * Every state and size in the light theme, for visual regression review. Not
  * documentation: learn from the stories above. The open popup, hover and focus are checked by hand.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Light },
   render: (args) => (
     <div
@@ -173,11 +176,13 @@ export const AllVariantsLight: Story = {
 /**
  * Every state and size in the dark theme, for visual regression review. Not
  * documentation: learn from the stories above. The open popup, hover and focus are checked by hand.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Dark },
   render: (args) => (
     <div
@@ -203,3 +208,4 @@ export const AllVariantsDark: Story = {
     </div>
   ),
 };
+

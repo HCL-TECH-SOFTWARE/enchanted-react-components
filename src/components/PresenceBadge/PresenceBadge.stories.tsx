@@ -15,6 +15,7 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ThemeMode } from '../../theme';
+import { bothDirections } from '../../storybook/withBothDirections';
 import { PresenceBadge, PresenceBadgeBackground, PresenceBadgeStatus } from './PresenceBadge';
 
 const getEnumValues = <T extends Record<string, string>>(enumObj: T) =>
@@ -118,10 +119,12 @@ const renderMatrix: NonNullable<Story['render']> = (args) => (
 /**
  * Every status and background combination, in the light theme, for visual regression review. Not
  * documentation: learn from the axis stories above. Statuses are rows, backgrounds are columns.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
+  decorators: bothDirections.decorators,
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
   render: renderMatrix,
@@ -130,11 +133,14 @@ export const AllVariantsLight: Story = {
 /**
  * Every status and background combination, in the dark theme, for visual regression review. Not
  * documentation: learn from the axis stories above. Statuses are rows, backgrounds are columns.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
+  decorators: bothDirections.decorators,
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
   render: renderMatrix,
 };
+

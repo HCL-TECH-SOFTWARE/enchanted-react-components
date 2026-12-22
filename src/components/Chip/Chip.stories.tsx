@@ -18,6 +18,7 @@ import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { Fragment } from 'react';
 import UserAvatarIcon from '@hcl-software/enchanted-icons-react/carbon/es/user--avatar';
 import { ThemeMode } from '../../theme';
+import { bothDirections } from '../../storybook/withBothDirections';
 import { Avatar, AvatarSize } from '../Avatar';
 import { Chip, ChipVariant } from './Chip';
 
@@ -204,20 +205,23 @@ const renderAllVariants: NonNullable<Story['render']> = (args) => (
   </div>
 );
 
-/** Every variant, pressed and disabled combination, in the light theme, for visual regression review. Not documentation. */
+/** Every variant, pressed and disabled combination, in the light theme, for visual regression review. Not documentation. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
+  decorators: bothDirections.decorators,
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
   render: renderAllVariants,
 };
 
-/** Every variant, pressed and disabled combination, in the dark theme, for visual regression review. Not documentation. */
+/** Every variant, pressed and disabled combination, in the dark theme, for visual regression review. Not documentation. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
+  decorators: bothDirections.decorators,
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
   render: renderAllVariants,
 };
+

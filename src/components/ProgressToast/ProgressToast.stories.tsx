@@ -17,6 +17,7 @@ import { Fragment, useEffect, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { bothDirections } from '../../storybook/withBothDirections';
 import { ProgressListItem, ProgressListItemStatus } from '../ProgressListItem';
 import { Link } from '../Link';
 import { ProgressToast, ProgressToastStatus } from './ProgressToast';
@@ -226,11 +227,13 @@ const AllVariantsGrid = (args: ToastArgs) => (
 /**
  * Every status, expanded and collapsed, in the light theme, for visual regression review. Not
  * documentation: learn from the stories above. Statuses are rows and the two expanded values are columns.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Light },
   render: (args) => <AllVariantsGrid {...args} />,
 };
@@ -238,11 +241,14 @@ export const AllVariantsLight: Story = {
 /**
  * Every status, expanded and collapsed, in the dark theme, for visual regression review. Not
  * documentation: learn from the stories above. Statuses are rows and the two expanded values are columns.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Dark },
   render: (args) => <AllVariantsGrid {...args} />,
 };
+
