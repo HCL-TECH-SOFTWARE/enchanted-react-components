@@ -20,7 +20,7 @@ import DashboardIcon from '@hcl-software/enchanted-icons-react/carbon/es/dashboa
 import DocumentIcon from '@hcl-software/enchanted-icons-react/carbon/es/document';
 import SettingsIcon from '@hcl-software/enchanted-icons-react/carbon/es/settings';
 import { ThemeMode } from '../../theme';
-import { withBothDirections } from '../../storybook/withBothDirections';
+import { bothDirections } from '../../storybook/withBothDirections';
 import { SidebarListItem, SidebarListItemCurrent, SidebarListItemLevel } from './SidebarListItem';
 
 /**
@@ -226,9 +226,9 @@ export const Navigation: Story = {
 
 /** Visual regression matrix of `current` × `expanded`, light theme. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
-  decorators: [withBothDirections],
+  decorators: bothDirections.decorators,
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
   render: () => (
@@ -244,10 +244,10 @@ export const AllVariantsLight: Story = {
 
 /** Visual regression matrix of `current` × `expanded`, dark theme. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   ...AllVariantsLight,
   name: 'AllVariants-Dark',
-  decorators: [withBothDirections],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Dark },
 };
 

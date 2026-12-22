@@ -15,7 +15,7 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ThemeMode } from '../../theme';
-import { withBothDirections } from '../../storybook/withBothDirections';
+import { bothDirections } from '../../storybook/withBothDirections';
 import { Switch } from './Switch';
 
 const meta = {
@@ -81,18 +81,18 @@ const AllVariantsMatrix = () => (
 
 /** Visual regression snapshot of every off/on, enabled/disabled and helper text combination in the light theme. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   tags: ['visual'],
-  decorators: [withBothDirections],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Light },
   render: () => <AllVariantsMatrix />,
 };
 
 /** Visual regression snapshot of every off/on, enabled/disabled and helper text combination in the dark theme. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   tags: ['visual'],
-  decorators: [withBothDirections],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Dark },
   render: () => <AllVariantsMatrix />,
 };

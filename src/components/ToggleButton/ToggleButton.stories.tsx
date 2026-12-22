@@ -19,7 +19,7 @@ import StarIcon from '@hcl-software/enchanted-icons-react/carbon/es/star';
 import StarFilledIcon from '@hcl-software/enchanted-icons-react/carbon/es/star--filled';
 import { ToggleButton, ToggleButtonSize, ToggleButtonVariant } from './ToggleButton';
 import { ThemeMode } from '../../theme/ThemeProvider';
-import { withBothDirections } from '../../storybook/withBothDirections';
+import { bothDirections } from '../../storybook/withBothDirections';
 
 /**
  * Extract enum values from const objects while filtering out Storybook's injected metadata
@@ -194,9 +194,9 @@ const AllVariantsTable = ({ inverse }: { inverse: boolean }) => {
  * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
-  decorators: [withBothDirections],
+  decorators: bothDirections.decorators,
   tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Light },
   render: () => (
@@ -211,9 +211,9 @@ export const AllVariantsLight: Story = {
 
 /** The same table in the dark theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
-  decorators: [withBothDirections],
+  decorators: bothDirections.decorators,
   tags: ['visual', '!autodocs'],
   globals: { theme: ThemeMode.Dark },
   render: AllVariantsLight.render,

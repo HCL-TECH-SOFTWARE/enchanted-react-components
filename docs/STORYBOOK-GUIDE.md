@@ -101,7 +101,7 @@ Keep this order. Storybook's manifest shows the first three stories in full, so 
 | 1 | `Default` | Always | The smallest, most common use. Contains no non-default props unless the component requires them. |
 | 2 | One story per axis | One for every VARIANT property of the Figma component that is a prop | Renders every value of one axis side by side. Named after the axis, such as `Variants`, `Colors`, `Sizes`. |
 | 3 | Use-case stories | One for each distinct use or behavior | Named for the intent: `WithIcons`, `WithHelperText`, `Selected`, `Disabled`, `Controlled`. |
-| Last | `AllVariants-Light`, `AllVariants-Dark` | Optional | A visual-regression matrix for each theme, shown in both text directions. Set the story-level `globals.theme` to `ThemeMode.Light` or `ThemeMode.Dark`, and add the `withBothDirections` decorator. See below. |
+| Last | `AllVariants-Light`, `AllVariants-Dark` | Optional | A visual-regression matrix for each theme, shown in both text directions. Set the story-level `globals.theme` to `ThemeMode.Light` or `ThemeMode.Dark`, and spread `bothDirections`. See below. |
 
 ### Axis stories
 
@@ -121,7 +121,7 @@ Keep this order. Storybook's manifest shows the first three stories in full, so 
 
 - `AllVariants-Light` and `AllVariants-Dark` exist for visual regression review in Chromatic. They are not documentation: they have no explanation per variant and are too large to learn from.
 - Give both stories the tag `visual` so tooling can filter them, and place them last.
-- Set each story's `globals.theme` so its snapshot always uses the named theme. Add `decorators: [withBothDirections]` (from `src/storybook/withBothDirections`) to each story. It renders the matrix twice, first as the toolbar sets it (left-to-right by default) and then in a nested `ThemeProvider` with `direction={Direction.Rtl}`, so one snapshot shows both text directions. Use it on the story, never on the meta, and do not set `dir` or `direction` in the story.
+- Set each story's `globals.theme` so its snapshot always uses the named theme. Spread `...bothDirections` (from `src/storybook/withBothDirections`) into each story. It renders the matrix twice, each copy in its own `ThemeProvider` (left-to-right, then right-to-left), so one snapshot shows both text directions. It also tells `.storybook/preview.tsx` to skip its own `ThemeProvider` for the story and hides the Direction toolbar item, since the story always shows both. Use it on the story, never on the meta, and do not set `dir` or `direction` in the story.
 - The matrix shows every combination of the component's variant axes and every state and boolean option the design defines, so a reviewer can see each one without opening another story. When a component gains a variant or option, add it to the matrix in the same change.
 - Skip these stories for components with only a few variants. The axis stories already cover them.
 

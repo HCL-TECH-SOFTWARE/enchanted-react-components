@@ -21,7 +21,7 @@ import { Breadcrumb } from '../Breadcrumb';
 import { Breadcrumbs } from './Breadcrumbs';
 import type { BreadcrumbsProps } from './Breadcrumbs';
 import { ThemeMode } from '../../theme/ThemeProvider';
-import { withBothDirections } from '../../storybook/withBothDirections';
+import { bothDirections } from '../../storybook/withBothDirections';
 
 const meta = {
   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
@@ -214,10 +214,10 @@ const AllVariantsGrid = () => (
  * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
-  decorators: [withBothDirections],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Light },
   render: () => <AllVariantsGrid />,
 };
@@ -228,10 +228,10 @@ export const AllVariantsLight: Story = {
  * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
-  decorators: [withBothDirections],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Dark },
   render: () => <AllVariantsGrid />,
 };

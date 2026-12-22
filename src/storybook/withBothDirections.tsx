@@ -16,6 +16,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { Decorator } from '@storybook/react-vite';
 import { Direction, ShadowRootType, ThemeMode, ThemeProvider } from '../theme/ThemeProvider';
+import { customOverridesStyle } from './customOverridesStyle';
 
 const stack: CSSProperties = { display: 'flex', flexDirection: 'column', gap: 'calc(var(--padding-sm) * 4)' };
 
@@ -36,33 +37,50 @@ const Section = ({ label, children }: { label: string; children: ReactNode }) =>
 
 /**
  * Story decorator for the `AllVariants-Light` and `AllVariants-Dark` matrices. It renders the story
- * twice, one under the other: first as the toolbar sets it (left-to-right by default), then inside a
- * nested `ThemeProvider` with `direction={Direction.Rtl}`, in the same theme and style boundary. Both
- * copies are captured by one Chromatic snapshot, so a text-direction regression shows up beside its
- * left-to-right twin. Use it as a story-level decorator, never on the meta.
+ * twice, one under the other, each copy in its own `ThemeProvider`: first left-to-right, then
+ * right-to-left, in the theme, shadow root type and overrides the toolbar sets. Both copies are
+ * captured by one Chromatic snapshot, so a text-direction regression shows up beside its
+ * left-to-right twin.
+ *
+ * The global decorator in `.storybook/preview.tsx` skips its own `ThemeProvider` for stories that set
+ * `parameters.bothDirections`, so use the {@link bothDirections} bundle, not this decorator alone.
+ */
+export const withBothDirections: Decorator = (Story, context) => {
+  const mode = context.globals.theme as ThemeMode;
+  const shadowRootType = context.globals.shadowRootType as ShadowRootType;
+  const style = customOverridesStyle(context.globals.customOverrides);
+  return (
+    <div style={stack}>
+      <ThemeProvider mode={mode} direction={Direction.Ltr} shadowRootType={shadowRootType} style={style}>
+        <Section label="LTR">
+          <Story />
+        </Section>
+      </ThemeProvider>
+      <ThemeProvider mode={mode} direction={Direction.Rtl} shadowRootType={shadowRootType} style={style}>
+        <Section label="RTL">
+          <Story />
+        </Section>
+      </ThemeProvider>
+    </div>
+  );
+};
+
+/**
+ * Spread into the `AllVariants-Light` and `AllVariants-Dark` stories. Adds {@link withBothDirections},
+ * tells the global decorator not to wrap the story in a second `ThemeProvider`, and hides the
+ * Direction toolbar item, because the story always shows both directions. Use it on the story, never
+ * on the meta, and do not set `dir` or `direction` in the story.
  *
  * @example
  * ```tsx
  * export const AllVariantsLight: Story = {
- *   decorators: [withBothDirections],
+ *   ...bothDirections,
  *   globals: { theme: ThemeMode.Light },
  *   render: renderAllVariants,
  * };
  * ```
  */
-export const withBothDirections: Decorator = (Story, context) => (
-  <div style={stack}>
-    <Section label="LTR">
-      <Story />
-    </Section>
-    <ThemeProvider
-      mode={context.globals.theme as ThemeMode}
-      direction={Direction.Rtl}
-      shadowRootType={context.globals.shadowRootType as ShadowRootType}
-    >
-      <Section label="RTL">
-        <Story />
-      </Section>
-    </ThemeProvider>
-  </div>
-);
+export const bothDirections = {
+  decorators: [withBothDirections],
+  parameters: { bothDirections: true, toolbar: { direction: { hidden: true } } },
+};

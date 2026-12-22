@@ -18,7 +18,7 @@ import type { ReactElement } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '../Button';
 import { ThemeMode, usePortalContainer } from '../../theme';
-import { withBothDirections } from '../../storybook/withBothDirections';
+import { bothDirections } from '../../storybook/withBothDirections';
 import { ToastProvider, ToastType, useToast } from './Toast';
 import type { ToastOptions } from './Toast';
 
@@ -179,7 +179,8 @@ const visual = {
 export const AllVariantsLight: Story = {
   ...visual,
   name: 'AllVariants-Light',
-  decorators: [withBothDirections],
+  decorators: [...visual.decorators, ...bothDirections.decorators],
+  parameters: { ...visual.parameters, ...bothDirections.parameters },
   globals: { theme: ThemeMode.Light },
 };
 
@@ -187,7 +188,8 @@ export const AllVariantsLight: Story = {
 export const AllVariantsDark: Story = {
   ...visual,
   name: 'AllVariants-Dark',
-  decorators: [withBothDirections],
+  decorators: [...visual.decorators, ...bothDirections.decorators],
+  parameters: { ...visual.parameters, ...bothDirections.parameters },
   globals: { theme: ThemeMode.Dark },
 };
 

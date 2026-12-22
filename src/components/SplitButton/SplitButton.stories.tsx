@@ -20,7 +20,7 @@ import SaveIcon from '@hcl-software/enchanted-icons-react/carbon/es/save';
 import { SplitButton, SplitButtonColor, SplitButtonSize, SplitButtonVariant } from './SplitButton';
 import { MenuItem } from '../Menu';
 import { ThemeMode } from '../../theme/ThemeProvider';
-import { withBothDirections } from '../../storybook/withBothDirections';
+import { bothDirections } from '../../storybook/withBothDirections';
 
 /**
  * Extract enum values from const objects while filtering out Storybook's injected metadata
@@ -217,10 +217,10 @@ const matrix = (args: Story['args']) => {
  * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
-  decorators: [withBothDirections],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Light },
   render: (args) => matrix(args),
 };
@@ -231,10 +231,10 @@ export const AllVariantsLight: Story = {
  * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
-  decorators: [withBothDirections],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Dark },
   render: (args) => matrix(args),
 };

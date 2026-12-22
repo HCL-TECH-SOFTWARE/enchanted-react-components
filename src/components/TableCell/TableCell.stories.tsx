@@ -16,7 +16,7 @@
 import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ThemeMode } from '../../theme/ThemeProvider';
-import { withBothDirections } from '../../storybook/withBothDirections';
+import { bothDirections } from '../../storybook/withBothDirections';
 import EditIcon from '@hcl-software/enchanted-icons-react/carbon/es/edit';
 import OverflowMenuIcon from '@hcl-software/enchanted-icons-react/carbon/es/overflow-menu--vertical';
 import { Avatar, AvatarSize } from '../Avatar';
@@ -245,20 +245,20 @@ export const WithActions: Story = {
 
 /** A visual-regression matrix for the light theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false }, ownTable: true },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false }, ownTable: true },
   name: 'AllVariants-Light',
   tags: ['visual'],
-  decorators: [withBothDirections],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Light },
   render: renderAllVariants,
 };
 
 /** A visual-regression matrix for the dark theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false }, ownTable: true },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false }, ownTable: true },
   name: 'AllVariants-Dark',
   tags: ['visual'],
-  decorators: [withBothDirections],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Dark },
   render: renderAllVariants,
 };

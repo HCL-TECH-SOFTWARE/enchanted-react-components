@@ -19,7 +19,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import SearchIcon from '@hcl-software/enchanted-icons-react/carbon/es/search';
 import { ShadowRootType, ThemeMode } from '../../theme';
-import { withBothDirections } from '../../storybook/withBothDirections';
+import { bothDirections } from '../../storybook/withBothDirections';
 import { Combobox, ComboboxSize } from './Combobox';
 import type { ComboboxOption, ComboboxProps } from './Combobox';
 
@@ -329,9 +329,9 @@ const Matrix = ({ args }: { args: ComboboxProps }) => (
 
 /** Every state, size and selection mode in the light theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
-  decorators: [withBothDirections],
+  decorators: bothDirections.decorators,
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
   render: (args) => <Matrix args={args as ComboboxProps} />,
@@ -339,9 +339,9 @@ export const AllVariantsLight: Story = {
 
 /** Every state, size and selection mode in the dark theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
-  decorators: [withBothDirections],
+  decorators: bothDirections.decorators,
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
   render: (args) => <Matrix args={args as ComboboxProps} />,

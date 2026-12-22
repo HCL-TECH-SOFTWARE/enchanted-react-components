@@ -17,7 +17,7 @@ import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
 import { Fragment } from 'react';
 import { fn } from 'storybook/test';
 import { ThemeMode } from '../../theme/ThemeProvider';
-import { withBothDirections } from '../../storybook/withBothDirections';
+import { bothDirections } from '../../storybook/withBothDirections';
 import { ProgressListItem, ProgressListItemStatus } from './ProgressListItem';
 import { Link } from '../Link';
 
@@ -145,10 +145,10 @@ const AllVariantsGrid = (args: Parameters<typeof ProgressListItem>[0]) => (
  * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
-  decorators: [withBothDirections],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Light },
   render: (args) => <AllVariantsGrid {...args} />,
 };
@@ -159,10 +159,10 @@ export const AllVariantsLight: Story = {
  * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
-  decorators: [withBothDirections],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Dark },
   render: (args) => <AllVariantsGrid {...args} />,
 };

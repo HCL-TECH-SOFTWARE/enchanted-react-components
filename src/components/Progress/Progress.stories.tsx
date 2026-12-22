@@ -15,7 +15,7 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ThemeMode } from '../../theme';
-import { withBothDirections } from '../../storybook/withBothDirections';
+import { bothDirections } from '../../storybook/withBothDirections';
 import { Progress, ProgressSize } from './Progress';
 
 /**
@@ -94,9 +94,9 @@ const renderMatrix: NonNullable<Story['render']> = (args) => (
 
 /** Every size and value (25%, 75%, indeterminate), in the light theme, for visual regression review. Not documentation. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
-  decorators: [withBothDirections],
+  decorators: bothDirections.decorators,
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
   render: renderMatrix,
@@ -104,9 +104,9 @@ export const AllVariantsLight: Story = {
 
 /** Every size and value (25%, 75%, indeterminate), in the dark theme, for visual regression review. Not documentation. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
-  decorators: [withBothDirections],
+  decorators: bothDirections.decorators,
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
   render: renderMatrix,

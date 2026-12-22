@@ -19,7 +19,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import SettingsIcon from '@hcl-software/enchanted-icons-react/carbon/es/settings';
 import { ThemeMode } from '../../theme';
-import { withBothDirections } from '../../storybook/withBothDirections';
+import { bothDirections } from '../../storybook/withBothDirections';
 import { TabsDynamic } from '../TabsDynamic';
 import { TabDynamic, TabDynamicWidth } from './TabDynamic';
 import { TabDynamicSurface } from './TabDynamicSurfaceContext';
@@ -175,9 +175,9 @@ const renderAllVariants: NonNullable<Story['render']> = (args) => (
 
 /** Review every TabDynamic variant (surface, width, close, icon, selected, disabled) against the light theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
-  decorators: [withBothDirections],
+  decorators: bothDirections.decorators,
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
   render: renderAllVariants,
@@ -185,9 +185,9 @@ export const AllVariantsLight: Story = {
 
 /** Review every TabDynamic variant (surface, width, close, icon, selected, disabled) against the dark theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
-  decorators: [withBothDirections],
+  decorators: bothDirections.decorators,
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
   render: renderAllVariants,

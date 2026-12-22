@@ -21,7 +21,7 @@ import { Menu, MenuItem } from '../Menu';
 import { FilterButton, FilterButtonSize } from './FilterButton';
 import type { FilterButtonProps } from './FilterButton';
 import { ThemeMode } from '../../theme/ThemeProvider';
-import { withBothDirections } from '../../storybook/withBothDirections';
+import { bothDirections } from '../../storybook/withBothDirections';
 
 /**
  * Extract enum values from const objects while filtering out Storybook's injected metadata
@@ -204,8 +204,8 @@ const matrix = (args: FilterButtonProps) => {
 export const AllVariantsLight: Story = {
   name: 'AllVariants-Light',
   tags: ['visual'],
-  decorators: [withBothDirections],
-  parameters: { chromatic: { disableSnapshot: false } },
+  decorators: bothDirections.decorators,
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   globals: { theme: ThemeMode.Light },
   render: matrix,
 };
@@ -218,8 +218,8 @@ export const AllVariantsLight: Story = {
 export const AllVariantsDark: Story = {
   name: 'AllVariants-Dark',
   tags: ['visual'],
-  decorators: [withBothDirections],
-  parameters: { chromatic: { disableSnapshot: false } },
+  decorators: bothDirections.decorators,
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   globals: { theme: ThemeMode.Dark },
   render: matrix,
 };

@@ -18,7 +18,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import AddIcon from '@hcl-software/enchanted-icons-react/carbon/es/add';
 import { ThemeMode } from '../../theme';
-import { withBothDirections } from '../../storybook/withBothDirections';
+import { bothDirections } from '../../storybook/withBothDirections';
 import { Button, ButtonColor, ButtonVariant } from '../Button';
 import { ToggleButton } from '../ToggleButton';
 import { ToggleButtonGroup } from '../ToggleButtonGroup';
@@ -204,18 +204,18 @@ const AllVariantsMatrix = () => (
 
 /** Visual regression snapshot of every toolbar size with pressed and disabled items in the light theme. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   tags: ['visual'],
-  decorators: [withBothDirections],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Light },
   render: () => <AllVariantsMatrix />,
 };
 
 /** Visual regression snapshot of every toolbar size with pressed and disabled items in the dark theme. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   tags: ['visual'],
-  decorators: [withBothDirections],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Dark },
   render: () => <AllVariantsMatrix />,
 };
