@@ -13,7 +13,7 @@
  * limitations under the License.                                           *
  * ======================================================================== */
 
-import { useId } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { ComponentProps, ReactNode } from 'react';
 import CheckmarkIcon from '@hcl-software/enchanted-icons-react/carbon/es/checkmark--outline';
 import ChevronDownIcon from '@hcl-software/enchanted-icons-react/carbon/es/chevron--down';
@@ -26,6 +26,40 @@ import { cn } from '../../utils/cn';
 import { Button, ButtonColor, ButtonSize, ButtonVariant } from '../Button';
 import { Progress, ProgressSize } from '../Progress';
 import { Tooltip } from '../Tooltip';
+
+/**
+ * The scrolling list of items. It takes keyboard focus only while it overflows, so keyboard users can
+ * scroll it even when no row has a button (axe: scrollable-region-focusable). Safari does not focus a
+ * scroll box on its own. Labelled by the toast title, because a focusable region needs a name.
+ */
+const ProgressToastList = ({ labelledBy, children }: { labelledBy: string; children?: ReactNode }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [scrollable, setScrollable] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    const update = () => setScrollable(el.scrollHeight > el.clientHeight);
+    update();
+    // Items can be added or removed, and the toast can resize, so watch the box and its content.
+    const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(update);
+    observer?.observe(el);
+    if (el.firstElementChild) observer?.observe(el.firstElementChild);
+    return () => observer?.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      className="progressToastList"
+      role="region"
+      aria-labelledby={labelledBy}
+      tabIndex={scrollable ? 0 : undefined}
+    >
+      {children}
+    </div>
+  );
+};
 
 /** Status of a {@link ProgressToast}. Maps to the Figma `status` property. */
 export const ProgressToastStatus = {
@@ -271,7 +305,7 @@ export const ProgressToast = ({
             </Button>
           </div>
         )}
-        <div className="progressToastList">{children}</div>
+        <ProgressToastList labelledBy={titleId}>{children}</ProgressToastList>
       </div>
     </div>
   );

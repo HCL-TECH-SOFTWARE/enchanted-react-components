@@ -18,3 +18,19 @@ jobs:
       - run: npm install --global npm@11.19.0
       - run: npm ci
       - run: npm test
+
+  # Browser accessibility audit: builds Storybook and runs axe-core on every story, in light and dark.
+  # A separate job, so it runs in parallel with the Vitest job and either can fail on its own.
+  a11y:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm install --global npm@11.19.0
+      - run: npm ci
+      - run: npm run a11y:stories

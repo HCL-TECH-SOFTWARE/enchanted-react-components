@@ -260,6 +260,39 @@ it('exposes the accessible name and required state of a text field', () => {
 - axe in jsdom cannot evaluate color contrast or layout-dependent rules. Treat a passing axe run as a baseline, not proof of accessibility; contrast and focus visibility are reviewed in Storybook and Chromatic.
 - Do not silence a violation by disabling its rule. If a rule is a false positive for a specific component, disable it for that test only and explain why in a comment.
 
+#### Browser accessibility audit of every story
+
+jsdom cannot see color contrast, layout or scrolling regions, so `npm run a11y:stories` covers them. It builds Storybook, opens every story in headless Chrome, in the light and the dark theme, and runs axe-core (`axe-core` is a dev dependency) with the WCAG 2.0, 2.1 and 2.2 level A and AA rules. It fails on any violation not listed in `scripts/a11y-known-issues.json`. The same check runs on pull requests as the `a11y` job of `.github/workflows/test.yml`, in parallel with the Vitest job.
+
+- Run it locally with `npm run a11y:stories`. To check part of the stories without rebuilding, use `node scripts/a11y-stories.mjs --filter <text> --report-only` (see `--help`). It needs Chrome; set `CHROME_PATH` if it is not found.
+- A new story is checked automatically. A story that cannot render fails the run, because it would hide its violations.
+- Fix a violation rather than listing it. The exception is the known-issues list, described next.
+- axe sometimes cannot decide and marks a result "incomplete". The audit counts that as a violation for `aria-hidden-focus` only, because a focusable button hidden from screen readers (for example the `Toast` close button) is reported that way. Base UI's own `data-base-ui-focus-guard` elements are ignored on purpose. Both choices are at the top of the script, with the reason.
+- A passing run is still only a baseline: automated rules cannot judge everything, so keyboard and screen reader behaviour is still reviewed by a person.
+
+##### The known-issues list
+
+`scripts/a11y-known-issues.json` lists violations that exist today and do not fail the audit. The audit still prints them, grouped by entry, so they stay visible. Any violation that no entry matches fails the run.
+
+Each entry has four fields:
+
+| Field | Meaning |
+|---|---|
+| `rule` | The axe rule id, for example `color-contrast`. |
+| `stories` | Story id patterns, where `*` matches any text, for example `components-feedback-meter--*`. An entry matches a violation when the rule is equal and a pattern matches the story. It applies to both themes. |
+| `ticket` | The work item that tracks the issue, or `null` when none exists yet. |
+| `reason` | Why it cannot be fixed in code now, and what is needed to fix it. |
+
+When to add an entry:
+- Only when the fix needs a decision outside the code, for example a design change to a color that Figma specifies. A violation that a code change can fix is fixed, not listed.
+- Give the ticket and a reason that says what is needed and from whom, so the entry can be acted on later. Add the entry in the same pull request that makes the violation appear, and say so in the pull request description, so a reviewer can question it.
+- Keep the pattern as narrow as the issue. An entry also hides any new violation of the same rule in the stories it matches.
+
+When to remove an entry:
+- When the issue is fixed. A full run (no `--filter`, both themes) reports entries that no longer match anything; delete them.
+
+Entries without a ticket come from the audit's first run and have not been triaged. When one is triaged, add its ticket, or fix it and delete the entry.
+
 ## 6. Component and Base UI patterns
 
 ### 6.1 Query by role or label, never by internals
