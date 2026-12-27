@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-docgen-typescript</code>. Generation took <strong>3.1s</strong>.
+              Using <code>react-docgen-typescript</code>. Generation took <strong>2.8s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -830,7 +830,8 @@ import { Fragment } from 'react';</code></pre>
               </div>
               
               <div class="hint">Every type and variant combination with each title, message and close button configuration, in the light theme, for visual regression review. Not documentation: learn
-from the axis stories above. Types are rows and variants are columns, repeated per configuration.</div>
+from the axis stories above. Types are rows and variants are columns, repeated per configuration.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = () =&gt; &lt;AllVariantsGrid&gt;Alert message.&lt;/AllVariantsGrid&gt;;</code></pre>
               
             </div>
@@ -841,7 +842,8 @@ from the axis stories above. Types are rows and variants are columns, repeated p
               </div>
               
               <div class="hint">Every type and variant combination with each title, message and close button configuration, in the dark theme, for visual regression review. Not documentation: learn
-from the axis stories above. Types are rows and variants are columns, repeated per configuration.</div>
+from the axis stories above. Types are rows and variants are columns, repeated per configuration.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = () =&gt; &lt;AllVariantsGrid&gt;Alert message.&lt;/AllVariantsGrid&gt;;</code></pre>
               
             </div>
@@ -1594,7 +1596,7 @@ import { fn } from 'storybook/test';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Review the card state matrix (every variant and title position, default, selected and disabled) against the light theme during visual regression checks.</div>
+              <div class="hint">Review the card state matrix (every variant and title position, default, selected and disabled) against the light theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; (
   &lt;Grid&gt;
     {getEnumValues(AssetCardTitlePosition).flatMap((titlePosition) =&gt;
@@ -1626,7 +1628,7 @@ import { fn } from 'storybook/test';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Review the card state matrix (every variant and title position, default, selected and disabled) against the dark theme during visual regression checks.</div>
+              <div class="hint">Review the card state matrix (every variant and title position, default, selected and disabled) against the dark theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; (
   &lt;Grid&gt;
     {getEnumValues(AssetCardTitlePosition).flatMap((titlePosition) =&gt;
@@ -2291,7 +2293,8 @@ Chromatic does not snapshot it.</div>
               </div>
               
               <div class="hint">Every state and size in the light theme, for visual regression review. Not documentation: learn
-from the stories above. The open popup, hover and focus are checked by hand.</div>
+from the stories above. The open popup, hover and focus are checked by hand.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = () =&gt; &lt;AllVariantsGrid
     label=&quot;City&quot;
     placeholder=&quot;Placeholder&quot;
@@ -2307,7 +2310,8 @@ from the stories above. The open popup, hover and focus are checked by hand.</di
               </div>
               
               <div class="hint">Every state and size in the dark theme, for visual regression review. Not documentation: learn
-from the stories above. The open popup, hover and focus are checked by hand.</div>
+from the stories above. The open popup, hover and focus are checked by hand.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = () =&gt; &lt;AllVariantsGrid
     label=&quot;City&quot;
     placeholder=&quot;Placeholder&quot;
@@ -2623,7 +2627,8 @@ import { AvatarVariant, AvatarColor, AvatarSize } from './Avatar';</code></pre>
               </div>
               
               <div class="hint">Every variant, emphasis, color and size (the thumbnail excepted) with a badge on circular avatars,
-in the light theme, for visual regression review. Not documentation: learn from the axis stories above.</div>
+in the light theme, for visual regression review. Not documentation: learn from the axis stories above.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; matrix(args);</code></pre>
               
             </div>
@@ -2634,7 +2639,8 @@ in the light theme, for visual regression review. Not documentation: learn from 
               </div>
               
               <div class="hint">Every variant, emphasis, color and size (the thumbnail excepted) with a badge on circular avatars,
-in the dark theme, for visual regression review. Not documentation: learn from the axis stories above.</div>
+in the dark theme, for visual regression review. Not documentation: learn from the axis stories above.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; matrix(args);</code></pre>
               
             </div>
@@ -2871,7 +2877,8 @@ lists the people the group does not show, each row with the avatar and name of t
               </div>
               
               <div class="hint">Every size on every surface in the light theme, for visual regression review. Not
-documentation: learn from the axis stories above.</div>
+documentation: learn from the axis stories above.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; matrix(args);</code></pre>
               <div class="snippet-warning">Incomplete snippet: `PEOPLE`, `REMAINING`, `remainingAvatar` could not be resolved statically.</div>
             </div>
@@ -2882,7 +2889,8 @@ documentation: learn from the axis stories above.</div>
               </div>
               
               <div class="hint">Every size on every surface in the dark theme, for visual regression review. Not
-documentation: learn from the axis stories above.</div>
+documentation: learn from the axis stories above.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; matrix(args);</code></pre>
               <div class="snippet-warning">Incomplete snippet: `PEOPLE`, `REMAINING`, `remainingAvatar` could not be resolved statically.</div>
             </div>
@@ -3055,7 +3063,8 @@ variant?: BadgeVariantType = standard</code></pre>
               
               <div class="hint">Every variant, color and background combination, in the light theme, for visual regression review. Not
 documentation: learn from the axis stories above. One table per variant, with colors as rows and
-backgrounds as columns.</div>
+backgrounds as columns.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; (
   &lt;div
     style={{
@@ -3099,7 +3108,8 @@ backgrounds as columns.</div>
               
               <div class="hint">Every variant, color and background combination, in the dark theme, for visual regression review. Not
 documentation: learn from the axis stories above. One table per variant, with colors as rows and
-backgrounds as columns.</div>
+backgrounds as columns.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; (
   &lt;div
     style={{
@@ -3347,7 +3357,8 @@ focus the entry to see it. It needs hover, so Chromatic does not snapshot it.</d
               </div>
               
               <div class="hint">Every entry configuration in the light theme, for visual regression review. Not documentation: learn
-from the stories above. Hover, focus and active are checked by hand.</div>
+from the stories above. Hover, focus and active are checked by hand.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = () =&gt; &lt;AllVariantsGrid /&gt;;</code></pre>
               
             </div>
@@ -3358,7 +3369,8 @@ from the stories above. Hover, focus and active are checked by hand.</div>
               </div>
               
               <div class="hint">Every entry configuration in the dark theme, for visual regression review. Not documentation: learn
-from the stories above. Hover, focus and active are checked by hand.</div>
+from the stories above. Hover, focus and active are checked by hand.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = () =&gt; &lt;AllVariantsGrid /&gt;;</code></pre>
               
             </div>
@@ -3567,7 +3579,8 @@ bottom. It documents the behavior for developers, and Chromatic captures the ope
               </div>
               
               <div class="hint">Every trail configuration in the light theme, for visual regression review. Not documentation: learn
-from the stories above. The open overflow menu, hover and focus are checked by hand.</div>
+from the stories above. The open overflow menu, hover and focus are checked by hand.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = () =&gt; &lt;AllVariantsGrid /&gt;;</code></pre>
               
             </div>
@@ -3578,7 +3591,8 @@ from the stories above. The open overflow menu, hover and focus are checked by h
               </div>
               
               <div class="hint">Every trail configuration in the dark theme, for visual regression review. Not documentation: learn
-from the stories above. The open overflow menu, hover and focus are checked by hand.</div>
+from the stories above. The open overflow menu, hover and focus are checked by hand.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = () =&gt; &lt;AllVariantsGrid /&gt;;</code></pre>
               
             </div>
@@ -3849,7 +3863,8 @@ to field labels. Figma defines `extraSmall` for the `text` variant only, so all 
               
               <div class="hint">Every variant, color and size combination, in the light theme, for visual regression review. Not documentation: learn
 from the axis stories above. One table per variant, with colors as rows and sizes as columns.
-`extraSmall` is defined for the `text` variant only, so its cells are empty for the others.</div>
+`extraSmall` is defined for the `text` variant only, so its cells are empty for the others.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; {
   const sizes = getEnumValues(ButtonSize);
   return (
@@ -3898,7 +3913,8 @@ from the axis stories above. One table per variant, with colors as rows and size
               
               <div class="hint">Every variant, color and size combination, in the dark theme, for visual regression review. Not documentation: learn
 from the axis stories above. One table per variant, with colors as rows and sizes as columns.
-`extraSmall` is defined for the `text` variant only, so its cells are empty for the others.</div>
+`extraSmall` is defined for the `text` variant only, so its cells are empty for the others.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; {
   const sizes = getEnumValues(ButtonSize);
   return (
@@ -4211,13 +4227,13 @@ value?: string</code></pre>
               
               
               <pre><code>Expected render to be an arrow function or function expression
-  148 | export const WithDescription: Story = {
-  149 |   args: { description: &#39;Updated 2 hours ago&#39; },
-&gt; 150 |   render: Default.render,
+  149 | export const WithDescription: Story = {
+  150 |   args: { description: &#39;Updated 2 hours ago&#39; },
+&gt; 151 |   render: Default.render,
       |           ^^^^^^^^^^^^^^
-  151 | };
-  152 |
-  153 | /** Add an `icon` before the title to show the type of the subject. Figma `showIcon`. */</code></pre>
+  152 | };
+  153 |
+  154 | /** Add an `icon` before the title to show the type of the subject. Figma `showIcon`. */</code></pre>
             </div>
             <div class="note err">
               <div class="row">
@@ -4230,13 +4246,13 @@ value?: string</code></pre>
               
               
               <pre><code>Expected render to be an arrow function or function expression
-  154 | export const WithIcon: Story = {
-  155 |   args: { icon: &lt;ReportIcon aria-hidden /&gt;, title: &#39;Weekly report&#39; },
-&gt; 156 |   render: Default.render,
+  155 | export const WithIcon: Story = {
+  156 |   args: { icon: &lt;ReportIcon aria-hidden /&gt;, title: &#39;Weekly report&#39; },
+&gt; 157 |   render: Default.render,
       |           ^^^^^^^^^^^^^^
-  157 | };
-  158 |
-  159 | /** Add an `avatar` for a person or team. The card sizes it to 32, 40 or 56px with its own `size`. Figma `showAvatar`. */</code></pre>
+  158 | };
+  159 |
+  160 | /** Add an `avatar` for a person or team. The card sizes it to 32, 40 or 56px with its own `size`. Figma `showAvatar`. */</code></pre>
             </div>
             <div class="note err">
               <div class="row">
@@ -4249,13 +4265,13 @@ value?: string</code></pre>
               
               
               <pre><code>Expected render to be an arrow function or function expression
-  176 | export const WithCheckbox: Story = {
-  177 |   args: { showCheckbox: true, onSelectedChange: fn() },
-&gt; 178 |   render: Default.render,
+  177 | export const WithCheckbox: Story = {
+  178 |   args: { showCheckbox: true, onSelectedChange: fn() },
+&gt; 179 |   render: Default.render,
       |           ^^^^^^^^^^^^^^
-  179 |   play: async ({ canvasElement, args }) =&gt; {
-  180 |     const root = await findRoot(canvasElement);
-  181 |     if (!root) return;</code></pre>
+  180 |   play: async ({ canvasElement, args }) =&gt; {
+  181 |     const root = await findRoot(canvasElement);
+  182 |     if (!root) return;</code></pre>
             </div>
             <div class="note err">
               <div class="row">
@@ -4268,13 +4284,13 @@ value?: string</code></pre>
               
               
               <pre><code>Expected render to be an arrow function or function expression
-  254 | export const HeaderOnly: Story = {
-  255 |   args: { children: undefined, footerActions: undefined, showCheckbox: true, description: &#39;Updated 2 hours ago&#39; },
-&gt; 256 |   render: Default.render,
+  255 | export const HeaderOnly: Story = {
+  256 |   args: { children: undefined, footerActions: undefined, showCheckbox: true, description: &#39;Updated 2 hours ago&#39; },
+&gt; 257 |   render: Default.render,
       |           ^^^^^^^^^^^^^^
-  257 | };
-  258 |
-  259 | /** Long titles and descriptions stay on one line and end in an ellipsis; body text wraps. */</code></pre>
+  258 | };
+  259 |
+  260 | /** Long titles and descriptions stay on one line and end in an ellipsis; body text wraps. */</code></pre>
             </div>
             <div class="note err">
               <div class="row">
@@ -4287,13 +4303,13 @@ value?: string</code></pre>
               
               
               <pre><code>Expected render to be an arrow function or function expression
-  264 |     children: `${content} ${content}`,
-  265 |   },
-&gt; 266 |   render: Default.render,
+  265 |     children: `${content} ${content}`,
+  266 |   },
+&gt; 267 |   render: Default.render,
       |           ^^^^^^^^^^^^^^
-  267 | };
-  268 |
-  269 | /** Use controlled selection when the parent must coordinate it with other state, such as a bulk-action bar. */</code></pre>
+  268 | };
+  269 |
+  270 | /** Use controlled selection when the parent must coordinate it with other state, such as a bulk-action bar. */</code></pre>
             </div>
           
           
@@ -4555,7 +4571,7 @@ import { fn } from 'storybook/test';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Review every size in the default, selected, disabled and selected-disabled states against the light theme during visual regression checks.</div>
+              <div class="hint">Review every size in the default, selected, disabled and selected-disabled states against the light theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; (
   &lt;Grid&gt;
     {getEnumValues(CardSize).flatMap((size) =&gt; [
@@ -4582,7 +4598,7 @@ import { fn } from 'storybook/test';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Review every size in the default, selected, disabled and selected-disabled states against the dark theme during visual regression checks.</div>
+              <div class="hint">Review every size in the default, selected, disabled and selected-disabled states against the dark theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; (
   &lt;Grid&gt;
     {getEnumValues(CardSize).flatMap((size) =&gt; [
@@ -4934,7 +4950,7 @@ only some children are selected; click it to select all, and again to clear all.
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Review the full Checkbox state matrix against the light theme during visual regression checks.</div>
+              <div class="hint">Review the full Checkbox state matrix against the light theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; (
   &lt;div style={{ display: &#39;grid&#39;, fontFamily: &#39;var(--font-family)&#39; }}&gt;
     {[false, true].flatMap((invalid) =&gt;
@@ -4973,7 +4989,7 @@ only some children are selected; click it to select all, and again to clear all.
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Review the full Checkbox state matrix against the dark theme during visual regression checks.</div>
+              <div class="hint">Review the full Checkbox state matrix against the dark theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; (
   &lt;div style={{ display: &#39;grid&#39;, fontFamily: &#39;var(--font-family)&#39; }}&gt;
     {[false, true].flatMap((invalid) =&gt;
@@ -5399,7 +5415,7 @@ while only some of its descendants are selected; click it to select or clear all
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Review the full CheckboxGroup state matrix against the light theme during visual regression checks.</div>
+              <div class="hint">Review the full CheckboxGroup state matrix against the light theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; (
   &lt;div style={{ display: &#39;grid&#39;, gap: &#39;var(--gap-sm)&#39;, fontFamily: &#39;var(--font-family)&#39; }}&gt;
     {getEnumValues(CheckboxGroupOrientation).flatMap((orientation) =&gt;
@@ -5433,7 +5449,7 @@ while only some of its descendants are selected; click it to select or clear all
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Review the full CheckboxGroup state matrix against the dark theme during visual regression checks.</div>
+              <div class="hint">Review the full CheckboxGroup state matrix against the dark theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; (
   &lt;div style={{ display: &#39;grid&#39;, gap: &#39;var(--gap-sm)&#39;, fontFamily: &#39;var(--font-family)&#39; }}&gt;
     {getEnumValues(CheckboxGroupOrientation).flatMap((orientation) =&gt;
@@ -5782,7 +5798,7 @@ people who liked it. Figma `showToggleButton`.</div>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Every variant, pressed and disabled combination, in the light theme, for visual regression review. Not documentation.</div>
+              <div class="hint">Every variant, pressed and disabled combination, in the light theme, for visual regression review. Not documentation. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; (
   &lt;div style={{ display: &#39;grid&#39;, gap: &#39;var(--gap-sm)&#39;, fontFamily: &#39;var(--font-family)&#39; }}&gt;
     {getEnumValues(ChipVariant).map((variant) =&gt; (
@@ -5828,7 +5844,7 @@ people who liked it. Figma `showToggleButton`.</div>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Every variant, pressed and disabled combination, in the dark theme, for visual regression review. Not documentation.</div>
+              <div class="hint">Every variant, pressed and disabled combination, in the dark theme, for visual regression review. Not documentation. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; (
   &lt;div style={{ display: &#39;grid&#39;, gap: &#39;var(--gap-sm)&#39;, fontFamily: &#39;var(--font-family)&#39; }}&gt;
     {getEnumValues(ChipVariant).map((variant) =&gt; (
@@ -6518,7 +6534,7 @@ useful with `multiple`, where chosen rows stay in the list. Figma ListItem `show
                 <span class="badge info">incomplete example</span>
               </div>
               
-              <div class="hint">Every state, size and selection mode in the light theme, for visual regression review.</div>
+              <div class="hint">Every state, size and selection mode in the light theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; &lt;Matrix args={args as ComboboxProps} /&gt;;</code></pre>
               <div class="snippet-warning">Incomplete snippet: `fieldWidth` could not be resolved statically.</div>
             </div>
@@ -6528,7 +6544,7 @@ useful with `multiple`, where chosen rows stay in the list. Figma ListItem `show
                 <span class="badge info">incomplete example</span>
               </div>
               
-              <div class="hint">Every state, size and selection mode in the dark theme, for visual regression review.</div>
+              <div class="hint">Every state, size and selection mode in the dark theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; &lt;Matrix args={args as ComboboxProps} /&gt;;</code></pre>
               <div class="snippet-warning">Incomplete snippet: `fieldWidth` could not be resolved statically.</div>
             </div>
@@ -6580,13 +6596,13 @@ useful with `multiple`, where chosen rows stay in the list. Figma ListItem `show
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>No component file found for the &quot;Demo&quot; component.
-  83 | };
-  84 |
-&gt; 85 | const meta = {
+  84 | };
+  85 |
+&gt; 86 | const meta = {
      | ^
-  86 |   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
-  87 |   parameters: { chromatic: { disableSnapshot: true } },
-  88 |   title: &#39;Components/Feedback/Toast&#39;,
+  87 |   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  88 |   parameters: { chromatic: { disableSnapshot: true } },
+  89 |   title: &#39;Components/Feedback/Toast&#39;,
 
 ./src/components/Toast/Toast.stories.tsx:
 /* ======================================================================== *
@@ -6609,6 +6625,7 @@ import type { ReactElement } from &#39;react&#39;;
 import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;;
 import { Button } from &#39;../Button&#39;;
 import { ThemeMode, usePortalContainer } from &#39;../../theme&#39;;
+import { bothDirections } from &#39;../../storybook/withBothDirections&#39;;
 import { ToastProvider, ToastType, useToast } from &#39;./Toast&#39;;
 import type { ToastOptions } from &#39;./Toast&#39;;
 
@@ -6765,19 +6782,24 @@ const visual = {
   render: () =&gt; &lt;ShowToasts toasts={everyToast} /&gt;,
 };
 
-/** Every type, with and without the action and close buttons, in the light theme, for visual regression review. */
+/** Every type, with and without the action and close buttons, in the light theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsLight: Story = {
   ...visual,
   name: &#39;AllVariants-Light&#39;,
+  decorators: [...visual.decorators, ...bothDirections.decorators],
+  parameters: { ...visual.parameters, ...bothDirections.parameters },
   globals: { theme: ThemeMode.Light },
 };
 
-/** Every type, with and without the action and close buttons, in the dark theme, for visual regression review. */
+/** Every type, with and without the action and close buttons, in the dark theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsDark: Story = {
   ...visual,
   name: &#39;AllVariants-Dark&#39;,
+  decorators: [...visual.decorators, ...bothDirections.decorators],
+  parameters: { ...visual.parameters, ...bothDirections.parameters },
   globals: { theme: ThemeMode.Dark },
 };
+
 </code></pre></div>
     </div>
         </div>
@@ -6816,13 +6838,13 @@ export const AllVariantsDark: Story = {
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-  143 |
-  144 | /** The four types: `warning`, `info`, `error` and `success` change the icon and the color. */
-&gt; 145 | export const Types: Story = typesStory();
+  144 |
+  145 | /** The four types: `warning`, `info`, `error` and `success` change the icon and the color. */
+&gt; 146 | export const Types: Story = typesStory();
       |                             ^^^^^^^^^^^^
-  146 |
-  147 | /** An `actionLabel` adds an action button. `onAction` runs when it is clicked, and the toast stays open. */
-  148 | export const WithAction: Story = typesStory({ actionLabel: &#39;Undo&#39; });</code></pre>
+  147 |
+  148 | /** An `actionLabel` adds an action button. `onAction` runs when it is clicked, and the toast stays open. */
+  149 | export const WithAction: Story = typesStory({ actionLabel: &#39;Undo&#39; });</code></pre>
             </div>
             <div class="note err">
               <div class="row">
@@ -6835,13 +6857,13 @@ export const AllVariantsDark: Story = {
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-  146 |
-  147 | /** An `actionLabel` adds an action button. `onAction` runs when it is clicked, and the toast stays open. */
-&gt; 148 | export const WithAction: Story = typesStory({ actionLabel: &#39;Undo&#39; });
+  147 |
+  148 | /** An `actionLabel` adds an action button. `onAction` runs when it is clicked, and the toast stays open. */
+&gt; 149 | export const WithAction: Story = typesStory({ actionLabel: &#39;Undo&#39; });
       |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  149 |
-  150 | /** `showClose` adds a close button, for a toast that should stay until the user dismisses it. */
-  151 | export const WithClose: Story = typesStory({ showClose: true });</code></pre>
+  150 |
+  151 | /** `showClose` adds a close button, for a toast that should stay until the user dismisses it. */
+  152 | export const WithClose: Story = typesStory({ showClose: true });</code></pre>
             </div>
             <div class="note err">
               <div class="row">
@@ -6854,13 +6876,13 @@ export const AllVariantsDark: Story = {
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-  149 |
-  150 | /** `showClose` adds a close button, for a toast that should stay until the user dismisses it. */
-&gt; 151 | export const WithClose: Story = typesStory({ showClose: true });
+  150 |
+  151 | /** `showClose` adds a close button, for a toast that should stay until the user dismisses it. */
+&gt; 152 | export const WithClose: Story = typesStory({ showClose: true });
       |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  152 |
-  153 | /** `timeout: 0` keeps the toast open until it is closed, so a toast with an action does not vanish before it is used. */
-  154 | export const Persistent: Story = typesStory({ timeout: 0, showClose: true, actionLabel: &#39;Undo&#39; });</code></pre>
+  153 |
+  154 | /** `timeout: 0` keeps the toast open until it is closed, so a toast with an action does not vanish before it is used. */
+  155 | export const Persistent: Story = typesStory({ timeout: 0, showClose: true, actionLabel: &#39;Undo&#39; });</code></pre>
             </div>
             <div class="note err">
               <div class="row">
@@ -6873,13 +6895,13 @@ export const AllVariantsDark: Story = {
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-  152 |
-  153 | /** `timeout: 0` keeps the toast open until it is closed, so a toast with an action does not vanish before it is used. */
-&gt; 154 | export const Persistent: Story = typesStory({ timeout: 0, showClose: true, actionLabel: &#39;Undo&#39; });
+  153 |
+  154 | /** `timeout: 0` keeps the toast open until it is closed, so a toast with an action does not vanish before it is used. */
+&gt; 155 | export const Persistent: Story = typesStory({ timeout: 0, showClose: true, actionLabel: &#39;Undo&#39; });
       |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  155 |
-  156 | const everyToast: ToastOptions[] = getEnumValues(ToastType).flatMap((type) =&gt; [
-  157 |   { type, message: &#39;Alert message.&#39; },</code></pre>
+  156 |
+  157 | const everyToast: ToastOptions[] = getEnumValues(ToastType).flatMap((type) =&gt; [
+  158 |   { type, message: &#39;Alert message.&#39; },</code></pre>
             </div>
           
           
@@ -6897,7 +6919,7 @@ export const AllVariantsDark: Story = {
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Every type, with and without the action and close buttons, in the light theme, for visual regression review.</div>
+              <div class="hint">Every type, with and without the action and close buttons, in the light theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = () =&gt; &lt;ShowToasts toasts={everyToast} /&gt;;</code></pre>
               
             </div>
@@ -6907,7 +6929,7 @@ export const AllVariantsDark: Story = {
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Every type, with and without the action and close buttons, in the dark theme, for visual regression review.</div>
+              <div class="hint">Every type, with and without the action and close buttons, in the dark theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = () =&gt; &lt;ShowToasts toasts={everyToast} /&gt;;</code></pre>
               
             </div>
@@ -7423,7 +7445,7 @@ active looks here only so they can be reviewed side by side; in use they come fr
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Every state and panel side, enabled and disabled, in the light theme, for visual regression review.</div>
+              <div class="hint">Every state and panel side, enabled and disabled, in the light theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = () =&gt; &lt;AllVariantsMatrix /&gt;;</code></pre>
               
             </div>
@@ -7433,7 +7455,7 @@ active looks here only so they can be reviewed side by side; in use they come fr
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Every state and panel side, enabled and disabled, in the dark theme, for visual regression review.</div>
+              <div class="hint">Every state and panel side, enabled and disabled, in the dark theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = () =&gt; &lt;AllVariantsMatrix /&gt;;</code></pre>
               
             </div>
@@ -7603,7 +7625,7 @@ variant?: FabVariantType = contained</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Every variant, icon-only and extended, enabled and disabled, in the light theme, for visual regression review.</div>
+              <div class="hint">Every variant, icon-only and extended, enabled and disabled, in the light theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = () =&gt; &lt;AllVariantsMatrix /&gt;;</code></pre>
               
             </div>
@@ -7613,7 +7635,7 @@ variant?: FabVariantType = contained</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Every variant, icon-only and extended, enabled and disabled, in the dark theme, for visual regression review.</div>
+              <div class="hint">Every variant, icon-only and extended, enabled and disabled, in the dark theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = () =&gt; &lt;AllVariantsMatrix /&gt;;</code></pre>
               
             </div>
@@ -7902,7 +7924,8 @@ is hidden while none is checked, the button is selected while a filter is applie
               </div>
               
               <div class="hint">Every size with each state prop, in the light theme, for visual regression review. Not documentation:
-learn from the stories above. Hover, focus and active are CSS states and are not shown.</div>
+learn from the stories above. Hover, focus and active are CSS states and are not shown.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args: FilterButtonProps) =&gt; {
   const sizes = getEnumValues(FilterButtonSize);
   const rows: Array&lt;{ name: string; props: Partial&lt;FilterButtonProps&gt; }&gt; = [
@@ -7949,7 +7972,8 @@ learn from the stories above. Hover, focus and active are CSS states and are not
               </div>
               
               <div class="hint">Every size with each state prop, in the dark theme, for visual regression review. Not documentation:
-learn from the stories above. Hover, focus and active are CSS states and are not shown.</div>
+learn from the stories above. Hover, focus and active are CSS states and are not shown.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args: FilterButtonProps) =&gt; {
   const sizes = getEnumValues(FilterButtonSize);
   const rows: Array&lt;{ name: string; props: Partial&lt;FilterButtonProps&gt; }&gt; = [
@@ -8311,7 +8335,7 @@ The story args that FormLabel shares with TextField go to the field; the rest go
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Every state and option in the light theme, for visual regression review.</div>
+              <div class="hint">Every state and option in the light theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = () =&gt; &lt;Row&gt;
     &lt;FormLabel label=&quot;Label&quot; style={{ width: &#39;calc(var(--padding-md) * 20)&#39; }} /&gt;
     &lt;FormLabel label=&quot;Label&quot; style={{ width: &#39;calc(var(--padding-md) * 20)&#39; }} required /&gt;
@@ -8347,7 +8371,7 @@ The story args that FormLabel shares with TextField go to the field; the rest go
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Every state and option in the dark theme, for visual regression review.</div>
+              <div class="hint">Every state and option in the dark theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = () =&gt; &lt;Row&gt;
     &lt;FormLabel label=&quot;Label&quot; style={{ width: &#39;calc(var(--padding-md) * 20)&#39; }} /&gt;
     &lt;FormLabel label=&quot;Label&quot; style={{ width: &#39;calc(var(--padding-md) * 20)&#39; }} required /&gt;
@@ -8887,7 +8911,7 @@ story sets `scrolled` from the scroll position, as the Dialog does for its divid
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Visual regression snapshot of every size and surface in the light theme.</div>
+              <div class="hint">Visual regression snapshot of every size and surface in the light theme. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = () =&gt; &lt;AllVariantsMatrix /&gt;;</code></pre>
               
             </div>
@@ -8897,7 +8921,7 @@ story sets `scrolled` from the scroll position, as the Dialog does for its divid
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Visual regression snapshot of every size and surface in the dark theme.</div>
+              <div class="hint">Visual regression snapshot of every size and surface in the dark theme. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = () =&gt; &lt;AllVariantsMatrix /&gt;;</code></pre>
               
             </div>
@@ -9115,7 +9139,8 @@ where the text is not brand colored, `neutral` so the link blends in at rest.</d
               
               <div class="hint">Every color, underline, external and disabled configuration, on the normal and the inverse surface,
 in the light theme, for visual regression review. Not documentation: learn from the stories above.
-Hover, focus, active and visited are checked by hand.</div>
+Hover, focus, active and visited are checked by hand.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = () =&gt; &lt;AllVariantsGrid /&gt;;</code></pre>
               
             </div>
@@ -9127,7 +9152,8 @@ Hover, focus, active and visited are checked by hand.</div>
               
               <div class="hint">Every color, underline, external and disabled configuration, on the normal and the inverse surface,
 in the dark theme, for visual regression review. Not documentation: learn from the stories above.
-Hover, focus, active and visited are checked by hand.</div>
+Hover, focus, active and visited are checked by hand.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = () =&gt; &lt;AllVariantsGrid /&gt;;</code></pre>
               
             </div>
@@ -9278,7 +9304,7 @@ row height, so stacked rows form continuous guides.</div>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Every level, with and without level lines, in the light theme, for visual regression review. Not documentation: learn from `Levels`.</div>
+              <div class="hint">Every level, with and without level lines, in the light theme, for visual regression review. Not documentation: learn from `Levels`. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = () =&gt; &lt;AllVariantsMatrix /&gt;;</code></pre>
               
             </div>
@@ -9288,7 +9314,7 @@ row height, so stacked rows form continuous guides.</div>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Every level, with and without level lines, in the dark theme, for visual regression review. Not documentation: learn from `Levels`.</div>
+              <div class="hint">Every level, with and without level lines, in the dark theme, for visual regression review. Not documentation: learn from `Levels`. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = () =&gt; &lt;AllVariantsMatrix /&gt;;</code></pre>
               
             </div>
@@ -9483,12 +9509,13 @@ size?: ListItemSizeType = medium</code></pre>
               
               
               <pre><code>Expected render to be an arrow function or function expression
-  218 |   tags: [&#39;visual&#39;],
-  219 |   globals: { theme: ThemeMode.Dark },
-&gt; 220 |   render: AllVariantsLight.render,
+  223 |   decorators: bothDirections.decorators,
+  224 |   globals: { theme: ThemeMode.Dark },
+&gt; 225 |   render: AllVariantsLight.render,
       |           ^^^^^^^^^^^^^^^^^^^^^^^
-  221 | };
-  222 |</code></pre>
+  226 | };
+  227 |
+  228 |</code></pre>
             </div>
           
           
@@ -9641,7 +9668,8 @@ checked. It only displays the state: the row is the control. Figma `showCheckbox
               </div>
               
               <div class="hint">Every state and size in the light theme, for visual regression review. Not
-documentation: learn from the stories above. Focus is checked by hand.</div>
+documentation: learn from the stories above. Focus is checked by hand.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; (
   &lt;div
     style={{
@@ -9784,7 +9812,7 @@ list it labels so the label lines up with the rows.</div>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Every size in the light theme, for visual regression review. Not documentation: learn from `Sizes`.</div>
+              <div class="hint">Every size in the light theme, for visual regression review. Not documentation: learn from `Sizes`. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = () =&gt; &lt;AllVariantsMatrix /&gt;;</code></pre>
               
             </div>
@@ -9794,7 +9822,7 @@ list it labels so the label lines up with the rows.</div>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Every size in the dark theme, for visual regression review. Not documentation: learn from `Sizes`.</div>
+              <div class="hint">Every size in the dark theme, for visual regression review. Not documentation: learn from `Sizes`. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = () =&gt; &lt;AllVariantsMatrix /&gt;;</code></pre>
               
             </div>
@@ -10074,7 +10102,7 @@ reports toggles through `onCheckedChange`. The menu stays open while items are t
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Every size, with and without the footer action, in the light theme, for visual regression review. Not documentation.</div>
+              <div class="hint">Every size, with and without the footer action, in the light theme, for visual regression review. Not documentation. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = () =&gt; &lt;MenuSurfaces /&gt;;</code></pre>
               
             </div>
@@ -10084,7 +10112,7 @@ reports toggles through `onCheckedChange`. The menu stays open while items are t
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Every size, with and without the footer action, in the dark theme, for visual regression review. Not documentation.</div>
+              <div class="hint">Every size, with and without the footer action, in the dark theme, for visual regression review. Not documentation. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = () =&gt; &lt;MenuSurfaces /&gt;;</code></pre>
               
             </div>
@@ -10309,7 +10337,7 @@ import { MeterStatus } from './Meter';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Visual regression snapshot of every status, with and without helper text, in the light theme.</div>
+              <div class="hint">Visual regression snapshot of every status, with and without helper text, in the light theme. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = () =&gt; &lt;AllVariantsMatrix /&gt;;</code></pre>
               
             </div>
@@ -10319,7 +10347,7 @@ import { MeterStatus } from './Meter';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Visual regression snapshot of every status, with and without helper text, in the dark theme.</div>
+              <div class="hint">Visual regression snapshot of every status, with and without helper text, in the dark theme. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = () =&gt; &lt;AllVariantsMatrix /&gt;;</code></pre>
               
             </div>
@@ -11039,7 +11067,8 @@ import { PanelSize } from './Panel';</code></pre>
               
               <div class="hint">Visual-regression matrix in the light theme: every `disablePadding`, `size`, `resizable` and
 `placement` combination (16 panels). It is for Chromatic review, not documentation; learn from
-the axis stories above.</div>
+the axis stories above.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; (
   &lt;Row&gt;
     {[false, true].flatMap((disablePadding) =&gt;
@@ -11074,7 +11103,8 @@ the axis stories above.</div>
               
               <div class="hint">Visual-regression matrix in the dark theme: every `disablePadding`, `size`, `resizable` and
 `placement` combination (16 panels). It is for Chromatic review, not documentation; learn from
-the axis stories above.</div>
+the axis stories above.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; (
   &lt;Row&gt;
     {[false, true].flatMap((disablePadding) =&gt;
@@ -11497,7 +11527,8 @@ slot. Actions belong in `children`; the popover has no separate footer.</div>
               </div>
               
               <div class="hint">Every side and alignment combination in the light theme, for visual regression review. Not
-documentation: learn from the axis stories above.</div>
+documentation: learn from the axis stories above.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args: PopoverProps) =&gt; (
   &lt;div
     style={{
@@ -11524,7 +11555,8 @@ documentation: learn from the axis stories above.</div>
               </div>
               
               <div class="hint">Every side and alignment combination in the dark theme, for visual regression review. Not
-documentation: learn from the axis stories above.</div>
+documentation: learn from the axis stories above.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args: PopoverProps) =&gt; (
   &lt;div
     style={{
@@ -11699,7 +11731,8 @@ three badge sizes: `px24` (8px) on a 24px avatar, `px32` (12px) on 32px to 56px,
               </div>
               
               <div class="hint">Every status and background combination, in the light theme, for visual regression review. Not
-documentation: learn from the axis stories above. Statuses are rows, backgrounds are columns.</div>
+documentation: learn from the axis stories above. Statuses are rows, backgrounds are columns.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; (
   &lt;div
     style={{
@@ -11731,7 +11764,8 @@ documentation: learn from the axis stories above. Statuses are rows, backgrounds
               </div>
               
               <div class="hint">Every status and background combination, in the dark theme, for visual regression review. Not
-documentation: learn from the axis stories above. Statuses are rows, backgrounds are columns.</div>
+documentation: learn from the axis stories above. Statuses are rows, backgrounds are columns.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; (
   &lt;div
     style={{
@@ -11928,7 +11962,7 @@ value?: number | null = null</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Every size and value (25%, 75%, indeterminate), in the light theme, for visual regression review. Not documentation.</div>
+              <div class="hint">Every size and value (25%, 75%, indeterminate), in the light theme, for visual regression review. Not documentation. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; (
   &lt;div style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39;, gap: &#39;calc(var(--padding-sm) * 4)&#39; }}&gt;
     {[25, 75, null].map((value) =&gt; (
@@ -11948,7 +11982,7 @@ value?: number | null = null</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Every size and value (25%, 75%, indeterminate), in the dark theme, for visual regression review. Not documentation.</div>
+              <div class="hint">Every size and value (25%, 75%, indeterminate), in the dark theme, for visual regression review. Not documentation. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; (
   &lt;div style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39;, gap: &#39;calc(var(--padding-sm) * 4)&#39; }}&gt;
     {[25, 75, null].map((value) =&gt; (
@@ -12207,7 +12241,8 @@ depending on its status. It shows while the row is hovered, focused or pressed, 
               </div>
               
               <div class="hint">Every status with each size, divider and action configuration, in the light theme, for visual regression
-review. Not documentation: learn from the stories above. Statuses are rows and configurations are columns.</div>
+review. Not documentation: learn from the stories above. Statuses are rows and configurations are columns.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = () =&gt; &lt;AllVariantsGrid fileName=&quot;File name&quot; fileSize=&quot;00.00 KB&quot; /&gt;;</code></pre>
               
             </div>
@@ -12218,7 +12253,8 @@ review. Not documentation: learn from the stories above. Statuses are rows and c
               </div>
               
               <div class="hint">Every status with each size, divider and action configuration, in the dark theme, for visual regression
-review. Not documentation: learn from the stories above. Statuses are rows and configurations are columns.</div>
+review. Not documentation: learn from the stories above. Statuses are rows and configurations are columns.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = () =&gt; &lt;AllVariantsGrid fileName=&quot;File name&quot; fileSize=&quot;00.00 KB&quot; /&gt;;</code></pre>
               
             </div>
@@ -12530,7 +12566,8 @@ failed. Each status has its own default title; the pause button shows for `proce
               </div>
               
               <div class="hint">Every status, expanded and collapsed, in the light theme, for visual regression review. Not
-documentation: learn from the stories above. Statuses are rows and the two expanded values are columns.</div>
+documentation: learn from the stories above. Statuses are rows and the two expanded values are columns.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = () =&gt; &lt;AllVariantsGrid durationLeft=&quot;27 min 45 sec&quot;&gt;&lt;MixedItems /&gt;&lt;/AllVariantsGrid&gt;;</code></pre>
               <div class="snippet-warning">Incomplete snippet: `MixedItems` could not be resolved statically.</div>
             </div>
@@ -12541,7 +12578,8 @@ documentation: learn from the stories above. Statuses are rows and the two expan
               </div>
               
               <div class="hint">Every status, expanded and collapsed, in the dark theme, for visual regression review. Not
-documentation: learn from the stories above. Statuses are rows and the two expanded values are columns.</div>
+documentation: learn from the stories above. Statuses are rows and the two expanded values are columns.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = () =&gt; &lt;AllVariantsGrid durationLeft=&quot;27 min 45 sec&quot;&gt;&lt;MixedItems /&gt;&lt;/AllVariantsGrid&gt;;</code></pre>
               <div class="snippet-warning">Incomplete snippet: `MixedItems` could not be resolved statically.</div>
             </div>
@@ -12728,7 +12766,7 @@ import { RadioGroup } from '@base-ui/react/radio-group';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Review the full Radio state matrix against the light theme during visual regression checks.</div>
+              <div class="hint">Review the full Radio state matrix against the light theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; (
   &lt;div style={{ display: &#39;grid&#39;, gap: &#39;var(--gap-sm)&#39;, fontFamily: &#39;var(--font-family)&#39; }}&gt;
     {getValues(RadioInvalid).flatMap((invalid) =&gt;
@@ -12763,7 +12801,7 @@ import { RadioGroup } from '@base-ui/react/radio-group';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Review the full Radio state matrix against the dark theme during visual regression checks.</div>
+              <div class="hint">Review the full Radio state matrix against the dark theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; (
   &lt;div style={{ display: &#39;grid&#39;, gap: &#39;var(--gap-sm)&#39;, fontFamily: &#39;var(--font-family)&#39; }}&gt;
     {getValues(RadioInvalid).flatMap((invalid) =&gt;
@@ -13056,7 +13094,7 @@ import { Radio } from '../Radio';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Review the full RadioGroup state matrix against the light theme during visual regression checks.</div>
+              <div class="hint">Review the full RadioGroup state matrix against the light theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; (
   &lt;div style={{ display: &#39;grid&#39;, gap: &#39;var(--gap-sm)&#39;, fontFamily: &#39;var(--font-family)&#39; }}&gt;
     {getValues(RadioGroupOrientation).flatMap((orientation) =&gt;
@@ -13085,7 +13123,7 @@ import { Radio } from '../Radio';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Review the full RadioGroup state matrix against the dark theme during visual regression checks.</div>
+              <div class="hint">Review the full RadioGroup state matrix against the dark theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; (
   &lt;div style={{ display: &#39;grid&#39;, gap: &#39;var(--gap-sm)&#39;, fontFamily: &#39;var(--font-family)&#39; }}&gt;
     {getValues(RadioGroupOrientation).flatMap((orientation) =&gt;
@@ -13378,7 +13416,7 @@ import { SectionHeaderSurface } from './SectionHeader';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Visual regression snapshot of every size and surface in the light theme.</div>
+              <div class="hint">Visual regression snapshot of every size and surface in the light theme. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = () =&gt; &lt;AllVariantsMatrix /&gt;;</code></pre>
               
             </div>
@@ -13388,7 +13426,7 @@ import { SectionHeaderSurface } from './SectionHeader';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Visual regression snapshot of every size and surface in the dark theme.</div>
+              <div class="hint">Visual regression snapshot of every size and surface in the dark theme. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = () =&gt; &lt;AllVariantsMatrix /&gt;;</code></pre>
               
             </div>
@@ -13789,7 +13827,8 @@ Figma state, so Chromatic does not snapshot it.</div>
               </div>
               
               <div class="hint">Every state and size in the light theme, for visual regression review. Not
-documentation: learn from the stories above. The open popup, hover and focus are checked by hand.</div>
+documentation: learn from the stories above. The open popup, hover and focus are checked by hand.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; (
   &lt;div
     style={{
@@ -13822,7 +13861,8 @@ documentation: learn from the stories above. The open popup, hover and focus are
               </div>
               
               <div class="hint">Every state and size in the dark theme, for visual regression review. Not
-documentation: learn from the stories above. The open popup, hover and focus are checked by hand.</div>
+documentation: learn from the stories above. The open popup, hover and focus are checked by hand.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; (
   &lt;div
     style={{
@@ -14239,7 +14279,7 @@ expands and collapses a group.</div>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Visual regression matrix of `current` × `expanded`, light theme.</div>
+              <div class="hint">Visual regression matrix of `current` × `expanded`, light theme. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = () =&gt; (
   &lt;Sidebar&gt;
     {getEnumValues(SidebarListItemCurrent).flatMap((current) =&gt;
@@ -14257,7 +14297,7 @@ expands and collapses a group.</div>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Visual regression matrix of `current` × `expanded`, dark theme.</div>
+              <div class="hint">Visual regression matrix of `current` × `expanded`, dark theme. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = () =&gt; (
   &lt;Sidebar&gt;
     {getEnumValues(SidebarListItemCurrent).flatMap((current) =&gt;
@@ -14578,7 +14618,8 @@ reachable. `focusableWhenDisabled` keeps the main action in the tab order.</div>
               </div>
               
               <div class="hint">Visual regression matrix for Chromatic in the light theme. Not documentation: use the axis stories
-above. One table per variant, with colors as rows and sizes (rest and disabled) as columns.</div>
+above. One table per variant, with colors as rows and sizes (rest and disabled) as columns.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; matrix(args);</code></pre>
               
             </div>
@@ -14589,7 +14630,8 @@ above. One table per variant, with colors as rows and sizes (rest and disabled) 
               </div>
               
               <div class="hint">Visual regression matrix for Chromatic in the dark theme. Not documentation: use the axis stories
-above. One table per variant, with colors as rows and sizes (rest and disabled) as columns.</div>
+above. One table per variant, with colors as rows and sizes (rest and disabled) as columns.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; matrix(args);</code></pre>
               
             </div>
@@ -14760,7 +14802,7 @@ switch has no accessible name, so pass `aria-label` or `aria-labelledby`.</div>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Visual regression snapshot of every off/on, enabled/disabled and helper text combination in the light theme.</div>
+              <div class="hint">Visual regression snapshot of every off/on, enabled/disabled and helper text combination in the light theme. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = () =&gt; &lt;AllVariantsMatrix /&gt;;</code></pre>
               
             </div>
@@ -14770,7 +14812,7 @@ switch has no accessible name, so pass `aria-label` or `aria-labelledby`.</div>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Visual regression snapshot of every off/on, enabled/disabled and helper text combination in the dark theme.</div>
+              <div class="hint">Visual regression snapshot of every off/on, enabled/disabled and helper text combination in the dark theme. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = () =&gt; &lt;AllVariantsMatrix /&gt;;</code></pre>
               
             </div>
@@ -14984,7 +15026,7 @@ hover and focus. The tab still needs its `aria-label`.</div>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Review every Tab variant (orientation, content, selected, disabled) against the light theme during visual regression checks.</div>
+              <div class="hint">Review every Tab variant (orientation, content, selected, disabled) against the light theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; {
   const contents = [
     { key: &#39;label&#39;, props: {} },
@@ -15019,7 +15061,7 @@ hover and focus. The tab still needs its `aria-label`.</div>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Review every Tab variant (orientation, content, selected, disabled) against the dark theme during visual regression checks.</div>
+              <div class="hint">Review every Tab variant (orientation, content, selected, disabled) against the dark theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; {
   const contents = [
     { key: &#39;label&#39;, props: {} },
@@ -15315,7 +15357,7 @@ is a fixed 160px, so every tab in a strip lines up.</div>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Review every TabDynamic variant (surface, width, close, icon, selected, disabled) against the light theme during visual regression checks.</div>
+              <div class="hint">Review every TabDynamic variant (surface, width, close, icon, selected, disabled) against the light theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; (
   &lt;div style={{ display: &#39;grid&#39;, gap: &#39;var(--padding-sm)&#39;, justifyItems: &#39;start&#39;, fontFamily: &#39;var(--font-family)&#39; }}&gt;
     {values(TabDynamicSurface).flatMap((surface) =&gt;
@@ -15366,7 +15408,7 @@ is a fixed 160px, so every tab in a strip lines up.</div>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Review every TabDynamic variant (surface, width, close, icon, selected, disabled) against the dark theme during visual regression checks.</div>
+              <div class="hint">Review every TabDynamic variant (surface, width, close, icon, selected, disabled) against the dark theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; (
   &lt;div style={{ display: &#39;grid&#39;, gap: &#39;var(--padding-sm)&#39;, justifyItems: &#39;start&#39;, fontFamily: &#39;var(--font-family)&#39; }}&gt;
     {values(TabDynamicSurface).flatMap((surface) =&gt;
@@ -15694,7 +15736,7 @@ Turn pagination off when all rows fit on one page.</div>
                 <span class="badge info">incomplete example</span>
               </div>
               
-              <div class="hint">A visual-regression matrix of every table size with pagination, for the light theme. Not documentation: see the axis stories above.</div>
+              <div class="hint">A visual-regression matrix of every table size with pagination, for the light theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; (
   &lt;div
     style={{
@@ -15731,7 +15773,7 @@ Turn pagination off when all rows fit on one page.</div>
                 <span class="badge info">incomplete example</span>
               </div>
               
-              <div class="hint">A visual-regression matrix of every table size with pagination, for the dark theme. Not documentation: see the axis stories above.</div>
+              <div class="hint">A visual-regression matrix of every table size with pagination, for the dark theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; (
   &lt;div
     style={{
@@ -15991,7 +16033,7 @@ import { Button, ButtonVariant, ButtonColor, ButtonSize } from '../Button';</cod
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">A visual-regression matrix for the light theme. Not documentation: see the axis stories above.</div>
+              <div class="hint">A visual-regression matrix for the light theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; (
   &lt;div
     style={{
@@ -16013,7 +16055,7 @@ import { Button, ButtonVariant, ButtonColor, ButtonSize } from '../Button';</cod
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">A visual-regression matrix for the dark theme. Not documentation: see the axis stories above.</div>
+              <div class="hint">A visual-regression matrix for the dark theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; (
   &lt;div
     style={{
@@ -16200,7 +16242,7 @@ import { TableHeaderCellAlign, TableHeaderCellSort } from './TableHeaderCell';</
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">A visual-regression matrix for the light theme. Not documentation: see the axis stories above.</div>
+              <div class="hint">A visual-regression matrix for the light theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; (
   &lt;div
     style={{
@@ -16232,7 +16274,7 @@ import { TableHeaderCellAlign, TableHeaderCellSort } from './TableHeaderCell';</
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">A visual-regression matrix for the dark theme. Not documentation: see the axis stories above.</div>
+              <div class="hint">A visual-regression matrix for the dark theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; (
   &lt;div
     style={{
@@ -16444,7 +16486,7 @@ import { Checkbox } from '../Checkbox';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">A visual-regression matrix for the light theme. Not documentation: see the axis stories above.</div>
+              <div class="hint">A visual-regression matrix for the light theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; (
   &lt;Table
     header={getEnumValues(TableSize).flatMap((size) =&gt; [
@@ -16472,7 +16514,7 @@ import { Checkbox } from '../Checkbox';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">A visual-regression matrix for the dark theme. Not documentation: see the axis stories above.</div>
+              <div class="hint">A visual-regression matrix for the dark theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; (
   &lt;Table
     header={getEnumValues(TableSize).flatMap((size) =&gt; [
@@ -16754,7 +16796,7 @@ totalPages?: number</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">A visual-regression matrix for the light theme. Not documentation: see the axis stories above.</div>
+              <div class="hint">A visual-regression matrix for the light theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = () =&gt; &lt;div
     style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39;, gap: &#39;var(--padding-xl)&#39; }}&gt;
     &lt;TablePagination aria-label=&quot;Table pagination&quot; rangeLabel=&quot;1–10 of 21&quot; totalPages={3} /&gt;
@@ -16800,7 +16842,7 @@ totalPages?: number</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">A visual-regression matrix for the dark theme. Not documentation: see the axis stories above.</div>
+              <div class="hint">A visual-regression matrix for the dark theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = () =&gt; &lt;div
     style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39;, gap: &#39;var(--padding-xl)&#39; }}&gt;
     &lt;TablePagination aria-label=&quot;Table pagination&quot; rangeLabel=&quot;1–10 of 21&quot; totalPages={3} /&gt;
@@ -17022,7 +17064,7 @@ import { Checkbox } from '../Checkbox';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">A visual-regression matrix for the light theme. Not documentation: see the axis stories above.</div>
+              <div class="hint">A visual-regression matrix for the light theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; (
   &lt;Table&gt;
     {getEnumValues(TableSize).flatMap((size) =&gt; [
@@ -17053,7 +17095,7 @@ import { Checkbox } from '../Checkbox';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">A visual-regression matrix for the dark theme. Not documentation: see the axis stories above.</div>
+              <div class="hint">A visual-regression matrix for the dark theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; (
   &lt;Table&gt;
     {getEnumValues(TableSize).flatMap((size) =&gt; [
@@ -17232,7 +17274,7 @@ the actions. It is one tab stop, and the arrow keys move between the buttons. St
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">A visual-regression matrix for the light theme. Not documentation: see the axis stories above.</div>
+              <div class="hint">A visual-regression matrix for the light theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = () =&gt; &lt;div
     style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39;, gap: &#39;var(--padding-xl)&#39; }}&gt;
     &lt;TableToolbar
@@ -17259,7 +17301,7 @@ the actions. It is one tab stop, and the arrow keys move between the buttons. St
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">A visual-regression matrix for the dark theme. Not documentation: see the axis stories above.</div>
+              <div class="hint">A visual-regression matrix for the dark theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = () =&gt; &lt;div
     style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39;, gap: &#39;var(--padding-xl)&#39; }}&gt;
     &lt;TableToolbar
@@ -17533,7 +17575,7 @@ example in a side panel. Set it once on `Tabs`.</div>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Review every Tabs variant (orientation, divider, icon, badge, disabled) against the light theme during visual regression checks.</div>
+              <div class="hint">Review every Tabs variant (orientation, divider, icon, badge, disabled) against the light theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; (
   &lt;div style={{ display: &#39;grid&#39;, gap: &#39;calc(var(--padding-xl) * 2)&#39;, fontFamily: &#39;var(--font-family)&#39; }}&gt;
     {([&#39;horizontal&#39;, &#39;vertical&#39;] as const).flatMap((orientation) =&gt;
@@ -17561,7 +17603,7 @@ example in a side panel. Set it once on `Tabs`.</div>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Review every Tabs variant (orientation, divider, icon, badge, disabled) against the dark theme during visual regression checks.</div>
+              <div class="hint">Review every Tabs variant (orientation, divider, icon, badge, disabled) against the dark theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; (
   &lt;div style={{ display: &#39;grid&#39;, gap: &#39;calc(var(--padding-xl) * 2)&#39;, fontFamily: &#39;var(--font-family)&#39; }}&gt;
     {([&#39;horizontal&#39;, &#39;vertical&#39;] as const).flatMap((orientation) =&gt;
@@ -17865,7 +17907,7 @@ each tab&#39;s `onClose`, which runs for the close button and for Delete or Back
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Review every TabsDynamic variant (surface, overflow button, add button) against the light theme during visual regression checks.</div>
+              <div class="hint">Review every TabsDynamic variant (surface, overflow button, add button) against the light theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; (
   &lt;div style={{ display: &#39;grid&#39;, gap: &#39;var(--padding-lg)&#39;, fontFamily: &#39;var(--font-family)&#39; }}&gt;
     {values(TabDynamicSurface).flatMap((surface) =&gt;
@@ -17900,7 +17942,7 @@ each tab&#39;s `onClose`, which runs for the close button and for Delete or Back
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Review every TabsDynamic variant (surface, overflow button, add button) against the dark theme during visual regression checks.</div>
+              <div class="hint">Review every TabsDynamic variant (surface, overflow button, add button) against the dark theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; (
   &lt;div style={{ display: &#39;grid&#39;, gap: &#39;var(--padding-lg)&#39;, fontFamily: &#39;var(--font-family)&#39; }}&gt;
     {values(TabDynamicSurface).flatMap((surface) =&gt;
@@ -18115,7 +18157,8 @@ import WarningIcon from '@hcl-software/enchanted-icons-react/carbon/es/warning';
               </div>
               
               <div class="hint">Every type and emphasis combination, in the light theme, for visual regression review. Not documentation: learn
-from the axis stories above. Types are rows and emphasis levels are columns.</div>
+from the axis stories above. Types are rows and emphasis levels are columns.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; {
   const emphases = getEnumValues(TagEmphasis);
   return (
@@ -18154,7 +18197,8 @@ from the axis stories above. Types are rows and emphasis levels are columns.</di
               </div>
               
               <div class="hint">Every type and emphasis combination, in the dark theme, for visual regression review. Not documentation: learn
-from the axis stories above. Types are rows and emphasis levels are columns.</div>
+from the axis stories above. Types are rows and emphasis levels are columns.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; {
   const emphases = getEnumValues(TagEmphasis);
   return (
@@ -18695,7 +18739,7 @@ writing a message, such as a file. Figma `contentBottom`.</div>
                 <span class="badge info">incomplete example</span>
               </div>
               
-              <div class="hint">Every state, size and line mode in the light theme, for visual regression review.</div>
+              <div class="hint">Every state, size and line mode in the light theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = (args) =&gt; &lt;Matrix args={args} /&gt;;</code></pre>
               <div class="snippet-warning">Incomplete snippet: `fieldWidth` could not be resolved statically.</div>
             </div>
@@ -18705,7 +18749,7 @@ writing a message, such as a file. Figma `contentBottom`.</div>
                 <span class="badge info">incomplete example</span>
               </div>
               
-              <div class="hint">Every state, size and line mode in the dark theme, for visual regression review.</div>
+              <div class="hint">Every state, size and line mode in the dark theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = (args) =&gt; &lt;Matrix args={args} /&gt;;</code></pre>
               <div class="snippet-warning">Incomplete snippet: `fieldWidth` could not be resolved statically.</div>
             </div>
@@ -18842,12 +18886,13 @@ variant?: ToggleButtonVariantType = outlined</code></pre>
               
               
               <pre><code>Expected render to be an arrow function or function expression
-  213 |   tags: [&#39;visual&#39;, &#39;!autodocs&#39;],
-  214 |   globals: { theme: ThemeMode.Dark },
-&gt; 215 |   render: AllVariantsLight.render,
+  217 |   tags: [&#39;visual&#39;, &#39;!autodocs&#39;],
+  218 |   globals: { theme: ThemeMode.Dark },
+&gt; 219 |   render: AllVariantsLight.render,
       |           ^^^^^^^^^^^^^^^^^^^^^^^
-  216 | };
-  217 |</code></pre>
+  220 | };
+  221 |
+  222 |</code></pre>
             </div>
           
           
@@ -19006,7 +19051,8 @@ import { ToggleButton } from '@hcl-software/enchanted-react-components';</code><
               
               <div class="hint">Every variant, size, state and the compact version, in the light theme, for visual regression review. Not
 documentation: learn from the axis stories above. The inverse colors are in the table on a dark surface.
-`extraSmall` shows a label, since Figma defines it as text only.</div>
+`extraSmall` shows a label, since Figma defines it as text only.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = () =&gt; (
   &lt;div style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39;, gap: &#39;calc(var(--padding-sm) * 4)&#39; }}&gt;
     &lt;AllVariantsTable inverse={false} /&gt;
@@ -19132,12 +19178,13 @@ style?: CSSProperties | ((state: ToggleGroupState) =&gt; CSSProperties)</code></
               
               
               <pre><code>Expected render to be an arrow function or function expression
-  178 |   tags: [&#39;visual&#39;, &#39;!autodocs&#39;],
-  179 |   globals: { theme: ThemeMode.Dark },
-&gt; 180 |   render: AllVariantsLight.render,
+  182 |   tags: [&#39;visual&#39;, &#39;!autodocs&#39;],
+  183 |   globals: { theme: ThemeMode.Dark },
+&gt; 184 |   render: AllVariantsLight.render,
       |           ^^^^^^^^^^^^^^^^^^^^^^^
-  181 | };
-  182 |</code></pre>
+  185 | };
+  186 |
+  187 |</code></pre>
             </div>
           
           
@@ -19269,7 +19316,8 @@ import UnderlineIcon from '@hcl-software/enchanted-icons-react/carbon/es/text--u
               </div>
               
               <div class="hint">Every size with and without `disablePadding`, with two neighbors pressed to show the shared border, in the light
-theme, for visual regression review. The inverse colors are below on a dark surface. Not documentation.</div>
+theme, for visual regression review. The inverse colors are below on a dark surface. Not documentation.
+Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = () =&gt; (
   &lt;div style={{ display: &#39;flex&#39;, flexDirection: &#39;column&#39;, gap: &#39;calc(var(--padding-sm) * 4)&#39; }}&gt;
     &lt;GroupTable inverse={false} /&gt;
@@ -19455,7 +19503,7 @@ many controls, so keyboard users do not tab through every one.</div>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Visual regression snapshot of every toolbar size with pressed and disabled items in the light theme.</div>
+              <div class="hint">Visual regression snapshot of every toolbar size with pressed and disabled items in the light theme. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = () =&gt; &lt;AllVariantsMatrix /&gt;;</code></pre>
               
             </div>
@@ -19465,7 +19513,7 @@ many controls, so keyboard users do not tab through every one.</div>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Visual regression snapshot of every toolbar size with pressed and disabled items in the dark theme.</div>
+              <div class="hint">Visual regression snapshot of every toolbar size with pressed and disabled items in the dark theme. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = () =&gt; &lt;AllVariantsMatrix /&gt;;</code></pre>
               
             </div>
@@ -19623,7 +19671,7 @@ import { Button, ButtonVariant, ButtonColor } from '../Button';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Review every Tooltip variant (size, long text) against the light theme during visual regression checks.</div>
+              <div class="hint">Review every Tooltip variant (size, long text) against the light theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = args =&gt; &lt;div
     style={{ display: &#39;flex&#39;, gap: &#39;calc(var(--padding-xl) * 5)&#39;, fontFamily: &#39;var(--font-family)&#39; }}&gt;
     {SIZES.map((size) =&gt; (
@@ -19645,7 +19693,7 @@ import { Button, ButtonVariant, ButtonColor } from '../Button';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Review every Tooltip variant (size, long text) against the dark theme during visual regression checks.</div>
+              <div class="hint">Review every Tooltip variant (size, long text) against the dark theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = args =&gt; &lt;div
     style={{ display: &#39;flex&#39;, gap: &#39;calc(var(--padding-xl) * 5)&#39;, fontFamily: &#39;var(--font-family)&#39; }}&gt;
     {SIZES.map((size) =&gt; (
@@ -20132,7 +20180,7 @@ only the chosen item is selected. Click a row or press `Enter` to select it; use
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Every variant in the light theme, for visual regression review. Not documentation: learn from the stories above.</div>
+              <div class="hint">Every variant in the light theme, for visual regression review. Not documentation: learn from the stories above. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = () =&gt; &lt;AllVariantsMatrix /&gt;;</code></pre>
               
             </div>
@@ -20142,7 +20190,7 @@ only the chosen item is selected. Click a row or press `Enter` to select it; use
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Every variant in the dark theme, for visual regression review. Not documentation: learn from the stories above.</div>
+              <div class="hint">Every variant in the dark theme, for visual regression review. Not documentation: learn from the stories above. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = () =&gt; &lt;AllVariantsMatrix /&gt;;</code></pre>
               
             </div>
@@ -20204,13 +20252,13 @@ only the chosen item is selected. Click a row or press `Enter` to select it; use
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>No component file found for the &quot;Demo&quot; component.
-  83 | };
-  84 |
-&gt; 85 | const meta = {
+  84 | };
+  85 |
+&gt; 86 | const meta = {
      | ^
-  86 |   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
-  87 |   parameters: { chromatic: { disableSnapshot: true } },
-  88 |   title: &#39;Components/Feedback/Toast&#39;,
+  87 |   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
+  88 |   parameters: { chromatic: { disableSnapshot: true } },
+  89 |   title: &#39;Components/Feedback/Toast&#39;,
 
 ./src/components/Toast/Toast.stories.tsx:
 /* ======================================================================== *
@@ -20233,6 +20281,7 @@ import type { ReactElement } from &#39;react&#39;;
 import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;;
 import { Button } from &#39;../Button&#39;;
 import { ThemeMode, usePortalContainer } from &#39;../../theme&#39;;
+import { bothDirections } from &#39;../../storybook/withBothDirections&#39;;
 import { ToastProvider, ToastType, useToast } from &#39;./Toast&#39;;
 import type { ToastOptions } from &#39;./Toast&#39;;
 
@@ -20389,19 +20438,24 @@ const visual = {
   render: () =&gt; &lt;ShowToasts toasts={everyToast} /&gt;,
 };
 
-/** Every type, with and without the action and close buttons, in the light theme, for visual regression review. */
+/** Every type, with and without the action and close buttons, in the light theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsLight: Story = {
   ...visual,
   name: &#39;AllVariants-Light&#39;,
+  decorators: [...visual.decorators, ...bothDirections.decorators],
+  parameters: { ...visual.parameters, ...bothDirections.parameters },
   globals: { theme: ThemeMode.Light },
 };
 
-/** Every type, with and without the action and close buttons, in the dark theme, for visual regression review. */
+/** Every type, with and without the action and close buttons, in the dark theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsDark: Story = {
   ...visual,
   name: &#39;AllVariants-Dark&#39;,
+  decorators: [...visual.decorators, ...bothDirections.decorators],
+  parameters: { ...visual.parameters, ...bothDirections.parameters },
   globals: { theme: ThemeMode.Dark },
 };
+
 </code></pre></div>
     </div>
         </div>
@@ -20440,13 +20494,13 @@ export const AllVariantsDark: Story = {
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-  143 |
-  144 | /** The four types: `warning`, `info`, `error` and `success` change the icon and the color. */
-&gt; 145 | export const Types: Story = typesStory();
+  144 |
+  145 | /** The four types: `warning`, `info`, `error` and `success` change the icon and the color. */
+&gt; 146 | export const Types: Story = typesStory();
       |                             ^^^^^^^^^^^^
-  146 |
-  147 | /** An `actionLabel` adds an action button. `onAction` runs when it is clicked, and the toast stays open. */
-  148 | export const WithAction: Story = typesStory({ actionLabel: &#39;Undo&#39; });</code></pre>
+  147 |
+  148 | /** An `actionLabel` adds an action button. `onAction` runs when it is clicked, and the toast stays open. */
+  149 | export const WithAction: Story = typesStory({ actionLabel: &#39;Undo&#39; });</code></pre>
             </div>
             <div class="note err">
               <div class="row">
@@ -20459,13 +20513,13 @@ export const AllVariantsDark: Story = {
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-  146 |
-  147 | /** An `actionLabel` adds an action button. `onAction` runs when it is clicked, and the toast stays open. */
-&gt; 148 | export const WithAction: Story = typesStory({ actionLabel: &#39;Undo&#39; });
+  147 |
+  148 | /** An `actionLabel` adds an action button. `onAction` runs when it is clicked, and the toast stays open. */
+&gt; 149 | export const WithAction: Story = typesStory({ actionLabel: &#39;Undo&#39; });
       |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  149 |
-  150 | /** `showClose` adds a close button, for a toast that should stay until the user dismisses it. */
-  151 | export const WithClose: Story = typesStory({ showClose: true });</code></pre>
+  150 |
+  151 | /** `showClose` adds a close button, for a toast that should stay until the user dismisses it. */
+  152 | export const WithClose: Story = typesStory({ showClose: true });</code></pre>
             </div>
             <div class="note err">
               <div class="row">
@@ -20478,13 +20532,13 @@ export const AllVariantsDark: Story = {
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-  149 |
-  150 | /** `showClose` adds a close button, for a toast that should stay until the user dismisses it. */
-&gt; 151 | export const WithClose: Story = typesStory({ showClose: true });
+  150 |
+  151 | /** `showClose` adds a close button, for a toast that should stay until the user dismisses it. */
+&gt; 152 | export const WithClose: Story = typesStory({ showClose: true });
       |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  152 |
-  153 | /** `timeout: 0` keeps the toast open until it is closed, so a toast with an action does not vanish before it is used. */
-  154 | export const Persistent: Story = typesStory({ timeout: 0, showClose: true, actionLabel: &#39;Undo&#39; });</code></pre>
+  153 |
+  154 | /** `timeout: 0` keeps the toast open until it is closed, so a toast with an action does not vanish before it is used. */
+  155 | export const Persistent: Story = typesStory({ timeout: 0, showClose: true, actionLabel: &#39;Undo&#39; });</code></pre>
             </div>
             <div class="note err">
               <div class="row">
@@ -20497,13 +20551,13 @@ export const AllVariantsDark: Story = {
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-  152 |
-  153 | /** `timeout: 0` keeps the toast open until it is closed, so a toast with an action does not vanish before it is used. */
-&gt; 154 | export const Persistent: Story = typesStory({ timeout: 0, showClose: true, actionLabel: &#39;Undo&#39; });
+  153 |
+  154 | /** `timeout: 0` keeps the toast open until it is closed, so a toast with an action does not vanish before it is used. */
+&gt; 155 | export const Persistent: Story = typesStory({ timeout: 0, showClose: true, actionLabel: &#39;Undo&#39; });
       |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  155 |
-  156 | const everyToast: ToastOptions[] = getEnumValues(ToastType).flatMap((type) =&gt; [
-  157 |   { type, message: &#39;Alert message.&#39; },</code></pre>
+  156 |
+  157 | const everyToast: ToastOptions[] = getEnumValues(ToastType).flatMap((type) =&gt; [
+  158 |   { type, message: &#39;Alert message.&#39; },</code></pre>
             </div>
           
           
@@ -20521,7 +20575,7 @@ export const AllVariantsDark: Story = {
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Every type, with and without the action and close buttons, in the light theme, for visual regression review.</div>
+              <div class="hint">Every type, with and without the action and close buttons, in the light theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsLight = () =&gt; &lt;ShowToasts toasts={everyToast} /&gt;;</code></pre>
               
             </div>
@@ -20531,7 +20585,7 @@ export const AllVariantsDark: Story = {
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Every type, with and without the action and close buttons, in the dark theme, for visual regression review.</div>
+              <div class="hint">Every type, with and without the action and close buttons, in the dark theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left.</div>
               <pre><code>const AllVariantsDark = () =&gt; &lt;ShowToasts toasts={everyToast} /&gt;;</code></pre>
               
             </div>

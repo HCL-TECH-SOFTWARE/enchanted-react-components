@@ -291,13 +291,13 @@
           "id": "components-feedback-alert--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = () => <AllVariantsGrid>Alert message.</AllVariantsGrid>;",
-          "description": "Every type and variant combination with each title, message and close button configuration, in the light theme, for visual regression review. Not documentation: learn\nfrom the axis stories above. Types are rows and variants are columns, repeated per configuration."
+          "description": "Every type and variant combination with each title, message and close button configuration, in the light theme, for visual regression review. Not documentation: learn\nfrom the axis stories above. Types are rows and variants are columns, repeated per configuration.\nShown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-feedback-alert--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = () => <AllVariantsGrid>Alert message.</AllVariantsGrid>;",
-          "description": "Every type and variant combination with each title, message and close button configuration, in the dark theme, for visual regression review. Not documentation: learn\nfrom the axis stories above. Types are rows and variants are columns, repeated per configuration."
+          "description": "Every type and variant combination with each title, message and close button configuration, in the dark theme, for visual regression review. Not documentation: learn\nfrom the axis stories above. Types are rows and variants are columns, repeated per configuration.\nShown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Alert } from '@hcl-software/enchanted-react-components';\nimport { Fragment } from 'react';"
@@ -1184,13 +1184,13 @@
           "id": "components-data-display-assetcard--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args) => (\n  <Grid>\n    {getEnumValues(AssetCardTitlePosition).flatMap((titlePosition) =>\n      getEnumValues(AssetCardVariant).flatMap((variant) => [\n        <AssetCard key={`${titlePosition}-${variant}`} {...args} variant={variant} titlePosition={titlePosition} />,\n        <AssetCard\n          key={`${titlePosition}-${variant}-selected`}\n          {...args}\n          variant={variant}\n          titlePosition={titlePosition}\n          selected\n        />,\n        <AssetCard\n          key={`${titlePosition}-${variant}-disabled`}\n          {...args}\n          variant={variant}\n          titlePosition={titlePosition}\n          disabled\n        />,\n      ]),\n    )}\n  </Grid>\n);",
-          "description": "Review the card state matrix (every variant and title position, default, selected and disabled) against the light theme during visual regression checks."
+          "description": "Review the card state matrix (every variant and title position, default, selected and disabled) against the light theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-data-display-assetcard--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args) => (\n  <Grid>\n    {getEnumValues(AssetCardTitlePosition).flatMap((titlePosition) =>\n      getEnumValues(AssetCardVariant).flatMap((variant) => [\n        <AssetCard key={`${titlePosition}-${variant}`} {...args} variant={variant} titlePosition={titlePosition} />,\n        <AssetCard\n          key={`${titlePosition}-${variant}-selected`}\n          {...args}\n          variant={variant}\n          titlePosition={titlePosition}\n          selected\n        />,\n        <AssetCard\n          key={`${titlePosition}-${variant}-disabled`}\n          {...args}\n          variant={variant}\n          titlePosition={titlePosition}\n          disabled\n        />,\n      ]),\n    )}\n  </Grid>\n);",
-          "description": "Review the card state matrix (every variant and title position, default, selected and disabled) against the dark theme during visual regression checks."
+          "description": "Review the card state matrix (every variant and title position, default, selected and disabled) against the dark theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { AssetCard, Avatar, MenuItem } from '@hcl-software/enchanted-react-components';\nimport ImageIcon from '@hcl-software/enchanted-icons-react/carbon/es/image';\nimport { Avatar, AvatarVariant, AvatarSize } from '../Avatar';\nimport { MenuItem } from '../Menu';\nimport { fn } from 'storybook/test';"
@@ -1870,14 +1870,14 @@
           "id": "components-inputs-autocomplete--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = () => <AllVariantsGrid\n    label=\"City\"\n    placeholder=\"Placeholder\"\n    items={['Amsterdam', 'Barcelona', 'Berlin', 'Boston', 'Brussels', 'Dublin', 'Paris', 'Prague']}\n    openOnInputClick\n    style={{ width: fieldWidth }} />;",
-          "description": "Every state and size in the light theme, for visual regression review. Not documentation: learn\nfrom the stories above. The open popup, hover and focus are checked by hand.",
+          "description": "Every state and size in the light theme, for visual regression review. Not documentation: learn\nfrom the stories above. The open popup, hover and focus are checked by hand.\nShown in both text directions: left-to-right, then right-to-left.",
           "warning": "Incomplete snippet: `fieldWidth` could not be resolved statically."
         },
         {
           "id": "components-inputs-autocomplete--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = () => <AllVariantsGrid\n    label=\"City\"\n    placeholder=\"Placeholder\"\n    items={['Amsterdam', 'Barcelona', 'Berlin', 'Boston', 'Brussels', 'Dublin', 'Paris', 'Prague']}\n    openOnInputClick\n    style={{ width: fieldWidth }} />;",
-          "description": "Every state and size in the dark theme, for visual regression review. Not documentation: learn\nfrom the stories above. The open popup, hover and focus are checked by hand.",
+          "description": "Every state and size in the dark theme, for visual regression review. Not documentation: learn\nfrom the stories above. The open popup, hover and focus are checked by hand.\nShown in both text directions: left-to-right, then right-to-left.",
           "warning": "Incomplete snippet: `fieldWidth` could not be resolved statically."
         }
       ],
@@ -2377,13 +2377,13 @@
           "id": "components-data-display-avatar--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args) => matrix(args);",
-          "description": "Every variant, emphasis, color and size (the thumbnail excepted) with a badge on circular avatars,\nin the light theme, for visual regression review. Not documentation: learn from the axis stories above."
+          "description": "Every variant, emphasis, color and size (the thumbnail excepted) with a badge on circular avatars,\nin the light theme, for visual regression review. Not documentation: learn from the axis stories above.\nShown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-data-display-avatar--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args) => matrix(args);",
-          "description": "Every variant, emphasis, color and size (the thumbnail excepted) with a badge on circular avatars,\nin the dark theme, for visual regression review. Not documentation: learn from the axis stories above."
+          "description": "Every variant, emphasis, color and size (the thumbnail excepted) with a badge on circular avatars,\nin the dark theme, for visual regression review. Not documentation: learn from the axis stories above.\nShown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Avatar } from '@hcl-software/enchanted-react-components';\nimport DocumentIcon from '@hcl-software/enchanted-icons-react/carbon/es/document';\nimport { Fragment } from 'react';\nimport { AvatarVariant, AvatarColor, AvatarSize } from './Avatar';"
@@ -2661,14 +2661,14 @@
           "id": "components-data-display-avatargroup--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args) => matrix(args);",
-          "description": "Every size on every surface in the light theme, for visual regression review. Not\ndocumentation: learn from the axis stories above.",
+          "description": "Every size on every surface in the light theme, for visual regression review. Not\ndocumentation: learn from the axis stories above.\nShown in both text directions: left-to-right, then right-to-left.",
           "warning": "Incomplete snippet: `PEOPLE`, `REMAINING`, `remainingAvatar` could not be resolved statically."
         },
         {
           "id": "components-data-display-avatargroup--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args) => matrix(args);",
-          "description": "Every size on every surface in the dark theme, for visual regression review. Not\ndocumentation: learn from the axis stories above.",
+          "description": "Every size on every surface in the dark theme, for visual regression review. Not\ndocumentation: learn from the axis stories above.\nShown in both text directions: left-to-right, then right-to-left.",
           "warning": "Incomplete snippet: `PEOPLE`, `REMAINING`, `remainingAvatar` could not be resolved statically."
         }
       ],
@@ -2860,13 +2860,13 @@
           "id": "components-data-display-badge--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args) => (\n  <div\n    style={{\n      display: 'flex',\n      flexDirection: 'column',\n      gap: 'calc(var(--padding-sm) * 4)',\n    }}\n  >\n    {getEnumValues(BadgeVariant).map((variant) => (\n      <div\n        key={variant}\n        style={{\n          display: 'grid',\n          gridTemplateColumns: `max-content repeat(${getEnumValues(BadgeBackground).length}, max-content)`,\n          alignItems: 'center',\n          justifyItems: 'start',\n          gap: 'calc(var(--padding-sm) * 2) calc(var(--padding-sm) * 3)',\n        }}\n      >\n        <strong>{variant}</strong>\n        {getEnumValues(BadgeBackground).map((background) => (\n          <span key={background}>{background}</span>\n        ))}\n        {getEnumValues(BadgeColor).flatMap((color) => [\n          <span key={color}>{color}</span>,\n          ...getEnumValues(BadgeBackground).map((background) => (\n            <Badge key={`${color}-${background}`} {...args} variant={variant} color={color} background={background} />\n          )),\n        ])}\n      </div>\n    ))}\n  </div>\n);",
-          "description": "Every variant, color and background combination, in the light theme, for visual regression review. Not\ndocumentation: learn from the axis stories above. One table per variant, with colors as rows and\nbackgrounds as columns."
+          "description": "Every variant, color and background combination, in the light theme, for visual regression review. Not\ndocumentation: learn from the axis stories above. One table per variant, with colors as rows and\nbackgrounds as columns.\nShown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-data-display-badge--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args) => (\n  <div\n    style={{\n      display: 'flex',\n      flexDirection: 'column',\n      gap: 'calc(var(--padding-sm) * 4)',\n    }}\n  >\n    {getEnumValues(BadgeVariant).map((variant) => (\n      <div\n        key={variant}\n        style={{\n          display: 'grid',\n          gridTemplateColumns: `max-content repeat(${getEnumValues(BadgeBackground).length}, max-content)`,\n          alignItems: 'center',\n          justifyItems: 'start',\n          gap: 'calc(var(--padding-sm) * 2) calc(var(--padding-sm) * 3)',\n        }}\n      >\n        <strong>{variant}</strong>\n        {getEnumValues(BadgeBackground).map((background) => (\n          <span key={background}>{background}</span>\n        ))}\n        {getEnumValues(BadgeColor).flatMap((color) => [\n          <span key={color}>{color}</span>,\n          ...getEnumValues(BadgeBackground).map((background) => (\n            <Badge key={`${color}-${background}`} {...args} variant={variant} color={color} background={background} />\n          )),\n        ])}\n      </div>\n    ))}\n  </div>\n);",
-          "description": "Every variant, color and background combination, in the dark theme, for visual regression review. Not\ndocumentation: learn from the axis stories above. One table per variant, with colors as rows and\nbackgrounds as columns."
+          "description": "Every variant, color and background combination, in the dark theme, for visual regression review. Not\ndocumentation: learn from the axis stories above. One table per variant, with colors as rows and\nbackgrounds as columns.\nShown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Badge } from '@hcl-software/enchanted-react-components';"
@@ -3155,13 +3155,13 @@
           "id": "components-navigation-breadcrumb--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = () => <AllVariantsGrid />;",
-          "description": "Every entry configuration in the light theme, for visual regression review. Not documentation: learn\nfrom the stories above. Hover, focus and active are checked by hand."
+          "description": "Every entry configuration in the light theme, for visual regression review. Not documentation: learn\nfrom the stories above. Hover, focus and active are checked by hand.\nShown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-navigation-breadcrumb--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = () => <AllVariantsGrid />;",
-          "description": "Every entry configuration in the dark theme, for visual regression review. Not documentation: learn\nfrom the stories above. Hover, focus and active are checked by hand."
+          "description": "Every entry configuration in the dark theme, for visual regression review. Not documentation: learn\nfrom the stories above. Hover, focus and active are checked by hand.\nShown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Breadcrumb } from '@hcl-software/enchanted-react-components';\nimport { Fragment } from 'react';\nimport HomeIcon from '@hcl-software/enchanted-icons-react/carbon/es/home';"
@@ -3352,13 +3352,13 @@
           "id": "components-navigation-breadcrumbs--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = () => <AllVariantsGrid />;",
-          "description": "Every trail configuration in the light theme, for visual regression review. Not documentation: learn\nfrom the stories above. The open overflow menu, hover and focus are checked by hand."
+          "description": "Every trail configuration in the light theme, for visual regression review. Not documentation: learn\nfrom the stories above. The open overflow menu, hover and focus are checked by hand.\nShown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-navigation-breadcrumbs--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = () => <AllVariantsGrid />;",
-          "description": "Every trail configuration in the dark theme, for visual regression review. Not documentation: learn\nfrom the stories above. The open overflow menu, hover and focus are checked by hand."
+          "description": "Every trail configuration in the dark theme, for visual regression review. Not documentation: learn\nfrom the stories above. The open overflow menu, hover and focus are checked by hand.\nShown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Breadcrumb, Breadcrumbs } from '@hcl-software/enchanted-react-components';\nimport { Fragment } from 'react';\nimport HomeIcon from '@hcl-software/enchanted-icons-react/carbon/es/home';\nimport { Breadcrumb } from '../Breadcrumb';"
@@ -3715,13 +3715,13 @@
           "id": "components-inputs-button--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args) => {\n  const sizes = getEnumValues(ButtonSize);\n  return (\n    <div style={{ display: 'flex', flexDirection: 'column', gap: 'calc(var(--padding-sm) * 4)' }}>\n      {getEnumValues(ButtonVariant).map((variant) => (\n        <div\n          key={variant}\n          style={{\n            display: 'grid',\n            gridTemplateColumns: `max-content repeat(${sizes.length}, max-content)`,\n            alignItems: 'center',\n            justifyItems: 'start',\n            gap: `calc(var(--padding-sm) * 2) calc(var(--padding-sm) * 3)`,\n          }}\n        >\n          <strong>{variant}</strong>\n          {sizes.map((size) => (\n            <span key={size}>{size}</span>\n          ))}\n          {getEnumValues(ButtonColor).map((color) => (\n            <Fragment key={color}>\n              <span>{color}</span>\n              {sizes.map((size) =>\n                size === ButtonSize.ExtraSmall && variant !== ButtonVariant.Text ? (\n                  <span key={size} />\n                ) : (\n                  <Button key={size} {...args} variant={variant} color={color} size={size}>\n                    Button\n                  </Button>\n                ),\n              )}\n            </Fragment>\n          ))}\n        </div>\n      ))}\n    </div>\n  );\n};",
-          "description": "Every variant, color and size combination, in the light theme, for visual regression review. Not documentation: learn\nfrom the axis stories above. One table per variant, with colors as rows and sizes as columns.\n`extraSmall` is defined for the `text` variant only, so its cells are empty for the others."
+          "description": "Every variant, color and size combination, in the light theme, for visual regression review. Not documentation: learn\nfrom the axis stories above. One table per variant, with colors as rows and sizes as columns.\n`extraSmall` is defined for the `text` variant only, so its cells are empty for the others.\nShown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-inputs-button--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args) => {\n  const sizes = getEnumValues(ButtonSize);\n  return (\n    <div style={{ display: 'flex', flexDirection: 'column', gap: 'calc(var(--padding-sm) * 4)' }}>\n      {getEnumValues(ButtonVariant).map((variant) => (\n        <div\n          key={variant}\n          style={{\n            display: 'grid',\n            gridTemplateColumns: `max-content repeat(${sizes.length}, max-content)`,\n            alignItems: 'center',\n            justifyItems: 'start',\n            gap: `calc(var(--padding-sm) * 2) calc(var(--padding-sm) * 3)`,\n          }}\n        >\n          <strong>{variant}</strong>\n          {sizes.map((size) => (\n            <span key={size}>{size}</span>\n          ))}\n          {getEnumValues(ButtonColor).map((color) => (\n            <Fragment key={color}>\n              <span>{color}</span>\n              {sizes.map((size) =>\n                size === ButtonSize.ExtraSmall && variant !== ButtonVariant.Text ? (\n                  <span key={size} />\n                ) : (\n                  <Button key={size} {...args} variant={variant} color={color} size={size}>\n                    Button\n                  </Button>\n                ),\n              )}\n            </Fragment>\n          ))}\n        </div>\n      ))}\n    </div>\n  );\n};",
-          "description": "Every variant, color and size combination, in the dark theme, for visual regression review. Not documentation: learn\nfrom the axis stories above. One table per variant, with colors as rows and sizes as columns.\n`extraSmall` is defined for the `text` variant only, so its cells are empty for the others."
+          "description": "Every variant, color and size combination, in the dark theme, for visual regression review. Not documentation: learn\nfrom the axis stories above. One table per variant, with colors as rows and sizes as columns.\n`extraSmall` is defined for the `text` variant only, so its cells are empty for the others.\nShown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-inputs-button--icon-button",
@@ -4108,7 +4108,7 @@
           "name": "With Description",
           "error": {
             "name": "SyntaxError",
-            "message": "Expected render to be an arrow function or function expression\n  148 | export const WithDescription: Story = {\n  149 |   args: { description: 'Updated 2 hours ago' },\n> 150 |   render: Default.render,\n      |           ^^^^^^^^^^^^^^\n  151 | };\n  152 |\n  153 | /** Add an `icon` before the title to show the type of the subject. Figma `showIcon`. */"
+            "message": "Expected render to be an arrow function or function expression\n  149 | export const WithDescription: Story = {\n  150 |   args: { description: 'Updated 2 hours ago' },\n> 151 |   render: Default.render,\n      |           ^^^^^^^^^^^^^^\n  152 | };\n  153 |\n  154 | /** Add an `icon` before the title to show the type of the subject. Figma `showIcon`. */"
           }
         },
         {
@@ -4116,7 +4116,7 @@
           "name": "With Icon",
           "error": {
             "name": "SyntaxError",
-            "message": "Expected render to be an arrow function or function expression\n  154 | export const WithIcon: Story = {\n  155 |   args: { icon: <ReportIcon aria-hidden />, title: 'Weekly report' },\n> 156 |   render: Default.render,\n      |           ^^^^^^^^^^^^^^\n  157 | };\n  158 |\n  159 | /** Add an `avatar` for a person or team. The card sizes it to 32, 40 or 56px with its own `size`. Figma `showAvatar`. */"
+            "message": "Expected render to be an arrow function or function expression\n  155 | export const WithIcon: Story = {\n  156 |   args: { icon: <ReportIcon aria-hidden />, title: 'Weekly report' },\n> 157 |   render: Default.render,\n      |           ^^^^^^^^^^^^^^\n  158 | };\n  159 |\n  160 | /** Add an `avatar` for a person or team. The card sizes it to 32, 40 or 56px with its own `size`. Figma `showAvatar`. */"
           }
         },
         {
@@ -4130,7 +4130,7 @@
           "name": "With Checkbox",
           "error": {
             "name": "SyntaxError",
-            "message": "Expected render to be an arrow function or function expression\n  176 | export const WithCheckbox: Story = {\n  177 |   args: { showCheckbox: true, onSelectedChange: fn() },\n> 178 |   render: Default.render,\n      |           ^^^^^^^^^^^^^^\n  179 |   play: async ({ canvasElement, args }) => {\n  180 |     const root = await findRoot(canvasElement);\n  181 |     if (!root) return;"
+            "message": "Expected render to be an arrow function or function expression\n  177 | export const WithCheckbox: Story = {\n  178 |   args: { showCheckbox: true, onSelectedChange: fn() },\n> 179 |   render: Default.render,\n      |           ^^^^^^^^^^^^^^\n  180 |   play: async ({ canvasElement, args }) => {\n  181 |     const root = await findRoot(canvasElement);\n  182 |     if (!root) return;"
           }
         },
         {
@@ -4156,7 +4156,7 @@
           "name": "Header Only",
           "error": {
             "name": "SyntaxError",
-            "message": "Expected render to be an arrow function or function expression\n  254 | export const HeaderOnly: Story = {\n  255 |   args: { children: undefined, footerActions: undefined, showCheckbox: true, description: 'Updated 2 hours ago' },\n> 256 |   render: Default.render,\n      |           ^^^^^^^^^^^^^^\n  257 | };\n  258 |\n  259 | /** Long titles and descriptions stay on one line and end in an ellipsis; body text wraps. */"
+            "message": "Expected render to be an arrow function or function expression\n  255 | export const HeaderOnly: Story = {\n  256 |   args: { children: undefined, footerActions: undefined, showCheckbox: true, description: 'Updated 2 hours ago' },\n> 257 |   render: Default.render,\n      |           ^^^^^^^^^^^^^^\n  258 | };\n  259 |\n  260 | /** Long titles and descriptions stay on one line and end in an ellipsis; body text wraps. */"
           }
         },
         {
@@ -4164,7 +4164,7 @@
           "name": "Long Text",
           "error": {
             "name": "SyntaxError",
-            "message": "Expected render to be an arrow function or function expression\n  264 |     children: `${content} ${content}`,\n  265 |   },\n> 266 |   render: Default.render,\n      |           ^^^^^^^^^^^^^^\n  267 | };\n  268 |\n  269 | /** Use controlled selection when the parent must coordinate it with other state, such as a bulk-action bar. */"
+            "message": "Expected render to be an arrow function or function expression\n  265 |     children: `${content} ${content}`,\n  266 |   },\n> 267 |   render: Default.render,\n      |           ^^^^^^^^^^^^^^\n  268 | };\n  269 |\n  270 | /** Use controlled selection when the parent must coordinate it with other state, such as a bulk-action bar. */"
           }
         },
         {
@@ -4177,13 +4177,13 @@
           "id": "components-surfaces-card--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args) => (\n  <Grid>\n    {getEnumValues(CardSize).flatMap((size) => [\n      <Card key={`${size}`} {...args} size={size} showCheckbox title={size} />,\n      <Card key={`${size}-selected`} {...args} size={size} showCheckbox selected title={`${size} selected`} />,\n      <Card key={`${size}-disabled`} {...args} size={size} showCheckbox disabled title={`${size} disabled`} />,\n      <Card\n        key={`${size}-selected-disabled`}\n        {...args}\n        size={size}\n        showCheckbox\n        selected\n        disabled\n        title={`${size} selected disabled`}\n      />,\n    ])}\n  </Grid>\n);",
-          "description": "Review every size in the default, selected, disabled and selected-disabled states against the light theme during visual regression checks."
+          "description": "Review every size in the default, selected, disabled and selected-disabled states against the light theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-surfaces-card--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args) => (\n  <Grid>\n    {getEnumValues(CardSize).flatMap((size) => [\n      <Card key={`${size}`} {...args} size={size} showCheckbox title={size} />,\n      <Card key={`${size}-selected`} {...args} size={size} showCheckbox selected title={`${size} selected`} />,\n      <Card key={`${size}-disabled`} {...args} size={size} showCheckbox disabled title={`${size} disabled`} />,\n      <Card\n        key={`${size}-selected-disabled`}\n        {...args}\n        size={size}\n        showCheckbox\n        selected\n        disabled\n        title={`${size} selected disabled`}\n      />,\n    ])}\n  </Grid>\n);",
-          "description": "Review every size in the default, selected, disabled and selected-disabled states against the dark theme during visual regression checks."
+          "description": "Review every size in the default, selected, disabled and selected-disabled states against the dark theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Button, Card, RadioGroup } from '@hcl-software/enchanted-react-components';\nimport DownloadIcon from '@hcl-software/enchanted-icons-react/carbon/es/download';\nimport ReportIcon from '@hcl-software/enchanted-icons-react/carbon/es/report';\nimport { Button, ButtonVariant, ButtonColor } from '../Button';\nimport { AvatarColor } from '../Avatar';\nimport { fn } from 'storybook/test';"
@@ -4504,13 +4504,13 @@
           "id": "components-inputs-checkbox--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args) => (\n  <div style={{ display: 'grid', fontFamily: 'var(--font-family)' }}>\n    {[false, true].flatMap((invalid) =>\n      [false, true].map((disabled) => (\n        <div key={`${invalid}-${disabled}`}>\n          <Row>\n            <Checkbox {...args} invalid={invalid} disabled={disabled} errorMessage=\"Error message\" label=\"Unchecked\" />\n            <Checkbox {...args} invalid={invalid} disabled={disabled} errorMessage=\"Error message\" label=\"Checked\" checked />\n            <Checkbox\n              {...args}\n              invalid={invalid}\n              disabled={disabled}\n              errorMessage=\"Error message\"\n              label=\"Indeterminate\"\n              indeterminate\n            />\n            <Checkbox\n              {...args}\n              invalid={invalid}\n              disabled={disabled}\n              errorMessage=\"Error message\"\n              label=\"Required\"\n              required\n            />\n          </Row>\n        </div>\n      )),\n    )}\n  </div>\n);",
-          "description": "Review the full Checkbox state matrix against the light theme during visual regression checks."
+          "description": "Review the full Checkbox state matrix against the light theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-inputs-checkbox--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args) => (\n  <div style={{ display: 'grid', fontFamily: 'var(--font-family)' }}>\n    {[false, true].flatMap((invalid) =>\n      [false, true].map((disabled) => (\n        <div key={`${invalid}-${disabled}`}>\n          <Row>\n            <Checkbox {...args} invalid={invalid} disabled={disabled} errorMessage=\"Error message\" label=\"Unchecked\" />\n            <Checkbox {...args} invalid={invalid} disabled={disabled} errorMessage=\"Error message\" label=\"Checked\" checked />\n            <Checkbox\n              {...args}\n              invalid={invalid}\n              disabled={disabled}\n              errorMessage=\"Error message\"\n              label=\"Indeterminate\"\n              indeterminate\n            />\n            <Checkbox\n              {...args}\n              invalid={invalid}\n              disabled={disabled}\n              errorMessage=\"Error message\"\n              label=\"Required\"\n              required\n            />\n          </Row>\n        </div>\n      )),\n    )}\n  </div>\n);",
-          "description": "Review the full Checkbox state matrix against the dark theme during visual regression checks."
+          "description": "Review the full Checkbox state matrix against the dark theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Checkbox } from '@hcl-software/enchanted-react-components';\nimport { fn } from 'storybook/test';"
@@ -4905,13 +4905,13 @@
           "id": "components-inputs-checkboxgroup--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args) => (\n  <div style={{ display: 'grid', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>\n    {getEnumValues(CheckboxGroupOrientation).flatMap((orientation) =>\n      [false, true].flatMap((disabled) =>\n        [false, true].map((invalid) => (\n          <div key={`${orientation}-${disabled}-${invalid}`}>\n            <div>\n              {orientation} / {disabled ? 'Disabled' : 'Enabled'} / {invalid ? 'Invalid' : 'Valid'}\n            </div>\n            <CheckboxGroup\n              {...args}\n              orientation={orientation}\n              disabled={disabled}\n              invalid={invalid}\n              errorMessage=\"Error message\"\n              value={['2', '4']}\n            >\n              <Options invalid={invalid} />\n            </CheckboxGroup>\n          </div>\n        )),\n      ),\n    )}\n  </div>\n);",
-          "description": "Review the full CheckboxGroup state matrix against the light theme during visual regression checks."
+          "description": "Review the full CheckboxGroup state matrix against the light theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-inputs-checkboxgroup--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args) => (\n  <div style={{ display: 'grid', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>\n    {getEnumValues(CheckboxGroupOrientation).flatMap((orientation) =>\n      [false, true].flatMap((disabled) =>\n        [false, true].map((invalid) => (\n          <div key={`${orientation}-${disabled}-${invalid}`}>\n            <div>\n              {orientation} / {disabled ? 'Disabled' : 'Enabled'} / {invalid ? 'Invalid' : 'Valid'}\n            </div>\n            <CheckboxGroup\n              {...args}\n              orientation={orientation}\n              disabled={disabled}\n              invalid={invalid}\n              errorMessage=\"Error message\"\n              value={['2', '4']}\n            >\n              <Options invalid={invalid} />\n            </CheckboxGroup>\n          </div>\n        )),\n      ),\n    )}\n  </div>\n);",
-          "description": "Review the full CheckboxGroup state matrix against the dark theme during visual regression checks."
+          "description": "Review the full CheckboxGroup state matrix against the dark theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Checkbox, CheckboxGroup } from '@hcl-software/enchanted-react-components';\nimport { CheckboxGroupOrientation } from './CheckboxGroup';\nimport { fn } from 'storybook/test';"
@@ -5455,13 +5455,13 @@
           "id": "components-data-display-chip--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args) => (\n  <div style={{ display: 'grid', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>\n    {getEnumValues(ChipVariant).map((variant) => (\n      <Fragment key={variant}>\n        {[false, true].map((disabled) => (\n          <Row key={`${variant}-${disabled}`}>\n            {[false, true].map((pressed) => (\n              <Fragment key={String(pressed)}>\n                <Chip {...args} variant={variant} disabled={disabled} pressed={pressed} label=\"Chip\" />\n                <Chip\n                  {...args}\n                  variant={variant}\n                  disabled={disabled}\n                  pressed={pressed}\n                  label=\"Avatar\"\n                  showAvatar\n                  avatar={\n                    <Avatar size={AvatarSize.Size16} border={false} icon={<UserAvatarIcon aria-hidden />} aria-hidden=\"true\" />\n                  }\n                />\n                <Chip\n                  {...args}\n                  variant={variant}\n                  disabled={disabled}\n                  pressed={pressed}\n                  label=\"Like\"\n                  showToggleButton\n                  likeCount={3}\n                />\n              </Fragment>\n            ))}\n          </Row>\n        ))}\n      </Fragment>\n    ))}\n  </div>\n);",
-          "description": "Every variant, pressed and disabled combination, in the light theme, for visual regression review. Not documentation."
+          "description": "Every variant, pressed and disabled combination, in the light theme, for visual regression review. Not documentation. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-data-display-chip--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args) => (\n  <div style={{ display: 'grid', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>\n    {getEnumValues(ChipVariant).map((variant) => (\n      <Fragment key={variant}>\n        {[false, true].map((disabled) => (\n          <Row key={`${variant}-${disabled}`}>\n            {[false, true].map((pressed) => (\n              <Fragment key={String(pressed)}>\n                <Chip {...args} variant={variant} disabled={disabled} pressed={pressed} label=\"Chip\" />\n                <Chip\n                  {...args}\n                  variant={variant}\n                  disabled={disabled}\n                  pressed={pressed}\n                  label=\"Avatar\"\n                  showAvatar\n                  avatar={\n                    <Avatar size={AvatarSize.Size16} border={false} icon={<UserAvatarIcon aria-hidden />} aria-hidden=\"true\" />\n                  }\n                />\n                <Chip\n                  {...args}\n                  variant={variant}\n                  disabled={disabled}\n                  pressed={pressed}\n                  label=\"Like\"\n                  showToggleButton\n                  likeCount={3}\n                />\n              </Fragment>\n            ))}\n          </Row>\n        ))}\n      </Fragment>\n    ))}\n  </div>\n);",
-          "description": "Every variant, pressed and disabled combination, in the dark theme, for visual regression review. Not documentation."
+          "description": "Every variant, pressed and disabled combination, in the dark theme, for visual regression review. Not documentation. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Avatar, Chip } from '@hcl-software/enchanted-react-components';\nimport { Fragment } from 'react';\nimport UserAvatarIcon from '@hcl-software/enchanted-icons-react/carbon/es/user--avatar';\nimport { fn } from 'storybook/test';"
@@ -6330,14 +6330,14 @@
           "id": "components-inputs-combobox--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args) => <Matrix args={args as ComboboxProps} />;",
-          "description": "Every state, size and selection mode in the light theme, for visual regression review.",
+          "description": "Every state, size and selection mode in the light theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left.",
           "warning": "Incomplete snippet: `fieldWidth` could not be resolved statically."
         },
         {
           "id": "components-inputs-combobox--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args) => <Matrix args={args as ComboboxProps} />;",
-          "description": "Every state, size and selection mode in the dark theme, for visual regression review.",
+          "description": "Every state, size and selection mode in the dark theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left.",
           "warning": "Incomplete snippet: `fieldWidth` could not be resolved statically."
         }
       ],
@@ -7014,13 +7014,13 @@
           "id": "components-inputs-draghandle--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = () => <AllVariantsMatrix />;",
-          "description": "Every state and panel side, enabled and disabled, in the light theme, for visual regression review."
+          "description": "Every state and panel side, enabled and disabled, in the light theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-inputs-draghandle--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = () => <AllVariantsMatrix />;",
-          "description": "Every state and panel side, enabled and disabled, in the dark theme, for visual regression review."
+          "description": "Every state and panel side, enabled and disabled, in the dark theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { DragHandle } from '@hcl-software/enchanted-react-components';"
@@ -7211,13 +7211,13 @@
           "id": "components-inputs-fab--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = () => <AllVariantsMatrix />;",
-          "description": "Every variant, icon-only and extended, enabled and disabled, in the light theme, for visual regression review."
+          "description": "Every variant, icon-only and extended, enabled and disabled, in the light theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-inputs-fab--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = () => <AllVariantsMatrix />;",
-          "description": "Every variant, icon-only and extended, enabled and disabled, in the dark theme, for visual regression review."
+          "description": "Every variant, icon-only and extended, enabled and disabled, in the dark theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Fab } from '@hcl-software/enchanted-react-components';"
@@ -7515,13 +7515,13 @@
           "id": "components-inputs-filterbutton--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args: FilterButtonProps) => {\n  const sizes = getEnumValues(FilterButtonSize);\n  const rows: Array<{ name: string; props: Partial<FilterButtonProps> }> = [\n    { name: 'default', props: {} },\n    { name: 'pressed', props: { pressed: true } },\n    { name: 'disabled', props: { disabled: true } },\n    { name: 'startIcon', props: { startIcon: <FilterIcon /> } },\n    { name: 'no count', props: { count: undefined } },\n  ];\n  return (\n    <div\n      style={{\n        display: 'grid',\n        gridTemplateColumns: `max-content repeat(${sizes.length}, max-content)`,\n        alignItems: 'center',\n        justifyItems: 'start',\n        gap: `calc(var(--padding-sm) * 2) calc(var(--padding-sm) * 3)`,\n        fontFamily: 'var(--font-family)',\n      }}\n    >\n      <span />\n      {sizes.map((size) => (\n        <span key={size}>{size}</span>\n      ))}\n      {rows.map(({ name, props }) => (\n        <Fragment key={name}>\n          <span>{name}</span>\n          {sizes.map((size) => (\n            <FilterButton key={size} {...args} count=\"2\" {...props} size={size}>\n              Filter\n            </FilterButton>\n          ))}\n        </Fragment>\n      ))}\n    </div>\n  );\n};",
-          "description": "Every size with each state prop, in the light theme, for visual regression review. Not documentation:\nlearn from the stories above. Hover, focus and active are CSS states and are not shown."
+          "description": "Every size with each state prop, in the light theme, for visual regression review. Not documentation:\nlearn from the stories above. Hover, focus and active are CSS states and are not shown.\nShown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-inputs-filterbutton--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args: FilterButtonProps) => {\n  const sizes = getEnumValues(FilterButtonSize);\n  const rows: Array<{ name: string; props: Partial<FilterButtonProps> }> = [\n    { name: 'default', props: {} },\n    { name: 'pressed', props: { pressed: true } },\n    { name: 'disabled', props: { disabled: true } },\n    { name: 'startIcon', props: { startIcon: <FilterIcon /> } },\n    { name: 'no count', props: { count: undefined } },\n  ];\n  return (\n    <div\n      style={{\n        display: 'grid',\n        gridTemplateColumns: `max-content repeat(${sizes.length}, max-content)`,\n        alignItems: 'center',\n        justifyItems: 'start',\n        gap: `calc(var(--padding-sm) * 2) calc(var(--padding-sm) * 3)`,\n        fontFamily: 'var(--font-family)',\n      }}\n    >\n      <span />\n      {sizes.map((size) => (\n        <span key={size}>{size}</span>\n      ))}\n      {rows.map(({ name, props }) => (\n        <Fragment key={name}>\n          <span>{name}</span>\n          {sizes.map((size) => (\n            <FilterButton key={size} {...args} count=\"2\" {...props} size={size}>\n              Filter\n            </FilterButton>\n          ))}\n        </Fragment>\n      ))}\n    </div>\n  );\n};",
-          "description": "Every size with each state prop, in the dark theme, for visual regression review. Not documentation:\nlearn from the stories above. Hover, focus and active are CSS states and are not shown."
+          "description": "Every size with each state prop, in the dark theme, for visual regression review. Not documentation:\nlearn from the stories above. Hover, focus and active are CSS states and are not shown.\nShown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { FilterButton, Menu, MenuItem } from '@hcl-software/enchanted-react-components';\nimport FilterIcon from '@hcl-software/enchanted-icons-react/carbon/es/filter';\nimport { Fragment } from 'react';"
@@ -7934,13 +7934,13 @@
           "id": "components-inputs-formlabel--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = () => <Row>\n    <FormLabel label=\"Label\" style={{ width: 'calc(var(--padding-md) * 20)' }} />\n    <FormLabel label=\"Label\" style={{ width: 'calc(var(--padding-md) * 20)' }} required />\n    <FormLabel\n        label=\"Label\"\n        style={{ width: 'calc(var(--padding-md) * 20)' }}\n        invalid\n        showErrorIcon />\n    <FormLabel\n        label=\"Label\"\n        style={{ width: 'calc(var(--padding-md) * 20)' }}\n        disabled\n        helperText=\"Helper text\" />\n    <FormLabel\n        label=\"Label\"\n        style={{ width: 'calc(var(--padding-md) * 20)' }}\n        helperText=\"Helper text\" />\n    <FormLabel\n        label=\"Label\"\n        style={{ width: 'calc(var(--padding-md) * 20)' }}\n        showHelpIcon />\n    <FormLabel\n        label=\"Label\"\n        style={{ width: 'calc(var(--padding-md) * 20)' }}\n        showActionButton\n        actions={<ActionButton />} />\n</Row>;",
-          "description": "Every state and option in the light theme, for visual regression review."
+          "description": "Every state and option in the light theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-inputs-formlabel--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = () => <Row>\n    <FormLabel label=\"Label\" style={{ width: 'calc(var(--padding-md) * 20)' }} />\n    <FormLabel label=\"Label\" style={{ width: 'calc(var(--padding-md) * 20)' }} required />\n    <FormLabel\n        label=\"Label\"\n        style={{ width: 'calc(var(--padding-md) * 20)' }}\n        invalid\n        showErrorIcon />\n    <FormLabel\n        label=\"Label\"\n        style={{ width: 'calc(var(--padding-md) * 20)' }}\n        disabled\n        helperText=\"Helper text\" />\n    <FormLabel\n        label=\"Label\"\n        style={{ width: 'calc(var(--padding-md) * 20)' }}\n        helperText=\"Helper text\" />\n    <FormLabel\n        label=\"Label\"\n        style={{ width: 'calc(var(--padding-md) * 20)' }}\n        showHelpIcon />\n    <FormLabel\n        label=\"Label\"\n        style={{ width: 'calc(var(--padding-md) * 20)' }}\n        showActionButton\n        actions={<ActionButton />} />\n</Row>;",
-          "description": "Every state and option in the dark theme, for visual regression review."
+          "description": "Every state and option in the dark theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Button, FormLabel, TextField } from '@hcl-software/enchanted-react-components';\nimport { Field } from '@base-ui/react/field';"
@@ -8645,13 +8645,13 @@
           "id": "components-navigation-header--all-variants-light",
           "name": "All Variants Light",
           "snippet": "const AllVariantsLight = () => <AllVariantsMatrix />;",
-          "description": "Visual regression snapshot of every size and surface in the light theme."
+          "description": "Visual regression snapshot of every size and surface in the light theme. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-navigation-header--all-variants-dark",
           "name": "All Variants Dark",
           "snippet": "const AllVariantsDark = () => <AllVariantsMatrix />;",
-          "description": "Visual regression snapshot of every size and surface in the dark theme."
+          "description": "Visual regression snapshot of every size and surface in the dark theme. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Breadcrumb, Breadcrumbs, Button, Header, Tab, Tabs, Tag } from '@hcl-software/enchanted-react-components';\nimport RocketIcon from '@hcl-software/enchanted-icons-react/carbon/es/rocket';\nimport WarningIcon from '@hcl-software/enchanted-icons-react/carbon/es/warning';\nimport { Breadcrumbs } from '../Breadcrumbs';\nimport { Breadcrumb } from '../Breadcrumb';\nimport { Button, ButtonVariant } from '../Button';\nimport { Tag, TagType } from '../Tag';\nimport { Tabs } from '../Tabs';\nimport { Tab } from '../Tab';"
@@ -8896,13 +8896,13 @@
           "id": "components-navigation-link--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = () => <AllVariantsGrid />;",
-          "description": "Every color, underline, external and disabled configuration, on the normal and the inverse surface,\nin the light theme, for visual regression review. Not documentation: learn from the stories above.\nHover, focus, active and visited are checked by hand."
+          "description": "Every color, underline, external and disabled configuration, on the normal and the inverse surface,\nin the light theme, for visual regression review. Not documentation: learn from the stories above.\nHover, focus, active and visited are checked by hand.\nShown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-navigation-link--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = () => <AllVariantsGrid />;",
-          "description": "Every color, underline, external and disabled configuration, on the normal and the inverse surface,\nin the dark theme, for visual regression review. Not documentation: learn from the stories above.\nHover, focus, active and visited are checked by hand."
+          "description": "Every color, underline, external and disabled configuration, on the normal and the inverse surface,\nin the dark theme, for visual regression review. Not documentation: learn from the stories above.\nHover, focus, active and visited are checked by hand.\nShown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Fragment } from 'react';\nimport { Link } from '@hcl-software/enchanted-react-components';\nimport { LinkColor } from './Link';"
@@ -9023,13 +9023,13 @@
           "id": "components-navigation-listindent--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = () => <AllVariantsMatrix />;",
-          "description": "Every level, with and without level lines, in the light theme, for visual regression review. Not documentation: learn from `Levels`."
+          "description": "Every level, with and without level lines, in the light theme, for visual regression review. Not documentation: learn from `Levels`. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-navigation-listindent--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = () => <AllVariantsMatrix />;",
-          "description": "Every level, with and without level lines, in the dark theme, for visual regression review. Not documentation: learn from `Levels`."
+          "description": "Every level, with and without level lines, in the dark theme, for visual regression review. Not documentation: learn from `Levels`. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { ListIndent } from '@hcl-software/enchanted-react-components';"
@@ -9578,14 +9578,14 @@
           "id": "components-data-display-listitem--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args) => (\n  <div\n    style={{\n      display: 'grid',\n      gridTemplateColumns: `repeat(${columns.length}, ${rowWidth})`,\n      gap: 'calc(var(--padding-sm) * 2)',\n      alignItems: 'start',\n    }}\n  >\n    {states.map((state) =>\n      columns.map((size) => (\n        // A row with a divider renders two siblings; the wrapper keeps them in one grid cell.\n        <div key={`${state.name}-${size}`}>\n          <ListItem {...args} {...state.props} size={size} label={`${state.name}, ${size}`} />\n        </div>\n      )),\n    )}\n  </div>\n);",
-          "description": "Every state and size in the light theme, for visual regression review. Not\ndocumentation: learn from the stories above. Focus is checked by hand."
+          "description": "Every state and size in the light theme, for visual regression review. Not\ndocumentation: learn from the stories above. Focus is checked by hand.\nShown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-data-display-listitem--all-variants-dark",
           "name": "AllVariants-Dark",
           "error": {
             "name": "SyntaxError",
-            "message": "Expected render to be an arrow function or function expression\n  218 |   tags: ['visual'],\n  219 |   globals: { theme: ThemeMode.Dark },\n> 220 |   render: AllVariantsLight.render,\n      |           ^^^^^^^^^^^^^^^^^^^^^^^\n  221 | };\n  222 |"
+            "message": "Expected render to be an arrow function or function expression\n  223 |   decorators: bothDirections.decorators,\n  224 |   globals: { theme: ThemeMode.Dark },\n> 225 |   render: AllVariantsLight.render,\n      |           ^^^^^^^^^^^^^^^^^^^^^^^\n  226 | };\n  227 |\n  228 |"
           }
         }
       ],
@@ -9671,13 +9671,13 @@
           "id": "components-data-display-listsubheader--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = () => <AllVariantsMatrix />;",
-          "description": "Every size in the light theme, for visual regression review. Not documentation: learn from `Sizes`."
+          "description": "Every size in the light theme, for visual regression review. Not documentation: learn from `Sizes`. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-data-display-listsubheader--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = () => <AllVariantsMatrix />;",
-          "description": "Every size in the dark theme, for visual regression review. Not documentation: learn from `Sizes`."
+          "description": "Every size in the dark theme, for visual regression review. Not documentation: learn from `Sizes`. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { ListSubheader } from '@hcl-software/enchanted-react-components';"
@@ -9941,13 +9941,13 @@
           "id": "components-navigation-menu--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = () => <MenuSurfaces />;",
-          "description": "Every size, with and without the footer action, in the light theme, for visual regression review. Not documentation."
+          "description": "Every size, with and without the footer action, in the light theme, for visual regression review. Not documentation. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-navigation-menu--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = () => <MenuSurfaces />;",
-          "description": "Every size, with and without the footer action, in the dark theme, for visual regression review. Not documentation."
+          "description": "Every size, with and without the footer action, in the dark theme, for visual regression review. Not documentation. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Menu as BaseMenu } from '@base-ui/react/menu';\nimport { Button, ListItem, Menu, MenuItem } from '@hcl-software/enchanted-react-components';\nimport EditIcon from '@hcl-software/enchanted-icons-react/carbon/es/edit';\nimport { Button, ButtonVariant } from '../Button';\nimport { MenuItem } from './MenuItem';\nimport { MenuSize } from './Menu';"
@@ -10244,13 +10244,13 @@
           "id": "components-feedback-meter--all-variants-light",
           "name": "All Variants Light",
           "snippet": "const AllVariantsLight = () => <AllVariantsMatrix />;",
-          "description": "Visual regression snapshot of every status, with and without helper text, in the light theme."
+          "description": "Visual regression snapshot of every status, with and without helper text, in the light theme. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-feedback-meter--all-variants-dark",
           "name": "All Variants Dark",
           "snippet": "const AllVariantsDark = () => <AllVariantsMatrix />;",
-          "description": "Visual regression snapshot of every status, with and without helper text, in the dark theme."
+          "description": "Visual regression snapshot of every status, with and without helper text, in the dark theme. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Meter } from '@hcl-software/enchanted-react-components';\nimport { MeterStatus } from './Meter';"
@@ -10955,13 +10955,13 @@
           "id": "components-data-display-panel--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args) => (\n  <Row>\n    {[false, true].flatMap((disablePadding) =>\n      values(PanelSize).flatMap((size) =>\n        [false, true].flatMap((resizable) =>\n          values(PanelPlacement).map((placement) => (\n            <Panel\n              key={`${disablePadding}-${size}-${resizable}-${placement}`}\n              {...args}\n              disablePadding={disablePadding}\n              size={size}\n              resizable={resizable}\n              placement={placement}\n              title={`${size}, ${placement}`}\n            >\n              {disablePadding ? 'No padding' : 'With padding'}\n              {resizable ? ', resizable' : ''}\n            </Panel>\n          )),\n        ),\n      ),\n    )}\n  </Row>\n);",
-          "description": "Visual-regression matrix in the light theme: every `disablePadding`, `size`, `resizable` and\n`placement` combination (16 panels). It is for Chromatic review, not documentation; learn from\nthe axis stories above."
+          "description": "Visual-regression matrix in the light theme: every `disablePadding`, `size`, `resizable` and\n`placement` combination (16 panels). It is for Chromatic review, not documentation; learn from\nthe axis stories above.\nShown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-data-display-panel--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args) => (\n  <Row>\n    {[false, true].flatMap((disablePadding) =>\n      values(PanelSize).flatMap((size) =>\n        [false, true].flatMap((resizable) =>\n          values(PanelPlacement).map((placement) => (\n            <Panel\n              key={`${disablePadding}-${size}-${resizable}-${placement}`}\n              {...args}\n              disablePadding={disablePadding}\n              size={size}\n              resizable={resizable}\n              placement={placement}\n              title={`${size}, ${placement}`}\n            >\n              {disablePadding ? 'No padding' : 'With padding'}\n              {resizable ? ', resizable' : ''}\n            </Panel>\n          )),\n        ),\n      ),\n    )}\n  </Row>\n);",
-          "description": "Visual-regression matrix in the dark theme: every `disablePadding`, `size`, `resizable` and\n`placement` combination (16 panels). It is for Chromatic review, not documentation; learn from\nthe axis stories above."
+          "description": "Visual-regression matrix in the dark theme: every `disablePadding`, `size`, `resizable` and\n`placement` combination (16 panels). It is for Chromatic review, not documentation; learn from\nthe axis stories above.\nShown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Button, Panel } from '@hcl-software/enchanted-react-components';\nimport InformationIcon from '@hcl-software/enchanted-icons-react/carbon/es/information';\nimport SettingsIcon from '@hcl-software/enchanted-icons-react/carbon/es/settings';\nimport { Button, ButtonVariant, ButtonColor } from '../Button';\nimport { PanelSize } from './Panel';"
@@ -11319,13 +11319,13 @@
           "id": "components-feedback-popover--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args: PopoverProps) => (\n  <div\n    style={{\n      display: 'grid',\n      gridTemplateColumns: 'repeat(3, calc(var(--padding-xl) * 14))',\n      gridAutoRows: 'calc(var(--padding-xl) * 11)',\n      alignItems: 'center',\n      justifyItems: 'center',\n    }}\n  >\n    {values(PopoverSide).flatMap((side) =>\n      values(PopoverAlign).map((align) => (\n        <Demo key={`${side}-${align}`} {...args} side={side} align={align} triggerLabel={`${side} ${align}`} />\n      )),\n    )}\n  </div>\n);",
-          "description": "Every side and alignment combination in the light theme, for visual regression review. Not\ndocumentation: learn from the axis stories above."
+          "description": "Every side and alignment combination in the light theme, for visual regression review. Not\ndocumentation: learn from the axis stories above.\nShown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-feedback-popover--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args: PopoverProps) => (\n  <div\n    style={{\n      display: 'grid',\n      gridTemplateColumns: 'repeat(3, calc(var(--padding-xl) * 14))',\n      gridAutoRows: 'calc(var(--padding-xl) * 11)',\n      alignItems: 'center',\n      justifyItems: 'center',\n    }}\n  >\n    {values(PopoverSide).flatMap((side) =>\n      values(PopoverAlign).map((align) => (\n        <Demo key={`${side}-${align}`} {...args} side={side} align={align} triggerLabel={`${side} ${align}`} />\n      )),\n    )}\n  </div>\n);",
-          "description": "Every side and alignment combination in the dark theme, for visual regression review. Not\ndocumentation: learn from the axis stories above."
+          "description": "Every side and alignment combination in the dark theme, for visual regression review. Not\ndocumentation: learn from the axis stories above.\nShown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Button, Popover } from '@hcl-software/enchanted-react-components';\nimport { Button, ButtonVariant, ButtonColor, ButtonSize } from '../Button';"
@@ -11461,13 +11461,13 @@
           "id": "components-data-display-presencebadge--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args) => (\n  <div\n    style={{\n      display: 'grid',\n      gridTemplateColumns: `max-content repeat(${getEnumValues(PresenceBadgeBackground).length}, max-content)`,\n      alignItems: 'center',\n      justifyItems: 'start',\n      gap: 'calc(var(--padding-sm) * 2) calc(var(--padding-sm) * 3)',\n    }}\n  >\n    <span />\n    {getEnumValues(PresenceBadgeBackground).map((background) => (\n      <span key={background}>{background}</span>\n    ))}\n    {getEnumValues(PresenceBadgeStatus).flatMap((status) => [\n      <span key={status}>{status}</span>,\n      ...getEnumValues(PresenceBadgeBackground).map((background) => (\n        <PresenceBadge key={`${status}-${background}`} {...args} status={status} background={background} />\n      )),\n    ])}\n  </div>\n);",
-          "description": "Every status and background combination, in the light theme, for visual regression review. Not\ndocumentation: learn from the axis stories above. Statuses are rows, backgrounds are columns."
+          "description": "Every status and background combination, in the light theme, for visual regression review. Not\ndocumentation: learn from the axis stories above. Statuses are rows, backgrounds are columns.\nShown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-data-display-presencebadge--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args) => (\n  <div\n    style={{\n      display: 'grid',\n      gridTemplateColumns: `max-content repeat(${getEnumValues(PresenceBadgeBackground).length}, max-content)`,\n      alignItems: 'center',\n      justifyItems: 'start',\n      gap: 'calc(var(--padding-sm) * 2) calc(var(--padding-sm) * 3)',\n    }}\n  >\n    <span />\n    {getEnumValues(PresenceBadgeBackground).map((background) => (\n      <span key={background}>{background}</span>\n    ))}\n    {getEnumValues(PresenceBadgeStatus).flatMap((status) => [\n      <span key={status}>{status}</span>,\n      ...getEnumValues(PresenceBadgeBackground).map((background) => (\n        <PresenceBadge key={`${status}-${background}`} {...args} status={status} background={background} />\n      )),\n    ])}\n  </div>\n);",
-          "description": "Every status and background combination, in the dark theme, for visual regression review. Not\ndocumentation: learn from the axis stories above. Statuses are rows, backgrounds are columns."
+          "description": "Every status and background combination, in the dark theme, for visual regression review. Not\ndocumentation: learn from the axis stories above. Statuses are rows, backgrounds are columns.\nShown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { PresenceBadge } from '@hcl-software/enchanted-react-components';"
@@ -11663,13 +11663,13 @@
           "id": "components-feedback-progress--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args) => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: 'calc(var(--padding-sm) * 4)' }}>\n    {[25, 75, null].map((value) => (\n      <div key={String(value)} style={rowStyle}>\n        {getEnumValues(ProgressSize).map((size) => (\n          <Progress key={size} {...args} size={size} value={value} showValue />\n        ))}\n      </div>\n    ))}\n  </div>\n);",
-          "description": "Every size and value (25%, 75%, indeterminate), in the light theme, for visual regression review. Not documentation."
+          "description": "Every size and value (25%, 75%, indeterminate), in the light theme, for visual regression review. Not documentation. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-feedback-progress--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args) => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: 'calc(var(--padding-sm) * 4)' }}>\n    {[25, 75, null].map((value) => (\n      <div key={String(value)} style={rowStyle}>\n        {getEnumValues(ProgressSize).map((size) => (\n          <Progress key={size} {...args} size={size} value={value} showValue />\n        ))}\n      </div>\n    ))}\n  </div>\n);",
-          "description": "Every size and value (25%, 75%, indeterminate), in the dark theme, for visual regression review. Not documentation."
+          "description": "Every size and value (25%, 75%, indeterminate), in the dark theme, for visual regression review. Not documentation. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Progress } from '@hcl-software/enchanted-react-components';"
@@ -11979,13 +11979,13 @@
           "id": "components-feedback-progresslistitem--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = () => <AllVariantsGrid fileName=\"File name\" fileSize=\"00.00 KB\" />;",
-          "description": "Every status with each size, divider and action configuration, in the light theme, for visual regression\nreview. Not documentation: learn from the stories above. Statuses are rows and configurations are columns."
+          "description": "Every status with each size, divider and action configuration, in the light theme, for visual regression\nreview. Not documentation: learn from the stories above. Statuses are rows and configurations are columns.\nShown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-feedback-progresslistitem--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = () => <AllVariantsGrid fileName=\"File name\" fileSize=\"00.00 KB\" />;",
-          "description": "Every status with each size, divider and action configuration, in the dark theme, for visual regression\nreview. Not documentation: learn from the stories above. Statuses are rows and configurations are columns."
+          "description": "Every status with each size, divider and action configuration, in the dark theme, for visual regression\nreview. Not documentation: learn from the stories above. Statuses are rows and configurations are columns.\nShown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Fragment } from 'react';\nimport { Link, ProgressListItem } from '@hcl-software/enchanted-react-components';\nimport { ProgressListItemStatus } from './ProgressListItem';\nimport { Link } from '../Link';\nimport { fn } from 'storybook/test';"
@@ -12466,14 +12466,14 @@
           "id": "components-feedback-progresstoast--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = () => <AllVariantsGrid durationLeft=\"27 min 45 sec\"><MixedItems /></AllVariantsGrid>;",
-          "description": "Every status, expanded and collapsed, in the light theme, for visual regression review. Not\ndocumentation: learn from the stories above. Statuses are rows and the two expanded values are columns.",
+          "description": "Every status, expanded and collapsed, in the light theme, for visual regression review. Not\ndocumentation: learn from the stories above. Statuses are rows and the two expanded values are columns.\nShown in both text directions: left-to-right, then right-to-left.",
           "warning": "Incomplete snippet: `MixedItems` could not be resolved statically."
         },
         {
           "id": "components-feedback-progresstoast--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = () => <AllVariantsGrid durationLeft=\"27 min 45 sec\"><MixedItems /></AllVariantsGrid>;",
-          "description": "Every status, expanded and collapsed, in the dark theme, for visual regression review. Not\ndocumentation: learn from the stories above. Statuses are rows and the two expanded values are columns.",
+          "description": "Every status, expanded and collapsed, in the dark theme, for visual regression review. Not\ndocumentation: learn from the stories above. Statuses are rows and the two expanded values are columns.\nShown in both text directions: left-to-right, then right-to-left.",
           "warning": "Incomplete snippet: `MixedItems` could not be resolved statically."
         }
       ],
@@ -12692,13 +12692,13 @@
           "id": "components-inputs-radio--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args) => (\n  <div style={{ display: 'grid', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>\n    {getValues(RadioInvalid).flatMap((invalid) =>\n      getValues(RadioDisablePadding).flatMap((disablePadding) =>\n        [false, true].map((disabled) => (\n          <RadioGroup\n            key={`${String(invalid)}-${String(disablePadding)}-${String(disabled)}`}\n            aria-label=\"All variants\"\n            defaultValue=\"checked\"\n          >\n            <Radio {...args} value=\"unchecked\" label=\"Unchecked\" {...{ invalid, disablePadding, disabled }} />\n            <Radio {...args} value=\"checked\" label=\"Checked\" {...{ invalid, disablePadding, disabled }} />\n            <Radio\n              {...args}\n              value=\"helper\"\n              label=\"With helper text\"\n              helperText=\"Helper text\"\n              showHelperText\n              {...{ invalid, disablePadding, disabled }}\n            />\n          </RadioGroup>\n        )),\n      ),\n    )}\n  </div>\n);",
-          "description": "Review the full Radio state matrix against the light theme during visual regression checks."
+          "description": "Review the full Radio state matrix against the light theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-inputs-radio--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args) => (\n  <div style={{ display: 'grid', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>\n    {getValues(RadioInvalid).flatMap((invalid) =>\n      getValues(RadioDisablePadding).flatMap((disablePadding) =>\n        [false, true].map((disabled) => (\n          <RadioGroup\n            key={`${String(invalid)}-${String(disablePadding)}-${String(disabled)}`}\n            aria-label=\"All variants\"\n            defaultValue=\"checked\"\n          >\n            <Radio {...args} value=\"unchecked\" label=\"Unchecked\" {...{ invalid, disablePadding, disabled }} />\n            <Radio {...args} value=\"checked\" label=\"Checked\" {...{ invalid, disablePadding, disabled }} />\n            <Radio\n              {...args}\n              value=\"helper\"\n              label=\"With helper text\"\n              helperText=\"Helper text\"\n              showHelperText\n              {...{ invalid, disablePadding, disabled }}\n            />\n          </RadioGroup>\n        )),\n      ),\n    )}\n  </div>\n);",
-          "description": "Review the full Radio state matrix against the dark theme during visual regression checks."
+          "description": "Review the full Radio state matrix against the dark theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Radio } from '@hcl-software/enchanted-react-components';\nimport { RadioGroup } from '@base-ui/react/radio-group';"
@@ -12996,13 +12996,13 @@
           "id": "components-inputs-radiogroup--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args) => (\n  <div style={{ display: 'grid', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>\n    {getValues(RadioGroupOrientation).flatMap((orientation) =>\n      getValues(RadioGroupInvalid).flatMap((invalid) =>\n        [false, true].map((disabled) => (\n          <RadioGroup\n            key={`${orientation}-${String(invalid)}-${String(disabled)}`}\n            {...args}\n            orientation={orientation}\n            invalid={invalid}\n            disabled={disabled}\n            defaultValue=\"b\"\n            showHelperText\n            label={`${orientation}, invalid ${String(invalid)}, disabled ${String(disabled)}`}\n          />\n        )),\n      ),\n    )}\n  </div>\n);",
-          "description": "Review the full RadioGroup state matrix against the light theme during visual regression checks."
+          "description": "Review the full RadioGroup state matrix against the light theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-inputs-radiogroup--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args) => (\n  <div style={{ display: 'grid', gap: 'var(--gap-sm)', fontFamily: 'var(--font-family)' }}>\n    {getValues(RadioGroupOrientation).flatMap((orientation) =>\n      getValues(RadioGroupInvalid).flatMap((invalid) =>\n        [false, true].map((disabled) => (\n          <RadioGroup\n            key={`${orientation}-${String(invalid)}-${String(disabled)}`}\n            {...args}\n            orientation={orientation}\n            invalid={invalid}\n            disabled={disabled}\n            defaultValue=\"b\"\n            showHelperText\n            label={`${orientation}, invalid ${String(invalid)}, disabled ${String(disabled)}`}\n          />\n        )),\n      ),\n    )}\n  </div>\n);",
-          "description": "Review the full RadioGroup state matrix against the dark theme during visual regression checks."
+          "description": "Review the full RadioGroup state matrix against the dark theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Radio, RadioGroup } from '@hcl-software/enchanted-react-components';\nimport { Radio } from '../Radio';"
@@ -13506,13 +13506,13 @@
           "id": "components-navigation-sectionheader--all-variants-light",
           "name": "All Variants Light",
           "snippet": "const AllVariantsLight = () => <AllVariantsMatrix />;",
-          "description": "Visual regression snapshot of every size and surface in the light theme."
+          "description": "Visual regression snapshot of every size and surface in the light theme. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-navigation-sectionheader--all-variants-dark",
           "name": "All Variants Dark",
           "snippet": "const AllVariantsDark = () => <AllVariantsMatrix />;",
-          "description": "Visual regression snapshot of every size and surface in the dark theme."
+          "description": "Visual regression snapshot of every size and surface in the dark theme. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Button, SectionHeader, TabDynamic, TabsDynamic } from '@hcl-software/enchanted-react-components';\nimport LaunchIcon from '@hcl-software/enchanted-icons-react/carbon/es/launch';\nimport RocketIcon from '@hcl-software/enchanted-icons-react/carbon/es/rocket';\nimport { Button, ButtonVariant, ButtonColor } from '../Button';\nimport { SectionHeaderSurface } from './SectionHeader';"
@@ -14019,14 +14019,14 @@
           "id": "components-inputs-select--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args) => (\n  <div\n    style={{\n      display: 'grid',\n      gridTemplateColumns: `repeat(${columns.length}, ${fieldWidth})`,\n      gap: 'calc(var(--padding-sm) * 3) calc(var(--padding-sm) * 2)',\n      alignItems: 'start',\n    }}\n  >\n    {states.map((state) =>\n      columns.map((column) => (\n        <Select\n          key={`${state.name}-${column.name}`}\n          {...args}\n          {...column.props}\n          {...state.props}\n          inverse={false}\n          label={`${state.name}, ${column.name}`}\n        />\n      )),\n    )}\n  </div>\n);",
-          "description": "Every state and size in the light theme, for visual regression review. Not\ndocumentation: learn from the stories above. The open popup, hover and focus are checked by hand.",
+          "description": "Every state and size in the light theme, for visual regression review. Not\ndocumentation: learn from the stories above. The open popup, hover and focus are checked by hand.\nShown in both text directions: left-to-right, then right-to-left.",
           "warning": "Incomplete snippet: `fieldWidth` could not be resolved statically."
         },
         {
           "id": "components-inputs-select--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args) => (\n  <div\n    style={{\n      display: 'grid',\n      gridTemplateColumns: `repeat(${columns.length}, ${fieldWidth})`,\n      gap: 'calc(var(--padding-sm) * 3) calc(var(--padding-sm) * 2)',\n      alignItems: 'start',\n    }}\n  >\n    {states.map((state) =>\n      columns.map((column) => (\n        <Select\n          key={`${state.name}-${column.name}`}\n          {...args}\n          {...column.props}\n          {...state.props}\n          inverse={false}\n          label={`${state.name}, ${column.name}`}\n        />\n      )),\n    )}\n  </div>\n);",
-          "description": "Every state and size in the dark theme, for visual regression review. Not\ndocumentation: learn from the stories above. The open popup, hover and focus are checked by hand.",
+          "description": "Every state and size in the dark theme, for visual regression review. Not\ndocumentation: learn from the stories above. The open popup, hover and focus are checked by hand.\nShown in both text directions: left-to-right, then right-to-left.",
           "warning": "Incomplete snippet: `fieldWidth` could not be resolved statically."
         }
       ],
@@ -14547,13 +14547,13 @@
           "id": "components-navigation-sidebarlistitem--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = () => (\n  <Sidebar>\n    {getEnumValues(SidebarListItemCurrent).flatMap((current) =>\n      [false, true].map((expanded) => (\n        <SidebarListItem key={`${current}-${expanded}`} label={`${current}, ${expanded ? 'expanded' : 'collapsed'}`} href=\"#\" current={current} expanded={expanded} showEndAction />\n      )),\n    )}\n  </Sidebar>\n);",
-          "description": "Visual regression matrix of `current` × `expanded`, light theme."
+          "description": "Visual regression matrix of `current` × `expanded`, light theme. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-navigation-sidebarlistitem--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = () => (\n  <Sidebar>\n    {getEnumValues(SidebarListItemCurrent).flatMap((current) =>\n      [false, true].map((expanded) => (\n        <SidebarListItem key={`${current}-${expanded}`} label={`${current}, ${expanded ? 'expanded' : 'collapsed'}`} href=\"#\" current={current} expanded={expanded} showEndAction />\n      )),\n    )}\n  </Sidebar>\n);",
-          "description": "Visual regression matrix of `current` × `expanded`, dark theme."
+          "description": "Visual regression matrix of `current` × `expanded`, dark theme. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import DashboardIcon from '@hcl-software/enchanted-icons-react/carbon/es/dashboard';\nimport DocumentIcon from '@hcl-software/enchanted-icons-react/carbon/es/document';\nimport SettingsIcon from '@hcl-software/enchanted-icons-react/carbon/es/settings';\nimport { SidebarListItem } from '@hcl-software/enchanted-react-components';\nimport { SidebarListItem, SidebarListItemLevel } from './SidebarListItem';"
@@ -14945,13 +14945,13 @@
           "id": "components-inputs-splitbutton--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args) => matrix(args);",
-          "description": "Visual regression matrix for Chromatic in the light theme. Not documentation: use the axis stories\nabove. One table per variant, with colors as rows and sizes (rest and disabled) as columns."
+          "description": "Visual regression matrix for Chromatic in the light theme. Not documentation: use the axis stories\nabove. One table per variant, with colors as rows and sizes (rest and disabled) as columns.\nShown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-inputs-splitbutton--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args) => matrix(args);",
-          "description": "Visual regression matrix for Chromatic in the dark theme. Not documentation: use the axis stories\nabove. One table per variant, with colors as rows and sizes (rest and disabled) as columns."
+          "description": "Visual regression matrix for Chromatic in the dark theme. Not documentation: use the axis stories\nabove. One table per variant, with colors as rows and sizes (rest and disabled) as columns.\nShown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Fragment } from 'react';\nimport { MenuItem, SplitButton } from '@hcl-software/enchanted-react-components';\nimport SaveIcon from '@hcl-software/enchanted-icons-react/carbon/es/save';\nimport { MenuItem } from '../Menu';"
@@ -15121,13 +15121,13 @@
           "id": "components-inputs-switch--all-variants-light",
           "name": "All Variants Light",
           "snippet": "const AllVariantsLight = () => <AllVariantsMatrix />;",
-          "description": "Visual regression snapshot of every off/on, enabled/disabled and helper text combination in the light theme."
+          "description": "Visual regression snapshot of every off/on, enabled/disabled and helper text combination in the light theme. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-inputs-switch--all-variants-dark",
           "name": "All Variants Dark",
           "snippet": "const AllVariantsDark = () => <AllVariantsMatrix />;",
-          "description": "Visual regression snapshot of every off/on, enabled/disabled and helper text combination in the dark theme."
+          "description": "Visual regression snapshot of every off/on, enabled/disabled and helper text combination in the dark theme. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Switch } from '@hcl-software/enchanted-react-components';"
@@ -15314,13 +15314,13 @@
           "id": "components-navigation-tab--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args) => {\n  const contents = [\n    { key: 'label', props: {} },\n    { key: 'icon-label', props: { startIcon: <SettingsIcon /> } },\n    { key: 'badge-label', props: { badge: <Badge background={BadgeBackground.None}>3</Badge> } },\n    { key: 'icon-only', props: { 'aria-label': 'Settings', startIcon: <SettingsIcon />, children: undefined } },\n  ];\n  return (\n    <div style={{ display: 'grid', gap: 'var(--padding-lg)', justifyItems: 'start', fontFamily: 'var(--font-family)' }}>\n      {(['horizontal', 'vertical'] as const).flatMap((orientation) =>\n        contents.flatMap(({ key, props }) =>\n          [false, true].map((disabled) => (\n            <Tabs key={`${orientation}-${key}-${String(disabled)}`} defaultValue=\"selected\" orientation={orientation}>\n              <Tab {...args} {...props} value=\"selected\" disabled={disabled}>\n                Selected\n              </Tab>\n              <Tab {...args} {...props} value=\"unselected\" disabled={disabled}>\n                Unselected\n              </Tab>\n            </Tabs>\n          )),\n        ),\n      )}\n    </div>\n  );\n};",
-          "description": "Review every Tab variant (orientation, content, selected, disabled) against the light theme during visual regression checks."
+          "description": "Review every Tab variant (orientation, content, selected, disabled) against the light theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-navigation-tab--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args) => {\n  const contents = [\n    { key: 'label', props: {} },\n    { key: 'icon-label', props: { startIcon: <SettingsIcon /> } },\n    { key: 'badge-label', props: { badge: <Badge background={BadgeBackground.None}>3</Badge> } },\n    { key: 'icon-only', props: { 'aria-label': 'Settings', startIcon: <SettingsIcon />, children: undefined } },\n  ];\n  return (\n    <div style={{ display: 'grid', gap: 'var(--padding-lg)', justifyItems: 'start', fontFamily: 'var(--font-family)' }}>\n      {(['horizontal', 'vertical'] as const).flatMap((orientation) =>\n        contents.flatMap(({ key, props }) =>\n          [false, true].map((disabled) => (\n            <Tabs key={`${orientation}-${key}-${String(disabled)}`} defaultValue=\"selected\" orientation={orientation}>\n              <Tab {...args} {...props} value=\"selected\" disabled={disabled}>\n                Selected\n              </Tab>\n              <Tab {...args} {...props} value=\"unselected\" disabled={disabled}>\n                Unselected\n              </Tab>\n            </Tabs>\n          )),\n        ),\n      )}\n    </div>\n  );\n};",
-          "description": "Review every Tab variant (orientation, content, selected, disabled) against the dark theme during visual regression checks."
+          "description": "Review every Tab variant (orientation, content, selected, disabled) against the dark theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Badge, Tab, Tabs } from '@hcl-software/enchanted-react-components';\nimport SettingsIcon from '@hcl-software/enchanted-icons-react/carbon/es/settings';\nimport { Badge, BadgeBackground } from '../Badge';"
@@ -15604,13 +15604,13 @@
           "id": "components-navigation-tabdynamic--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args) => (\n  <div style={{ display: 'grid', gap: 'var(--padding-sm)', justifyItems: 'start', fontFamily: 'var(--font-family)' }}>\n    {values(TabDynamicSurface).flatMap((surface) =>\n      values(TabDynamicWidth).flatMap((width) =>\n        [true, false].flatMap((showClose) =>\n          [false, true].flatMap((withIcon) =>\n            [false, true].map((disabled) => (\n              <div\n                key={`${surface}-${width}-${String(showClose)}-${String(withIcon)}-${String(disabled)}`}\n                style={{\n                  padding: 'var(--padding-sm)',\n                  background:\n                    surface === TabDynamicSurface.Canvas\n                      ? 'var(--color-background-canvas)'\n                      : 'var(--color-background-primary)',\n                }}\n              >\n                <TabsDynamic defaultValue=\"selected\" showAddButton={false}>\n                  {['selected', 'unselected'].map((value) => (\n                    <TabDynamic\n                      key={value}\n                      {...args}\n                      value={value}\n                      surface={surface}\n                      width={width}\n                      showClose={showClose}\n                      startIcon={withIcon ? <SettingsIcon /> : undefined}\n                      disabled={disabled}\n                      showDivider\n                    >\n                      {value}\n                    </TabDynamic>\n                  ))}\n                </TabsDynamic>\n              </div>\n            )),\n          ),\n        ),\n      ),\n    )}\n  </div>\n);",
-          "description": "Review every TabDynamic variant (surface, width, close, icon, selected, disabled) against the light theme during visual regression checks."
+          "description": "Review every TabDynamic variant (surface, width, close, icon, selected, disabled) against the light theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-navigation-tabdynamic--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args) => (\n  <div style={{ display: 'grid', gap: 'var(--padding-sm)', justifyItems: 'start', fontFamily: 'var(--font-family)' }}>\n    {values(TabDynamicSurface).flatMap((surface) =>\n      values(TabDynamicWidth).flatMap((width) =>\n        [true, false].flatMap((showClose) =>\n          [false, true].flatMap((withIcon) =>\n            [false, true].map((disabled) => (\n              <div\n                key={`${surface}-${width}-${String(showClose)}-${String(withIcon)}-${String(disabled)}`}\n                style={{\n                  padding: 'var(--padding-sm)',\n                  background:\n                    surface === TabDynamicSurface.Canvas\n                      ? 'var(--color-background-canvas)'\n                      : 'var(--color-background-primary)',\n                }}\n              >\n                <TabsDynamic defaultValue=\"selected\" showAddButton={false}>\n                  {['selected', 'unselected'].map((value) => (\n                    <TabDynamic\n                      key={value}\n                      {...args}\n                      value={value}\n                      surface={surface}\n                      width={width}\n                      showClose={showClose}\n                      startIcon={withIcon ? <SettingsIcon /> : undefined}\n                      disabled={disabled}\n                      showDivider\n                    >\n                      {value}\n                    </TabDynamic>\n                  ))}\n                </TabsDynamic>\n              </div>\n            )),\n          ),\n        ),\n      ),\n    )}\n  </div>\n);",
-          "description": "Review every TabDynamic variant (surface, width, close, icon, selected, disabled) against the dark theme during visual regression checks."
+          "description": "Review every TabDynamic variant (surface, width, close, icon, selected, disabled) against the dark theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import SettingsIcon from '@hcl-software/enchanted-icons-react/carbon/es/settings';\nimport { TabDynamic, TabsDynamic } from '@hcl-software/enchanted-react-components';"
@@ -15969,14 +15969,14 @@
           "id": "components-data-display-table--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args) => (\n  <div\n    style={{\n      display: \"flex\",\n      flexDirection: \"column\",\n      gap: \"var(--padding-xl)\",\n    }}\n  >\n    {getEnumValues(TableSize).map((size) => (\n      <Table\n        key={size}\n        {...args}\n        aria-label={`People, ${size}`}\n        size={size}\n        header={header(size)}\n        pagination={\n          <TablePagination\n            aria-label={`Pagination, ${size}`}\n            rangeLabel={rangeLabel}\n            totalPages={pageCount}\n          />\n        }\n      >\n        {rows(size)}\n      </Table>\n    ))}\n  </div>\n);",
-          "description": "A visual-regression matrix of every table size with pagination, for the light theme. Not documentation: see the axis stories above.",
+          "description": "A visual-regression matrix of every table size with pagination, for the light theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left.",
           "warning": "Incomplete snippet: `header`, `rows` could not be resolved statically."
         },
         {
           "id": "components-data-display-table--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args) => (\n  <div\n    style={{\n      display: \"flex\",\n      flexDirection: \"column\",\n      gap: \"var(--padding-xl)\",\n    }}\n  >\n    {getEnumValues(TableSize).map((size) => (\n      <Table\n        key={size}\n        {...args}\n        aria-label={`People, ${size}`}\n        size={size}\n        header={header(size)}\n        pagination={\n          <TablePagination\n            aria-label={`Pagination, ${size}`}\n            rangeLabel={rangeLabel}\n            totalPages={pageCount}\n          />\n        }\n      >\n        {rows(size)}\n      </Table>\n    ))}\n  </div>\n);",
-          "description": "A visual-regression matrix of every table size with pagination, for the dark theme. Not documentation: see the axis stories above.",
+          "description": "A visual-regression matrix of every table size with pagination, for the dark theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left.",
           "warning": "Incomplete snippet: `header`, `rows` could not be resolved statically."
         }
       ],
@@ -16251,13 +16251,13 @@
           "id": "components-data-display-tablecell--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args) => (\n  <div\n    style={{\n      display: 'flex',\n      flexDirection: 'column',\n      gap: 'var(--padding-xl)',\n    }}\n  >\n    {getEnumValues(TableCellSize).map((size) => (\n      <div key={size}>{typesTable(args, size)}</div>\n    ))}\n  </div>\n);",
-          "description": "A visual-regression matrix for the light theme. Not documentation: see the axis stories above."
+          "description": "A visual-regression matrix for the light theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-data-display-tablecell--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args) => (\n  <div\n    style={{\n      display: 'flex',\n      flexDirection: 'column',\n      gap: 'var(--padding-xl)',\n    }}\n  >\n    {getEnumValues(TableCellSize).map((size) => (\n      <div key={size}>{typesTable(args, size)}</div>\n    ))}\n  </div>\n);",
-          "description": "A visual-regression matrix for the dark theme. Not documentation: see the axis stories above."
+          "description": "A visual-regression matrix for the dark theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Avatar, Button, Switch, Table, TableCell, TableRow, Tag, TextField } from '@hcl-software/enchanted-react-components';\nimport EditIcon from '@hcl-software/enchanted-icons-react/carbon/es/edit';\nimport OverflowMenuIcon from '@hcl-software/enchanted-icons-react/carbon/es/overflow-menu--vertical';\nimport { TableCellType } from './TableCell';\nimport { Avatar, AvatarSize } from '../Avatar';\nimport { Button, ButtonVariant, ButtonColor, ButtonSize } from '../Button';"
@@ -16418,13 +16418,13 @@
           "id": "components-data-display-tableheadercell--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args) => (\n  <div\n    style={{\n      display: 'flex',\n      flexDirection: 'column',\n      gap: 'var(--padding-xl)',\n    }}\n  >\n    {getEnumValues(TableHeaderCellAlign).map((align) => (\n      <Table\n        key={align}\n        style={tableStyle}\n        header={getEnumValues(TableHeaderCellSort).map((sort) => (\n          <TableHeaderRow key={sort}>\n            <TableHeaderCell {...args} align={align} sort={sort}>\n              {align} / {sort}\n            </TableHeaderCell>\n          </TableHeaderRow>\n        ))}\n      />\n    ))}\n  </div>\n);",
-          "description": "A visual-regression matrix for the light theme. Not documentation: see the axis stories above."
+          "description": "A visual-regression matrix for the light theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-data-display-tableheadercell--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args) => (\n  <div\n    style={{\n      display: 'flex',\n      flexDirection: 'column',\n      gap: 'var(--padding-xl)',\n    }}\n  >\n    {getEnumValues(TableHeaderCellAlign).map((align) => (\n      <Table\n        key={align}\n        style={tableStyle}\n        header={getEnumValues(TableHeaderCellSort).map((sort) => (\n          <TableHeaderRow key={sort}>\n            <TableHeaderCell {...args} align={align} sort={sort}>\n              {align} / {sort}\n            </TableHeaderCell>\n          </TableHeaderRow>\n        ))}\n      />\n    ))}\n  </div>\n);",
-          "description": "A visual-regression matrix for the dark theme. Not documentation: see the axis stories above."
+          "description": "A visual-regression matrix for the dark theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Table, TableHeaderCell, TableHeaderRow } from '@hcl-software/enchanted-react-components';\nimport { TableHeaderCellAlign, TableHeaderCellSort } from './TableHeaderCell';"
@@ -16551,13 +16551,13 @@
           "id": "components-data-display-tableheaderrow--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args) => (\n  <Table\n    header={getEnumValues(TableSize).flatMap((size) => [\n      <TableHeaderRow key={`${size}-default`} {...args} size={size} />,\n      <TableHeaderRow\n        key={`${size}-checkbox`}\n        {...args}\n        size={size}\n        checkbox={<Checkbox aria-label=\"Select all rows\" disablePadding />}\n      />,\n      <TableHeaderRow\n        key={`${size}-some`}\n        {...args}\n        size={size}\n        checkbox={<Checkbox aria-label=\"Select all rows\" disablePadding indeterminate />}\n      />,\n    ])}\n  />\n);",
-          "description": "A visual-regression matrix for the light theme. Not documentation: see the axis stories above."
+          "description": "A visual-regression matrix for the light theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-data-display-tableheaderrow--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args) => (\n  <Table\n    header={getEnumValues(TableSize).flatMap((size) => [\n      <TableHeaderRow key={`${size}-default`} {...args} size={size} />,\n      <TableHeaderRow\n        key={`${size}-checkbox`}\n        {...args}\n        size={size}\n        checkbox={<Checkbox aria-label=\"Select all rows\" disablePadding />}\n      />,\n      <TableHeaderRow\n        key={`${size}-some`}\n        {...args}\n        size={size}\n        checkbox={<Checkbox aria-label=\"Select all rows\" disablePadding indeterminate />}\n      />,\n    ])}\n  />\n);",
-          "description": "A visual-regression matrix for the dark theme. Not documentation: see the axis stories above."
+          "description": "A visual-regression matrix for the dark theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Checkbox, Table, TableHeaderCell, TableHeaderRow } from '@hcl-software/enchanted-react-components';\nimport { TableHeaderCell, TableHeaderCellSort, TableHeaderCellAlign } from '../TableHeaderCell';\nimport { Checkbox } from '../Checkbox';"
@@ -16998,13 +16998,13 @@
           "id": "components-data-display-tablepagination--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = () => <div\n    style={{ display: 'flex', flexDirection: 'column', gap: 'var(--padding-xl)' }}>\n    <TablePagination aria-label=\"Table pagination\" rangeLabel=\"1–10 of 21\" totalPages={3} />\n    <TablePagination\n        aria-label=\"Table pagination\"\n        rangeLabel=\"1–10 of 21\"\n        totalPages={3}\n        selectionCount=\"2 rows selected\" />\n    <TablePagination\n        aria-label=\"Table pagination\"\n        rangeLabel=\"1–10 of 21\"\n        totalPages={3}\n        showFirstLastButtons />\n    <TablePagination\n        aria-label=\"Table pagination\"\n        rangeLabel=\"1–10 of 21\"\n        totalPages={3}\n        showPageInput\n        pageInputLabel=\"Page\" />\n    <TablePagination\n        aria-label=\"Table pagination\"\n        rangeLabel=\"1–10 of 21\"\n        totalPages={3}\n        defaultPage={2}\n        showFirstLastButtons />\n    <TablePagination\n        aria-label=\"Table pagination\"\n        rangeLabel=\"1–10 of 21\"\n        totalPages={3}\n        selectionCount=\"2 rows selected\"\n        rowsPerPageLabel=\"Rows per page\"\n        rowsPerPageOptions={rowsPerPageOptions}\n        defaultRowsPerPageValue=\"10\"\n        showFirstLastButtons\n        showPageInput\n        pageInputLabel=\"Page\" />\n</div>;",
-          "description": "A visual-regression matrix for the light theme. Not documentation: see the axis stories above."
+          "description": "A visual-regression matrix for the light theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-data-display-tablepagination--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = () => <div\n    style={{ display: 'flex', flexDirection: 'column', gap: 'var(--padding-xl)' }}>\n    <TablePagination aria-label=\"Table pagination\" rangeLabel=\"1–10 of 21\" totalPages={3} />\n    <TablePagination\n        aria-label=\"Table pagination\"\n        rangeLabel=\"1–10 of 21\"\n        totalPages={3}\n        selectionCount=\"2 rows selected\" />\n    <TablePagination\n        aria-label=\"Table pagination\"\n        rangeLabel=\"1–10 of 21\"\n        totalPages={3}\n        showFirstLastButtons />\n    <TablePagination\n        aria-label=\"Table pagination\"\n        rangeLabel=\"1–10 of 21\"\n        totalPages={3}\n        showPageInput\n        pageInputLabel=\"Page\" />\n    <TablePagination\n        aria-label=\"Table pagination\"\n        rangeLabel=\"1–10 of 21\"\n        totalPages={3}\n        defaultPage={2}\n        showFirstLastButtons />\n    <TablePagination\n        aria-label=\"Table pagination\"\n        rangeLabel=\"1–10 of 21\"\n        totalPages={3}\n        selectionCount=\"2 rows selected\"\n        rowsPerPageLabel=\"Rows per page\"\n        rowsPerPageOptions={rowsPerPageOptions}\n        defaultRowsPerPageValue=\"10\"\n        showFirstLastButtons\n        showPageInput\n        pageInputLabel=\"Page\" />\n</div>;",
-          "description": "A visual-regression matrix for the dark theme. Not documentation: see the axis stories above."
+          "description": "A visual-regression matrix for the dark theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { TablePagination } from '@hcl-software/enchanted-react-components';"
@@ -17173,13 +17173,13 @@
           "id": "components-data-display-tablerow--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args) => (\n  <Table>\n    {getEnumValues(TableSize).flatMap((size) => [\n      <TableRow key={`${size}-default`} {...args} size={size} />,\n      <TableRow\n        key={`${size}-selected`}\n        {...args}\n        size={size}\n        selected\n        showCheckboxAtRest\n        checkbox={<Checkbox aria-label=\"Select Dave Jones\" disablePadding checked />}\n      />,\n      <TableRow\n        key={`${size}-checkbox`}\n        {...args}\n        size={size}\n        showCheckboxAtRest\n        checkbox={<Checkbox aria-label=\"Select Dave Jones\" disablePadding />}\n      />,\n    ])}\n  </Table>\n);",
-          "description": "A visual-regression matrix for the light theme. Not documentation: see the axis stories above."
+          "description": "A visual-regression matrix for the light theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-data-display-tablerow--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args) => (\n  <Table>\n    {getEnumValues(TableSize).flatMap((size) => [\n      <TableRow key={`${size}-default`} {...args} size={size} />,\n      <TableRow\n        key={`${size}-selected`}\n        {...args}\n        size={size}\n        selected\n        showCheckboxAtRest\n        checkbox={<Checkbox aria-label=\"Select Dave Jones\" disablePadding checked />}\n      />,\n      <TableRow\n        key={`${size}-checkbox`}\n        {...args}\n        size={size}\n        showCheckboxAtRest\n        checkbox={<Checkbox aria-label=\"Select Dave Jones\" disablePadding />}\n      />,\n    ])}\n  </Table>\n);",
-          "description": "A visual-regression matrix for the dark theme. Not documentation: see the axis stories above."
+          "description": "A visual-regression matrix for the dark theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Checkbox, Table, TableCell, TableRow } from '@hcl-software/enchanted-react-components';\nimport { TableCell, TableCellType } from '../TableCell';\nimport { Checkbox } from '../Checkbox';"
@@ -17344,13 +17344,13 @@
           "id": "components-data-display-tabletoolbar--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = () => <div\n    style={{ display: 'flex', flexDirection: 'column', gap: 'var(--padding-xl)' }}>\n    <TableToolbar\n        selectionLabel=\"2 selected\"\n        clearSelectionLabel=\"Clear selection\"\n        actions={[\n          { label: 'Download', icon: <DownloadIcon /> },\n          { label: 'Move', icon: <MoveIcon /> },\n          { label: 'Delete', icon: <DeleteIcon />, color: ButtonColor.Error },\n          { label: 'More actions', icon: <OverflowMenuIcon /> },\n        ]}\n        aria-label=\"Icon actions\" />\n    <TableToolbar\n        selectionLabel=\"2 selected\"\n        clearSelectionLabel=\"Clear selection\"\n        aria-label=\"Labelled actions\"\n        actions={labelledActions} />\n</div>;",
-          "description": "A visual-regression matrix for the light theme. Not documentation: see the axis stories above."
+          "description": "A visual-regression matrix for the light theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-data-display-tabletoolbar--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = () => <div\n    style={{ display: 'flex', flexDirection: 'column', gap: 'var(--padding-xl)' }}>\n    <TableToolbar\n        selectionLabel=\"2 selected\"\n        clearSelectionLabel=\"Clear selection\"\n        actions={[\n          { label: 'Download', icon: <DownloadIcon /> },\n          { label: 'Move', icon: <MoveIcon /> },\n          { label: 'Delete', icon: <DeleteIcon />, color: ButtonColor.Error },\n          { label: 'More actions', icon: <OverflowMenuIcon /> },\n        ]}\n        aria-label=\"Icon actions\" />\n    <TableToolbar\n        selectionLabel=\"2 selected\"\n        clearSelectionLabel=\"Clear selection\"\n        aria-label=\"Labelled actions\"\n        actions={labelledActions} />\n</div>;",
-          "description": "A visual-regression matrix for the dark theme. Not documentation: see the axis stories above."
+          "description": "A visual-regression matrix for the dark theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import DeleteIcon from '@hcl-software/enchanted-icons-react/carbon/es/delete';\nimport DownloadIcon from '@hcl-software/enchanted-icons-react/carbon/es/download';\nimport MoveIcon from '@hcl-software/enchanted-icons-react/carbon/es/folder--move-to';\nimport OverflowMenuIcon from '@hcl-software/enchanted-icons-react/carbon/es/overflow-menu--horizontal';\nimport { TableToolbar } from '@hcl-software/enchanted-react-components';\nimport { ButtonColor } from '../Button';"
@@ -17505,13 +17505,13 @@
           "id": "components-navigation-tabs--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args) => (\n  <div style={{ display: 'grid', gap: 'calc(var(--padding-xl) * 2)', fontFamily: 'var(--font-family)' }}>\n    {(['horizontal', 'vertical'] as const).flatMap((orientation) =>\n      [true, false].map((showDivider) => (\n        <Tabs key={`${orientation}-${String(showDivider)}`} {...args} orientation={orientation} showDivider={showDivider}>\n          <Tab value=\"overview\" startIcon={<SettingsIcon />}>\n            Overview\n          </Tab>\n          <Tab value=\"activity\" aria-label=\"Activity, 3 new\" badge={<Badge background={BadgeBackground.None}>3</Badge>}>\n            Activity\n          </Tab>\n          <Tab value=\"settings\" disabled>\n            Settings\n          </Tab>\n        </Tabs>\n      )),\n    )}\n  </div>\n);",
-          "description": "Review every Tabs variant (orientation, divider, icon, badge, disabled) against the light theme during visual regression checks."
+          "description": "Review every Tabs variant (orientation, divider, icon, badge, disabled) against the light theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-navigation-tabs--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args) => (\n  <div style={{ display: 'grid', gap: 'calc(var(--padding-xl) * 2)', fontFamily: 'var(--font-family)' }}>\n    {(['horizontal', 'vertical'] as const).flatMap((orientation) =>\n      [true, false].map((showDivider) => (\n        <Tabs key={`${orientation}-${String(showDivider)}`} {...args} orientation={orientation} showDivider={showDivider}>\n          <Tab value=\"overview\" startIcon={<SettingsIcon />}>\n            Overview\n          </Tab>\n          <Tab value=\"activity\" aria-label=\"Activity, 3 new\" badge={<Badge background={BadgeBackground.None}>3</Badge>}>\n            Activity\n          </Tab>\n          <Tab value=\"settings\" disabled>\n            Settings\n          </Tab>\n        </Tabs>\n      )),\n    )}\n  </div>\n);",
-          "description": "Review every Tabs variant (orientation, divider, icon, badge, disabled) against the dark theme during visual regression checks."
+          "description": "Review every Tabs variant (orientation, divider, icon, badge, disabled) against the dark theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Badge, Tab, Tabs, TabsPanel } from '@hcl-software/enchanted-react-components';\nimport SettingsIcon from '@hcl-software/enchanted-icons-react/carbon/es/settings';"
@@ -17785,13 +17785,13 @@
           "id": "components-navigation-tabsdynamic--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args) => (\n  <div style={{ display: 'grid', gap: 'var(--padding-lg)', fontFamily: 'var(--font-family)' }}>\n    {values(TabDynamicSurface).flatMap((surface) =>\n      [false, true].flatMap((showOverflowButton) =>\n        [true, false].map((showAddButton) => (\n          <div\n            key={`${surface}-${String(showOverflowButton)}-${String(showAddButton)}`}\n            style={{\n              padding: 'var(--padding-sm)',\n              background:\n                surface === TabDynamicSurface.Canvas ? 'var(--color-background-canvas)' : 'var(--color-background-primary)',\n            }}\n          >\n            <TabsDynamic {...args} surface={surface} showOverflowButton={showOverflowButton} showAddButton={showAddButton}>\n              {titles.slice(0, 3).map((title) => (\n                <TabDynamic key={title} value={title}>\n                  {title}\n                </TabDynamic>\n              ))}\n            </TabsDynamic>\n          </div>\n        )),\n      ),\n    )}\n  </div>\n);",
-          "description": "Review every TabsDynamic variant (surface, overflow button, add button) against the light theme during visual regression checks."
+          "description": "Review every TabsDynamic variant (surface, overflow button, add button) against the light theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-navigation-tabsdynamic--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args) => (\n  <div style={{ display: 'grid', gap: 'var(--padding-lg)', fontFamily: 'var(--font-family)' }}>\n    {values(TabDynamicSurface).flatMap((surface) =>\n      [false, true].flatMap((showOverflowButton) =>\n        [true, false].map((showAddButton) => (\n          <div\n            key={`${surface}-${String(showOverflowButton)}-${String(showAddButton)}`}\n            style={{\n              padding: 'var(--padding-sm)',\n              background:\n                surface === TabDynamicSurface.Canvas ? 'var(--color-background-canvas)' : 'var(--color-background-primary)',\n            }}\n          >\n            <TabsDynamic {...args} surface={surface} showOverflowButton={showOverflowButton} showAddButton={showAddButton}>\n              {titles.slice(0, 3).map((title) => (\n                <TabDynamic key={title} value={title}>\n                  {title}\n                </TabDynamic>\n              ))}\n            </TabsDynamic>\n          </div>\n        )),\n      ),\n    )}\n  </div>\n);",
-          "description": "Review every TabsDynamic variant (surface, overflow button, add button) against the dark theme during visual regression checks."
+          "description": "Review every TabsDynamic variant (surface, overflow button, add button) against the dark theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { TabDynamic, TabsDynamic, TabsPanel } from '@hcl-software/enchanted-react-components';"
@@ -17984,13 +17984,13 @@
           "id": "components-data-display-tag--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args) => {\n  const emphases = getEnumValues(TagEmphasis);\n  return (\n    <div\n      style={{\n        display: 'grid',\n        gridTemplateColumns: `max-content repeat(${emphases.length}, max-content)`,\n        alignItems: 'center',\n        justifyItems: 'start',\n        gap: 'calc(var(--padding-sm) * 2) calc(var(--padding-sm) * 3)',\n      }}\n    >\n      <span />\n      {emphases.map((emphasis) => (\n        <strong key={emphasis}>{emphasis}</strong>\n      ))}\n      {getEnumValues(TagType).map((type) => (\n        <Fragment key={type}>\n          <span>{type}</span>\n          {emphases.map((emphasis) => (\n            <Tag key={emphasis} {...args} type={type} emphasis={emphasis}>\n              Tag\n            </Tag>\n          ))}\n        </Fragment>\n      ))}\n    </div>\n  );\n};",
-          "description": "Every type and emphasis combination, in the light theme, for visual regression review. Not documentation: learn\nfrom the axis stories above. Types are rows and emphasis levels are columns."
+          "description": "Every type and emphasis combination, in the light theme, for visual regression review. Not documentation: learn\nfrom the axis stories above. Types are rows and emphasis levels are columns.\nShown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-data-display-tag--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args) => {\n  const emphases = getEnumValues(TagEmphasis);\n  return (\n    <div\n      style={{\n        display: 'grid',\n        gridTemplateColumns: `max-content repeat(${emphases.length}, max-content)`,\n        alignItems: 'center',\n        justifyItems: 'start',\n        gap: 'calc(var(--padding-sm) * 2) calc(var(--padding-sm) * 3)',\n      }}\n    >\n      <span />\n      {emphases.map((emphasis) => (\n        <strong key={emphasis}>{emphasis}</strong>\n      ))}\n      {getEnumValues(TagType).map((type) => (\n        <Fragment key={type}>\n          <span>{type}</span>\n          {emphases.map((emphasis) => (\n            <Tag key={emphasis} {...args} type={type} emphasis={emphasis}>\n              Tag\n            </Tag>\n          ))}\n        </Fragment>\n      ))}\n    </div>\n  );\n};",
-          "description": "Every type and emphasis combination, in the dark theme, for visual regression review. Not documentation: learn\nfrom the axis stories above. Types are rows and emphasis levels are columns."
+          "description": "Every type and emphasis combination, in the dark theme, for visual regression review. Not documentation: learn\nfrom the axis stories above. Types are rows and emphasis levels are columns.\nShown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Fragment } from 'react';\nimport { Tag } from '@hcl-software/enchanted-react-components';\nimport WarningIcon from '@hcl-software/enchanted-icons-react/carbon/es/warning';"
@@ -18760,14 +18760,14 @@
           "id": "components-inputs-textfield--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = (args) => <Matrix args={args} />;",
-          "description": "Every state, size and line mode in the light theme, for visual regression review.",
+          "description": "Every state, size and line mode in the light theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left.",
           "warning": "Incomplete snippet: `fieldWidth` could not be resolved statically."
         },
         {
           "id": "components-inputs-textfield--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = (args) => <Matrix args={args} />;",
-          "description": "Every state, size and line mode in the dark theme, for visual regression review.",
+          "description": "Every state, size and line mode in the dark theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left.",
           "warning": "Incomplete snippet: `fieldWidth` could not be resolved statically."
         }
       ],
@@ -18780,7 +18780,7 @@
       "jsDocTags": {},
       "error": {
         "name": "No component import found",
-        "message": "No component file found for the \"Demo\" component.\n  83 | };\n  84 |\n> 85 | const meta = {\n     | ^\n  86 |   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.\n  87 |   parameters: { chromatic: { disableSnapshot: true } },\n  88 |   title: 'Components/Feedback/Toast',\n\n./src/components/Toast/Toast.stories.tsx:\n/* ======================================================================== *\n * Copyright 2026 HCL America Inc.                                          *\n * Licensed under the Apache License, Version 2.0 (the \"License\");          *\n * you may not use this file except in compliance with the License.         *\n * You may obtain a copy of the License at                                  *\n *                                                                          *\n * http://www.apache.org/licenses/LICENSE-2.0                               *\n *                                                                          *\n * Unless required by applicable law or agreed to in writing, software      *\n * distributed under the License is distributed on an \"AS IS\" BASIS,        *\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *\n * See the License for the specific language governing permissions and      *\n * limitations under the License.                                           *\n * ======================================================================== */\n\nimport { useCallback, useEffect, useRef } from 'react';\nimport type { ReactElement } from 'react';\nimport type { Meta, StoryObj } from '@storybook/react-vite';\nimport { Button } from '../Button';\nimport { ThemeMode, usePortalContainer } from '../../theme';\nimport { ToastProvider, ToastType, useToast } from './Toast';\nimport type { ToastOptions } from './Toast';\n\n/**\n * Extract values from const objects while filtering out Storybook's injected metadata\n * (`displayName` and `__docgenInfo`).\n */\nconst getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>\n  Object.entries(options)\n    .filter(([key]) => key !== 'displayName' && key !== '__docgenInfo')\n    .map(([, value]) => value as T[keyof T]);\n\ninterface DemoProps extends ToastOptions {\n  /** Text of the button that shows the toast. */\n  triggerLabel?: string;\n  /**\n   * Most toasts shown at once. This is the `limit` of the `ToastProvider`, which the story sets from this\n   * control, and not an option of one toast. Press the button more than `limit` times to see the oldest hide.\n   * @default 3\n   */\n  limit?: number;\n}\n\n/**\n * A toast with the given options, shown on load. A toast is created from code, so the story also has a\n * button to show it again. While the toast is open, changing a control updates it in place.\n */\nconst Demo = ({ triggerLabel = 'Show toast', ...options }: DemoProps) => {\n  const toast = useToast();\n  const openId = useRef<string | undefined>(undefined);\n  const { message, type, actionLabel, showClose, timeout, priority } = options;\n\n  const show = useCallback(() => {\n    const id = toast.add({\n      message,\n      type,\n      actionLabel,\n      showClose,\n      timeout,\n      priority,\n      onClose: () => {\n        // A toast closed to make room for its replacement must not clear the replacement's id.\n        if (openId.current === id) openId.current = undefined;\n      },\n    });\n    openId.current = id;\n  }, [toast, message, type, actionLabel, showClose, timeout, priority]);\n\n  // Show the toast once the `ThemeProvider` boundary is ready, so the story is not empty on load.\n  const container = usePortalContainer();\n  useEffect(() => {\n    if (container) show();\n    // Only the container decides when to show the first toast; the button shows more.\n  }, [container]);\n\n  useEffect(() => {\n    if (openId.current === undefined) return;\n    toast.update(openId.current, { message, type, actionLabel, showClose, timeout, priority });\n    // Runs when a control changes, not when the toast opens or closes.\n  }, [message, type, actionLabel, showClose, timeout, priority]);\n\n  return <Button onClick={show}>{triggerLabel}</Button>;\n};\n\nconst meta = {\n  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.\n  parameters: { chromatic: { disableSnapshot: true } },\n  title: 'Components/Feedback/Toast',\n  component: Demo,\n  tags: ['autodocs'],\n  args: { message: 'Alert message.', limit: 3, timeout: 0 },\n  argTypes: {\n    type: { control: 'select', options: getEnumValues(ToastType) },\n    limit: { control: { type: 'number', min: 1, step: 1 } },\n  },\n  decorators: [\n    (Story, { args }) => (\n      <ToastProvider limit={args.limit}>\n        <Story />\n      </ToastProvider>\n    ),\n  ],\n} satisfies Meta<typeof Demo>;\n\nexport default meta;\n\ntype Story = StoryObj<typeof meta>;\n\n/** A toast with a message, shown on load. Change the controls to try the other options, and press the button to show it again. */\nexport const Default: Story = {};\n\n/**\n * Shows the given toasts once the `ThemeProvider` boundary is ready, and keeps them open unless a toast sets its own `timeout`. Without the container the toasts would render outside the style boundary.\n */\nconst ShowToasts = ({ toasts }: { toasts: ToastOptions[] }) => {\n  const toast = useToast();\n  const container = usePortalContainer();\n\n  useEffect(() => {\n    if (!container) return undefined;\n    const ids = toasts.map((options) => toast.add({ timeout: 0, ...options }));\n    return () => ids.forEach((id) => toast.close(id));\n    // The toasts are fixed for the story; only the container decides when to show them.\n  }, [container]);\n\n  return null;\n};\n\nconst typeToasts = (options?: Partial<ToastOptions>): ToastOptions[] =>\n  getEnumValues(ToastType).map((type) => ({ type, message: 'Alert message.', ...options }));\n\n/** One toast per type, shown on load. The provider `limit` is raised so all of them fit. */\nconst typesStory = (options?: Partial<ToastOptions>): Story => ({\n  decorators: [\n    (Story: () => ReactElement) => (\n      <ToastProvider limit={getEnumValues(ToastType).length}>\n        <Story />\n      </ToastProvider>\n    ),\n  ],\n  render: () => <ShowToasts toasts={typeToasts(options)} />,\n});\n\n/** The four types: `warning`, `info`, `error` and `success` change the icon and the color. */\nexport const Types: Story = typesStory();\n\n/** An `actionLabel` adds an action button. `onAction` runs when it is clicked, and the toast stays open. */\nexport const WithAction: Story = typesStory({ actionLabel: 'Undo' });\n\n/** `showClose` adds a close button, for a toast that should stay until the user dismisses it. */\nexport const WithClose: Story = typesStory({ showClose: true });\n\n/** `timeout: 0` keeps the toast open until it is closed, so a toast with an action does not vanish before it is used. */\nexport const Persistent: Story = typesStory({ timeout: 0, showClose: true, actionLabel: 'Undo' });\n\nconst everyToast: ToastOptions[] = getEnumValues(ToastType).flatMap((type) => [\n  { type, message: 'Alert message.' },\n  { type, message: 'Alert message.', actionLabel: 'Button', showClose: true },\n]);\n\n// The stories below show every type, with and without the action and close buttons, on load, for visual\n// regression review in Chromatic. Not documentation, so they stay out of the docs page. All eight toasts\n// fit because the provider `limit` is raised to eight.\nconst visual = {\n  tags: ['visual', '!autodocs'],\n  parameters: { chromatic: { delay: 500, disableSnapshot: false } },\n  decorators: [\n    (Story: () => ReactElement) => (\n      <ToastProvider limit={everyToast.length}>\n        <Story />\n      </ToastProvider>\n    ),\n  ],\n  render: () => <ShowToasts toasts={everyToast} />,\n};\n\n/** Every type, with and without the action and close buttons, in the light theme, for visual regression review. */\nexport const AllVariantsLight: Story = {\n  ...visual,\n  name: 'AllVariants-Light',\n  globals: { theme: ThemeMode.Light },\n};\n\n/** Every type, with and without the action and close buttons, in the dark theme, for visual regression review. */\nexport const AllVariantsDark: Story = {\n  ...visual,\n  name: 'AllVariants-Dark',\n  globals: { theme: ThemeMode.Dark },\n};\n"
+        "message": "No component file found for the \"Demo\" component.\n  84 | };\n  85 |\n> 86 | const meta = {\n     | ^\n  87 |   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.\n  88 |   parameters: { chromatic: { disableSnapshot: true } },\n  89 |   title: 'Components/Feedback/Toast',\n\n./src/components/Toast/Toast.stories.tsx:\n/* ======================================================================== *\n * Copyright 2026 HCL America Inc.                                          *\n * Licensed under the Apache License, Version 2.0 (the \"License\");          *\n * you may not use this file except in compliance with the License.         *\n * You may obtain a copy of the License at                                  *\n *                                                                          *\n * http://www.apache.org/licenses/LICENSE-2.0                               *\n *                                                                          *\n * Unless required by applicable law or agreed to in writing, software      *\n * distributed under the License is distributed on an \"AS IS\" BASIS,        *\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. *\n * See the License for the specific language governing permissions and      *\n * limitations under the License.                                           *\n * ======================================================================== */\n\nimport { useCallback, useEffect, useRef } from 'react';\nimport type { ReactElement } from 'react';\nimport type { Meta, StoryObj } from '@storybook/react-vite';\nimport { Button } from '../Button';\nimport { ThemeMode, usePortalContainer } from '../../theme';\nimport { bothDirections } from '../../storybook/withBothDirections';\nimport { ToastProvider, ToastType, useToast } from './Toast';\nimport type { ToastOptions } from './Toast';\n\n/**\n * Extract values from const objects while filtering out Storybook's injected metadata\n * (`displayName` and `__docgenInfo`).\n */\nconst getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>\n  Object.entries(options)\n    .filter(([key]) => key !== 'displayName' && key !== '__docgenInfo')\n    .map(([, value]) => value as T[keyof T]);\n\ninterface DemoProps extends ToastOptions {\n  /** Text of the button that shows the toast. */\n  triggerLabel?: string;\n  /**\n   * Most toasts shown at once. This is the `limit` of the `ToastProvider`, which the story sets from this\n   * control, and not an option of one toast. Press the button more than `limit` times to see the oldest hide.\n   * @default 3\n   */\n  limit?: number;\n}\n\n/**\n * A toast with the given options, shown on load. A toast is created from code, so the story also has a\n * button to show it again. While the toast is open, changing a control updates it in place.\n */\nconst Demo = ({ triggerLabel = 'Show toast', ...options }: DemoProps) => {\n  const toast = useToast();\n  const openId = useRef<string | undefined>(undefined);\n  const { message, type, actionLabel, showClose, timeout, priority } = options;\n\n  const show = useCallback(() => {\n    const id = toast.add({\n      message,\n      type,\n      actionLabel,\n      showClose,\n      timeout,\n      priority,\n      onClose: () => {\n        // A toast closed to make room for its replacement must not clear the replacement's id.\n        if (openId.current === id) openId.current = undefined;\n      },\n    });\n    openId.current = id;\n  }, [toast, message, type, actionLabel, showClose, timeout, priority]);\n\n  // Show the toast once the `ThemeProvider` boundary is ready, so the story is not empty on load.\n  const container = usePortalContainer();\n  useEffect(() => {\n    if (container) show();\n    // Only the container decides when to show the first toast; the button shows more.\n  }, [container]);\n\n  useEffect(() => {\n    if (openId.current === undefined) return;\n    toast.update(openId.current, { message, type, actionLabel, showClose, timeout, priority });\n    // Runs when a control changes, not when the toast opens or closes.\n  }, [message, type, actionLabel, showClose, timeout, priority]);\n\n  return <Button onClick={show}>{triggerLabel}</Button>;\n};\n\nconst meta = {\n  // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.\n  parameters: { chromatic: { disableSnapshot: true } },\n  title: 'Components/Feedback/Toast',\n  component: Demo,\n  tags: ['autodocs'],\n  args: { message: 'Alert message.', limit: 3, timeout: 0 },\n  argTypes: {\n    type: { control: 'select', options: getEnumValues(ToastType) },\n    limit: { control: { type: 'number', min: 1, step: 1 } },\n  },\n  decorators: [\n    (Story, { args }) => (\n      <ToastProvider limit={args.limit}>\n        <Story />\n      </ToastProvider>\n    ),\n  ],\n} satisfies Meta<typeof Demo>;\n\nexport default meta;\n\ntype Story = StoryObj<typeof meta>;\n\n/** A toast with a message, shown on load. Change the controls to try the other options, and press the button to show it again. */\nexport const Default: Story = {};\n\n/**\n * Shows the given toasts once the `ThemeProvider` boundary is ready, and keeps them open unless a toast sets its own `timeout`. Without the container the toasts would render outside the style boundary.\n */\nconst ShowToasts = ({ toasts }: { toasts: ToastOptions[] }) => {\n  const toast = useToast();\n  const container = usePortalContainer();\n\n  useEffect(() => {\n    if (!container) return undefined;\n    const ids = toasts.map((options) => toast.add({ timeout: 0, ...options }));\n    return () => ids.forEach((id) => toast.close(id));\n    // The toasts are fixed for the story; only the container decides when to show them.\n  }, [container]);\n\n  return null;\n};\n\nconst typeToasts = (options?: Partial<ToastOptions>): ToastOptions[] =>\n  getEnumValues(ToastType).map((type) => ({ type, message: 'Alert message.', ...options }));\n\n/** One toast per type, shown on load. The provider `limit` is raised so all of them fit. */\nconst typesStory = (options?: Partial<ToastOptions>): Story => ({\n  decorators: [\n    (Story: () => ReactElement) => (\n      <ToastProvider limit={getEnumValues(ToastType).length}>\n        <Story />\n      </ToastProvider>\n    ),\n  ],\n  render: () => <ShowToasts toasts={typeToasts(options)} />,\n});\n\n/** The four types: `warning`, `info`, `error` and `success` change the icon and the color. */\nexport const Types: Story = typesStory();\n\n/** An `actionLabel` adds an action button. `onAction` runs when it is clicked, and the toast stays open. */\nexport const WithAction: Story = typesStory({ actionLabel: 'Undo' });\n\n/** `showClose` adds a close button, for a toast that should stay until the user dismisses it. */\nexport const WithClose: Story = typesStory({ showClose: true });\n\n/** `timeout: 0` keeps the toast open until it is closed, so a toast with an action does not vanish before it is used. */\nexport const Persistent: Story = typesStory({ timeout: 0, showClose: true, actionLabel: 'Undo' });\n\nconst everyToast: ToastOptions[] = getEnumValues(ToastType).flatMap((type) => [\n  { type, message: 'Alert message.' },\n  { type, message: 'Alert message.', actionLabel: 'Button', showClose: true },\n]);\n\n// The stories below show every type, with and without the action and close buttons, on load, for visual\n// regression review in Chromatic. Not documentation, so they stay out of the docs page. All eight toasts\n// fit because the provider `limit` is raised to eight.\nconst visual = {\n  tags: ['visual', '!autodocs'],\n  parameters: { chromatic: { delay: 500, disableSnapshot: false } },\n  decorators: [\n    (Story: () => ReactElement) => (\n      <ToastProvider limit={everyToast.length}>\n        <Story />\n      </ToastProvider>\n    ),\n  ],\n  render: () => <ShowToasts toasts={everyToast} />,\n};\n\n/** Every type, with and without the action and close buttons, in the light theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left. */\nexport const AllVariantsLight: Story = {\n  ...visual,\n  name: 'AllVariants-Light',\n  decorators: [...visual.decorators, ...bothDirections.decorators],\n  parameters: { ...visual.parameters, ...bothDirections.parameters },\n  globals: { theme: ThemeMode.Light },\n};\n\n/** Every type, with and without the action and close buttons, in the dark theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left. */\nexport const AllVariantsDark: Story = {\n  ...visual,\n  name: 'AllVariants-Dark',\n  decorators: [...visual.decorators, ...bothDirections.decorators],\n  parameters: { ...visual.parameters, ...bothDirections.parameters },\n  globals: { theme: ThemeMode.Dark },\n};\n\n"
       },
       "stories": [
         {
@@ -18796,7 +18796,7 @@
           "name": "Types",
           "error": {
             "name": "SyntaxError",
-            "message": "Expected story to be csf factory, function or an object expression\n  143 |\n  144 | /** The four types: `warning`, `info`, `error` and `success` change the icon and the color. */\n> 145 | export const Types: Story = typesStory();\n      |                             ^^^^^^^^^^^^\n  146 |\n  147 | /** An `actionLabel` adds an action button. `onAction` runs when it is clicked, and the toast stays open. */\n  148 | export const WithAction: Story = typesStory({ actionLabel: 'Undo' });"
+            "message": "Expected story to be csf factory, function or an object expression\n  144 |\n  145 | /** The four types: `warning`, `info`, `error` and `success` change the icon and the color. */\n> 146 | export const Types: Story = typesStory();\n      |                             ^^^^^^^^^^^^\n  147 |\n  148 | /** An `actionLabel` adds an action button. `onAction` runs when it is clicked, and the toast stays open. */\n  149 | export const WithAction: Story = typesStory({ actionLabel: 'Undo' });"
           }
         },
         {
@@ -18804,7 +18804,7 @@
           "name": "With Action",
           "error": {
             "name": "SyntaxError",
-            "message": "Expected story to be csf factory, function or an object expression\n  146 |\n  147 | /** An `actionLabel` adds an action button. `onAction` runs when it is clicked, and the toast stays open. */\n> 148 | export const WithAction: Story = typesStory({ actionLabel: 'Undo' });\n      |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  149 |\n  150 | /** `showClose` adds a close button, for a toast that should stay until the user dismisses it. */\n  151 | export const WithClose: Story = typesStory({ showClose: true });"
+            "message": "Expected story to be csf factory, function or an object expression\n  147 |\n  148 | /** An `actionLabel` adds an action button. `onAction` runs when it is clicked, and the toast stays open. */\n> 149 | export const WithAction: Story = typesStory({ actionLabel: 'Undo' });\n      |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  150 |\n  151 | /** `showClose` adds a close button, for a toast that should stay until the user dismisses it. */\n  152 | export const WithClose: Story = typesStory({ showClose: true });"
           }
         },
         {
@@ -18812,7 +18812,7 @@
           "name": "With Close",
           "error": {
             "name": "SyntaxError",
-            "message": "Expected story to be csf factory, function or an object expression\n  149 |\n  150 | /** `showClose` adds a close button, for a toast that should stay until the user dismisses it. */\n> 151 | export const WithClose: Story = typesStory({ showClose: true });\n      |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  152 |\n  153 | /** `timeout: 0` keeps the toast open until it is closed, so a toast with an action does not vanish before it is used. */\n  154 | export const Persistent: Story = typesStory({ timeout: 0, showClose: true, actionLabel: 'Undo' });"
+            "message": "Expected story to be csf factory, function or an object expression\n  150 |\n  151 | /** `showClose` adds a close button, for a toast that should stay until the user dismisses it. */\n> 152 | export const WithClose: Story = typesStory({ showClose: true });\n      |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  153 |\n  154 | /** `timeout: 0` keeps the toast open until it is closed, so a toast with an action does not vanish before it is used. */\n  155 | export const Persistent: Story = typesStory({ timeout: 0, showClose: true, actionLabel: 'Undo' });"
           }
         },
         {
@@ -18820,20 +18820,20 @@
           "name": "Persistent",
           "error": {
             "name": "SyntaxError",
-            "message": "Expected story to be csf factory, function or an object expression\n  152 |\n  153 | /** `timeout: 0` keeps the toast open until it is closed, so a toast with an action does not vanish before it is used. */\n> 154 | export const Persistent: Story = typesStory({ timeout: 0, showClose: true, actionLabel: 'Undo' });\n      |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  155 |\n  156 | const everyToast: ToastOptions[] = getEnumValues(ToastType).flatMap((type) => [\n  157 |   { type, message: 'Alert message.' },"
+            "message": "Expected story to be csf factory, function or an object expression\n  153 |\n  154 | /** `timeout: 0` keeps the toast open until it is closed, so a toast with an action does not vanish before it is used. */\n> 155 | export const Persistent: Story = typesStory({ timeout: 0, showClose: true, actionLabel: 'Undo' });\n      |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  156 |\n  157 | const everyToast: ToastOptions[] = getEnumValues(ToastType).flatMap((type) => [\n  158 |   { type, message: 'Alert message.' },"
           }
         },
         {
           "id": "components-feedback-toast--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = () => <ShowToasts toasts={everyToast} />;",
-          "description": "Every type, with and without the action and close buttons, in the light theme, for visual regression review."
+          "description": "Every type, with and without the action and close buttons, in the light theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-feedback-toast--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = () => <ShowToasts toasts={everyToast} />;",
-          "description": "Every type, with and without the action and close buttons, in the dark theme, for visual regression review."
+          "description": "Every type, with and without the action and close buttons, in the dark theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import { Button, ToastProvider } from '@hcl-software/enchanted-react-components';"
@@ -19116,14 +19116,14 @@
           "id": "components-inputs-togglebutton--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = () => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: 'calc(var(--padding-sm) * 4)' }}>\n    <AllVariantsTable inverse={false} />\n    <div style={{ padding: 'calc(var(--padding-sm) * 2)', background: 'var(--color-background-primary-inverse)' }}>\n      <AllVariantsTable inverse />\n    </div>\n  </div>\n);",
-          "description": "Every variant, size, state and the compact version, in the light theme, for visual regression review. Not\ndocumentation: learn from the axis stories above. The inverse colors are in the table on a dark surface.\n`extraSmall` shows a label, since Figma defines it as text only."
+          "description": "Every variant, size, state and the compact version, in the light theme, for visual regression review. Not\ndocumentation: learn from the axis stories above. The inverse colors are in the table on a dark surface.\n`extraSmall` shows a label, since Figma defines it as text only.\nShown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-inputs-togglebutton--all-variants-dark",
           "name": "AllVariants-Dark",
           "error": {
             "name": "SyntaxError",
-            "message": "Expected render to be an arrow function or function expression\n  213 |   tags: ['visual', '!autodocs'],\n  214 |   globals: { theme: ThemeMode.Dark },\n> 215 |   render: AllVariantsLight.render,\n      |           ^^^^^^^^^^^^^^^^^^^^^^^\n  216 | };\n  217 |"
+            "message": "Expected render to be an arrow function or function expression\n  217 |   tags: ['visual', '!autodocs'],\n  218 |   globals: { theme: ThemeMode.Dark },\n> 219 |   render: AllVariantsLight.render,\n      |           ^^^^^^^^^^^^^^^^^^^^^^^\n  220 | };\n  221 |\n  222 |"
           }
         }
       ],
@@ -19330,14 +19330,14 @@
           "id": "components-inputs-togglebuttongroup--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = () => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: 'calc(var(--padding-sm) * 4)' }}>\n    <GroupTable inverse={false} />\n    <div style={{ padding: 'calc(var(--padding-sm) * 2)', background: 'var(--color-background-primary-inverse)' }}>\n      <GroupTable inverse />\n    </div>\n  </div>\n);",
-          "description": "Every size with and without `disablePadding`, with two neighbors pressed to show the shared border, in the light\ntheme, for visual regression review. The inverse colors are below on a dark surface. Not documentation."
+          "description": "Every size with and without `disablePadding`, with two neighbors pressed to show the shared border, in the light\ntheme, for visual regression review. The inverse colors are below on a dark surface. Not documentation.\nShown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-inputs-togglebuttongroup--all-variants-dark",
           "name": "AllVariants-Dark",
           "error": {
             "name": "SyntaxError",
-            "message": "Expected render to be an arrow function or function expression\n  178 |   tags: ['visual', '!autodocs'],\n  179 |   globals: { theme: ThemeMode.Dark },\n> 180 |   render: AllVariantsLight.render,\n      |           ^^^^^^^^^^^^^^^^^^^^^^^\n  181 | };\n  182 |"
+            "message": "Expected render to be an arrow function or function expression\n  182 |   tags: ['visual', '!autodocs'],\n  183 |   globals: { theme: ThemeMode.Dark },\n> 184 |   render: AllVariantsLight.render,\n      |           ^^^^^^^^^^^^^^^^^^^^^^^\n  185 | };\n  186 |\n  187 |"
           }
         }
       ],
@@ -19465,13 +19465,13 @@
           "id": "components-navigation-toolbar--all-variants-light",
           "name": "All Variants Light",
           "snippet": "const AllVariantsLight = () => <AllVariantsMatrix />;",
-          "description": "Visual regression snapshot of every toolbar size with pressed and disabled items in the light theme."
+          "description": "Visual regression snapshot of every toolbar size with pressed and disabled items in the light theme. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-navigation-toolbar--all-variants-dark",
           "name": "All Variants Dark",
           "snippet": "const AllVariantsDark = () => <AllVariantsMatrix />;",
-          "description": "Visual regression snapshot of every toolbar size with pressed and disabled items in the dark theme."
+          "description": "Visual regression snapshot of every toolbar size with pressed and disabled items in the dark theme. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import AddIcon from '@hcl-software/enchanted-icons-react/carbon/es/add';\nimport {\n  Button,\n  ToggleButton,\n  ToggleButtonGroup,\n  Toolbar,\n  ToolbarButton,\n  ToolbarSeparator,\n} from '@hcl-software/enchanted-react-components';"
@@ -19665,13 +19665,13 @@
           "id": "components-data-display-tooltip--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = args => <div\n    style={{ display: 'flex', gap: 'calc(var(--padding-xl) * 5)', fontFamily: 'var(--font-family)' }}>\n    {SIZES.map((size) => (\n      <Tooltip key={size} {...args} size={size} title={size}>\n        {args.children}\n      </Tooltip>\n    ))}\n    <Tooltip\n        defaultOpen\n        title=\"A longer explanation that wraps onto a second line because it is wider than three hundred pixels\">\n        (<Button variant={ButtonVariant.Text} color={ButtonColor.Neutral} iconButton icon={<AddIcon />} aria-label=\"Add item\" />)\n    </Tooltip>\n</div>;",
-          "description": "Review every Tooltip variant (size, long text) against the light theme during visual regression checks."
+          "description": "Review every Tooltip variant (size, long text) against the light theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-data-display-tooltip--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = args => <div\n    style={{ display: 'flex', gap: 'calc(var(--padding-xl) * 5)', fontFamily: 'var(--font-family)' }}>\n    {SIZES.map((size) => (\n      <Tooltip key={size} {...args} size={size} title={size}>\n        {args.children}\n      </Tooltip>\n    ))}\n    <Tooltip\n        defaultOpen\n        title=\"A longer explanation that wraps onto a second line because it is wider than three hundred pixels\">\n        (<Button variant={ButtonVariant.Text} color={ButtonColor.Neutral} iconButton icon={<AddIcon />} aria-label=\"Add item\" />)\n    </Tooltip>\n</div>;",
-          "description": "Review every Tooltip variant (size, long text) against the dark theme during visual regression checks."
+          "description": "Review every Tooltip variant (size, long text) against the dark theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import AddIcon from '@hcl-software/enchanted-icons-react/carbon/es/add';\nimport { Button, Tooltip } from '@hcl-software/enchanted-react-components';\nimport { Button, ButtonVariant, ButtonColor } from '../Button';"
@@ -20384,13 +20384,13 @@
           "id": "components-navigation-treeitem--all-variants-light",
           "name": "AllVariants-Light",
           "snippet": "const AllVariantsLight = () => <AllVariantsMatrix />;",
-          "description": "Every variant in the light theme, for visual regression review. Not documentation: learn from the stories above."
+          "description": "Every variant in the light theme, for visual regression review. Not documentation: learn from the stories above. Shown in both text directions: left-to-right, then right-to-left."
         },
         {
           "id": "components-navigation-treeitem--all-variants-dark",
           "name": "AllVariants-Dark",
           "snippet": "const AllVariantsDark = () => <AllVariantsMatrix />;",
-          "description": "Every variant in the dark theme, for visual regression review. Not documentation: learn from the stories above."
+          "description": "Every variant in the dark theme, for visual regression review. Not documentation: learn from the stories above. Shown in both text directions: left-to-right, then right-to-left."
         }
       ],
       "import": "import DocumentIcon from '@hcl-software/enchanted-icons-react/carbon/es/document';\nimport { TreeItem } from '@hcl-software/enchanted-react-components';\nimport { fn } from 'storybook/test';"
@@ -20398,6 +20398,6 @@
   },
   "meta": {
     "docgen": "react-docgen-typescript",
-    "durationMs": 3078
+    "durationMs": 2767
   }
 }
