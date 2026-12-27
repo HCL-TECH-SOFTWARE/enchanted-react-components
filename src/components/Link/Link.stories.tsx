@@ -17,6 +17,7 @@ import { Fragment } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Link, LinkColor, LinkUnderline } from './Link';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { bothDirections } from '../../storybook/withBothDirections';
 
 /**
  * Values of an `as const` object. Storybook's docgen plugin adds `displayName` (a string) and
@@ -169,11 +170,13 @@ const AllVariantsGrid = () => (
  * Every color, underline, external and disabled configuration, on the normal and the inverse surface,
  * in the light theme, for visual regression review. Not documentation: learn from the stories above.
  * Hover, focus, active and visited are checked by hand.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Light },
   render: () => <AllVariantsGrid />,
 };
@@ -182,11 +185,14 @@ export const AllVariantsLight: Story = {
  * Every color, underline, external and disabled configuration, on the normal and the inverse surface,
  * in the dark theme, for visual regression review. Not documentation: learn from the stories above.
  * Hover, focus, active and visited are checked by hand.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Dark },
   render: () => <AllVariantsGrid />,
 };
+
