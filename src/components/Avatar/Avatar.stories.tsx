@@ -19,6 +19,7 @@ import DocumentIcon from '@hcl-software/enchanted-icons-react/carbon/es/document
 import { Avatar, AvatarColor, AvatarEmphasis, AvatarSize, AvatarVariant } from './Avatar';
 import { PresenceBadgeBackground, PresenceBadgeStatus } from '../PresenceBadge';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { bothDirections } from '../../storybook/withBothDirections';
 
 /**
  * Extract values from const objects while filtering out Storybook's injected metadata
@@ -173,11 +174,13 @@ const matrix = (args: Story['args']) => {
 /**
  * Every variant, emphasis, color and size (the thumbnail excepted) with a badge on circular avatars,
  * in the light theme, for visual regression review. Not documentation: learn from the axis stories above.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Light },
   render: (args) => matrix(args),
 };
@@ -185,11 +188,14 @@ export const AllVariantsLight: Story = {
 /**
  * Every variant, emphasis, color and size (the thumbnail excepted) with a badge on circular avatars,
  * in the dark theme, for visual regression review. Not documentation: learn from the axis stories above.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Dark },
   render: (args) => matrix(args),
 };
+

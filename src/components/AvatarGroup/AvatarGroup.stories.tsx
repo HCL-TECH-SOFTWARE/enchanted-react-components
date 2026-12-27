@@ -20,6 +20,7 @@ import type { AvatarGroupSurfaceType } from './AvatarGroup';
 import { Avatar, AvatarColor, AvatarSize } from '../Avatar';
 import { Menu, MenuItem } from '../Menu';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { bothDirections } from '../../storybook/withBothDirections';
 
 /**
  * Extract values from const objects while filtering out Storybook's injected metadata
@@ -196,11 +197,13 @@ const matrix = (args: Story['args']) => (
 /**
  * Every size on every surface in the light theme, for visual regression review. Not
  * documentation: learn from the axis stories above.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsLight: Story = {
   name: 'AllVariants-Light',
   tags: ['visual'],
-  parameters: { chromatic: { disableSnapshot: false } },
+  decorators: bothDirections.decorators,
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   globals: { theme: ThemeMode.Light },
   render: (args) => matrix(args),
 };
@@ -208,11 +211,14 @@ export const AllVariantsLight: Story = {
 /**
  * Every size on every surface in the dark theme, for visual regression review. Not
  * documentation: learn from the axis stories above.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsDark: Story = {
   name: 'AllVariants-Dark',
   tags: ['visual'],
-  parameters: { chromatic: { disableSnapshot: false } },
+  decorators: bothDirections.decorators,
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   globals: { theme: ThemeMode.Dark },
   render: (args) => matrix(args),
 };
+

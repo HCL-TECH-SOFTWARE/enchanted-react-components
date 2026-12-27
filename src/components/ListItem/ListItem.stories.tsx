@@ -20,6 +20,7 @@ import RocketIcon from '@hcl-software/enchanted-icons-react/carbon/es/rocket';
 import type { ListItemProps } from './ListItem';
 import { ListItem, ListItemSize } from './ListItem';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { bothDirections } from '../../storybook/withBothDirections';
 
 /**
  * Values of an `as const` object. Storybook's docgen plugin adds `displayName` (a string) and
@@ -181,11 +182,13 @@ const columns = values(ListItemSize);
 /**
  * Every state and size in the light theme, for visual regression review. Not
  * documentation: learn from the stories above. Focus is checked by hand.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Light },
   render: (args) => (
     <div
@@ -211,11 +214,14 @@ export const AllVariantsLight: Story = {
 /**
  * Every state and size in the dark theme, for visual regression review. Not
  * documentation: learn from the stories above. Focus is checked by hand.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Dark },
   render: AllVariantsLight.render,
 };
+

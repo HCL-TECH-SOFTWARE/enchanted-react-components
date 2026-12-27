@@ -18,6 +18,7 @@ import type { ReactElement } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '../Button';
 import { ThemeMode, usePortalContainer } from '../../theme';
+import { bothDirections } from '../../storybook/withBothDirections';
 import { ToastProvider, ToastType, useToast } from './Toast';
 import type { ToastOptions } from './Toast';
 
@@ -174,16 +175,21 @@ const visual = {
   render: () => <ShowToasts toasts={everyToast} />,
 };
 
-/** Every type, with and without the action and close buttons, in the light theme, for visual regression review. */
+/** Every type, with and without the action and close buttons, in the light theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsLight: Story = {
   ...visual,
   name: 'AllVariants-Light',
+  decorators: [...visual.decorators, ...bothDirections.decorators],
+  parameters: { ...visual.parameters, ...bothDirections.parameters },
   globals: { theme: ThemeMode.Light },
 };
 
-/** Every type, with and without the action and close buttons, in the dark theme, for visual regression review. */
+/** Every type, with and without the action and close buttons, in the dark theme, for visual regression review. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsDark: Story = {
   ...visual,
   name: 'AllVariants-Dark',
+  decorators: [...visual.decorators, ...bothDirections.decorators],
+  parameters: { ...visual.parameters, ...bothDirections.parameters },
   globals: { theme: ThemeMode.Dark },
 };
+

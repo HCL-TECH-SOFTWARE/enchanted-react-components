@@ -15,7 +15,8 @@
 
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import { ThemeMode } from "../../theme/ThemeProvider";
+import { ThemeMode } from '../../theme/ThemeProvider';
+import { bothDirections } from '../../storybook/withBothDirections';
 import { Checkbox } from "../Checkbox";
 import { TableCell, TableCellSize, TableCellType } from "../TableCell";
 import {
@@ -273,20 +274,23 @@ export const WithSelection: Story = {
 /** A table without a header row, for lists whose columns are obvious. Give it an accessible name. */
 export const WithoutHeader: Story = { args: { header: undefined } };
 
-/** A visual-regression matrix of every table size with pagination, for the light theme. Not documentation: see the axis stories above. */
+/** A visual-regression matrix of every table size with pagination, for the light theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: "AllVariants-Light",
+  decorators: bothDirections.decorators,
   tags: ["visual"],
   globals: { theme: ThemeMode.Light },
   render: renderAllVariants,
 };
 
-/** A visual-regression matrix of every table size with pagination, for the dark theme. Not documentation: see the axis stories above. */
+/** A visual-regression matrix of every table size with pagination, for the dark theme. Not documentation: see the axis stories above. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: "AllVariants-Dark",
+  decorators: bothDirections.decorators,
   tags: ["visual"],
   globals: { theme: ThemeMode.Dark },
   render: renderAllVariants,
 };
+
