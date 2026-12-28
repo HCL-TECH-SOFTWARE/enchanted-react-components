@@ -431,6 +431,31 @@ Apply this checklist to newly added or modified code; do not refactor unrelated 
 - [ ] Stories follow [STORYBOOK-GUIDE.md](STORYBOOK-GUIDE.md): `Default` first, one story per variant axis, JSDoc on every story.
 - [ ] Accessibility is maintained with semantic elements, Base UI interaction behavior, and appropriate `aria-*` attributes.
 
+## Component README
+
+A component may have a `README.md` next to its source (`src/components/<Component>/README.md`) that gives a person or an AI assistant the whole picture of the component in one file. It is a summary and a map: the TSDoc in `<Component>.tsx` stays the source of truth for the API, and the README must not restate behavior that only the code can keep current. The component READMEs live under `src`, which is not published (`package.json` `files` lists `dist` and a few root files).
+
+Use this order, so every README can be read the same way:
+
+| Section | Content | Written |
+|---|---|---|
+| Title and one line | What the component is and which Base UI primitive it builds on, or that there is none | By hand |
+| Purpose | One to three sentences | By hand |
+| When to use | When to use it and which component to use instead, linked | By hand |
+| Usage | Import and a minimal, copy-ready example that matches the TSDoc `@example` | By hand |
+| Props | The `<Component>Props` table | **Generated** |
+| Behavior and accessibility | Only facts the source or the Figma design confirms: roles, keyboard, fallbacks, ignored combinations | By hand |
+| Design tokens | The tokens the stylesheet references, grouped | **Generated** |
+| Related | Story title, Figma link, related components | By hand |
+
+Rules:
+
+- Write only what the source, the stories or the confirmed Figma design say. Do not invent behavior, tokens or guidance.
+- Generated sections sit between `<!-- props:start -->` and `<!-- props:end -->`, and `<!-- tokens:start -->` and `<!-- tokens:end -->`. Never edit between the markers: change the TSDoc or the stylesheet, then run `npm run readme:components`. `node scripts/build-component-readmes.mjs --check` exits 1 when a README is out of date.
+- The props table lists the props the `<Component>Props` interface declares. Props inherited from a Base UI or HTML type are summarized by the `extends` line and not listed.
+- The token list comes from the compiled stylesheet, so tokens built in a Sass loop or map are included. A component with an empty stylesheet states that no tokens are used yet.
+- Use the same names as the code (`AvatarSize`, `showBadge`), and link other components with relative paths.
+
 ## Documentation and Validation
 
 - Update user-facing documentation and the changelog for changes that warrant them, as required by `CONTRIBUTING.md`.

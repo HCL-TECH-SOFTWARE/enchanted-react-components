@@ -14,8 +14,9 @@
  * ======================================================================== */
 
 import type { Preview } from '@storybook/react-vite';
-import { CSSProperties, useEffect } from 'react';
+import { useEffect } from 'react';
 import { Direction, ShadowRootType, CustomOverrides, ThemeMode, ThemeProvider } from '../src/theme/ThemeProvider';
+import { customOverridesStyle } from '../src/storybook/customOverridesStyle';
 import '../src/styles/index.scss';
 
 // The tokens are scoped to `[data-theme]`, so mirror the mode onto <html> and paint the
@@ -98,18 +99,19 @@ const preview: Preview = {
     (Story, context) => (
       <>
         <CanvasTheme mode={context.globals.theme as ThemeMode} />
-        <ThemeProvider
-          mode={context.globals.theme as ThemeMode}
-          direction={context.globals.direction as Direction}
-          shadowRootType={context.globals.shadowRootType as ShadowRootType}
-          style={
-            (context.globals.customOverrides === CustomOverrides.Custom
-              ? { '--color-brand-default': '#0f7b6c', '--color-brand-hover': '#0a5a4f' }
-              : {}) as CSSProperties
-          }
-        >
+        {context.parameters.bothDirections ? (
+          // `withBothDirections` renders its own `ThemeProvider` per direction.
           <Story />
-        </ThemeProvider>
+        ) : (
+          <ThemeProvider
+            mode={context.globals.theme as ThemeMode}
+            direction={context.globals.direction as Direction}
+            shadowRootType={context.globals.shadowRootType as ShadowRootType}
+            style={customOverridesStyle(context.globals.customOverrides)}
+          >
+            <Story />
+          </ThemeProvider>
+        )}
       </>
     ),
   ],

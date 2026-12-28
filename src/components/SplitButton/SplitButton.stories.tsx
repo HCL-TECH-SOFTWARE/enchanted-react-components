@@ -20,6 +20,7 @@ import SaveIcon from '@hcl-software/enchanted-icons-react/carbon/es/save';
 import { SplitButton, SplitButtonColor, SplitButtonSize, SplitButtonVariant } from './SplitButton';
 import { MenuItem } from '../Menu';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { bothDirections } from '../../storybook/withBothDirections';
 
 /**
  * Extract enum values from const objects while filtering out Storybook's injected metadata
@@ -213,11 +214,13 @@ const matrix = (args: Story['args']) => {
 /**
  * Visual regression matrix for Chromatic in the light theme. Not documentation: use the axis stories
  * above. One table per variant, with colors as rows and sizes (rest and disabled) as columns.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Light },
   render: (args) => matrix(args),
 };
@@ -225,11 +228,14 @@ export const AllVariantsLight: Story = {
 /**
  * Visual regression matrix for Chromatic in the dark theme. Not documentation: use the axis stories
  * above. One table per variant, with colors as rows and sizes (rest and disabled) as columns.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Dark },
   render: (args) => matrix(args),
 };
+

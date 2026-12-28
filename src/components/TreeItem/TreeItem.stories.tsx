@@ -19,6 +19,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import DocumentIcon from '@hcl-software/enchanted-icons-react/carbon/es/document';
 import { ThemeMode } from '../../theme';
+import { bothDirections } from '../../storybook/withBothDirections';
 import { ListIndentLevel } from '../ListIndent';
 import { TreeItem, TreeItemSelected } from './TreeItem';
 import type { TreeItemSelectedType } from './TreeItem';
@@ -507,20 +508,23 @@ const AllVariantsMatrix = () => (
   </>
 );
 
-/** Every variant in the light theme, for visual regression review. Not documentation: learn from the stories above. */
+/** Every variant in the light theme, for visual regression review. Not documentation: learn from the stories above. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
+  decorators: bothDirections.decorators,
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
   render: () => <AllVariantsMatrix />,
 };
 
-/** Every variant in the dark theme, for visual regression review. Not documentation: learn from the stories above. */
+/** Every variant in the dark theme, for visual regression review. Not documentation: learn from the stories above. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
+  decorators: bothDirections.decorators,
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
   render: () => <AllVariantsMatrix />,
 };
+

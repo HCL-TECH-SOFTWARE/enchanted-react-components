@@ -17,6 +17,7 @@ import { Fragment } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Alert, AlertType, AlertVariant } from './Alert';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { bothDirections } from '../../storybook/withBothDirections';
 
 // Width of each demo column; not a design value.
 const DEMO_COLUMN_WIDTH = '280px';
@@ -132,11 +133,13 @@ const AllVariantsGrid = (args: Parameters<typeof Alert>[0]) => {
 /**
  * Every type and variant combination with each title, message and close button configuration, in the light theme, for visual regression review. Not documentation: learn
  * from the axis stories above. Types are rows and variants are columns, repeated per configuration.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Light },
   render: (args) => <AllVariantsGrid {...args} />,
 };
@@ -144,11 +147,14 @@ export const AllVariantsLight: Story = {
 /**
  * Every type and variant combination with each title, message and close button configuration, in the dark theme, for visual regression review. Not documentation: learn
  * from the axis stories above. Types are rows and variants are columns, repeated per configuration.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Dark },
   render: (args) => <AllVariantsGrid {...args} />,
 };
+

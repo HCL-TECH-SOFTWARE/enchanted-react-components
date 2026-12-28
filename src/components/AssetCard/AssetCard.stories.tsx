@@ -20,6 +20,7 @@ import ImageIcon from '@hcl-software/enchanted-icons-react/carbon/es/image';
 import { Avatar, AvatarSize, AvatarVariant } from '../Avatar';
 import { MenuItem } from '../Menu';
 import { ThemeMode } from '../../theme';
+import { bothDirections } from '../../storybook/withBothDirections';
 import { AssetCard, AssetCardTitlePosition, AssetCardVariant } from './AssetCard';
 
 const getEnumValues = <T extends Record<string, string>>(options: T): T[keyof T][] =>
@@ -39,7 +40,7 @@ const menuItems = (
 const meta = {
   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
   parameters: { chromatic: { disableSnapshot: true } },
-  title: 'Components/Data Display/AssetCard',
+  title: 'Components/Data display/AssetCard',
   component: AssetCard,
   tags: ['autodocs'],
   args: {
@@ -242,20 +243,23 @@ export const Favorite: Story = {
   },
 };
 
-/** Review the card state matrix (every variant and title position, default, selected and disabled) against the light theme during visual regression checks. */
+/** Review the card state matrix (every variant and title position, default, selected and disabled) against the light theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
+  decorators: bothDirections.decorators,
   tags: ['visual'],
   globals: { theme: ThemeMode.Light },
   render: renderAllVariants,
 };
 
-/** Review the card state matrix (every variant and title position, default, selected and disabled) against the dark theme during visual regression checks. */
+/** Review the card state matrix (every variant and title position, default, selected and disabled) against the dark theme during visual regression checks. Shown in both text directions: left-to-right, then right-to-left. */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
+  decorators: bothDirections.decorators,
   tags: ['visual'],
   globals: { theme: ThemeMode.Dark },
   render: renderAllVariants,
 };
+

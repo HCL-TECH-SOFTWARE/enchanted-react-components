@@ -21,6 +21,7 @@ import { Breadcrumb } from '../Breadcrumb';
 import { Breadcrumbs } from './Breadcrumbs';
 import type { BreadcrumbsProps } from './Breadcrumbs';
 import { ThemeMode } from '../../theme/ThemeProvider';
+import { bothDirections } from '../../storybook/withBothDirections';
 
 const meta = {
   // Chromatic snapshots only the AllVariants stories, which cover this component in both themes.
@@ -210,11 +211,13 @@ const AllVariantsGrid = () => (
 /**
  * Every trail configuration in the light theme, for visual regression review. Not documentation: learn
  * from the stories above. The open overflow menu, hover and focus are checked by hand.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsLight: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Light',
   tags: ['visual'],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Light },
   render: () => <AllVariantsGrid />,
 };
@@ -222,11 +225,14 @@ export const AllVariantsLight: Story = {
 /**
  * Every trail configuration in the dark theme, for visual regression review. Not documentation: learn
  * from the stories above. The open overflow menu, hover and focus are checked by hand.
+ * Shown in both text directions: left-to-right, then right-to-left.
  */
 export const AllVariantsDark: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
+  parameters: { ...bothDirections.parameters, chromatic: { disableSnapshot: false } },
   name: 'AllVariants-Dark',
   tags: ['visual'],
+  decorators: bothDirections.decorators,
   globals: { theme: ThemeMode.Dark },
   render: () => <AllVariantsGrid />,
 };
+
