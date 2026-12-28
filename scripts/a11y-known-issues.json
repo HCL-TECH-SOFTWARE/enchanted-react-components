@@ -1,0 +1,162 @@
+[
+  {
+    "rule": "aria-allowed-attr",
+    "stories": [
+      "components-inputs-combobox--*"
+    ],
+    "ticket": null,
+    "reason": "Found by the first run of the audit. Not yet triaged."
+  },
+  {
+    "rule": "aria-valid-attr-value",
+    "stories": [
+      "components-navigation-sidebarlistitem--*"
+    ],
+    "ticket": null,
+    "reason": "Found by the first run of the audit. Not yet triaged."
+  },
+  {
+    "rule": "color-contrast",
+    "stories": [
+      "components-data-display-chip--*"
+    ],
+    "ticket": null,
+    "reason": "Found by the first run of the audit. Not yet triaged."
+  },
+  {
+    "rule": "color-contrast",
+    "stories": [
+      "components-data-display-listitem--*"
+    ],
+    "ticket": null,
+    "reason": "Found by the first run of the audit. Not yet triaged."
+  },
+  {
+    "rule": "color-contrast",
+    "stories": [
+      "components-feedback-meter--*"
+    ],
+    "ticket": "2852",
+    "reason": "Figma specifies text/disabled for this text, which is below 4.5:1. Waiting for a design decision."
+  },
+  {
+    "rule": "color-contrast",
+    "stories": [
+      "components-feedback-progresslistitem--*"
+    ],
+    "ticket": "2852",
+    "reason": "Figma specifies text/disabled for this text, which is below 4.5:1. Waiting for a design decision."
+  },
+  {
+    "rule": "color-contrast",
+    "stories": [
+      "components-feedback-progresstoast--*"
+    ],
+    "ticket": "2852",
+    "reason": "Figma specifies text/disabled for this text, which is below 4.5:1. Waiting for a design decision."
+  },
+  {
+    "rule": "color-contrast",
+    "stories": [
+      "components-inputs-checkboxgroup--*"
+    ],
+    "ticket": null,
+    "reason": "Found by the first run of the audit. Not yet triaged."
+  },
+  {
+    "rule": "color-contrast",
+    "stories": [
+      "components-inputs-formlabel--*"
+    ],
+    "ticket": null,
+    "reason": "Found by the first run of the audit. Not yet triaged."
+  },
+  {
+    "rule": "color-contrast",
+    "stories": [
+      "components-inputs-radiogroup--*"
+    ],
+    "ticket": null,
+    "reason": "Found by the first run of the audit. Not yet triaged."
+  },
+  {
+    "rule": "color-contrast",
+    "stories": [
+      "components-inputs-switch--*"
+    ],
+    "ticket": null,
+    "reason": "Found by the first run of the audit. Not yet triaged."
+  },
+  {
+    "rule": "color-contrast",
+    "stories": [
+      "components-inputs-togglebutton--*"
+    ],
+    "ticket": null,
+    "reason": "Found by the first run of the audit. Not yet triaged."
+  },
+  {
+    "rule": "color-contrast",
+    "stories": [
+      "components-navigation-menu--*"
+    ],
+    "ticket": null,
+    "reason": "Found by the first run of the audit. Not yet triaged."
+  },
+  {
+    "rule": "color-contrast",
+    "stories": [
+      "components-surfaces-card--*"
+    ],
+    "ticket": null,
+    "reason": "Found by the first run of the audit. Not yet triaged."
+  },
+  {
+    "rule": "label-content-name-mismatch",
+    "stories": [
+      "components-inputs-filterbutton--*"
+    ],
+    "ticket": null,
+    "reason": "Found by the first run of the audit. Not yet triaged."
+  },
+  {
+    "rule": "label-content-name-mismatch",
+    "stories": [
+      "components-navigation-tab--*"
+    ],
+    "ticket": null,
+    "reason": "Found by the first run of the audit. Not yet triaged."
+  },
+  {
+    "rule": "label-content-name-mismatch",
+    "stories": [
+      "components-navigation-tabs--*"
+    ],
+    "ticket": null,
+    "reason": "Found by the first run of the audit. Not yet triaged."
+  },
+  {
+    "rule": "label-content-name-mismatch",
+    "stories": [
+      "components-navigation-treeitem--*"
+    ],
+    "ticket": null,
+    "reason": "Found by the first run of the audit. Not yet triaged."
+  },
+  {
+    "rule": "scrollable-region-focusable",
+    "stories": [
+      "components-data-display-panel--*"
+    ],
+    "ticket": null,
+    "reason": "Found by the first run of the audit. Not yet triaged."
+  },
+  {
+    "rule": "target-size",
+    "stories": [
+      "components-data-display-chip--*"
+    ],
+    "ticket": null,
+    "reason": "Found by the first run of the audit. Not yet triaged."
+  }
+]

@@ -187,6 +187,9 @@ const ToastItem = ({ toast, closeLabel }: ToastItemProps) => {
                 iconButton
                 icon={<CloseIcon aria-hidden />}
                 aria-label={closeLabel}
+                // Base UI hides the button while the stack is collapsed, but it stays focusable, so a
+                // screen reader would announce nothing on it (axe: aria-hidden-focus).
+                aria-hidden={false}
               />
             }
           />

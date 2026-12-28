@@ -154,7 +154,7 @@ GitHub Actions uses five workflows under `.github/workflows/`:
 |---|---|---|
 | `build.yml` | Pull request; manual (`workflow_dispatch`) | Install dependencies, typecheck, and build the package |
 | `lint.yml` | Pull request; manual (`workflow_dispatch`) | Install dependencies and run ESLint |
-| `test.yml` | Pull request; manual (`workflow_dispatch`) | Install dependencies and run Vitest |
+| `test.yml` | Pull request; manual (`workflow_dispatch`) | Two parallel jobs: `test` installs dependencies and runs Vitest; `a11y` builds Storybook and runs `npm run a11y:stories` (axe-core on every story in Chrome) |
 | `chromatic.yml` | Pull request; manual (`workflow_dispatch`) | Install dependencies and publish visual review with `chromaui/action@v18` (`onlyChanged`, `externals: 'tokens/**'`, `exitOnceUploaded: false`, `skip: "dependabot/**"`); aborts with an error when `CHROMATIC_ENCHANTED_PROJECT_TOKEN` is not set |
 | `chromatic-baseline.yaml` | Push to `main` | Update the Chromatic baseline (`autoAcceptChanges`; no TurboSnap, so every story is snapshotted); aborts with an error when `CHROMATIC_ENCHANTED_PROJECT_TOKEN` is not set |
 
