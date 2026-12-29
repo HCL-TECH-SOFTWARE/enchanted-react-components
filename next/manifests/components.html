@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-docgen-typescript</code>. Generation took <strong>2.8s</strong>.
+              Using <code>react-docgen-typescript</code>. Generation took <strong>2.9s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -11190,6 +11190,9 @@ optional pagination below it. Give the table an accessible name with `aria-label
  */
 children?: ReactNode
 
+/**
+ * Class name of the wrapper `div`, not of the `table`.
+ */
 className?: string
 
 /**
@@ -11208,6 +11211,9 @@ pagination?: ReactNode
  */
 size?: TableSizeType = medium
 
+/**
+ * Inline style of the wrapper `div`, not of the `table`.
+ */
 style?: CSSProperties</code></pre>
           </div>
         </div>
@@ -15512,6 +15518,9 @@ optional pagination below it. Give the table an accessible name with `aria-label
  */
 children?: ReactNode
 
+/**
+ * Class name of the wrapper `div`, not of the `table`.
+ */
 className?: string
 
 /**
@@ -15530,6 +15539,9 @@ pagination?: ReactNode
  */
 size?: TableSizeType = medium
 
+/**
+ * Inline style of the wrapper `div`, not of the `table`.
+ */
 style?: CSSProperties</code></pre>
           </div>
         </div>
@@ -17734,8 +17746,8 @@ showAddButton?: boolean = true
 
 /**
  * Shows the overflow button after the tabs. Turn it on only when the tabs need more space than
- * they have. Figma `showOverflowButton`. The button only calls `onOverflowClick`: the Menu that
- * lists all open tabs is not implemented, because the library has no Menu component yet.
+ * they have. Figma `showOverflowButton`. The button only calls `onOverflowClick`: the component does
+ * not render a menu, so listing the hidden tabs, for example in a `Menu`, is up to the app.
  */
 showOverflowButton?: boolean = false
 

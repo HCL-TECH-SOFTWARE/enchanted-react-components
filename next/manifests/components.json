@@ -15632,7 +15632,7 @@
         "props": {
           "className": {
             "defaultValue": null,
-            "description": "",
+            "description": "Class name of the wrapper `div`, not of the `table`.",
             "name": "className",
             "parent": {
               "fileName": "enchanted-react-components/src/components/Table/Table.tsx",
@@ -15651,7 +15651,7 @@
           },
           "style": {
             "defaultValue": null,
-            "description": "",
+            "description": "Inline style of the wrapper `div`, not of the `table`.",
             "name": "style",
             "parent": {
               "fileName": "enchanted-react-components/src/components/Table/Table.tsx",
@@ -15800,7 +15800,7 @@
         "props": {
           "className": {
             "defaultValue": null,
-            "description": "",
+            "description": "Class name of the wrapper `div`, not of the `table`.",
             "name": "className",
             "parent": {
               "fileName": "enchanted-react-components/src/components/Table/Table.tsx",
@@ -15819,7 +15819,7 @@
           },
           "style": {
             "defaultValue": null,
-            "description": "",
+            "description": "Inline style of the wrapper `div`, not of the `table`.",
             "name": "style",
             "parent": {
               "fileName": "enchanted-react-components/src/components/Table/Table.tsx",
@@ -17565,7 +17565,7 @@
             "defaultValue": {
               "value": "false"
             },
-            "description": "Shows the overflow button after the tabs. Turn it on only when the tabs need more space than\nthey have. Figma `showOverflowButton`. The button only calls `onOverflowClick`: the Menu that\nlists all open tabs is not implemented, because the library has no Menu component yet.",
+            "description": "Shows the overflow button after the tabs. Turn it on only when the tabs need more space than\nthey have. Figma `showOverflowButton`. The button only calls `onOverflowClick`: the component does\nnot render a menu, so listing the hidden tabs, for example in a `Menu`, is up to the app.",
             "name": "showOverflowButton",
             "parent": {
               "fileName": "enchanted-react-components/src/components/TabsDynamic/TabsDynamic.tsx",
@@ -20398,6 +20398,6 @@
   },
   "meta": {
     "docgen": "react-docgen-typescript",
-    "durationMs": 2767
+    "durationMs": 2863
   }
 }
